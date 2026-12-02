@@ -5,10 +5,10 @@
 # auf den Status von Mutanten über dem Zeitlimit (RuntimeError -> Timeout, siehe unten).
 # Der Bericht folgt dem Stryker-Schema (files -> mutants mit status, mutatorName, location);
 # das Urteil (Score, Floor, Ratchet, Äquivalenz) fällt allein in 86-mutgate.
-# Exit 0 = Lauf beendet und Bericht geschrieben, 2 = Infrastruktur (dann fehlt der Bericht und
-# 86-mutgate meldet error), 3 = schon unmutiert scheitern Tests (Abbruch vor dem ersten Mutanten,
-# kein Bericht; die Tests stehen in unmutated.json neben MUT_REPORT, 86-mutgate und 88-mutfull
-# melden fail). Liegt im Betreiber-Territorium.
+# Exit 0 = Lauf beendet und Bericht geschrieben (bei MUT_PRERUN_ONLY=1: Vorlauf grün, kein Bericht),
+# 2 = Infrastruktur (dann fehlt der Bericht und 86-mutgate meldet error), 3 = schon unmutiert scheitern
+# Tests (Abbruch vor dem ersten Mutanten, kein Bericht; die Tests stehen in unmutated.json neben
+# MUT_REPORT, 86-mutgate meldet fail). Liegt im Betreiber-Territorium.
 #
 # Umgebung: MUT_FILES (kommagetrennt, von 86-mutgate), MUT_REPORT, REPO_ROOT,
 # MUT_TEST_DIRS (Vorgabe: die vier Testordner der Rollen), MUT_WORKERS (Vorgabe 1),
@@ -17,7 +17,10 @@
 # ".R" wie bei testthat::test_dir(filter); passende Testdateien laufen nicht; leer = keine Ausnahme),
 # MUT_TEST_TIMEOUT (Zeitlimit je Mutant in Sekunden; leer = ohne Grenze, der Vorlauf läuft trotzdem),
 # MUT_TEST_TIMEOUT_FACTOR (die Grenze ist mindestens das Faktorfache des unmutierten Vorlaufs;
-# Vorgabe 5).
+# Vorgabe 5), MUT_STAGE_EXTRA_PATHS (weitere Pfade relativ zur Repo-Wurzel für die Paketkopie, etwa
+# Testdaten außerhalb der Testordner; leer = keine), MUT_PRERUN_ONLY (1 = nur der unmutierte Vorlauf;
+# setzt 86-mutgate bei Zurückstellung), MUT_WATCH_SECONDS, MUT_WATCH_CPU, MUT_WATCH_MAXKILL (Wache für
+# hängende Worker, orchestrator/lib/mut-watch.sh; MUT_WATCH_SECONDS leer = aus).
 
 say <- function(...) cat("r-mutation: ", ..., "\n", sep = "")
 infra <- function(...) {
@@ -56,6 +59,24 @@ timeout_factor <- if (nzchar(Sys.getenv("MUT_TEST_TIMEOUT_FACTOR"))) suppressWar
 if (is.na(timeout_factor) || !is.finite(timeout_factor) || timeout_factor < 1) {
   infra("MUT_TEST_TIMEOUT_FACTOR muss eine Zahl ab 1 sein")
 }
+extra_paths <- env_list("MUT_STAGE_EXTRA_PATHS", "", "[[:space:]]+")
+unsafe <- extra_paths[grepl("^/", extra_paths) | grepl("(^|/)\\.\\.(/|$)", extra_paths)]
+if (length(unsafe)) infra("unsicherer MUT_STAGE_EXTRA_PATHS-Eintrag: ", paste(unsafe, collapse = ", "))
+prerun_only <- identical(Sys.getenv("MUT_PRERUN_ONLY", ""), "1")
+watch_window <- Sys.getenv("MUT_WATCH_SECONDS", "")
+if (nzchar(watch_window)) {
+  if (!grepl("^[1-9][0-9]*$", watch_window)) infra("MUT_WATCH_SECONDS muss eine positive Ganzzahl sein: ", watch_window)
+  watch_cpu <- Sys.getenv("MUT_WATCH_CPU", "90")
+  if (!grepl("^[0-9]+$", watch_cpu) || as.integer(watch_cpu) < 1L || as.integer(watch_cpu) > 100L) {
+    infra("MUT_WATCH_CPU muss eine Ganzzahl von 1 bis 100 sein: ", watch_cpu)
+  }
+  if (!grepl("^[0-9]+$", Sys.getenv("MUT_WATCH_MAXKILL", "5"))) {
+    infra("MUT_WATCH_MAXKILL muss eine Ganzzahl ab 0 sein: ", Sys.getenv("MUT_WATCH_MAXKILL"))
+  }
+  watch_script <- file.path(repo, "orchestrator", "lib", "mut-watch.sh")
+  if (!file.exists(watch_script)) infra("Wache fehlt: ", watch_script)
+  if (!requireNamespace("processx", quietly = TRUE)) infra("R-Paket fehlt: processx")
+}
 mutator_names <- env_list(
   "MUT_R_MUTATORS",
   paste(
@@ -69,17 +90,17 @@ mutator_names <- env_list(
 files <- env_list("MUT_FILES", "", ",")
 files <- files[grepl("^R/[^/]+\\.[Rr]$", files) & file.exists(file.path(repo, files))]
 
-# Schlanke Paketkopie: nur, was Laden und Testen brauchen; das Harness bleibt außen vor.
-# tests/fixtures/ gehört dazu: Ohne die Aufzeichnungen brechen Tests mit Fehler ab, und muttest
-# führt dann jeden Mutanten, den kein Test scheitern lässt, als RuntimeError statt Survived.
+# Schlanke Paketkopie: nur, was Laden und Testen brauchen; das Harness bleibt außen vor. Tests, die
+# Dateien außerhalb der Testordner lesen, brauchen diese über MUT_STAGE_EXTRA_PATHS: Fehlt eine, bricht
+# der Test ab, und muttest führte jeden Mutanten, den kein Test scheitern lässt, als RuntimeError.
 stage <- file.path(tempfile("harness-mutation-"), "pkg")
 dir.create(stage, recursive = TRUE)
-for (part in c("DESCRIPTION", "NAMESPACE", "R", "inst", "data", "src", "tests/fixtures", test_dirs)) {
+for (part in unique(c("DESCRIPTION", "NAMESPACE", "R", "inst", "data", "src", extra_paths, test_dirs))) {
   source <- file.path(repo, part)
   if (!file.exists(source)) next
   target <- file.path(stage, dirname(part))
   dir.create(target, recursive = TRUE, showWarnings = FALSE)
-  if (!file.copy(source, target, recursive = TRUE)) infra("Kopie fehlgeschlagen: ", part)
+  if (!file.copy(source, target, recursive = TRUE, overwrite = TRUE)) infra("Kopie fehlgeschlagen: ", part)
 }
 
 mutators <- unlist(lapply(mutator_names, function(name) {
@@ -131,8 +152,10 @@ HarnessTestStrategy <- R6::R6Class("HarnessTestStrategy",
           outcome <- as.data.frame(testthat::test_dir(dir, filter = filter, invert = TRUE,
             reporter = reporter, stop_on_failure = FALSE, load_package = "source"
           ))
-          # Der Ordner gehört zum Namen eines roten Tests im unmutierten Vorlauf; muttest liest nur
-          # failed und error.
+          # Nur die Spalten, die muttest (failed, error) und der Vorlauf (file, test) lesen. Die
+          # Listenspalte result hält die Expectation-Objekte, und muttest bewahrt jedes Ergebnis bis
+          # zum Ende des Laufs im Steuerprozess auf; im Einsatz waren das rund 18 MiB je Mutant.
+          outcome <- outcome[intersect(c("file", "test", "failed", "error"), names(outcome))]
           outcome$dir <- rep(dir, nrow(outcome))
           results[[length(results) + 1L]] <- outcome
         }
@@ -196,6 +219,10 @@ if (NROW(red)) {
   say("Abbruch vor dem ersten Mutanten: Schon unmutiert scheitern ", nrow(red), " Tests (", unmutated_report, ")")
   quit(save = "no", status = 3)
 }
+if (prerun_only) {
+  say("nur Vorlauf (MUT_PRERUN_ONLY=1): grün, keine Mutanten gelaufen, kein Bericht")
+  quit(save = "no", status = 0)
+}
 if (is.finite(timeout)) {
   limit <- max(timeout, ceiling(timeout_factor * seconds))
   say("Zeitlimit je Mutant: ", limit, " s (MUT_TEST_TIMEOUT=", timeout, " s, ", timeout_factor,
@@ -203,6 +230,13 @@ if (is.finite(timeout)) {
   timeout <- limit
 } else {
   say("Zeitlimit je Mutant: keins (MUT_TEST_TIMEOUT leer)")
+}
+
+# Wache für hängende Worker: läuft neben muttest und endet mit dem Steuerprozess (mut-watch.sh).
+watch <- NULL
+if (nzchar(watch_window)) {
+  watch <- processx::process$new("bash", c(watch_script, Sys.getpid(), stage, dirname(report)),
+    stdout = "", stderr = "")
 }
 
 muttest::muttest(
@@ -218,11 +252,15 @@ muttest::muttest(
   # Warteschlange und führt zu RuntimeError; das Zeitlimit je Mutant setzt HarnessTestStrategy.
   timeout = Inf
 )
+if (!is.null(watch)) {
+  watch$signal(tools::SIGTERM)
+  watch$wait(10000)
+}
 setwd(old_wd)
 if (!file.exists(report)) infra("muttest hat keinen Bericht geschrieben: ", report)
 
 # muttest führt den Abbruch nach dem Zeitlimit als RuntimeError; im Stryker-Schema heißt er Timeout
-# und zählt in 86-mutgate und 88-mutfull als entdeckt.
+# und zählt in 86-mutgate als entdeckt.
 doc <- jsonlite::read_json(report, simplifyVector = FALSE)
 timed_out <- 0L
 for (file in names(doc$files)) {
