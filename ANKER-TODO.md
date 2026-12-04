@@ -132,6 +132,23 @@ Vorschläge der Projektierung, am 24.10.2026, 22:20 vom Betreiber mit den Änder
 | ANK-93 | Rundungsstellen der Berichtsvorlage je Kennzahl | K-M3d-4 | `inst/templates/validation_report.Rmd` (Stand `332a2d5`) | Datenstand | Reviewer liest aus Vorlage |
 | ANK-94 | API-Aufzeichnungen (unveränderte JSON-Antwortkörper je Modell): Datum, Modellkennungen, Anbieter je Aufzeichnung | K-M2-4, K-M3d-3 | `tests/fixtures/api/` mit `README.md` (Betreiber zeichnet vor M2 mit `record.R` auf, BL-26) | Datenstand | vorhanden (aufgezeichnet 26.10.2026) |
 
+## M4p — Stille Fehlwerte und Vorgabepfad
+
+| ANK | Was | Kriterien | Vermutete Quelle und Fundstelle | Art | Status |
+| --- | --- | --- | --- | --- | --- |
+| ANK-95 | Fallliste `parse_number()`: je Fall Eingabetext, `decimal`, Wert von v0.2.0 und Wert der Stufe `"na"`; mindestens ein Fall je Klasse aus `docs/05-ausbau-stufe1-2.md` §M4p Nr. 1.5 und ein gültiger Fall | K-M4p-1 | Wert von v0.2.0: Lauf des Parsers aus dem Tag `v0.2.0`. Zweiter Beleg: unabhängige Nachrechnung des regulären Ausdrucks außerhalb von R (Betreiberunterlage vom 03.12.2026, dreizehn Fälle). Wert der Stufe `"na"`: Festlegung der Spec, kein Messwert | Datenstand und Festlegung | offen; der Reviewer erhebt in der ACCEPTANCE-Phase und rechnet jeden Fall selbst nach |
+| ANK-02 (Änderung) | API-Snapshot: `msa_report()`, Argument `output_file`, Vorgabe `NULL` statt des bisherigen Dateinamens | K-M4p-7, K-M0-7 | ADR-061 Nr. 7; `docs/01-fachspezifikation.md` §4 | Datenstand | Änderung durch den Reviewer mit ADR im selben Meilenstein (Gate golden-adr) |
+| ANK-TOL.parser_cases | Anzahl und Seed der zufällig erzeugten Eingaben; gilt auch für K-M4p-2 und K-M4p-4 | K-M4p-1, K-M4p-2, K-M4p-4 | vorhanden | Betreiberfestlegung | vorhanden, unverändert |
+| ANK-69 | Klassen und Aliase für die Eingaben zu `parse_choice()` | K-M4p-2 | vorhanden (ADR-053 Nr. 3.1) | Datenstand | vorhanden, unverändert |
+
+Vorgemerkt für M4q, noch nicht erheben:
+
+| ANK | Was | Kriterien | Vermutete Quelle und Fundstelle | Art | Status |
+| --- | --- | --- | --- | --- | --- |
+| ANK-96 | Größengrenze für Daten und Dokumentation eines Pakets auf CRAN | Kriterium zur Größe in M4q | CRAN Repository Policy, Revision 6985, gelesen am 03.12.2026 am Spiegel `https://stat.ethz.ch/CRAN/web/packages/policies.html`; Kurzzitat „neither data nor documentation should exceed 5MB“ | Regelwerk | Wert, Wortlaut und Revision am Original prüfen |
+
+Kein Anker: Die Formeln für den Monte-Carlo-Standardfehler des Variationskoeffizienten und von 1/ARL (BL-147) stehen mit (!) in der Formelsammlung des Betreibers und bleiben offen, bis sie an der Quelle geprüft sind. M4p hat dazu kein Kriterium.
+
 ## Nicht vergeben
 
 ANK-04, 05, 07–09, 11, 12, 15, 17–20, 22–24, 26, 27, 29–31, 33–39, 48, 49, 77–79, 83–85, 88, 90–92 sind frei für Nachträge des Reviewers (jeder Nachtrag mit ADR, wenn er ein Kriterium ändert); die am 24.10. gestrichenen Nummern (Toleranzen, jetzt in ANK-TOL; Orakel ohne Anker) werden nicht neu belegt, damit alte Verweise eindeutig bleiben.

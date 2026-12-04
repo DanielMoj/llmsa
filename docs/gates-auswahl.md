@@ -112,14 +112,16 @@ Wechsel je Phase (Betreiber-Commits zwischen Meilensteinen):
 | nach M1c, vor M1d | Volllauf `boot_coverage` rechnen (Nachtlauf, BL-12) und committen; erst dann M1d starten |
 | vor M3a | `MUT_SCOPE_REGEX='^R/.*\.R$'`; `orchestrator/state/mut-baseline` entfernen oder zurücksetzen (BL-24) |
 | nach M1d | `AUTONOMY_LEVEL` höchstens 1, wenn gewünscht |
+| vor M4p | Die acht Volllauf-Dateien unter `inst/validation/sim/` in `.Rbuildignore` (BL-114), danach lint und tests von Hand; `MUT_REUSE_PATHS` ergänzt; Spec, Manifest, Projektblock, ANKER-TODO und ADR-061 eingebaut |
+| nach M4p, vor M4q | Prüfung auf drei Betriebssystemen grün (BL-138) |
 
 ## 3. Zuordnung Kriterium → Prüfweg (beidseitig)
 
 | Prüfweg | Kriterien |
 | --- | --- |
 | Gate deps | K-M0-1 |
-| Gate lint | K-M0-3; Bauanteil von K-M1a-7, K-M1b-7, K-M1c-5, K-M1d-2, K-M1d-4, K-M1d-5 |
-| Gate tests (Abnahmetests, Klasse-A-Simulationen, Kurzläufe der Klasse B) | K-M0-2, K-M0-4, K-M0-5, K-M0-7; K-M1a-1 bis K-M1a-7; K-M1b-1 bis K-M1b-7; K-M1c-1 bis K-M1c-5, K-M1c-7, K-M1c-8; K-M1d-1 bis K-M1d-8; K-M2-1 bis K-M2-7; K-M3a-1 bis K-M3a-7; K-M3b-1 bis K-M3b-6; K-M3c-1 bis K-M3c-6; K-M3d-1 bis K-M3d-6 |
+| Gate lint | K-M0-3; Bauanteil von K-M1a-7, K-M1b-7, K-M1c-5, K-M1d-2, K-M1d-4, K-M1d-5; Bauanteil von K-M4p-1 (Beispiele in `?parsers`) und K-M4p-7 (Vignette `llmsa.Rmd`) |
+| Gate tests (Abnahmetests, Klasse-A-Simulationen, Kurzläufe der Klasse B) | K-M0-2, K-M0-4, K-M0-5, K-M0-7; K-M1a-1 bis K-M1a-7; K-M1b-1 bis K-M1b-7; K-M1c-1 bis K-M1c-5, K-M1c-7, K-M1c-8; K-M1d-1 bis K-M1d-8; K-M2-1 bis K-M2-7; K-M3a-1 bis K-M3a-7; K-M3b-1 bis K-M3b-6; K-M3c-1 bis K-M3c-6; K-M3d-1 bis K-M3d-6; K-M4p-1 bis K-M4p-7 |
 | Gate trace, territory, golden-adr, mutgate | K-M0-6 (Aggregat); Querschnitt aller Meilensteine |
 | Gate mutfull | K-M1c-6 |
 | Judge | keines; alle Kriterien sind maschinell entscheidbar |
@@ -263,3 +265,26 @@ printf '%s\n' '^tests/simulation$' '^tests/fixtures$' >> .Rbuildignore
 ```
 
 `orchestrator/artifact-paths.allowlist` um die Preset-Zeilen für `*.Rcheck/`, `<paket>_<version>.tar.gz`, `doc/`, `Meta/`, `pkgdown-site/` ergänzen; `reports/` ist schon enthalten.
+
+## 6. Nachtrag M4p (03.12.2026)
+
+Kein neues Gate. M4p läuft mit den sieben Gates des Presets `r-paket`; `mutfull` ist nicht fällig (`MUTFULL_MILESTONES='M1c'`).
+
+### 6.1 Gates in M4p
+
+| Gate | Was es in M4p entscheidet | Trägt |
+| --- | --- | --- |
+| deps | keine neue Abhängigkeit; `DESCRIPTION` bleibt in Imports und Suggests unverändert | K-M0-1 (Querschnitt) |
+| lint | `R CMD build` und `R CMD check --as-cran --no-manual` auf dem Tarball; baut die Beispiele von `?parsers` und die Vignette `llmsa.Rmd` mit den neuen Aufrufformen; die acht Volllauf-Dateien fehlen im Tarball (Betreiber-Commit vor dem Start) | Bauanteil von K-M4p-1 und K-M4p-7 |
+| tests | Abnahmetests `tests/acceptance/test-m4p-*.R`, Unit-Tests, QA-Tests; keine Simulation | K-M4p-1 bis K-M4p-7 |
+| trace | jedes Kriterium aus `CRITERIA.json` steht mit seinem Zitat wörtlich in `docs/05-ausbau-stufe1-2.md` und mit seiner ID in einem Abnahmetest; jede ID aus dem Manifest steht in `CRITERIA.json` | Querschnitt |
+| territory | Builder ändert keine Abnahmetests, Anker oder Harness-Dateien | Querschnitt |
+| mutgate | Dateimenge `R/parse.R`, `R/design.R`, `R/utils.R`, `R/grr.R`, `R/spc.R`, `R/report.R`; für diese Menge gibt es keine Baseline, es gilt `MUT_SCORE_MIN` | Querschnitt |
+| golden-adr | ANK-02 (Vorgabe von `output_file`) und ANK-95 (neu) ändern `reference/anchors/`; das Gate verlangt ein ADR im Diff des Meilensteins. ADR-061 liegt davor, der Reviewer legt sein ADR mit den Ankern an | K-M0-7 (Querschnitt) |
+
+Neue Abnahmetests laufen im Mutationslauf mit (`MUT_TEST_EXCLUDE` nimmt nur ältere Dateien aus). Sie müssen kurz bleiben; jeder Test verlängert jeden der rund tausend Mutantenläufe.
+
+### 6.2 Konfiguration (`orchestrator/config.env`), Betreiber vor dem Start
+
+- `MUT_REUSE_PATHS`: `docs/05-ausbau-stufe1-2.md` hinter `docs/04-weitere-bausteine.md` ergänzen. Die Datei ist nicht versioniert; die Änderung ist lokal und kein Commit.
+- `BUILDER_EXTRA_PATHS_REGEX`, `REVIEWER_EXTRA_PATHS_REGEX`, `MUT_SCOPE_REGEX`, `MUT_SCORE_MIN`, `QA_REQUIRED_FROM`: unverändert. `QA_REQUIRED_FROM=M2` schließt M4p ein, weil M4p im Manifest hinter M2 steht.

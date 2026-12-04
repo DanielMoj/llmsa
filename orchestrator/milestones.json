@@ -68,5 +68,12 @@
     "criteriaRef": ["K-M3d-1", "K-M3d-2", "K-M3d-3", "K-M3d-4", "K-M3d-5", "K-M3d-6"],
     "deps": ["M2"],
     "effort": "high"
+  },
+  {
+    "id": "M4p",
+    "title": "Stille Fehlwerte und Vorgabepfad: Parser mit Übergangsfrist, Platzhalter und Einmal-Ersetzung in msa_design(), Zufallsstrom in msa_boot(), Eingabeprüfung in msa_control_chart(), Ablageort von msa_report()",
+    "criteriaRef": ["K-M4p-1", "K-M4p-2", "K-M4p-3", "K-M4p-4", "K-M4p-5", "K-M4p-6", "K-M4p-7"],
+    "deps": ["M1c", "M3c", "M3d"],
+    "effort": "high"
   }
 ]
