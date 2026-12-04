@@ -79,7 +79,7 @@ Messbare Maßstäbe je Kernfeature (Kriterien in `docs/02` bis `docs/04`):
 ## Quellen und Originale
 
 - Bestehender Code: Repo `DanielMoj/llmsa`, Commit `332a2d5` (v0.1.0, 22 exportierte Funktionen, 27 Tests); lokal `Llmsa\llmsa\`.
-- Formelsammlung: `reference/privat/07_Formelsammlung_llmsa.md` (Fassung nach Zweitprüfung 24.10.2026); Teil der Spezifikation nach Abschnitt 3 von `docs/01-fachspezifikation.md`. Mit (!) markiert und ungeprüft: nur noch die DIN-32645-Formeln (AP7, nicht im Scope).
+- Formelsammlung: `reference/privat/07_Formelsammlung_llmsa.md` (Fassung nach Zweitprüfung 24.10.2026); Teil der Spezifikation nach Abschnitt 3 von `docs/01-fachspezifikation.md`. Mit (!) markiert und ungeprüft: die DIN-32645-Formeln (AP7, nicht im Scope) und seit ADR-061 Nr. 10 die zwei Formeln zum Monte-Carlo-Standardfehler im Nachtrag zu §9 (BL-147).
 - Quellenkatalog: `reference/privat/QUELLENKATALOG.md` (aus `Llmsa\quellen\KATALOG.md`, 189 Einträge, Stand 24.10. abends); Textspiegel `reference/quellen/text/` (git-ignoriert); Originale unter `Llmsa\quellen\` außerhalb des Repos.
 - Freie Referenzdaten: NIST/SEMATECH e-Handbook (Gauge-Studie, Plackett-Burman), NIST StRD ANOVA; R-Datensätze `Penicillin` (lme4), `dataEP05A2_1`–`_3` (VCA), `ss.data.rr` (SixSigma), `wine` (ordinal), `BeetlesMale` (rptR), `diagnoses` und `vision` (irr).
 - Echte Daten: llm-stability (Commit `c089c02…`, Apache 2.0), ClinVar `submission_summary`/`variant_summary` (Stand 19.10.2026, gemeinfrei), ClinGen ERepo (Stand 22.10.2026, CC0), INSAID-Liste (Van Gijn et al. 2018, Stand März 2017, keine kommerzielle Nutzung, bleibt lokal), CIViC (CC0), eigene PBPK-Literaturdatenbank. Herkunft je Datensatz: `Llmsa\quellen\daten\*\QUELLE.txt`.

@@ -1,7 +1,7 @@
 <!-- projektierung_llmsa/docs/01-fachspezifikation.md -->
 # 01 — Fachspezifikation: Querschnitt und M0
 
-Bindender Inhalt für alle Meilensteine (Prüfstandard, Konventionen, Schnittstellenregel, Quellen, Daten, Simulationen) und die Kriterien von M0. Fachliche Kriterien stehen in `02-statistikkern.md` (M1a–M1d), `03-anwendungspipeline.md` (M2) und `04-weitere-bausteine.md` (M3a–M3d). Erwogenes, aber nicht Entschiedenes steht in `reference/privat/90-katalog-offen.md` und ist nicht bindend.
+Bindender Inhalt für alle Meilensteine (Prüfstandard, Konventionen, Schnittstellenregel, Quellen, Daten, Simulationen) und die Kriterien von M0. Fachliche Kriterien stehen in `02-statistikkern.md` (M1a–M1d), `03-anwendungspipeline.md` (M2), `04-weitere-bausteine.md` (M3a–M3d) und `05-ausbau-stufe1-2.md` (ab M4p). Erwogenes, aber nicht Entschiedenes steht in `reference/privat/90-katalog-offen.md` und ist nicht bindend.
 
 ## 1. Geltung und Vorrang
 
@@ -42,7 +42,7 @@ Die Formelsammlung ist bindend mit folgenden Festlegungen zu ihrem Abschnitt 12:
 | 13 | %Contribution-Schwellen 1 % und 9 % | bestätigt als Konvention; im Bericht so benannt | M3d |
 | Zusatz | OpenRouter-Routing durchreichen und speichern | umsetzen | M2 |
 
-Mit (!) markiert und ungeprüft bleiben nur die DIN-32645-Formeln (§10, AP7); sie sind nicht im Scope und erzeugen kein Kriterium. Keine andere Stelle trägt (!).
+Mit (!) markiert und ungeprüft bleiben die DIN-32645-Formeln (§10, AP7); sie sind nicht im Scope und erzeugen kein Kriterium. Dazu kommen seit ADR-061 Nr. 10 die zwei Formeln zum Monte-Carlo-Standardfehler im Nachtrag zu §9 (Variationskoeffizient und Kehrwert der mittleren Lauflänge, BL-147), bis sie an der Quelle geprüft sind. Keine andere Stelle trägt (!).
 
 ## 4. Schnittstellenregel
 
