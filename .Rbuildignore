@@ -37,3 +37,5 @@
 ^ANKER-TODO\.md$
 ^tests/simulation$
 ^tests/fixtures$
+# Betreiber (BL-114): Volllauf-Dateien der Klasse-B-Studien bleiben im Repo, nicht im Tarball
+^inst/validation/sim/(binary_recovery|boot_coverage|ordinal_recovery|two_level)_(replicates\.csv|session\.txt)$
