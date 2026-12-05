@@ -1,0 +1,459 @@
+{
+  "id": "ANK-95",
+  "title": "Fallliste parse_number(): Eingabetext, decimal, Wert von v0.2.0 und Wert der Stufe \"na\"",
+  "criteria": ["K-M4p-1"],
+  "value": {
+    "classes": {
+      "valid": "genau ein freistehender Zahlausdruck, gültige Zahl, kein Vergleichszeichen davor (gültiger Fall)",
+      "thousands": "Tausendertrennzeichen",
+      "comparison": "Vergleichszeichen",
+      "range": "Bereiche",
+      "plus_minus": "Angaben mit ±",
+      "several": "mehrere Zahlen",
+      "power_of_ten": "Zehnerpotenzen in Textform (× 10^n, hochgestellte Exponenten)",
+      "glued": "Texte, in denen nur an Buchstaben klebende Ziffern stehen",
+      "invalid": "ein freistehender Zahlausdruck, der keine gültige Zahl ist (Nr. 1.2: das andere oder ein zweites Dezimalzeichen)",
+      "none": "Text ohne Ziffer"
+    },
+    "cases": [
+      {
+        "text": "IC50 = 1,250 nM",
+        "decimal": ".",
+        "class": "thousands",
+        "v020": 1,
+        "na": null
+      },
+      {
+        "text": "1 250 nM",
+        "decimal": ".",
+        "class": "thousands",
+        "v020": 1,
+        "na": null
+      },
+      {
+        "text": "The value is 1,234.5",
+        "decimal": ".",
+        "class": "thousands",
+        "v020": 1,
+        "na": null
+      },
+      {
+        "text": "1.2 × 10³ nM",
+        "decimal": ".",
+        "class": "power_of_ten",
+        "v020": 1.2,
+        "na": null
+      },
+      {
+        "text": "> 100 µM",
+        "decimal": ".",
+        "class": "comparison",
+        "v020": 100,
+        "na": null
+      },
+      {
+        "text": "<0.1",
+        "decimal": ".",
+        "class": "comparison",
+        "v020": 0.1,
+        "na": null
+      },
+      {
+        "text": "12.5–15.0 nM",
+        "decimal": ".",
+        "class": "range",
+        "v020": 12.5,
+        "na": null
+      },
+      {
+        "text": "12.5 ± 0.3 nM",
+        "decimal": ".",
+        "class": "plus_minus",
+        "v020": 12.5,
+        "na": null
+      },
+      {
+        "text": "between 3 and 5",
+        "decimal": ".",
+        "class": "range",
+        "v020": 3,
+        "na": null
+      },
+      {
+        "text": "USD12.50",
+        "decimal": ".",
+        "class": "glued",
+        "v020": 50,
+        "na": null
+      },
+      {
+        "text": "5-10 mg",
+        "decimal": ".",
+        "class": "range",
+        "v020": 5,
+        "na": null
+      },
+      {
+        "text": "3/4",
+        "decimal": ".",
+        "class": "several",
+        "v020": 3,
+        "na": null
+      },
+      {
+        "text": "1.250,5",
+        "decimal": ",",
+        "class": "thousands",
+        "v020": 1.25,
+        "na": null
+      },
+      {
+        "text": "USD12.50 costs 3",
+        "decimal": ".",
+        "class": "valid",
+        "v020": 50,
+        "na": 3
+      },
+      {
+        "text": "The IC50 is approximately 12.5 nM.",
+        "decimal": ".",
+        "class": "valid",
+        "v020": 12.5,
+        "na": 12.5
+      },
+      {
+        "text": "12.5nM",
+        "decimal": ".",
+        "class": "valid",
+        "v020": 12.5,
+        "na": 12.5
+      },
+      {
+        "text": "~12.5",
+        "decimal": ".",
+        "class": "valid",
+        "v020": 12.5,
+        "na": 12.5
+      },
+      {
+        "text": "ca. 12.5 mg",
+        "decimal": ".",
+        "class": "valid",
+        "v020": 12.5,
+        "na": 12.5
+      },
+      {
+        "text": "p<0.05",
+        "decimal": ".",
+        "class": "comparison",
+        "v020": 0.05,
+        "na": null
+      },
+      {
+        "text": "Step 2: 12.5",
+        "decimal": ".",
+        "class": "several",
+        "v020": 2,
+        "na": null
+      },
+      {
+        "text": "IC50 = 4.5 nM (replicate 2: 9.9 nM)",
+        "decimal": ".",
+        "class": "several",
+        "v020": 4.5,
+        "na": null
+      },
+      {
+        "text": "x = −5",
+        "decimal": ".",
+        "class": "valid",
+        "v020": -5,
+        "na": -5
+      },
+      {
+        "text": ".5 mg",
+        "decimal": ".",
+        "class": "valid",
+        "v020": 0.5,
+        "na": 0.5
+      },
+      {
+        "text": "1.2e3 units",
+        "decimal": ".",
+        "class": "valid",
+        "v020": 1200,
+        "na": 1200
+      },
+      {
+        "text": "(12,5 mg)",
+        "decimal": ",",
+        "class": "valid",
+        "v020": 12.5,
+        "na": 12.5
+      },
+      {
+        "text": "CYP3A4 and H2O: 7",
+        "decimal": ".",
+        "class": "valid",
+        "v020": 7,
+        "na": 7
+      },
+      {
+        "text": "no number",
+        "decimal": ".",
+        "class": "none",
+        "v020": null,
+        "na": null
+      },
+      {
+        "text": "03.12.2026",
+        "decimal": ".",
+        "class": "invalid",
+        "v020": 3.12,
+        "na": null
+      },
+      {
+        "text": "12:30",
+        "decimal": ".",
+        "class": "several",
+        "v020": 12,
+        "na": null
+      },
+      {
+        "text": "<= 5",
+        "decimal": ".",
+        "class": "comparison",
+        "v020": 5,
+        "na": null
+      },
+      {
+        "text": "≥ 5",
+        "decimal": ".",
+        "class": "comparison",
+        "v020": 5,
+        "na": null
+      },
+      {
+        "text": "IC50",
+        "decimal": ".",
+        "class": "glued",
+        "v020": 50,
+        "na": null
+      },
+      {
+        "text": "pH7.4",
+        "decimal": ".",
+        "class": "glued",
+        "v020": 4,
+        "na": null
+      },
+      {
+        "text": "x=-5",
+        "decimal": ".",
+        "class": "valid",
+        "v020": -5,
+        "na": -5
+      },
+      {
+        "text": "5 -10",
+        "decimal": ".",
+        "class": "range",
+        "v020": 5,
+        "na": null
+      },
+      {
+        "text": "IC50-3",
+        "decimal": ".",
+        "class": "valid",
+        "v020": 3,
+        "na": 3
+      },
+      {
+        "text": "1e-5 M",
+        "decimal": ".",
+        "class": "valid",
+        "v020": 1e-05,
+        "na": 1e-05
+      },
+      {
+        "text": "-0.5",
+        "decimal": ".",
+        "class": "valid",
+        "v020": -0.5,
+        "na": -0.5
+      },
+      {
+        "text": "+3",
+        "decimal": ".",
+        "class": "valid",
+        "v020": 3,
+        "na": 3
+      },
+      {
+        "text": "a-5",
+        "decimal": ".",
+        "class": "valid",
+        "v020": 5,
+        "na": 5
+      },
+      {
+        "text": "1.2 × 10^3 nM",
+        "decimal": ".",
+        "class": "power_of_ten",
+        "v020": 1.2,
+        "na": null
+      },
+      {
+        "text": "3.4×10⁻⁶ M",
+        "decimal": ".",
+        "class": "power_of_ten",
+        "v020": 3.4,
+        "na": null
+      },
+      {
+        "text": "12.5 +/- 0.3",
+        "decimal": ".",
+        "class": "plus_minus",
+        "v020": 12.5,
+        "na": null
+      },
+      {
+        "text": "≤0.5 mg",
+        "decimal": ".",
+        "class": "comparison",
+        "v020": 0.5,
+        "na": null
+      },
+      {
+        "text": "p >= 0.05",
+        "decimal": ".",
+        "class": "comparison",
+        "v020": 0.05,
+        "na": null
+      },
+      {
+        "text": "1,234,567 copies",
+        "decimal": ".",
+        "class": "thousands",
+        "v020": 1,
+        "na": null
+      },
+      {
+        "text": "1.234.567 Kopien",
+        "decimal": ",",
+        "class": "thousands",
+        "v020": 1.234,
+        "na": null
+      },
+      {
+        "text": "12,5 nM",
+        "decimal": ".",
+        "class": "invalid",
+        "v020": 12,
+        "na": null
+      },
+      {
+        "text": "12.5 nM",
+        "decimal": ",",
+        "class": "invalid",
+        "v020": 12.5,
+        "na": null
+      },
+      {
+        "text": "Der Wert beträgt −12,5 nM.",
+        "decimal": ",",
+        "class": "valid",
+        "v020": -12.5,
+        "na": -12.5
+      },
+      {
+        "text": "",
+        "decimal": ".",
+        "class": "none",
+        "v020": null,
+        "na": null
+      },
+      {
+        "text": "IC50 ≈ 7.5e-3 mM",
+        "decimal": ".",
+        "class": "valid",
+        "v020": 0.0075,
+        "na": 0.0075
+      },
+      {
+        "text": "IC50: 3,4 × 10⁻⁶ M",
+        "decimal": ",",
+        "class": "power_of_ten",
+        "v020": 3.4,
+        "na": null
+      },
+      {
+        "text": "Bereich 5–10 µM",
+        "decimal": ",",
+        "class": "range",
+        "v020": 5,
+        "na": null
+      },
+      {
+        "text": "pIC50 7,2",
+        "decimal": ",",
+        "class": "valid",
+        "v020": 7.2,
+        "na": 7.2
+      },
+      {
+        "text": "Ki < 5 nM",
+        "decimal": ",",
+        "class": "comparison",
+        "v020": 5,
+        "na": null
+      },
+      {
+        "text": "12,5 ± 0,3",
+        "decimal": ",",
+        "class": "plus_minus",
+        "v020": 12.5,
+        "na": null
+      },
+      {
+        "text": "2 Werte: 3,1 und 3,4",
+        "decimal": ",",
+        "class": "several",
+        "v020": 2,
+        "na": null
+      },
+      {
+        "text": "Vitamin D3",
+        "decimal": ".",
+        "class": "glued",
+        "v020": 3,
+        "na": null
+      }
+    ]
+  },
+  "unit": "text: Eingabetext (UTF-8); decimal: Dezimalzeichen des Parsers (Argument von parse_number()); class: Klasse nach docs/05 §M4p Nr. 1.5, Schlüssel in value.classes; v020: Rückgabe des Parsers aus dem Tag v0.2.0; na: Rückgabe der Stufe \"na\"; null = NA_real_",
+  "tolerance": 0,
+  "tolerance_note": "Exakt, verglichen mit identical() (docs/05, Zeile 6).",
+  "source_url": "docs/05-ausbau-stufe1-2.md, §M4p Nr. 1; Tag v0.2.0, R/parse.R (ANK-35)",
+  "source": "v020: Lauf des Parsers aus dem Tag v0.2.0; na: Festlegung der Spec (§M4p Nr. 1.1 bis 1.5), je Fall vom Reviewer von Hand hergeleitet; zweiter Beleg für die ersten dreizehn Fälle: Betreiberunterlage vom 03.12.2026 (Nachrechnung des regulären Ausdrucks außerhalb von R)",
+  "quote": "Damit sind `NA`: Tausendertrennzeichen, Vergleichszeichen, Bereiche und Angaben mit ±, mehrere Zahlen, Zehnerpotenzen in Textform (× 10^n, hochgestellte Exponenten) und Texte, in denen nur an Buchstaben klebende Ziffern stehen.",
+  "quote_location": "docs/05-ausbau-stufe1-2.md, §M4p Nr. 1.5 (Zeile 30)",
+  "further_quotes": [
+    {
+      "quote": "dazu die Fallliste ANK-95 mit festen Erwartungswerten.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4p Nr. 1.8"
+    },
+    {
+      "quote": "Stufe `\"na\"`: Enthält der Text genau einen freistehenden Zahlausdruck, ist dieser eine gültige Zahl und geht ihm kein Vergleichszeichen voran, ist das Ergebnis `as.numeric()` dieser Zahl mit Punkt und ASCII-Minus.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4p Nr. 1.5"
+    },
+    {
+      "quote": "Stufe `\"first\"`: der Algorithmus von v0.2.0, unverändert.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4p Nr. 1.6"
+    }
+  ],
+  "observations": "Jede Klasse aus Nr. 1.5 ist mindestens zweimal vertreten, dazu gültige Fälle (auch mit Komma, Exponent, U+2212 und an Buchstaben klebenden Ziffern neben einer freistehenden Zahl), ungültige Zahlausdrücke und Texte ohne Ziffer. „USD12.50 costs 3“ liefert in beiden Stufen eine Zahl, aber verschiedene (50 und 3); dort warnt die Stufe \"warn\". Die Zuordnung zu einer Klasse ist eine Beschreibung; der Test prüft die Werte. Vor Ziffern stehen in dieser Liste nur ASCII-Buchstaben, U+2212 nur als vorangestelltes Vorzeichen; Eingaben der Länge ungleich eins gehören nicht in die Liste (Nr. 1.10 prüft der Test gegen v0.2.0).",
+  "retrieved": "2026-12-05",
+  "method": "Rscript, ohne Git-Kommando: Blob R/parse.R aus dem Tag v0.2.0 gelesen (SHA-256 wie ANK-35), in eine Umgebung geladen und parse_number(decimal)(text) je Fall ausgeführt (v020). Wert na je Fall von Hand nach Nr. 1.1 bis 1.5 hergeleitet (Zahlausdrücke, freistehend, gültig, Vergleichszeichen) und zusätzlich mit der Mini-Referenz acc_m4p_na() (tests/acceptance/setup-m4p.R) gerechnet; jede Abweichung hätte die Erhebung abgebrochen. Die Werte von v0.2.0 sind vor dem Lauf ebenfalls von Hand hergeleitet (regulärer Ausdruck mit Lookbehind, Rückfall ohne Lookbehind, erster Treffer).",
+  "verification": "Handrechnung gleich Lauf (v020) und Handrechnung gleich Mini-Referenz (na) in allen Fällen, verglichen mit identical(); die Zahlen überstehen das Schreiben und Lesen der JSON-Datei unverändert. Die dreizehn Fälle der Betreiberunterlage vom 03.12.2026 tragen dort dieselben Werte für v0.2.0 und für die strenge Stufe (alle NA). Das Skript der Unterlage zu vierzig Fällen ist gelesen, nicht ausgeführt; seine Texte stehen alle in dieser Liste."
+}

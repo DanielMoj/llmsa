@@ -1,0 +1,62 @@
+{
+  "id": "ANK-35",
+  "title": "Vergleichsstand v0.2.0 für M4p: R/parse.R, R/utils.R, R/design.R, R/grr.R und R/spc.R im Tag v0.2.0",
+  "criteria": ["K-M4p-1", "K-M4p-2", "K-M4p-4", "K-M4p-5", "K-M4p-6"],
+  "value": {
+    "ref": "v0.2.0",
+    "tag_object": "5dfd487d6c91535c68d799e1eb3c1043a0013323",
+    "commit": "75ee3f4cd1d8eece2b6f10c01c53d872ecc2c169",
+    "files": {
+      "R/parse.R": {
+        "sha256": "e9f2c0b6cea8ede3c6bb1216e1a7a85a5191e0d64e0ef0c0fc3956bd724f1c34",
+        "bytes": 6411,
+        "git_blob": "dae311c4b9ebf07aee284b50c3e1c27209c75689"
+      },
+      "R/utils.R": {
+        "sha256": "3352d76837ddcfd3a11fe5123ae95c68421639f8e770efd35eb2c46097cacfe2",
+        "bytes": 2809,
+        "git_blob": "d7a6994d5b72072b2d0d76b21cacf58dc53e5979"
+      },
+      "R/design.R": {
+        "sha256": "f7685ba99e5816ae31f2229886556da2fb50caba1eb890e65f8129a0055435ed",
+        "bytes": 5275,
+        "git_blob": "c6a4d0c98b2dad7436c37b34e3b7e1b5f1577048"
+      },
+      "R/grr.R": {
+        "sha256": "03c065deee938726f83b3c1d23bed3a082b7c0dc6857cabdc5d0e10f1c414409",
+        "bytes": 12821,
+        "git_blob": "22676212726a69d3c55e00b8f55149fb637527a2"
+      },
+      "R/spc.R": {
+        "sha256": "c783a8f8377bf091adb8e684902875d2c0a10119ff32662637e3bc989dd25268",
+        "bytes": 6333,
+        "git_blob": "15ddb3fa6cb4ebe9300eea798c508b8afe060b6b"
+      }
+    }
+  },
+  "unit": "ref: unveränderliches Release-Tag; tag_object: Objekt-ID des annotierten Tags; commit: Objekt-ID des getaggten Commits; je Datei sha256 = SHA-256 des Inhalts (hexadezimal), bytes = Größe in Byte, git_blob = Git-Objekt-ID (SHA-1) des Blobs",
+  "tolerance": 0,
+  "tolerance_note": "Datenstand, exakt.",
+  "source_url": "Tag v0.2.0 (.git/refs/tags/v0.2.0); docs/05-ausbau-stufe1-2.md, Zeile 6 und §M4p",
+  "source": "Unveränderliches Release-Tag v0.2.0; eigene Nachrechnung aus den Git-Objekten ohne Git-Kommando",
+  "quote": "Vergleichsstand in dieser Datei ist das Tag `v0.2.0`. „Wie v0.2.0“ heißt: derselbe Rückgabewert, verglichen mit `identical()`, wo nichts anderes steht.",
+  "quote_location": "docs/05-ausbau-stufe1-2.md, Zeile 6",
+  "further_quotes": [
+    {
+      "quote": "Zwei Belege: eine vom Produkt unabhängige Mini-Referenz des Reviewers für die Stufe `\"na\"` und der Parser aus dem Tag `v0.2.0` für die Stufe `\"first\"`; dazu die Fallliste ANK-95 mit festen Erwartungswerten.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4p Nr. 1.8"
+    },
+    {
+      "quote": "Zweiter Beleg für die Bytegleichheit: die Funktion `render_prompt()` aus dem Tag `v0.2.0` als Mini-Referenz.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4p Nr. 4.3"
+    },
+    {
+      "quote": "Unter `R/` ändern sich nur `parse.R`, `design.R`, `utils.R`, `grr.R`, `spc.R` und `report.R`.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4p, Abschnitt „Dateien“"
+    }
+  ],
+  "observations": "Die Abnahmetests von M4p vergleichen das Paket unter Test mit dem Stand v0.2.0: parse_number() (Stufe \"first\", K-M4p-1), parse_choice() (K-M4p-2), msa_design() und render_prompt() (K-M4p-4, K-M4p-5 nach Nr. 5.3), msa_boot() (K-M4p-5) und msa_control_chart() (K-M4p-6). Der Test liest die fünf Dateien mit git cat-file aus dem Tag (wie ANK-33 und ANK-34), prüft sie gegen sha256 und lädt sie in eine gemeinsame Umgebung, deren Eltern der Namensraum des Pakets unter Test ist. Andere Dateien unter R/ ändern sich in M4p nicht (Abschnitt „Dateien“); ihre Helfer sind daher die von v0.2.0. R/report.R fehlt hier, weil K-M4p-7 nicht mit v0.2.0 vergleicht. Zu Beginn von ACCEPTANCE M4p gleichen die fünf Dateien im Arbeitsbaum den Blobs des Tags byte für byte; der Tag plan/M4p entsteht erst nach der Planfreigabe.",
+  "retrieved": "2026-12-05",
+  "method": "Ohne Git-Kommando: .git/refs/tags/v0.2.0 gelesen (Tag-Objekt 5dfd487d…), Git-Objekte (lose und aus Pack-Dateien, Deltas aufgelöst) mit memDecompress() entpackt und je Objekt gegen seine SHA-1 geprüft; Tag → Commit 75ee3f4c… → Baum → R/ → Blobs; Größe und SHA-256 (tools::sha256sum) je Blob berechnet und mit dem Arbeitsbaum verglichen.",
+  "verification": "SHA-256 und Inhalt der fünf Blobs gleich den Dateien im Arbeitsbaum zu Beginn von ACCEPTANCE M4p (Stand f5212f3); der Git-Status der Sitzung zeigte unter R/ keine Änderung. Die fünf Dateien lassen sich mit sys.source() in eine Umgebung laden (Probe des Reviewers, R 4.6.1)."
+}

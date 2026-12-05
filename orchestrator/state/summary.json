@@ -1,33 +1,24 @@
 {
   "contract": 1,
   "project": "llmsa",
-  "ts": "2026-11-09T01:52:09+01:00",
+  "ts": "2026-12-05T18:29:59+01:00",
   "milestone": {
-    "id": "M3c",
-    "index": 9,
-    "total": 10
+    "id": "M4p",
+    "index": 11,
+    "total": 11
   },
-  "phase": "done",
+  "phase": "10-acceptance",
   "round": 1,
   "needs_human": false,
   "reason": "",
-  "gates": {
-    "deps": "pass",
-    "lint": "pass",
-    "tests": "pass",
-    "trace": "pass",
-    "territory": "pass",
-    "mutgate": "pass",
-    "golden-adr": "pass",
-    "mutfull": "pass"
-  },
+  "gates": {},
   "parked": [],
   "last_events": [
-    "[20261108-080953] RUN builder 20-plan (M3c r1, Versuch 1) -> /mnt/c/Users/Danie/dev/Llmsa/llmsa/orchestrator/logs/M3c-20-plan-r1-a1-20261108-080953.log",
-    "[20261108-082823] RUN reviewer 30-plan-review (M3c r1, Versuch 1) -> /mnt/c/Users/Danie/dev/Llmsa/llmsa/orchestrator/logs/M3c-30-plan-review-r1-a1-20261108-082823.log",
-    "[20261108-101339] RUN builder 40-build (M3c r1, Versuch 1) -> /mnt/c/Users/Danie/dev/Llmsa/llmsa/orchestrator/logs/M3c-40-build-r1-a1-20261108-101339.log",
-    "[20261108-174114] RUN qa 45-qa (M3c r1, Versuch 1) -> /mnt/c/Users/Danie/dev/Llmsa/llmsa/orchestrator/logs/M3c-45-qa-r1-a1-20261108-174114.log",
-    "[20261109-013343] RUN reviewer 50-code-review (M3c r1, Versuch 1) -> /mnt/c/Users/Danie/dev/Llmsa/llmsa/orchestrator/logs/M3c-50-code-review-r1-a1-20261109-013343.log"
+    "[20261202-165750] Alle Meilensteine des Manifests abgeschlossen.",
+    "[20261205-162946] CONFIG: AUTONOMY=0 PLAN<=2 REWORK<=5 REBUILD@r6 ARBITER+2 TIMEOUT=28800 IDLE=10800 RETRY=2x/120s GATE_ERROR_RETRIES=2 MAX_MS=1 QA=1(ab M2) ROLE_GUARDS=on NOTIFY=an BUILDER=codex REVIEWER=claude",
+    "[20261205-162954] QA-Routenprobe bestanden (gemini-4-argon); Ausgabe: orchestrator/logs/qa-probe-20261205-162946-1.log",
+    "[20261205-162954] === M4p start ===",
+    "[20261205-163024] RUN reviewer 10-acceptance (M4p r1, Versuch 1) -> /mnt/c/Users/Danie/dev/Llmsa/llmsa/orchestrator/logs/M4p-10-acceptance-r1-a1-20261205-163024.log"
   ],
   "exit": null,
   "role_guards": "on"

@@ -364,7 +364,7 @@
         },
         {
           "name": "output_file",
-          "default": "\"validation_report.html\""
+          "default": "NULL"
         },
         {
           "name": "output_format",
@@ -520,5 +520,17 @@
   "method": "Dateien des Commits wie in ANK-01 geladen und gegen ihre Blob-IDs geprüft; Paket mit pkgload::load_all(export_all = FALSE) geladen (R 4.6.1, pkgload 1.5.3); Exporte aus parseNamespaceFile() (keine exportPattern-Direktive); je Export formals() mit deparse(x, width.cutoff = 500L).",
   "verification": "Zweitbeleg ohne Laden des Pakets: statisches parse() von R/*.R (Zuweisungen name <- function(...)) ergibt für alle 22 Exporte dieselben Argumentlisten und Vorgabewerte; getNamespaceExports() gleich der NAMESPACE-Liste; die 22 Namen gleichen der Aufzählung in docs/01-fachspezifikation.md §4; NAMESPACE des Arbeitsbaums byte-identisch mit dem Commit.",
   "note": "Diese Datei ist zugleich der Snapshot des Abnahmetests (keine zweite Kopie unter tests/); sie ändert sich nur, wenn eine bestehende Schnittstelle sich ändert, und dann mit ADR (Gate golden-adr).",
+  "changes": [
+    {
+      "date": "2026-12-05",
+      "milestone": "M4p",
+      "entry": "functions.msa_report, Argument output_file, Feld default",
+      "before": "\"validation_report.html\"",
+      "after": "NULL",
+      "basis": "ADR-061 Nr. 7; docs/05-ausbau-stufe1-2.md §M4p K-M4p-7 und Nr. 7.2; docs/01-fachspezifikation.md §4",
+      "adr": "ADR des Reviewers im selben Meilenstein; angekündigt in orchestrator/handoff/M4p/CRITERIA.json (ACC-1), geschrieben in der Phase PLAN-REVIEW, weil die Phase ACCEPTANCE docs/decisions/ nicht schreiben darf",
+      "by": "Reviewer, ACCEPTANCE M4p"
+    }
+  ],
   "r_version": "4.6.1"
 }
