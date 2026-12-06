@@ -84,7 +84,7 @@
     },
     {
       "id": "ACC-6",
-      "status": "Auslegung des Reviewers (Spec schweigt zu Gruppen, Spaltentypen, Zeichenvorrat und zur Zahl der Vorlagen mit Klammern in Feldwerten); festgehalten in ADR-062 Nr. 5; Ersetzungsstellen bei Spaltennamen außerhalb der Grammatik: ADR-062 Nr. 13 (PLAN-REVIEW M4p r1 E1)",
+      "status": "Auslegung des Reviewers (Spec schweigt zu Gruppen, Spaltentypen, Zeichenvorrat und zur Zahl der Vorlagen mit Klammern in Feldwerten); festgehalten in ADR-062 Nr. 5; Ersetzungsstellen bei Spaltennamen außerhalb der Grammatik: ADR-062 Nr. 13 (PLAN-REVIEW M4p r1 E1); Bytegleichheit mit v0.2.0 nur ohne Ersetzungsstelle in weiteren Klammern der Vorlage (etwa {{gene}}): ADR-062 Nr. 13.4, berichtigt in PLAN-REVIEW M4p r2 (E4)",
       "ref": "§M4p Nr. 4.1: „Vorlagen aus Text ohne geschweifte Klammern und Platzhaltern mit Spaltennamen in zufälliger Zahl und Folge, auch mehrfach derselbe; Items mit zusätzlichen Spalten; Feldwerte ohne geschweifte Klammern.“; K-M4p-4: „Steht in einem Feldwert eine Zeichenfolge `{spalte}` mit dem Namen einer Spalte von `items`, steht sie unverändert im Prompt.“; „ist jeder Prompt bytegleich mit dem von v0.2.0“",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -138,7 +138,7 @@
     },
     {
       "id": "ACC-12",
-      "status": "Befund des Reviewers aus der Probe (05.12.2026); die Prüfung am Produkt bleibt nach BL-153 Aufgabe von PLAN-REVIEW M4p; am Produkt geprüft in PLAN-REVIEW M4p r1: der Prompt ist NA, über einen benannten Fehler entscheidet der Betreiber (BL-153); bis dahin PLAN.md Z. 168–173; festgehalten in ADR-062 Nr. 12",
+      "status": "Befund des Reviewers aus der Probe (05.12.2026); die Prüfung am Produkt bleibt nach BL-153 Aufgabe von PLAN-REVIEW M4p; am Produkt geprüft in PLAN-REVIEW M4p r1: der Prompt ist NA, über einen benannten Fehler entscheidet der Betreiber (BL-153); bis dahin PLAN.md Runde 1 Z. 168–173 (Runde 2 Z. 197–204); festgehalten in ADR-062 Nr. 12; fehlende Vorlage (NA_character_ in prompts): Prompt NA wie in v0.2.0, ohne neue Bedingung und ohne rohen R-Fehler; ADR-062 Nr. 12.3 (PLAN-REVIEW M4p r2, E5)",
       "ref": "BL-153: „Reviewer prüft das im Plan-Review von M4p am Produkt. Ist der Prompt `NA`, entscheidet der Betreiber über einen benannten Fehler (eigenes ADR). Nicht Teil von K-M4p-3 und K-M4p-4“",
       "kind": "Hinweis",
       "owner": "Reviewer, Betreiber, Builder",

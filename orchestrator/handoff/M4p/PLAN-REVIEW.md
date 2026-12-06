@@ -1,277 +1,176 @@
-# PLAN-REVIEW — M4p, Runde 1
+# PLAN-REVIEW — M4p, Runde 2
 
-Rolle: Reviewer · Phase: `30-plan-review` · Runde: 1 (von `MAX_ROUNDS_PLAN=2`) · Stand: 06.12.2026 · Gegenstand: `orchestrator/handoff/M4p/PLAN.md` (Runde 1, 577 Zeilen). Es gibt keine `ARBITER.md` und kein `PLAN-UPDATE.md`. Keine Git-Kommandos.
+Rolle: Reviewer · Phase: `30-plan-review` · Runde: 2 (von `MAX_ROUNDS_PLAN=2`) · Stand: 06.12.2026 · Gegenstand: `orchestrator/handoff/M4p/PLAN.md` (Runde 2, 697 Zeilen) und `PLAN-UPDATE.md` (250 Zeilen). Es gibt keine `ARBITER.md`. Keine Git-Kommandos. Die Runde 1 dieses Dokuments liegt im Phasen-Commit `bba24f7`.
 
 ## Ergebnis
 
-**Verdict REWORK.** Ein blocking-Befund (E1), zwei minor-Befunde (E2, E3).
+**Verdict PASS.** Kein blocking-Befund; zwei minor-Befunde (E4, E5), beide in ADR-062 entschieden. Der Plan muss dafür nicht geändert werden: Wo `PLAN.md` und ADR-062 abweichen, gilt das ADR.
 
-- **E1 (blocking):** Der Plan bestimmt die Ersetzungsstellen allein über das Platzhaltermuster aus §M4p Nr. 3.1. v0.2.0 ersetzt jede Spalte von `items`, und `?msa_design` sagt das zu.
-  - Spalten mit Namen außerhalb des Musters würden still nicht mehr ersetzt (Prüflauf 1). Das widerspricht §M4p Nr. 4.4 und docs/01 §4.
-  - Die Abnahme fängt es nicht, weil alle ihre Spaltennamen dem Muster folgen.
-  - Festlegung in ADR-062 Nr. 13. Mit ihr ergeben sich auf allen 24.018 Abnahme-Prompts dieselben Werte wie aus der Mini-Referenz (Prüflauf 2).
-- **Sonst trägt der Plan.** Mit docs/05 §M4p, ADR-061 und den Abnahmetests stimmen überein:
-  - Schnittstellen, Stufen und Übergangswarnungen (K-M4p-1 bis K-M4p-3);
-  - der Schutz des Zufallsstroms mit den vorhandenen Helfern (K-M4p-5, BL-155);
-  - die Eingabeprüfungen der Regelkarte (K-M4p-6);
-  - die Berichtsablage samt Zeitpunkt der Warnung (K-M4p-7).
-
-  Alle 108 offenen Backlog-Einträge sind zugeordnet.
-- **Entscheidungen**, bindend in ADR-062:
-  - die Auslegungen ACC-2 bis ACC-10 (Nr. 1 bis 9); Buchstaben in Platzhalternamen sind die Unicode-Kategorie L (Nr. 4.2, E2);
-  - Anker: die Änderung von ANK-02 und die neuen Anker ANK-35 und ANK-95 (Nr. 10);
-  - BL-153: am Produkt geprüft, der Prompt ist `NA`; bis zur Entscheidung des Betreibers gilt der Plan (Nr. 12);
-  - Ersetzungsstellen (Nr. 13, E1); ausdrücklich übergebenes `NULL` bei `msa_report()` nach P-M4p-02 (Nr. 14);
-  - Mutationshinweis mit Zielen für die Unit-Tests (Nr. 16.1, E3).
+- **E1 bis E3 aus Runde 1 sind erledigt.** Der Builder hat alle drei akzeptiert und `PLAN.md` angepasst.
+  - **E1:** Ersetzungsstellen sind alle Vorkommen von `{` + Spaltenname + `}`, unabhängig vom Diagnosemuster (`PLAN.md` Z. 158–164). Ein Nachbau des geplanten Wegs gleicht auf 20.000 Zufallsfällen einer zeichenweisen Umsetzung von ADR-062 Nr. 13.1 (Prüflauf C).
+  - **E2:** Muster `\{\p{L}[\p{L}0-9._]*\}` mit `perl = TRUE` auf UTF-8 (Z. 165–175). Es gleicht auf 20.000 Zufallsvorlagen einer Zeichenprüfung über ICU (Prüflauf D). Ein Zeilenscan aller `.R`- und `.Rmd`-Dateien unter `R/`, `tests/`, `vignettes/` und `inst/` fand keinen Namen, den nur das Unicode-Muster meldet (Prüflauf G); zusätzliche Warnungen in Bestandstests sind durch E2 nicht zu erwarten.
+  - **E3:** zwei neue Unit-Dateien, alle zehn Teilpunkte zugeordnet (Z. 67–68, 537–609); die Namen liegen außerhalb von `MUT_TEST_EXCLUDE`. Die geplante MD5-Erwartung stimmt unter Linux (Prüflauf F).
+- **E4 (minor):** Der Folgesatz in ADR-062 Nr. 13.4 (Fassung Runde 1), den `PLAN.md` Z. 194–195 übernimmt, ist zu weit. Steht eine Ersetzungsstelle in weiteren Klammern der Vorlage (`{{gene}}`), weicht die Einmal-Ersetzung von v0.2.0 ab, auch ohne Klammern in Feldwerten und Spaltennamen (Prüfläufe B und C). Die Regel selbst ist richtig und von K-M4p-4 und ADR-061 Nr. 4 gedeckt. ADR-062 Nr. 13.4 ist berichtigt.
+- **E5 (minor):** Eine fehlende Vorlage (`NA_character_` in `prompts`) gibt in v0.2.0 den Prompt `NA` ohne Bedingung. Der Plan sagt dazu nichts, und der naheliegende Vergleich mit dem Ergebnis von `gregexpr()` bricht mit einer rohen R-Meldung ab (Prüflauf E). Festlegung in ADR-062 Nr. 12.3: Bestand bis zur Entscheidung des Betreibers zu BL-153.
+- **Sonst trägt der Plan wie in Runde 1:** Schnittstellen, Stufen und Übergangswarnungen (K-M4p-1 bis K-M4p-3), Zufallsstrom (K-M4p-5, BL-155), Regelkarte (K-M4p-6), Berichtsablage (K-M4p-7, ADR-062 Nr. 14) und die Zuordnung der 108 offenen Backlog-Einträge.
 - **Neu in dieser Phase:**
-  - `docs/decisions/ADR-062-m4p-reviewer-auslegungen.md`;
-  - `CRITERIA.json`: Status von ACC-1 bis ACC-13 nachgeführt („festgehalten in ADR-062 Nr. n“); die sieben Kriterien und alle Notizen sind unverändert.
+  - `docs/decisions/ADR-062-m4p-reviewer-auslegungen.md`: Nr. 13.4 berichtigt, Nr. 12.3 neu, Kontext „Gemessen in Runde 2“, Fundstellen in `PLAN.md` nach Runden; Status, Nr. 16.3 und Konsequenzen nachgeführt.
+  - `CRITERIA.json`: Status von ACC-6 (ADR-062 Nr. 13.4) und ACC-12 (ADR-062 Nr. 12.3) ergänzt. Die sieben Kriterien und alle übrigen Felder sind unverändert (Prüflauf H).
 
 ### An den Betreiber
 
-1. **BL-153, Entscheidung nötig (für M4p nonblocking).**
-   - Befund (Prüflauf 1): Am Produkt ist ein Prompt `NA`, sobald seine Vorlage ein Feld mit fehlendem Wert nutzt. `msa_run()` schickt ihn ohne Meldung an das Backend.
-   - Nach BL-153 entscheidet der Betreiber über einen benannten Fehler (eigenes ADR).
-   - Bis dahin behält M4p dieses Verhalten bei (ADR-062 Nr. 12).
-2. **Laufzeit mutgate (ACC-13).**
-   - Die sechs Dateien haben am Stand v0.2.0 zusammen 905 Mutanten (Prüflauf 3); dazu kommt der neue Code. Zum Vergleich: M3d brauchte für 1443 Mutanten 13,9 Stunden.
-   - Die sieben M4p-Abnahmedateien laufen je Mutant mit.
-   - Ob sie ausgenommen werden, entscheidet der Betreiber; ohne Entscheidung bleibt die Konfiguration.
-3. **ANK-95, Lücke (P-M4p-03, nonblocking).** Das Skript der Betreiberunterlage zu vierzig Fällen ist gelesen, nicht ausgeführt; außerhalb von R sind nur die 13 Tabellenfälle nachgerechnet. Ein Lauf des Skripts schlösse die Lücke.
+1. **Wortlaut von docs/05 §M4p Nr. 4.4 (nonblocking).**
+   - Nr. 4.4: „Die Änderung betrifft nur Feldwerte, die selbst eine Zeichenfolge `{spalte}` enthalten: v0.2.0 ersetzte sie beim nächsten Feld, jetzt bleiben sie stehen.“
+   - Betroffen sind auch Vorlagen mit einer Ersetzungsstelle in weiteren Klammern. Beispiel (Prüflauf B): „Classify {{text}}.“ mit `text` = „reference“ brachte in v0.2.0 den Wert der Spalte `reference` in den Prompt; nach K-M4p-4 bleibt „{reference}“ stehen.
+   - Kein Widerspruch der Anforderungen, daher kein ESCALATE: Nr. 4.4 beschreibt, K-M4p-4 regelt, ADR-061 Nr. 4 deckt die Änderung ohne Übergangsfrist, und die Bytegleichheit von K-M4p-4 gilt nur für Vorlagen nach Nr. 4.1 und 4.2, die keine solche Stelle haben.
+   - Vorschlag für die Spec: Nr. 4.4 um „und Platzhalter, die in der Vorlage in weiteren Klammern stehen (etwa `{{spalte}}`)“ ergänzen.
+2. **BL-153 zusammen mit der fehlenden Vorlage.** Über einen benannten Fehler bei fehlenden Feldwerten (ADR-062 Nr. 12.1) und bei einer fehlenden Vorlage (Nr. 12.3) entscheidet der Betreiber, mit eigenem ADR. Bis dahin gilt der Bestand.
+3. **Weiter offen aus Runde 1:** Laufzeit der M4p-Abnahme je Mutant (ACC-13, ADR-062 Nr. 11.2); Lücke von ANK-95 (Nr. 10.3).
+4. **Beobachtung, vorbestehend, nicht M4p.**
+   - `prompt_hash` (`R/run.R:106`) ist `hash_text()` des Prompts. `hash_text()` schreibt mit `writeLines()` über eine Textverbindung; nach `?writeLines` endet jede Zeile auf Windows mit CRLF, sonst mit LF.
+   - Damit unterscheidet sich jeder Prompt-Hash zwischen Windows und Linux/macOS. Gelesen, nicht unter Windows ausgeführt.
+   - Der Plan schreibt das Verhalten im E3-Test je Plattform fest und ändert die Hash-Semantik nicht. Das ist für M4p richtig, weil docs/05 es nicht zuweist.
+   - Vorschlag: Eintrag in `BACKLOG.md` im Code-Review M4p.
 
 ### Ablauf
 
-- Mit REWORK startet der Orchestrator Runde 2 von `20-plan`. Der Builder beantwortet E1 bis E3 in `PLAN-UPDATE.md` mit „akzeptiert: …“ oder „abgelehnt: <wörtliches Spec-Zitat>“ und passt `PLAN.md` an. Danach folgt PLAN-REVIEW Runde 2.
-- ADR-062 gilt bereits; wo `PLAN.md` abweicht, gilt das ADR.
-- Ein Builder-ADR erhielte die nächste freie Nummer (ADR-063).
+- Mit PASS gibt der Orchestrator den Plan frei, committet und setzt `plan/M4p`.
+- BUILD folgt `PLAN.md` (Runde 2) und ADR-062 einschließlich der berichtigten Nr. 13.4 und der neuen Nr. 12.3; wo beide abweichen, gilt das ADR. Das Code-Review prüft gegen ADR-062 Nr. 1 bis 14.
 
 ## Gelesen
 
 - **Rollen und Protokoll:** `AGENTS.md`, `CLAUDE.md`, `IMPLEMENTATION-RULES.md`, `contracts/PROTOCOLS.md`, `orchestrator/handoff/SCHEMA.md`, `orchestrator/LESSONS.md`.
-- **Orchestrator und Gates:**
-  - `orchestrate.sh`: `path_allowed` Z. 551–580, `verdict` Z. 899–921, Planschleife Z. 1119–1151;
-  - `gates.d/86-mutgate.sh`, `lib/r-mutation.R`;
-  - `config.env` (Mutation, Z. 228–242 und 267);
-  - `state/M3c/gate-mutgate.log` und `state/M3d/gate-mutgate.log`.
-- **Spezifikation:** `docs/05-ausbau-stufe1-2.md` vollständig; docs/01 §§1 bis 9.
-- **ADRs:** ADR-061 vollständig; ADR-053 und ADR-054 als Vorlage des Formats; ADR-000.
-- **Handoff:** `CRITERIA.json` und `PLAN.md` vollständig; zum Format M3c `PLAN-REVIEW.md` und `verdict-plan.json`.
-- **Abnahmetests:**
-  - vollständig: `setup-m4p.R` und `test-m4p-1` bis `test-m4p-7`;
-  - Fundstellen: `test-m0-api-snapshot.R`, `test-m1c-8-check-runs.R`, `test-m1c-4-coverage-rerun.R`, `test-m1d-6-full-runs.R`.
+- **Orchestrator:**
+  - `orchestrate.sh`: `path_allowed` Z. 551–580 (Pfade dieser Phase Z. 556), `verdict` Z. 899–921, `arbiter` Z. 1004–1042, Planschleife Z. 1119–1151;
+  - `config.env` (Planrunden und Mutation, Z. 214–267); Marker in `state/M4p/`.
+- **Spezifikation:** `docs/05-ausbau-stufe1-2.md` vollständig; docs/01 §§1 bis 5.
+- **ADRs:** ADR-061 und ADR-062 vollständig; ADR-054 Nr. 18.
+- **Handoff:** `CRITERIA.json`, `PLAN.md` und `PLAN-UPDATE.md` vollständig; `PLAN-REVIEW.md` und `verdict-plan.json` der Runde 1.
+- **Abnahmetests:** vollständig `setup-m4p.R` und `test-m4p-1` bis `test-m4p-7`; Fundstelle `test-m2-6-evaluate.R` Z. 75–85.
 - **Produktcode:**
-  - `R/parse.R`, `R/utils.R`, `R/design.R`;
-  - `R/grr.R` (`msa_boot()`), `R/spc.R` (`msa_control_chart()`, Plot), `R/report.R` (`msa_report()`, `validate_assessment()`), `R/backends.R` Z. 143–153;
-  - `vignettes/llmsa.Rmd` (Z. 84, 218–225), `inst/validation/sim/boot_coverage_helpers.R` Z. 242–255.
-- **Anker und Backlog:**
-  - ANK-02 (Feld `changes`), ANK-35, ANK-95, `ANKER-TODO.md` (Abschnitt M4p);
-  - `BACKLOG.md`: BL-142, BL-143, BL-145, BL-146 und BL-153 bis BL-157 im Wortlaut.
+  - vollständig `R/parse.R`, `R/utils.R`, `R/design.R`, `R/spc.R`, `R/report.R`;
+  - `R/grr.R` Z. 195–221, `R/acmg.R` Z. 267–299, `R/backends.R` Z. 143–153 und `R/run.R` Z. 106 und 133 (Fundstellen).
+- **Anker und sonstiges:** ANK-35, ANK-69 (json-Vorlage); `DESCRIPTION` (Suggests); `BACKLOG.md` Zeile BL-153.
 
 ## Eigene Prüfläufe
 
-Rahmen aller Läufe:
+Rahmen:
 
-- R-Skripte lagen unter `orchestrator/handoff/M4p/.probe-*`, Paketkopien unter `/tmp/m4p-pr-mut` und in `tempdir()`; alle sind danach gelöscht. Aufruf mit `Rscript --vanilla`, R 4.6.1, Locale UTF-8.
-- Produktcode, Tests und Anker im Arbeitsbaum sind unverändert. Die SHA-256 von `R/parse.R`, `R/utils.R`, `R/design.R`, `R/grr.R` und `R/spc.R` gleichen ANK-35.
-- Kein Test mit Git-Aufruf (`acc_git()`, `acc_m4p_v020()`) wurde ausgeführt.
+- Ein R-Skript unter `orchestrator/handoff/M4p/.probe-plan-review-r2/`, aufgerufen mit `Rscript --vanilla`; R 4.6.1, `LC_CTYPE` C.UTF-8. Das Verzeichnis ist danach gelöscht.
+- Das Paket ist mit `pkgload::load_all()` aus dem Arbeitsbaum geladen. Der Arbeitsbaum ist v0.2.0 (A), so dass `render_prompt()` und `msa_design()` die Funktionen von v0.2.0 sind.
+- Kein Git-Aufruf: `setup-m4p.R` wird nur geladen, `acc_m4p_v020()` nicht aufgerufen. Produktcode, Tests und Anker bleiben unverändert.
+- Die Werte stammen aus dem zweiten Lauf (9,3 s), nachdem B um die fehlenden Spalten ergänzt war; der erste Lauf gab in A und C bis G dieselben Werte.
 
-1. **Produktbefunde am Stand v0.2.0.** Das Paket ist mit `pkgload::load_all()` geladen, die Abnahme-Setups mit `sys.source()`.
-   - **Spaltennamen außerhalb des Musters.** `data.frame()` behält `Größe`; die Spalten `gene symbol`, `1st`, `a-b`, `_x` und `Gewebe.ä` sind nachträglich gesetzt. Vorlage: „S={Größe} G={gene symbol} F={1st} H={a-b} U={_x} W={Gewebe.ä} T={text}“.
-     - v0.2.0 ergibt „S=12 mm G=PAH F=x1 H=ab1 U=u1 W=liver T=t1“.
-     - `acc_m4p_render()` ergibt „S={Größe} G={gene symbol} F={1st} H={a-b} U={_x} W={Gewebe.ä} T=t1“.
-     - `acc_m4p_unknown()` ergibt `character(0)`.
-   - **BL-153.**
-     - Items: `text` = (x, NA, z), `gene` = (NA, G, H), `dose` = (1,5, NA, 2), `flag` = (TRUE, FALSE, NA), `grade` = Faktor (low, NA, high).
-     - Vorlagen: p „T={text} G={gene}“, q „only {item_id}“, r „D={dose} F={flag} K={grade}“; ein Modell, `reps = 1`, `order = "fixed"`.
-     - Prompts: a/p NA, a/q „only a“, a/r „D=1.5 F=TRUE K=low“, b/p NA, b/q „only b“, b/r NA, c/p „T=z G=H“, c/q „only c“, c/r NA. Keine Warnung.
-     - `msa_run()` mit einem Echo-Backend auf den p-Zeilen beantwortet die `NA`-Prompts mit „got: NA“, ohne Bedingung.
-   - **Ersatztext.** `gsub("{a}", "x\\y $1 \\1 \\\\", "<{a}>", fixed = TRUE)` setzt den Ersatztext wörtlich ein (`identical()` TRUE).
-   - **Länge ungleich eins.**
-     - `parse_choice()` gibt in beiden Modi für `NULL`, `character()`, `NA`, `NA_character_`, `5` und `TRUE` den Wert `NA`.
-     - Bei Länge 2 endet der Teilstring-Modus mit „'length = 2' in coercion to 'logical(1)'“, der Wortmodus gibt `NA`.
-     - `parse_number()` gibt `NA` für leere und fehlende Eingaben und endet bei Länge 2 mit derselben Meldung.
-   - **`basename(NULL)`** endet mit „a character vector argument expected“. Das ist der Weg von `msa_report(output_file = NULL)` in v0.2.0.
-   - **Muster des Plans (ACC-5) auf Grenzformen.** `{{text}}`, `{text}}` und `{{text}` ergeben `{text}`; `{ text}`, `{ä}` und `{1a}` ergeben keinen Treffer; `{a.b_c9}` und `{A}` treffen.
-2. **E1 und E2 gegen die Abnahmeeingaben.** Abnahme-Setups geladen; Generator `acc_m4p_design_groups()` mit Seed 20261024.
-   - **Zwei Umsetzungen von ADR-062 Nr. 13** im Vergleich mit `acc_m4p_render()`:
-     - (a) Kandidaten `\{([^{}]*)\}` mit exaktem Abgleich gegen die Spaltennamen;
-     - (b) Alternation der wörtlichen Spaltennamen (`\Q…\E`, längste zuerst).
+A. **Stand des Produkts.** Die SHA-256 von `R/parse.R`, `R/utils.R`, `R/design.R`, `R/grr.R` und `R/spc.R` gleichen ANK-35 (5 von 5).
 
-     | Eingaben | Prompts | abweichend (a) | abweichend (b) |
-     | --- | ---: | ---: | ---: |
-     | K-M4p-4, 10.000 Vorlagen ohne Klammern in Feldwerten | 20.500 | 0 | 0 |
-     | K-M4p-4, 2.000 Vorlagen mit Klammern in Feldwerten | 3.500 | 0 | 0 |
-     | K-M4p-3, feste Eingaben (ACC-5) | 9 | 0 | 0 |
-     | K-M4p-3, json-, Klammer- und Textvorlage | 6 | 0 | 0 |
-     | K-M4p-4, fester Fall in zwei Spaltenfolgen und json-Vorlage aus ANK-69 | 3 | 0 | 0 |
+B. **Verschachtelte Klammern** (Werte und Spaltennamen ohne Klammern):
 
-   - **Spaltennamen außerhalb des Musters.** Die Vorlage aus Prüflauf 1, ergänzt um `{{text}}`, `{unknown}` und ein zweites `{Größe}`: (a) und (b) gleichen `render_prompt()` von v0.2.0 für beide Items.
-   - **Unicode-Muster (ADR-062 Nr. 4.2).**
-     - Auf allen 14.009 Abnahmevorlagen meldet es dieselben unbekannten Namen wie das ASCII-Muster.
-     - Auf „{Größe} {Gewebe.ä} {µg} {gene_symbol}“ ohne passende Spalten meldet das ASCII-Muster nur `gene_symbol`, das Unicode-Muster alle vier.
-3. **Mutationsschätzung** für `R/design.R` und `R/utils.R`, Inhalt v0.2.0.
-   - **Aufbau:**
-     - Mutatoren wie `orchestrator/lib/r-mutation.R`, die neun Familien über `muttest::muttest_plan()`.
-     - Je Mutant ein eigener R-Prozess mit `pkgload::load_all()` und `testthat::test_file()` je Datei, Abbruch beim ersten Fehlschlag.
-     - Nur `tests/testthat` ohne `m1d-`; `REPO_ROOT` zeigt auf das Repository; 14 Worker.
-   - **Lauf:** Der unmutierte Lauf war grün (110 s); 171 Mutanten liefen in 25 min.
-   - **Ergebnis:** `R/design.R` 95 Mutanten, 46 entdeckt, 49 überlebt (48,4 %). `R/utils.R` 76 Mutanten, 47 entdeckt, 29 überlebt (61,8 %). Zusammen 54,4 %.
-   - **Überlebende nach Funktion:**
+| Eingabe | v0.2.0 | Einmal-Ersetzung: Nachbau des Plans, zeichenweise Umsetzung von Nr. 13.1 und `acc_m4p_render()`, alle drei gleich |
+| --- | --- | --- |
+| „{{gene}}“, `gene` = „x“, spätere Spalte `x` = „boom“ | „boom“ | „{x}“ |
+| dasselbe, Spalte `x` vor `gene` | „{x}“ | „{x}“ |
+| „Classify {{text}}.“, `text` = „reference“, Spalte `reference` = „Pathogenic“ | „Classify Pathogenic.“ | „Classify {reference}.“ |
 
-     | Funktion | überlebt | Art |
-     | --- | ---: | --- |
-     | `summary.msa_design()` (`design.R:89–97`) | 15 | Ausgabezeilen, Trenner, Attributnamen |
-     | `print.msa_design()` (`design.R:102–107`) | 14 | `n = 6`, Kürzung bei 40 Zeichen samt Grenzen, Überschrift, `row.names` |
-     | `msa_design()`, Eingabeprüfung (`design.R:48–50`) | 9 | `reps`/`blocks`: `\|\|` → `&&`, `< 1` → `< 0`, Meldung, `call.`; Präfix von `as_named()` |
-     | `msa_design()`, Seed (`design.R:59–61`) | 6 | wird nach BL-155 ersetzt |
-     | `msa_design()`, Vorgaben (`design.R:43–44`) | 3 | `reps = 3`, `order`; trifft K-M0-7 im Gate (ANK-02) |
-     | `msa_design()`, sonst (`design.R:65`, `:74`) | 2 | `order == "random"`; `drop = FALSE` |
-     | `as_items()` (`utils.R:52–67`) | 13 | erzeugte Kennungen `I%03d`, `stringsAsFactors`, Meldungen, `call.` |
-     | `as_named()` (`utils.R:74–82`) | 6 | Meldungen, `call.`, `\|\|` → `&&`, `substr(prefix, 0, 1)` |
-     | `stop_if_missing_cols()` (`utils.R:22–28`) | 3 | Vorgabe `what`, Trenner, Rückgabe |
-     | `hash_text()` (`utils.R:8–9`) | 3 | Zeilentrenner, `useBytes`, `add` |
-     | `hash_object()` (`utils.R:15–16`) | 3 | entfällt (BL-142 Nr. 2) |
-     | Paketdokumentation (`utils.R:2`) | 1 | `"_PACKAGE"` |
+C. **Zufallsfälle für E1 und E4.** 20.000 Fälle, Seed 20261206.
+   - **Eingaben:**
+     - Spaltennamen aus einem Vorrat mit Leerzeichen, Bindestrich, führender Ziffer, Unterstrich, Punkt, Nicht-ASCII-Buchstaben und Metazeichen regulärer Ausdrücke (`x$`, `a\b`, `(p)`, `[q]`, `*`, `+`, `?`, `^`, `|`);
+     - Feldwerte: in 5 % fehlend, in 30 % der Name einer Spalte, sonst kurze Zeichenfolgen mit Leerzeichen, Backslash, Dollarzeichen, runden Klammern, Nicht-ASCII-Zeichen und Zeilenumbruch. In 30 % der Fälle (Klammermerkmal) erhält jede dieser Zeichenfolgen mit Wahrscheinlichkeit 1/2 zusätzlich `{spalte}`;
+     - Vorlagen aus Text, Stellen, `{{spalte}}`, `{a{spalte}b}`, `{ spalte}`, unbekannten Namen, einzelnen und leeren Klammern und dem JSON-Objekt.
+   - **Nachbau des geplanten Wegs** (Kandidaten `\{([^{}]*)\}`, exakter Abgleich, NA-Regel vor dem Zusammensetzen) gegen eine zeichenweise Umsetzung von ADR-062 Nr. 13.1: 0 Abweichungen, auch in den 1.174 Fällen mit Prompt `NA`.
+   - **v0.2.0 gegen Nr. 13.1**, nur die 13.951 Fälle ohne Klammermerkmal, also ohne Klammern in Feldwerten:
 
-   - `render_prompt()` (`utils.R:41–47`) und der Ersetzungs- und Expansionsteil von `msa_design()` hatten keine Überlebenden.
-   - **Zum Vergleich: letzte Gate-Läufe der übrigen vier Dateien**, aus `orchestrator/state/M3c|M3d/gate-mutgate.log` (entdeckt/überlebt/Fehler):
-     - `R/grr.R` 239/6/15 und `R/parse.R` 119/24/8 (M3d);
-     - `R/spc.R` 200/7/12 und `R/report.R` 82/11/11 (M3c).
-   - **Hochrechnung:** Zusammen mit dieser Probe sind es 733 von 859 bewerteten Mutanten, 85,3 %, ohne neuen Code.
-   - **Mutantenzahl am Stand v0.2.0** (`muttest_plan()`): 905 für die sechs Dateien, je Datei design 95, grr 260, parse 151, report 104, spc 219, utils 76.
-4. **`CRITERIA.json`.** Vor der Änderung gab `jsonlite::toJSON(auto_unbox = TRUE, pretty = TRUE, null = "null")` mit abschließendem LF die Datei byte-gleich wieder. Danach ist sie gültiges JSON, und die sieben Kriterien sind unverändert (`identical()`).
+     | Fälle | Zahl | verschieden von v0.2.0 |
+     | --- | ---: | ---: |
+     | keine Ersetzungsstelle in weiteren Klammern | 6.868 | 0 |
+     | mit einer solchen Stelle | 7.083 | 100 |
+
+   - Erste Abweichung: Vorlage „{{Text}}{a{item_id}b}“, Spalten `item_id`, `Text` = „*“, `text`, `*`. v0.2.0 bildet aus „{*}“ einen neuen Platzhalter und ersetzt ihn; Nr. 13.1 lässt „{*}“ stehen.
+
+D. **Diagnosemuster (E2)** gegen eine Zeichenprüfung über ICU (`stringi::stri_detect_charclass(, "\\p{L}")`, dann Name aus Kategorie L, 0–9, `.` und `_`):
+   - 20.000 Zufallsvorlagen aus ASCII-Buchstaben, ä, ß, µ, é, Ω, ж, 中, ², Ⅳ, ª, Ziffern, Klammern und Satzzeichen, Seed 20261207: 0 Abweichungen;
+   - dieselben Vorlagen, soweit in latin1 darstellbar, latin1-kodiert und nach `enc2utf8()` geprüft: 0 Abweichungen;
+   - „{Größe} {Gewebe.ä} {µg} {gene_symbol} {²x} {Ⅳ}“ meldet `Größe`, `Gewebe.ä`, `µg`, `gene_symbol` (² und Ⅳ sind keine Buchstaben);
+   - Zeichenpositionen nach Mehrbyte-Präfix: „äöü{Größe} µ{gene}“ ergibt „äöü12 mm µPAH“.
+
+E. **Fehlende Vorlage (E5).**
+   - `msa_design(c(a = "x"), c(p = NA_character_, q = "{text}"), models = "m", reps = 1, order = "fixed")` aus v0.2.0 gibt die Prompts `NA` und „x“, ohne Bedingung.
+   - `gregexpr("\\{([^{}]*)\\}", NA_character_, perl = TRUE)` liefert `NA`; `if (m[1] == -1L)` endet dann mit „missing value where TRUE/FALSE needed“.
+
+F. **`hash_text()` (E3 Nr. 5).** Unter Linux gleicht `hash_text(c("a", "b"))` dem MD5 der Bytes „a\nb\n“ (`digest::digest(charToRaw(…), algo = "md5", serialize = FALSE)`) und unterscheidet sich von `hash_text("ab")`.
+
+G. **Neue Meldungen durch E2 in Bestandsdateien.** Alle 222 `.R`- und `.Rmd`-Dateien unter `R/`, `tests/`, `vignettes/` und `inst/` (ohne Probe-Verzeichnisse), Zeile für Zeile: keine Zeile mit einem Namen, den das Unicode-Muster meldet und das ASCII-Muster nicht.
+
+H. **`CRITERIA.json`.**
+   - Vorher gab `jsonlite::toJSON(auto_unbox = TRUE, pretty = TRUE, null = "null")` mit abschließendem LF die Datei byte-gleich wieder.
+   - Danach ist sie gültiges JSON mit abschließendem LF. Die sieben Kriterien sind unverändert (`identical()`), ebenso alle 14 offenen Einträge bis auf den Status von ACC-6 und ACC-12.
+
+Keine neue Mutationsschätzung. Der Plan ersetzt `render_prompt()` und die Seed-Behandlung von `msa_design()`; eine Schätzung am Stand v0.2.0 sagte über den neuen Code nichts. Über das Bestehen entscheidet das Gate (ADR-062 Nr. 16.1).
 
 ## Antworten auf die Einwand-IDs
 
-- **Runde 1:** Es gibt keine früheren Einwände.
-- **ACC-1:** Die Anker liegen vor, ANK-35 ist gegen den Arbeitsbaum geprüft (Prüflauf 1). Festgehalten in ADR-062 Nr. 10, wie der Plan vorsieht (Z. 78–83, P-M4p-03).
-- **ACC-2 bis ACC-10:** übernommen (Z. 35–40); festgehalten in ADR-062 Nr. 1 bis 9.
-  - Abweichend von ACC-5 sind Buchstaben die Kategorie L (E2).
-  - Präzisiert sind die Ersetzungsstellen (E1, ADR-062 Nr. 13) und ausdrücklich übergebenes `NULL` (ADR-062 Nr. 14).
-- **ACC-11:** beachtet (P-M4p-05, Z. 419–425; Z. 63 und 212–215).
-- **ACC-12:** Der Plan sagt, was mit `NA` geschieht (Z. 168–173). Am Produkt geprüft (Prüflauf 1); das Ergebnis geht an den Betreiber (oben), festgehalten in ADR-062 Nr. 12.
-- **ACC-13:** an den Betreiber; P-M4p-04 benennt den Punkt richtig.
-- **ACC-14:** erledigt; der Plan übernimmt die Zahlen der Attrappe nicht als Nachweis.
-- **P-M4p-01:** geprüft (Prüflauf 1).
-  - Befund: Der Prompt ist `NA`, es entsteht keine Bedingung, und `msa_run()` reicht ihn weiter.
-  - Die Bestandserhaltung bis zur Entscheidung des Betreibers ist angenommen (ADR-062 Nr. 12).
-  - Für die Zusammensetzung aus Segmenten gilt: `paste0()` machte aus `NA` den Text „NA“. Die NA-Regel muss also vor dem Zusammensetzen greifen.
-- **P-M4p-02:** angenommen (ADR-062 Nr. 14).
-- **P-M4p-03:** ADR-062 Nr. 10; die Lücke von ANK-95 geht an den Betreiber.
-- **P-M4p-04:** siehe E3 und ADR-062 Nr. 16.1.
-- **P-M4p-05, P-M4p-06 und P-M4p-08:** angenommen.
-- **P-M4p-07:** bestätigt (ADR-062 Nr. 15.4).
-- **BACKLOG:** Die Tabelle (Z. 260–381) führt die 108 offenen Einträge.
-  - Die Zuweisungen von docs/05 stehen in Dateien und Testplan: BL-142 Nr. 1 und 2, BL-146 Nr. 1, BL-155.
-  - BL-143 bleibt bei M4b (ADR-061 Nr. 8).
+- **E1 (Runde 1, blocking): erledigt.**
+  - Antwort „akzeptiert“ (`PLAN-UPDATE.md` Z. 32–46).
+  - Nachgeführt: `PLAN.md` Z. 59, 66, 158–164, 187–195 und 498.
+  - Prüflauf C belegt die Regel; eine Probe der Runde 1 ergab für die Regel auf 24.018 Abnahme-Prompts dieselben Werte wie `acc_m4p_render()`.
+  - Unit-Test und Hilfe nach ADR-062 Nr. 13.5 sind geplant (Z. 66, 175, 498). Zum Folgesatz Z. 194–195 siehe E4.
+- **E2 (Runde 1, minor): erledigt.**
+  - Antwort „akzeptiert“ (`PLAN-UPDATE.md` Z. 47–56).
+  - Nachgeführt: `PLAN.md` Z. 165–175 und 497.
+  - Unit-Tests mit `{Größe}`, `{Gewebe.ä}`, `{µg}` ohne und mit passender Spalte, in allen Stufen und bei impliziter Vorgabe; die Hilfe nennt die Regel. Prüfläufe D und G.
+- **E3 (Runde 1, minor): erledigt.**
+  - Antwort „akzeptiert“ (`PLAN-UPDATE.md` Z. 57–71).
+  - Nachgeführt: `PLAN.md` Z. 67–68 und 537–609; die zehn Teilpunkte sind zugeordnet.
+  - Keiner der sieben neuen Testnamen trifft `MUT_TEST_EXCLUDE` (`config.env:267`). Die Tests werden vor dem ersten Gate-Lauf am Ausgangsstand geprüft (`PLAN-UPDATE.md` Z. 127–128).
+  - Äquivalenzanträge nur einzeln mit Beweis; keine Umbauten für den Score (Z. 601–609).
+  - Prüflauf F stützt die MD5-Erwartung unter Linux. Die Windows-Erwartung folgt `?writeLines`; sie ist gelesen, nicht ausgeführt.
+- **ACC-1 bis ACC-14, P-M4p-01 bis P-M4p-08:** wie in Runde 1 beantwortet.
+  - Die Nachführung in `PLAN-UPDATE.md` Z. 75–86 und `PLAN.md` Z. 421–487 stimmt mit ADR-062 Nr. 1 bis 16 überein.
+  - Neu kommt ADR-062 Nr. 12.3 hinzu (E5).
+- **BACKLOG:** Die Tabelle (`PLAN.md` Z. 310–419) führt weiter die 108 offenen Einträge. BL-25 und BL-153 sind nach ADR-062 Nr. 10 und 12 nachgeführt; BL-143 bleibt bei M4b, BL-142 Nr. 3 bei M4g (ADR-061 Nr. 11).
 
-## Einwände (Runde 1)
+## Einwände (Runde 2)
 
-- [E1] (blocking) docs/05 §M4p Nr. 4.4 („Die Änderung betrifft nur Feldwerte, die selbst eine Zeichenfolge `{spalte}` enthalten: v0.2.0 ersetzte sie beim nächsten Feld, jetzt bleiben sie stehen.“); K-M4p-4; docs/01 §4 („geänderte Bedeutung eines Arguments“); ADR-061 Nr. 4; `R/design.R:16–17`; `PLAN.md` Z. 145–150, 160–166 — **Befund:** Der Plan ersetzt nur Platzhalter nach dem Muster aus §M4p Nr. 3.1 (Z. 161–163). v0.2.0 ersetzt jede Spalte von `items`, auch Spalten mit Namen außerhalb des Musters, und `?msa_design` sagt das zu. Nach dem Plan blieben solche Platzhalter ohne Meldung wörtlich stehen: eine zweite Verhaltensänderung neben Nr. 4.4, ohne ADR und Übergangsfrist, die keine Abnahmeprüfung fängt. — **Vorschlag:** ADR-062 Nr. 13: Ersetzungsstellen sind alle Vorkommen von `{` + Spaltenname + `}` für jeden Spaltennamen von `items`; das Muster aus Nr. 3.1 dient nur der Meldung unbekannter Platzhalter. Unit-Test nach ADR-062 Nr. 13.5; `PLAN.md` Z. 145–166 entsprechend anpassen. Einzelheiten:
-  - **Plan:** „Jeder bekannte Platzhalter wird mit `as.character()` des Feldwerts eingesetzt; unbekannte bleiben literal“ (Z. 161–163).
-  - **v0.2.0:** ersetzt jede Spalte von `items` (`R/utils.R:41–47`); die Hilfe sagt „`{item_id}` and any other column of `items` can be used as well“ (`R/design.R:16–17`).
-  - **Prüflauf 1:** Mit den Spalten `Größe`, `gene symbol`, `1st`, `a-b`, `_x` und `Gewebe.ä` ersetzt v0.2.0 alle Felder. Nach dem Plan blieben sechs Zeichenfolgen wörtlich stehen, und die Prüfung auf unbekannte Platzhalter meldet nichts.
-  - **Häufigkeit:** Solche Namen entstehen leicht, etwa mit `check.names = FALSE` oder beim Einlesen mit readr; `Größe` übersteht sogar `data.frame()` mit Vorgaben.
-  - **Einordnung:** Es ist genau die Fehlerklasse, die M4p beseitigen soll. Die Abnahme fängt sie nicht, weil alle ihre Spaltennamen dem Muster folgen.
-  - **Regel (ADR-062 Nr. 13):** Die Stellen werden in einem Durchgang von links nach rechts ohne Überlappung bestimmt und jede einmal ersetzt; eingesetzter Text wird nie erneut durchsucht.
-  - **Umsetzung:** etwa über Kandidaten `\{([^{}]*)\}` mit exaktem Abgleich gegen die Spaltennamen oder über eine Alternation der wörtlichen Spaltennamen.
-  - **Prüflauf 2:** Beide Wege ergeben auf allen 24.018 Abnahme-Prompts dieselben Werte wie `acc_m4p_render()` und bei Spaltennamen außerhalb des Musters dieselben wie v0.2.0.
-  - `?msa_design` beschreibt die Regel.
-- [E2] (minor) docs/05 §M4p Nr. 3.1 („Der Name beginnt mit einem Buchstaben und besteht aus Buchstaben, Ziffern, Punkt und Unterstrich.“); ACC-3 (Buchstabe = Kategorie L in Nr. 1.1 und 1.3); ACC-5; `PLAN.md` Z. 147 — **Befund:** Der Plan übernimmt das ASCII-Muster aus der Notiz zu ACC-5. Dieselbe Spec gebraucht „Buchstabe“ auch in Nr. 1.1 und 1.3, und ACC-3 legt es dort als Unicode-Kategorie L aus; mit ASCII bleibt ein Platzhalter wie `{Größe}` oder `{µg}` ohne passende Spalte ohne Meldung stehen (Prüflauf 2). — **Vorschlag:** ADR-062 Nr. 4.2: Muster `\{\p{L}[\p{L}0-9._]*\}` mit `perl = TRUE` auf UTF-8-Text; Unit-Test und Hilfe wie unten. Einzelheiten:
-  - Die Notiz zu ACC-5 stammt vom Reviewer und wird hier berichtigt.
-  - Auf allen 14.009 Abnahmevorlagen sind die gemeldeten Namen gleich (Prüflauf 2); die Abnahme bleibt unverändert.
-  - Unit-Test mit `{Größe}`, `{Gewebe.ä}` und `{µg}`: gemeldet ohne passende Spalte, ersetzt mit passender Spalte.
-  - `?msa_design` nennt die Regel.
-- [E3] (minor) Gate mutgate (`gates.d/86-mutgate.sh`; `config.env:228–230`, `:241–242`, `:267`); ADR-061 Nr. 12; docs/05 „Dateien“; `PLAN.md` Z. 44–47, 411–418 — **Befund:** P-M4p-04 nennt das Risiko, aber der Testplan zielt nur auf das neue Verhalten. `R/design.R` und `R/utils.R` werden zum ersten Mal ganz mutiert und erreichen ohne Abnahmetests 48,4 % bzw. 61,8 %, mit 78 Überlebenden in unverändertem Code (Prüflauf 3); die meisten davon trifft auch die Abnahme nicht (Druckmethoden, Meldungen, `call.`). Hochgerechnet liegt der Gesamtwert bei rund 85 %, für Lücken im neuen Code bleibt also wenig Spielraum. — **Vorschlag:** Unit-Tests unter `tests/testthat/`, mit Namen außerhalb von `MUT_TEST_EXCLUDE` und Laufzeiten im Bereich von Sekunden, nach Überlebenden geordnet:
-  1. **`summary.msa_design()` und `print.msa_design()`** (29):
-     - Die ganze Ausgabe von `capture.output()` wird gegen Zeilen geprüft, die aus dem Objekt gebildet sind: Kopfzeile, Zahl der Items, Prompt-Varianten und Modelle samt mit „, “ verbundenen Namen, Replikate, Blöcke, geplante Aufrufe.
-     - `print()` mit Überschrift und den ersten `n` Zeilen, für die Vorgabe 6 und ein anderes `n`.
-     - Prompts mit 39, 40 und 41 Zeichen: gekürzt wird auf 40 Zeichen plus „...“, erst über 40.
-     - Ohne Zeilennamen; die Rückgabe ist unsichtbar.
-  2. **Eingabeprüfung von `msa_design()`** (9):
-     - `reps` und `blocks` je mit 0, 0,5 und `"2"`; Meldung genau (`expect_error(…, fixed = TRUE)`), `conditionCall()` gleich `NULL`.
-     - `reps = 1` und `blocks = 1` sind gültig.
-     - Ungültige `models` ergeben genau die Meldung „`model` must be a non-empty character vector.“ (Präfix aus `design.R:48`).
-  3. **`as_items()`** (13):
-     - Ein unbenannter Zeichenvektor ergibt `I001`, `I002`, …; ein teilweise benannter Vektor füllt leere Namen an ihrer Position; ein `data.frame` ohne `item_id` ebenso.
-     - Die Schlüsselspalten sind vom Typ `character` (`identical()` mit erwarteten Vektoren).
-     - Die Meldungen bei ungültigem `items`, fehlender Spalte `text` und doppelter Kennung sind genau, `conditionCall()` ist `NULL`.
-  4. **`as_named()`** (6) und **`stop_if_missing_cols()`** (3): Meldungen genau samt Argumentnamen; zwei fehlende Spalten mit „, “; die Vorgabe `what`; unsichtbare Rückgabe `TRUE`.
-  5. **`hash_text()`** (3): `hash_text(c("a", "b"))` gleicht einem unabhängig gerechneten MD5 der Bytes „a\nb\n“ und unterscheidet sich von `hash_text("ab")`.
-  6. **`order = "random"`** (1): Mit festem Seed ergibt sich eine andere Reihenfolge als mit `"fixed"`, gleich einer unabhängigen Ziehung mit `sample.int()` unter demselben Seed.
-  7. **Seed-Behandlung** (6): wird nach BL-155 ersetzt. `test-boot-rng.R` (Z. 60) deckt Zustand, Abwesenheit und Fehler nach der Randomisierung ab.
-  8. **Neuer Code:** dieselbe Strenge für die neuen Prüfungen. Jede Teilbedingung von `n_baseline` und der Regelprüfung einzeln, jede Meldung genau, die Grenzen 1 und 2, alle drei Stufen jedes Parsers.
-  9. **Äquivalenzkandidaten.** Eine Freigabe ist nicht zugesagt; ein Antrag geht nur einzeln mit Beweis in `MUT-EQUIV.json`. Kandidaten:
-     - `drop = FALSE` in `design.R:74` (Items haben stets mindestens zwei Spalten);
-     - `substr(prefix, 0, 1)` in `utils.R:80`;
-     - `add = TRUE` beim einzigen `on.exit()`;
-     - `useBytes` nach `enc2utf8()`, nur in einer UTF-8-Locale;
-     - `"_PACKAGE"`.
-  10. Kein Score über den Code: keine Umbauten oder Ausschlüsse (wie ADR-051 Nr. 10.4).
+- [E4] (minor) ADR-062 Nr. 13.4; K-M4p-4 („eingesetzter Text wird nicht erneut nach Platzhaltern durchsucht“); docs/05 §M4p Nr. 4.4; ADR-061 Nr. 4; `PLAN.md` Z. 194–195 — **Befund:** Der Plan schreibt nach ADR-062 Nr. 13.4 (Fassung Runde 1): „Ohne Klammern in Feldwerten und Spaltennamen bleiben die Prompts bytegleich mit v0.2.0, auch außerhalb der Diagnosegrammatik.“ (Z. 194–195). Das gilt nicht, wenn eine Ersetzungsstelle in weiteren Klammern der Vorlage steht. v0.2.0 bildete dort aus den äußeren Klammern und eingesetztem Text einen neuen Platzhalter und ersetzte ihn erneut. Die Einmal-Ersetzung lässt ihn nach K-M4p-4 stehen (Prüflauf B; Prüflauf C: 100 von 7.083 solchen Fällen verschieden, 0 von 6.868 ohne solche Stelle). Ein Unit-Test, der Bytegleichheit mit v0.2.0 auf solchen Vorlagen verlangt, schlüge fehl und könnte zu einem erneuten Durchsuchen verleiten; Hilfe oder NEWS mit diesem Satz wären falsch. — **Vorschlag:** ADR-062 Nr. 13.4 ist berichtigt; keine Planänderung. Einzelheiten:
+  - **Bedingung:** Bytegleichheit mit v0.2.0 nur, wenn keine Ersetzungsstelle in weiteren Klammern steht. Gemeint ist ein `{` vor und ein `}` nach der Stelle, die zu keiner Ersetzungsstelle gehören, ohne andere Klammern dazwischen.
+  - **Verschachtelte Vorlagen:** Fälle wie `{{gene}}` oder `{a{gene}b}` erhalten unabhängig gebildete Erwartungen; „{x}“ bleibt stehen.
+  - `?msa_design` und `NEWS.md` nennen beide Fälle, in denen das Ergebnis von v0.2.0 abweicht: Feldwerte mit `{spalte}` und Stellen in weiteren Klammern.
+  - Der Wortlaut von §M4p Nr. 4.4 geht an den Betreiber (oben, Nr. 1).
+- [E5] (minor) docs/01 §2 Nr. 4 („Randfälle sind Pflicht: fehlende Werte …“; „Ergebnis ist eine richtige Zahl oder eine klare Fehlermeldung“); docs/01 §4; ADR-062 Nr. 12; BL-153; `PLAN.md` Z. 152–204 — **Befund:** Der Plan regelt fehlende Feldwerte (Z. 197–204), nicht aber eine fehlende Vorlage. `as_named()` lässt `NA_character_` in `prompts` zu, und v0.2.0 gibt dafür den Prompt `NA` ohne Bedingung (Prüflauf E). Die geplante Kandidatensuche liefert für `NA` den Wert `NA`; ein Vergleich wie `m[1] == -1L` endete mit „missing value where TRUE/FALSE needed“. Das wäre eine unbenannte Änderung des Verhaltens ohne ADR. — **Vorschlag:** ADR-062 Nr. 12.3 (neu):
+  - Bis zur Entscheidung des Betreibers zusammen mit BL-153 ist jeder Prompt einer fehlenden Vorlage `NA_character_` wie in v0.2.0.
+  - Dabei kein Abbruch mit roher R-Meldung, keine neue Bedingung und keine Meldung als unbekannter Platzhalter; die übrigen Vorlagen werden wie sonst geprüft und ersetzt.
+  - Ein Unit-Test sichert das, etwa in `test-design-placeholders.R`.
 
 ## Prüfung nach Gesichtspunkten
 
 - **Spec-Treue:**
-  - **K-M4p-1** (Z. 96–123):
-    - drei Stufen, `"first"` ist der alte Algorithmus;
-    - der strenge Weg arbeitet auf maximalen Ausdrücken;
-    - Warnung nur bei Ungleichheit, die Fabrik bleibt still;
-    - der bisherige Eingangspfad für `NULL`, `NA` und Vektoren erfüllt Nr. 1.10 (Prüflauf 1).
-  - **K-M4p-2** (Z. 125–141):
-    - `missing()` in der Fabrik, Werte des Teilstring-Modus, Warnung bei Ungleichheit;
-    - Übergabe zählt auch über Position und `do.call()`;
-    - der Längenpfad bleibt wie in v0.2.0 (Prüflauf 1).
-  - **K-M4p-3** (Z. 143–158): Geprüft werden die ursprünglichen Vorlagen nach der Umwandlung. Eine Warnung je Aufruf, der Fehler kommt vor der Planerzeugung, `keep` ist still. Zum Muster siehe E2.
-  - **K-M4p-4** (Z. 160–166): Einmal-Ersetzung über Positionen, kein erneutes Durchsuchen, `as.character()`, die Spaltenfolge ohne Einfluss. Zu den Ersetzungsstellen siehe E1.
-  - **K-M4p-5** (Z. 175–189):
-    - der Zustand wird vor dem ersten RNG-Eingriff gesichert, `on.exit()` sofort registriert;
-    - `lme4::bootMer()` wird weiter qualifiziert aufgerufen, was die Fehlerprobe voraussetzt (ACC-7);
-    - es wird nicht zusätzlich gezogen;
-    - `msa_design()` nutzt dieselben Helfer (BL-155).
-  - **K-M4p-6** (Z. 191–208): Regelnamen exakt, keine Normalisierung der Liste, `n_baseline` nur im Schätzpfad, Grenzen 2 und 1, die Prüfung kommt vor `seq_len()`.
-  - **K-M4p-7** (Z. 210–225, 67):
-    - die Warnung kommt nach der Prüfung von Eingaben, Abhängigkeiten und Vorlage (Nr. 7.4; QA-M3c-FUZZ-1 bleibt grün);
-    - das Ziel liegt unter `tempdir()`, zurückgegeben wird der tatsächliche Pfad;
-    - die Vignette wird nachgeführt, einschließlich des Chunks mit `eval = FALSE`.
-  - **Dokumentation** nach docs/05 (Hilfen, Vignette, NEWS) ist eingeplant (Z. 51–68).
+  - K-M4p-1, K-M4p-2 und K-M4p-5 bis K-M4p-7 sind gegenüber Runde 1 unverändert geplant (dort geprüft).
+  - K-M4p-3 und K-M4p-4 folgen jetzt ADR-062 Nr. 4.2 und Nr. 13: getrennte Diagnose und Ersetzung, beide auf der ursprünglichen Vorlage nach `as_items()` und `as_named()`.
+  - Die verschachtelte Vorlage folgt K-M4p-4 (E4).
 - **Architektur:**
-  - Geändert werden nur die sechs Dateien unter `R/` aus docs/05, „Dateien“. Die Regel aus AGENTS.md, neue Logik in neue Dateien zu legen, tritt hinter diese Festlegung der Spec zurück (Z. 44–47).
-  - Die Helfer aus `R/backends.R` werden aufgerufen, nicht geändert.
-  - Keine neuen Exporte, Importe oder Suggests (Z. 71–77).
+  - Unter `R/` ändern sich nur die sechs Dateien aus docs/05, „Dateien“. Die RNG-Helfer aus `R/backends.R` werden aufgerufen, nicht geändert.
+  - Keine neuen Exporte, Importe oder Suggests; `digest` steht schon in Suggests.
 - **Verträge:**
-  - Neue letzte Argumente mit Vorgabe (`ambiguous`, `placeholders`) sind ohne ADR zulässig. Die Vorgabewechsel in 0.4.0 und die Vorgabe `NULL` stehen in ADR-061.
-  - ANK-02 ist für `output_file` geändert (ADR-062 Nr. 10.1); alle übrigen Signaturen bleiben (K-M0-7 prüft die Obermenge).
-  - Eine Bedeutungsänderung ohne ADR: E1.
-- **Vollständigkeit:** Dateien, Testplan und Backlog decken alle sieben Kriterien und die Dokumentationsaufträge. Es fehlen die Ersetzungsstellen außerhalb des Musters (E1) und Unit-Tests für die unveränderten Teile der ganz mutierten Dateien (E3).
+  - Neue letzte Argumente mit Vorgabe (`ambiguous`, `placeholders`); die Vorgabewechsel in 0.4.0 und `output_file = NULL` stehen in ADR-061, ANK-02 ist nach ADR-062 Nr. 10 geändert.
+  - Die Einmal-Ersetzung einschließlich verschachtelter Vorlagen deckt ADR-061 Nr. 4.
+  - Fehlende Feldwerte und Vorlagen behalten ihr Verhalten (ADR-062 Nr. 12.2 und 12.3).
+- **Vollständigkeit:** Alle Unit-Tests, die ADR-062 verlangt, sind geplant: Nr. 12.2 (Z. 498), Nr. 13.5 (Z. 66, 498) und Nr. 14.2 (Z. 501). Dazu kommen die Unit-Tests zu E2 (Z. 497) und die Bestandstests nach E3. Neu kommt der Test nach Nr. 12.3 hinzu (E5).
 - **Risiken:**
-  - P-M4p-01 bis P-M4p-08 treffen die Klassen.
-  - Hinzu kommen die stille Änderung bei Spaltennamen (E1), das Plattformverhalten des Unicode-Musters (PCRE auf UTF-8, P-M4p-06) und der Mutationsgrad von `R/design.R` und `R/utils.R` (E3).
-  - LESSONS: Der Plan prüft ganze Fehlerklassen, etwa Längen- und RNG-Fehlerpfade (Z. 31–33).
+  - P-M4p-01 bis P-M4p-08 sind fortgeschrieben; P-M4p-06 nennt jetzt Unicode-Diagnose, Zeichenpositionen und die plattformabhängigen Zeilenenden von `hash_text()`.
+  - Hinzu kommen eine falsche Bytegleichheits-Erwartung bei verschachtelten Klammern (E4) und der Abbruch bei fehlender Vorlage (E5).
+  - LESSONS: Der Plan prüft Fehlerklassen ganz, etwa Parsergrenzen, RNG-Fehlerpfade und Eingabetypen (Z. 31–34).
 - **Gate-Abdeckung:**
-
-  | Kriterium | Prüfweg | Gates |
-  | --- | --- | --- |
-  | K-M4p-1 | `tests/acceptance/test-m4p-1-parse-number.R` (ANK-95, ANK-TOL.parser_cases) | tests; mutgate je Mutant |
-  | K-M4p-2 | `tests/acceptance/test-m4p-2-parse-choice.R` (ANK-69) | tests; mutgate je Mutant |
-  | K-M4p-3 | `tests/acceptance/test-m4p-3-placeholders.R` | tests; mutgate je Mutant |
-  | K-M4p-4 | `tests/acceptance/test-m4p-4-single-substitution.R` | tests; mutgate je Mutant |
-  | K-M4p-5 | `tests/acceptance/test-m4p-5-boot-stream.R` (ANK-TOL.engine_boot) | tests; mutgate je Mutant |
-  | K-M4p-6 | `tests/acceptance/test-m4p-6-control-chart-input.R` | tests; mutgate je Mutant |
-  | K-M4p-7 | `tests/acceptance/test-m4p-7-report-output-file.R`; K-M0-7 `test-m0-api-snapshot.R` (ANK-02) | tests; mutgate je Mutant |
-  | alle | Kriteriums-IDs in `tests/acceptance` | trace |
-  | Bestand | M0- bis M3d-Abnahme, QA- und Unit-Tests | tests; mutgate (ohne `MUT_TEST_EXCLUDE`) |
-  | Anker | ANK-02 geändert, ANK-35 und ANK-95 neu, vor `plan/M4p`; ADR-062 | golden-adr (nicht berührt) |
-  | Pfade | sechs Dateien unter `R/`, `man/`, `tests/testthat/`, `vignettes/llmsa.Rmd`, `NEWS.md`, `PROGRESS.md`, Handoff | territory |
-  | Abhängigkeiten | keine neuen Imports oder Suggests | deps |
-  | Stil | neuer Code und Tests | lint |
+  - Die Tabelle aus Runde 1 gilt weiter (K-M4p-1 bis K-M4p-7 je mit ihrer Abnahmedatei im tests-Gate und je Mutant; K-M0-7 gegen ANK-02; trace, territory, deps, lint, golden-adr).
+  - Die sieben neuen Unit-Dateien laufen im tests-Gate und je Mutant, weil `MUT_TEST_DIRS` `tests/testthat` enthält und `MUT_TEST_EXCLUDE` sie nicht trifft.
+  - Die Änderungen dieser Phase berühren keinen Anker; golden-adr ist nicht betroffen.
 
 ## Hinweise für BUILD
 
-- **Vertrag:** `PLAN.md` (nach Runde 2) und ADR-062; bei Abweichung gilt das ADR. Das Code-Review prüft gegen Nr. 1 bis 14.
-- **Ersetzung (E1, ADR-062 Nr. 12 und 13):**
-  - Die NA-Regel greift vor dem Zusammensetzen, sonst macht `paste0()` den Text „NA“.
-  - Positionen konsequent in Zeichen oder konsequent in Bytes (`useBytes`).
-  - `enc2utf8()` vor dem Abgleich.
-- **Muster (E2):** `perl = TRUE` auf UTF-8-Text; ein Unit-Test mit `{Größe}`, `{Gewebe.ä}` und `{µg}`.
-- **Unit-Tests** nach E3, vor dem ersten Gate-Lauf; sie laufen je Mutant.
-- **Prüfumfang** laut Testplan (Z. 496–536), mit `REPO_ROOT`, `NOT_CRAN=true` und `options(testthat.progress.max_fails = Inf)`. Git verwendende Abnahmewege bleiben beim Orchestrator (P-M4p-08).
+- **Vertrag:** `PLAN.md` (Runde 2) und ADR-062 Nr. 1 bis 14, einschließlich der berichtigten Nr. 13.4 und der neuen Nr. 12.3; bei Abweichung gilt das ADR.
+- **Verschachtelte Klammern (E4):**
+  - Tests, die mit v0.2.0 vergleichen, nutzen Vorlagen ohne Klammern außerhalb der Platzhalter (wie §M4p Nr. 4.1).
+  - `{{gene}}` und `{a{gene}b}` mit einem Feldwert, der eine spätere Spalte nennt, prüfen gegen unabhängig gebildete Bytes.
+  - Kein erneutes Durchsuchen, um v0.2.0 nachzubilden.
+- **Fehlende Vorlage (E5):** Diagnose und Ersetzung prüfen auf `NA`, bevor sie mit dem Ergebnis von `gregexpr()` vergleichen; Unit-Test nach ADR-062 Nr. 12.3.
+- **Aus Runde 1 weiter gültig:** NA-Regel vor dem Zusammensetzen der Segmente; Positionen durchgehend in Zeichen; `enc2utf8()` vor Suche und Abgleich; `perl = TRUE` für das Diagnosemuster.
+- **Optional zu E3 Nr. 5:** `tools::md5sum()` über eine mit `writeBin()` geschriebene Datei gibt eine unabhängige Erwartung ohne Suggests-Paket; der Test liefe dann auch ohne `digest`.
+- **Prüfumfang** laut Testplan (`PLAN.md` Z. 611–652): `REPO_ROOT`, `NOT_CRAN=true`, `options(testthat.progress.max_fails = Inf)`. Git verwendende Abnahmewege bleiben beim Orchestrator (P-M4p-08).

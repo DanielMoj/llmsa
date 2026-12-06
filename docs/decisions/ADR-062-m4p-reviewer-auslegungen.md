@@ -2,12 +2,13 @@
 
 ## Status
 
-Angenommen (Reviewer, `30-plan-review` M4p, Runde 1, 06.12.2026). Bindet nach dem Ende der Planrunden (AGENTS.md, Handoff-Disziplin; docs/01 §1).
+Angenommen (Reviewer, `30-plan-review` M4p, Runde 1, 06.12.2026); berichtigt und ergänzt in Runde 2 (06.12.2026): Nr. 13.4 berichtigt, Nr. 12.3 neu. Bindet nach dem Ende der Planrunden (AGENTS.md, Handoff-Disziplin; docs/01 §1).
 
 - Nr. 1 bis 9 halten die Auslegungen fest, die `orchestrator/handoff/M4p/CRITERIA.json` unter `open` als ACC-2 bis ACC-10 führt. ADR-062 Nr. 4.2 weicht in einem Punkt von der Notiz zu ACC-5 ab (Buchstaben in Platzhalternamen, E2). ACC-1 kündigt dieses ADR an, weil `10-acceptance` `docs/decisions/` nicht schreiben darf (`orchestrate.sh`, `path_allowed`).
 - Nr. 10 hält die Anker fest (ACC-1). Es ist das ADR zur Änderung von ANK-02, das docs/05 §M4p Nr. 7.2 und ADR-061 Nr. 7 verlangen.
 - Nr. 11 hält die Hinweise ACC-11 und ACC-13 fest, Nr. 12 den Prüfauftrag aus BL-153, ACC-12 und P-M4p-01.
 - Nr. 13 und 14 präzisieren den Plan. Die Befunde in `orchestrator/handoff/M4p/PLAN-REVIEW.md` (Runde 1) verweisen hierher: E1 auf Nr. 13, E2 auf ADR-062 Nr. 4.2, E3 auf Nr. 16.1. Nr. 14 nimmt den Vorschlag P-M4p-02 an. Wo `PLAN.md` und dieses ADR abweichen, gilt das ADR.
+- Runde 2: Die Befunde in `PLAN-REVIEW.md` (Runde 2) verweisen hierher: E4 auf Nr. 13.4 (berichtigt), E5 auf Nr. 12.3 (neu). Die übrigen Nummern sind unverändert.
 - Nr. 15 nimmt P-M4p-03 bis P-M4p-08 zur Kenntnis. Nr. 16 enthält Hinweise, keine neuen Regeln.
 - Kein Abnahmetest ändert sich durch dieses ADR. Einzelheiten der Prüfreihen stehen im Feld `note` des jeweiligen ACC-Eintrags; weicht ein Eintrag von diesem ADR ab, gilt dieses ADR.
 - Schreibweise: „Nr. x.y“ hinter einem Kriterium oder mit „§M4p“ meint die Liste in docs/05 §M4p; Verweise auf Punkte dieses ADR heißen „ADR-062 Nr.“, ausgenommen die Nummern 10 bis 16, die in docs/05 §M4p nicht vorkommen.
@@ -20,6 +21,7 @@ Angenommen (Reviewer, `30-plan-review` M4p, Runde 1, 06.12.2026). Bindet nach de
   - K-M4p-2: zur Zuordnung von Aliassatz und Modus und zu den Texten der festen Fälle;
   - K-M4p-3: zum Zeichenvorrat der Namen, zu den Spalten bei Items als Zeichenvektor und zur Form der Paarung von Name und Kennung;
   - K-M4p-4: zu Gruppen, Spaltentypen, Zeichenvorrat und Zahl der Vorlagen mit Klammern in Feldwerten, und dazu, ob Spalten mit Namen außerhalb der Grammatik aus Nr. 3.1 weiter ersetzt werden;
+  - K-M4p-3 und K-M4p-4: zu einer fehlenden Vorlage (`NA_character_` in `prompts`); und §M4p Nr. 4.4 nennt als Änderung nur Feldwerte, die selbst `{spalte}` enthalten, nicht Vorlagen, in denen eine Ersetzungsstelle in weiteren Klammern steht (Runde 2);
   - K-M4p-5: zu Zustand und Art des Zufallsstroms, zur Zahl der Wiederholungen, zur Form des Fehlers in Nr. 5.1 und zum Maßstab von „identisch“ gegenüber dem direkten Aufruf;
   - K-M4p-6: zu „jede andere Eingabe“, zu `rules = NULL`, zu nicht numerischem `n_baseline` und zur Prüfbarkeit der Namen;
   - K-M4p-7: zur Form der Nennung des Ablageorts, zu Format und Arbeitsverzeichnis, zur Prüfung von Nr. 7.3 und zu ausdrücklich übergebenem `NULL`.
@@ -46,6 +48,10 @@ Angenommen (Reviewer, `30-plan-review` M4p, Runde 1, 06.12.2026). Bindet nach de
     | `R/utils.R` | 76 | 47 | 29 | 61,8 % |
 
     Letzte Gate-Läufe der übrigen vier Dateien (entdeckt/überlebt): `R/grr.R` 239/6 und `R/parse.R` 119/24 (M3d), `R/spc.R` 200/7 und `R/report.R` 82/11 (M3c).
+- **Gemessen in Runde 2** (PLAN-REVIEW M4p r2, gleicher Rahmen; Produkt weiter gleich ANK-35, Skript unter `orchestrator/handoff/M4p/.probe-*`, danach gelöscht).
+  - **Verschachtelte Klammern.** Items mit `gene` = „x“ und einer späteren Spalte `x` = „boom“, Vorlage „{{gene}}“: v0.2.0 ergibt „boom“, die Einmal-Ersetzung nach Nr. 13.1 „{x}“ (ebenso `acc_m4p_render()`). Steht `x` vor `gene`, ergibt auch v0.2.0 „{x}“. Vorlage „Classify {{text}}.“ mit `text` = „reference“ und einer Spalte `reference` = „Pathogenic“: v0.2.0 ergibt „Classify Pathogenic.“, Nr. 13.1 „Classify {reference}.“.
+  - **Zufallsfälle** (20.000, Seed 20261206; Spaltennamen auch außerhalb der Grammatik, mit Metazeichen regulärer Ausdrücke und Nicht-ASCII-Buchstaben; Vorlagen mit einzelnen, leeren, verschachtelten und JSON-Klammern; 5 % fehlende Feldwerte). Ein Nachbau des Wegs aus `PLAN.md` (Kandidaten `\{([^{}]*)\}`, exakter Namensabgleich) gleicht einer zeichenweisen Umsetzung von Nr. 13.1 in allen Fällen, auch in den 1.174 Fällen mit Prompt `NA`. Ohne Klammern in Feldwerten und Spaltennamen: 6.868 Fälle ohne Ersetzungsstelle in weiteren Klammern, alle gleich v0.2.0; 7.083 Fälle mit einer solchen Stelle, davon 100 verschieden von v0.2.0.
+  - **Fehlende Vorlage.** `msa_design()` aus v0.2.0 mit `prompts = c(p = NA_character_, q = "{text}")` gibt für p den Prompt `NA`, ohne Bedingung. `gregexpr()` liefert für `NA` den Wert `NA`; ein Vergleich `m[1] == -1L` in `if ()` endet mit „missing value where TRUE/FALSE needed“.
 
 ## Entscheidung
 
@@ -146,15 +152,16 @@ Angenommen (Reviewer, `30-plan-review` M4p, Runde 1, 06.12.2026). Bindet nach de
     1. **Bestandstests.**
        - Die Altverträge in `tests/testthat/test-parsers.R` und `tests/testthat/test-seed-provenance.R` stellt der Builder um (docs/05, „Dateien“).
        - K-M2-3 und QA-M3d-FUZZ-1 zeigen die neuen Warnungen bei gleichen Werten und bleiben unverändert.
-       - `tests/testthat/test-report-control-chart.R` bleibt unverändert, solange die Übergangswarnung erst nach der Prüfung von Abhängigkeiten und Vorlage entsteht (`PLAN.md` Z. 212–215).
+       - `tests/testthat/test-report-control-chart.R` bleibt unverändert, solange die Übergangswarnung erst nach der Prüfung von Abhängigkeiten und Vorlage entsteht (`PLAN.md` Runde 1 Z. 212–215, Runde 2 Z. 243–246).
     2. **Laufzeit.** Die sieben M4p-Abnahmedateien laufen im tests-Gate und je Mutant; `MUT_TEST_EXCLUDE` nimmt `m4p-` nicht aus. Ob sie je Mutant laufen, entscheidet der Betreiber; bis dahin bleibt die Konfiguration.
 12. **(ACC-12, P-M4p-01, BL-153) Fehlende Feldwerte.**
     1. **Prüfauftrag aus BL-153 erledigt:** Am Produkt ist der Prompt `NA` (Kontext). Damit entscheidet der Betreiber über einen benannten Fehler, mit eigenem ADR (BL-153). Das ist nicht Teil von K-M4p-3 und K-M4p-4.
-    2. **Bis zu dieser Entscheidung gilt `PLAN.md` Z. 168–173:**
+    2. **Bis zu dieser Entscheidung gilt `PLAN.md` Runde 1 Z. 168–173 (Runde 2 Z. 197–204):**
        - Steht in der Vorlage eine Ersetzungsstelle (Nr. 13) eines Felds mit fehlendem Wert, ist der Gesamtprompt `NA_character_`. Es entsteht keine neue Bedingung, und nie der Text „NA“.
        - Fehlende Werte in ungenutzten Feldern wirken nicht.
        - Das gilt für Zeichen-, Zahl-, Logik- und Faktorspalten.
        - Ein Unit-Test des Builders sichert das; es ist kein Abnahmevertrag.
+    3. **Fehlende Vorlage (Runde 2, E5).** Ist eine Vorlage in `prompts` `NA_character_`, ist wie in v0.2.0 jeder Prompt dieser Vorlage `NA_character_` (Kontext, Runde 2). Diagnose und Ersetzung behandeln die Vorlage ohne Abbruch: kein Fehler mit einer rohen R-Meldung, keine neue Bedingung, keine Meldung als unbekannter Platzhalter; die übrigen Vorlagen werden wie sonst geprüft und ersetzt. Über einen benannten Fehler entscheidet der Betreiber zusammen mit BL-153 (Nr. 12.1). Ein Unit-Test des Builders sichert das; es ist kein Abnahmevertrag.
 13. **(E1) Ersetzungsstellen.**
     1. **Regel.** Ersetzt wird jede Zeichenfolge aus `{`, einem Spaltennamen von `items` (nach der Umwandlung) und `}` in der ursprünglichen Vorlage, unabhängig von der Grammatik aus §M4p Nr. 3.1. Die Stellen werden in einem Durchgang von links nach rechts und ohne Überlappung bestimmt. Jede wird genau einmal durch `as.character()` des Feldwerts ersetzt, und eingesetzter Text wird nicht erneut durchsucht (K-M4p-4, ADR-061 Nr. 4).
     2. **Grund.**
@@ -162,13 +169,17 @@ Angenommen (Reviewer, `30-plan-review` M4p, Runde 1, 06.12.2026). Bindet nach de
        - v0.2.0 ersetzt jede Spalte (`R/utils.R:41–47`), und `?msa_design` sagt zu: „`{item_id}` and any other column of `items` can be used as well“ (`R/design.R:16–17`).
        - Ersetzte das Paket nur Namen nach §M4p Nr. 3.1, änderten sich Prompts zu Spalten wie `gene symbol`, `1st`, `a-b` oder `_x` ohne Meldung (Kontext). Das wäre eine geänderte Bedeutung des Arguments `prompts` ohne ADR und Übergangsfrist (docs/01 §4).
     3. Die Grammatik aus §M4p Nr. 3.1 (ADR-062 Nr. 4.2) bestimmt nur, welche nicht ersetzten Zeichenfolgen als unbekannter Platzhalter gemeldet werden (K-M4p-3).
-    4. **Folge.** Sind Feldwerte und Spaltennamen frei von geschweiften Klammern, ist jeder Prompt bytegleich mit v0.2.0, gleich welche Spaltennamen vorkommen. Für Spaltennamen mit geschweiften Klammern legt dieses ADR nichts fest.
+    4. **Folge** (berichtigt in Runde 2, E4). Sind Feldwerte und Spaltennamen frei von geschweiften Klammern und steht keine Ersetzungsstelle in weiteren Klammern der Vorlage, ist jeder Prompt bytegleich mit v0.2.0, gleich welche Spaltennamen vorkommen. „In weiteren Klammern“ heißt: Vor der Stelle steht ein `{` und nach ihr ein `}`, die beide zu keiner Ersetzungsstelle gehören, und zwischen ihnen steht keine geschweifte Klammer außer denen von Ersetzungsstellen, etwa in `{{gene}}` oder `{a{gene}b}`. Vorlagen nach §M4p Nr. 4.1 haben außerhalb der Platzhalter keine Klammern und damit keine solche Stelle.
+       - In solchen Vorlagen konnte v0.2.0 aus den äußeren Klammern und eingesetztem Text einen neuen Platzhalter bilden und beim Feld einer späteren Spalte erneut ersetzen (Kontext, Runde 2: „Classify {{text}}.“ brachte den Wert der Spalte `reference` in den Prompt). Nach Nr. 13.1 bleibt die Zeichenfolge stehen; sie enthält eingesetzten Text, und eingesetzter Text wird nicht erneut durchsucht (K-M4p-4). Die Diagnose meldet sie nicht, weil sie nicht in der Vorlage steht (§M4p Nr. 3.2).
+       - Diese Änderung deckt ADR-061 Nr. 4: „Platzhalter werden genau einmal ersetzt; eingesetzter Text wird nicht erneut durchsucht. Die Einmal-Ersetzung gilt sofort und ohne Übergangsfrist […]“. §M4p Nr. 4.4 nennt sie nicht; die Bytegleichheit, die K-M4p-4 verlangt, gilt für Vorlagen nach Nr. 4.1 und 4.2, die keine solche Stelle enthalten. Der Wortlaut von Nr. 4.4 geht als Hinweis an den Betreiber (Nr. 16.3).
+       - Unit-Tests, `?msa_design` und `NEWS.md` behaupten die Bytegleichheit mit v0.2.0 nur unter dieser Bedingung.
+       - Für Spaltennamen mit geschweiften Klammern legt dieses ADR nichts fest.
     5. **Test und Hilfe.** Ein Unit-Test arbeitet mit Spaltennamen außerhalb der Grammatik: Leerzeichen, Bindestrich, führende Ziffer, führender Unterstrich und Nicht-ASCII-Buchstaben (`check.names = FALSE`). Er prüft Bytegleichheit mit einer unabhängigen Rechnung und Bedingungsfreiheit in allen drei Stufen. `?msa_design` beschreibt die Ersetzungsstellen so.
 14. **(P-M4p-02) Ausdrücklich übergebenes `NULL` und Endung.**
     1. **Kein Warnen bei `NULL`.** Wird `output_file = NULL` ausdrücklich übergeben, wählt die Funktion wie beim fehlenden Argument ein automatisches Ziel unter `tempdir()`, aber ohne Übergangswarnung; die Warnung hängt an `missing(output_file)`.
        - Grund: ADR-061 Nr. 7 lässt „die alte Aufrufform“ mit Warnung weiterlaufen, und AGENTS.md sagt „warnt in 0.3.x, wenn das Argument fehlt“.
        - v0.2.0 endete mit `NULL` in einem Fehler (Kontext); es ändert sich also keine bestehende Bedeutung.
-    2. **Endung.** Die Endung des automatischen Ziels folgt `output_format`. Zurückgegeben wird der Pfad der tatsächlich erzeugten Datei. `?msa_report` nennt beides; ein Unit-Test sichert es (`PLAN.md` Z. 460).
+    2. **Endung.** Die Endung des automatischen Ziels folgt `output_format`. Zurückgegeben wird der Pfad der tatsächlich erzeugten Datei. `?msa_report` nennt beides; ein Unit-Test sichert es (`PLAN.md` Runde 1 Z. 460, Runde 2 Z. 501).
 15. **(P-M4p-03 bis P-M4p-08) Zur Kenntnis.**
     1. P-M4p-03: dieses ADR (Nr. 10); die Lücke von ANK-95 bleibt sichtbar (Nr. 10.3).
     2. P-M4p-04: siehe Nr. 16.1.
@@ -191,11 +202,11 @@ Angenommen (Reviewer, `30-plan-review` M4p, Runde 1, 06.12.2026). Bindet nach de
        - **Hochrechnung.** Mit den letzten Gate-Werten der anderen vier Dateien ergäben sich 733 von 859 bewerteten Mutanten, rund 85 %. Neuer Code mit Testlücken kann den Wert senken.
        - Über das Bestehen entscheidet allein das Gate. E3 nennt die Unit-Tests.
     2. **Backlog.** `BACKLOG.md` ist in dieser Phase nicht Reviewer-Pfad. BL-153 bleibt beim Betreiber (Nr. 12). Die Einträge pflegt das Code-Review.
-    3. **Betreiber:** BL-153 (Nr. 12.1), Laufzeit der M4p-Tests je Mutant (Nr. 11.2), Lücke von ANK-95 (Nr. 10.3).
+    3. **Betreiber:** BL-153 (Nr. 12.1) zusammen mit der fehlenden Vorlage (Nr. 12.3), Laufzeit der M4p-Tests je Mutant (Nr. 11.2), Lücke von ANK-95 (Nr. 10.3); seit Runde 2 der Wortlaut von §M4p Nr. 4.4, der Vorlagen mit einer Ersetzungsstelle in weiteren Klammern nicht nennt (Nr. 13.4).
 
 ## Konsequenzen
 
-- **Plan.** `PLAN.md` Runde 1 ist nicht freigegeben: PLAN-REVIEW M4p, Runde 1, endet mit REWORK wegen E1. Die Runde 2 des Builders beantwortet E1 bis E3 und folgt diesem ADR.
+- **Plan.** `PLAN.md` Runde 1 ist nicht freigegeben: PLAN-REVIEW M4p, Runde 1, endet mit REWORK wegen E1. Die Runde 2 des Builders beantwortet E1 bis E3 und folgt diesem ADR. PLAN-REVIEW M4p, Runde 2, endet mit PASS; die Befunde E4 und E5 sind minor und hier entschieden (Nr. 13.4, Nr. 12.3).
 - **BUILD und Code-Review.** BUILD folgt `PLAN.md` und diesem ADR; wo beide abweichen, gilt das ADR. Das Code-Review M4p prüft gegen Nr. 1 bis 14.
 - **Abnahmetests.** Sie bleiben unverändert. Ihr ASCII-Muster für Platzhalternamen (`tests/acceptance/setup-m4p.R`) ist mit ADR-062 Nr. 4.2 verträglich, weil alle dort geprüften Namen ASCII sind.
 - **Messwerte.** Die Werte im Kontext sind Proben des Reviewers am Stand v0.2.0, weder Ergebnisse des Builders noch Referenzwerte für Tests.
