@@ -39,7 +39,7 @@
   "open": [
     {
       "id": "ACC-1",
-      "status": "Anker erhoben in ACCEPTANCE M4p (05.12.2026); das ADR zur Änderung von ANK-02 schreibt der Reviewer in PLAN-REVIEW M4p, weil ACCEPTANCE docs/decisions/ nicht schreiben darf (Vorbild ADR-053 Nr. 13)",
+      "status": "Anker erhoben in ACCEPTANCE M4p (05.12.2026); das ADR zur Änderung von ANK-02 schreibt der Reviewer in PLAN-REVIEW M4p, weil ACCEPTANCE docs/decisions/ nicht schreiben darf (Vorbild ADR-053 Nr. 13); festgehalten in ADR-062 Nr. 10 (PLAN-REVIEW M4p, Runde 1, 06.12.2026)",
       "ref": "ANKER-TODO.md, Abschnitt „M4p — Stille Fehlwerte und Vorgabepfad“, Zeilen ANK-95, ANK-02 (Änderung), ANK-TOL.parser_cases und ANK-69; docs/05 §M4p Nr. 7.2: „Die Änderung macht der Reviewer in der ACCEPTANCE-Phase mit einem ADR im selben Meilenstein (Gate golden-adr); Grundlage ist ADR-061 Nr. 7.“; docs/05 Z. 6: „Vergleichsstand in dieser Datei ist das Tag `v0.2.0`.“",
       "kind": "Anker",
       "owner": "Reviewer",
@@ -48,7 +48,7 @@
     },
     {
       "id": "ACC-2",
-      "status": "Auslegung des Reviewers (Spec schweigt zur Form des benannten Fehlers, zu „gleichen Inhalts“ und zum Vergleich, wo v0.2.0 mit einem Fehler endet); festzuhalten im ADR des Reviewers (PLAN-REVIEW M4p)",
+      "status": "Auslegung des Reviewers (Spec schweigt zur Form des benannten Fehlers, zu „gleichen Inhalts“ und zum Vergleich, wo v0.2.0 mit einem Fehler endet); festgehalten in ADR-062 Nr. 1",
       "ref": "K-M4p-3: „`\"error\"` endet mit einem benannten Fehler gleichen Inhalts, ohne einen Plan zurückzugeben“; K-M4p-6: „endet mit einem benannten Fehler, der die betroffenen Namen nennt“; docs/05 Z. 6: „derselbe Rückgabewert, verglichen mit `identical()`, wo nichts anderes steht“; §M4p Nr. 1.10 und 2.5: „Eingaben der Länge ungleich eins: Verhalten wie v0.2.0 (BL-143, entschieden in M4b).“",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -57,7 +57,7 @@
     },
     {
       "id": "ACC-3",
-      "status": "Auslegung des Reviewers (Spec schweigt zu Zeichenklassen, zur Erzeugung der Klassen und zur Prüfung des Wortlauts); festzuhalten im ADR des Reviewers (PLAN-REVIEW M4p)",
+      "status": "Auslegung des Reviewers (Spec schweigt zu Zeichenklassen, zur Erzeugung der Klassen und zur Prüfung des Wortlauts); festgehalten in ADR-062 Nr. 2",
       "ref": "§M4p Nr. 1.1: „Ein solches Zeichen gilt nur als Vorzeichen, wenn davor kein Buchstabe, keine Ziffer und kein Unterstrich steht“; Nr. 1.4: „zwischen Zeichen und Zahlausdruck dürfen nur Leerzeichen stehen“; Nr. 1.6: „Die Warnung nennt das Argument `ambiguous` und sagt, dass die Vorgabe in einer späteren Version auf `\"na\"` wechselt.“; Nr. 1.8: „die Prüfform ADR-053 Nr. 2, ergänzt um je eine Klasse für jeden Fall aus Nr. 5 dieser Liste“",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -66,7 +66,7 @@
     },
     {
       "id": "ACC-4",
-      "status": "Auslegung des Reviewers (Spec schweigt zur Zuordnung von Aliassatz und Modus und zu den Texten der festen Fälle); festzuhalten im ADR des Reviewers (PLAN-REVIEW M4p)",
+      "status": "Auslegung des Reviewers (Spec schweigt zur Zuordnung von Aliassatz und Modus und zu den Texten der festen Fälle); festgehalten in ADR-062 Nr. 3",
       "ref": "K-M4p-2: „Geprüft auf Eingaben der Prüfform ADR-053 Nr. 3, erzeugt für beide Modi, und auf den Fällen aus §M4p Nr. 2.“; §M4p Nr. 2.1: „Ob `whole_word` übergeben wurde, stellt die Fabrik beim Aufruf fest.“; Nr. 2.2: „Erwartet sind die Werte der Mini-Referenzen von K-M2-3 (`acc_m2_parse_v010()`, `acc_m2_parse_ww()`) und eine Warnung genau in den Fällen, in denen beide verschieden sind.“",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -75,7 +75,7 @@
     },
     {
       "id": "ACC-5",
-      "status": "Auslegung des Reviewers (Spec schweigt zum Zeichenvorrat der Namen, zu Spalten bei Items als Zeichenvektor und zur Form der Paarung Name–Kennung); festzuhalten im ADR des Reviewers (PLAN-REVIEW M4p)",
+      "status": "Auslegung des Reviewers (Spec schweigt zum Zeichenvorrat der Namen, zu Spalten bei Items als Zeichenvektor und zur Form der Paarung Name–Kennung); festgehalten in ADR-062 Nr. 4; abweichend von der Notiz sind Buchstaben im Namen alle Zeichen der Unicode-Kategorie L (ADR-062 Nr. 4.2, PLAN-REVIEW M4p r1 E2); die Abnahmetests prüfen nur ASCII-Namen und gelten unverändert",
       "ref": "§M4p Nr. 3.1: „Der Name beginnt mit einem Buchstaben und besteht aus Buchstaben, Ziffern, Punkt und Unterstrich.“; K-M4p-3: „gibt `\"warn\"` je Aufruf genau eine Warnung aus, die jeden solchen Platzhalter mit seiner Prompt-Kennung nennt“; Nr. 3.3: „Die Meldung nennt je Platzhalter den Namen und die Prompt-Kennung und verweist auf `placeholders = \"keep\"`.“",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -84,7 +84,7 @@
     },
     {
       "id": "ACC-6",
-      "status": "Auslegung des Reviewers (Spec schweigt zu Gruppen, Spaltentypen, Zeichenvorrat und zur Zahl der Vorlagen mit Klammern in Feldwerten); festzuhalten im ADR des Reviewers (PLAN-REVIEW M4p)",
+      "status": "Auslegung des Reviewers (Spec schweigt zu Gruppen, Spaltentypen, Zeichenvorrat und zur Zahl der Vorlagen mit Klammern in Feldwerten); festgehalten in ADR-062 Nr. 5; Ersetzungsstellen bei Spaltennamen außerhalb der Grammatik: ADR-062 Nr. 13 (PLAN-REVIEW M4p r1 E1)",
       "ref": "§M4p Nr. 4.1: „Vorlagen aus Text ohne geschweifte Klammern und Platzhaltern mit Spaltennamen in zufälliger Zahl und Folge, auch mehrfach derselbe; Items mit zusätzlichen Spalten; Feldwerte ohne geschweifte Klammern.“; K-M4p-4: „Steht in einem Feldwert eine Zeichenfolge `{spalte}` mit dem Namen einer Spalte von `items`, steht sie unverändert im Prompt.“; „ist jeder Prompt bytegleich mit dem von v0.2.0“",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -93,7 +93,7 @@
     },
     {
       "id": "ACC-7",
-      "status": "Auslegung des Reviewers (Spec schweigt zu Zustand und Art des Zufallsstroms, zur Zahl der Wiederholungen und zur Form des Fehlers in Nr. 5.1); festzuhalten im ADR des Reviewers (PLAN-REVIEW M4p)",
+      "status": "Auslegung des Reviewers (Spec schweigt zu Zustand und Art des Zufallsstroms, zur Zahl der Wiederholungen und zur Form des Fehlers in Nr. 5.1); festgehalten in ADR-062 Nr. 6",
       "ref": "K-M4p-5: „`.Random.seed` der globalen Umgebung ist nach dem Aufruf identisch mit dem Stand davor, und existierte vorher keiner, existiert danach keiner.“; „Geprüft für einen numerischen und einen binären Fit.“; §M4p Nr. 5.1: „auch wenn der Aufruf mit einem Fehler endet“; Nr. 5.2: „Mit `seed = NULL` rückt der Zufallsstrom weiter wie in v0.2.0.“; Nr. 5.3: „`msa_design()` stellt seinen Zufallsstrom mit denselben Helfern wieder her (BL-155).“",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -102,7 +102,7 @@
     },
     {
       "id": "ACC-8",
-      "status": "Auslegung des Reviewers (Spec schweigt zu „jede andere Eingabe“, zu rules = NULL, zu nicht numerischem n_baseline und zur Prüfbarkeit der Namen); festzuhalten im ADR des Reviewers (PLAN-REVIEW M4p)",
+      "status": "Auslegung des Reviewers (Spec schweigt zu „jede andere Eingabe“, zu rules = NULL, zu nicht numerischem n_baseline und zur Prüfbarkeit der Namen); festgehalten in ADR-062 Nr. 7",
       "ref": "K-M4p-6: „wenn `rules` einen Eintrag enthält, der keine der Regeln der Hilfeseite ist (`1_2s`, `1_3s`, `2_2s`, `R_4s`, `4_1s`, `10_x`; Groß- und Kleinschreibung zählt)“; „Für jede andere Eingabe ist die Rückgabe wie v0.2.0.“; §M4p Nr. 6.1: „Es muss dann eine einzelne endliche ganze Zahl sein, mindestens zwei, wenn `sd` geschätzt wird, sonst mindestens eins.“; Nr. 6.2: „Die Prüfung ist eine Eingabeprüfung nach dem Muster von ADR-054 Nr. 18.“",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -111,7 +111,7 @@
     },
     {
       "id": "ACC-9",
-      "status": "Auslegung des Reviewers (Spec schweigt zum Maßstab von „identisch“ gegenüber dem direkten Aufruf); festzuhalten im ADR des Reviewers (PLAN-REVIEW M4p)",
+      "status": "Auslegung des Reviewers (Spec schweigt zum Maßstab von „identisch“ gegenüber dem direkten Aufruf); festgehalten in ADR-062 Nr. 8",
       "ref": "K-M4p-5: „Die Wiederholungen im Attribut `boot`, die Punktschätzer und die Intervallgrenzen sind für denselben Fit und denselben Seed wie v0.2.0 und identisch mit einem direkten Aufruf von `lme4::bootMer()` (K-M1c-1 gilt weiter).“",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -120,7 +120,7 @@
     },
     {
       "id": "ACC-10",
-      "status": "Auslegung des Reviewers (Spec schweigt zur Form der Nennung des Ablageorts, zu Format und Arbeitsverzeichnis und zur Prüfung von Nr. 7.3); festzuhalten im ADR des Reviewers (PLAN-REVIEW M4p)",
+      "status": "Auslegung des Reviewers (Spec schweigt zur Form der Nennung des Ablageorts, zu Format und Arbeitsverzeichnis und zur Prüfung von Nr. 7.3); festgehalten in ADR-062 Nr. 9; ausdrücklich übergebenes NULL: ADR-062 Nr. 14 (P-M4p-02)",
       "ref": "K-M4p-7: „Ohne übergebenes `output_file` liegt die erzeugte Datei unter `tempdir()`, der zurückgegebene Pfad existiert, im Arbeitsverzeichnis entsteht keine Datei, und der Aufruf gibt genau eine Warnung aus, die das Argument `output_file` und den Ablageort nennt.“; §M4p Nr. 7.3: „`vignettes/llmsa.Rmd` übergibt `output_file = tempfile(fileext = \".html\")`.“; Nr. 7.4: „Ein Aufruf, der an der Eingabeprüfung scheitert, endet mit dem benannten Fehler und ohne Warnung“",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -129,7 +129,7 @@
     },
     {
       "id": "ACC-11",
-      "status": "Befund des Reviewers aus der Probe (05.12.2026), Hinweis an Builder, QA und Betreiber",
+      "status": "Befund des Reviewers aus der Probe (05.12.2026), Hinweis an Builder, QA und Betreiber; übernommen in PLAN.md Runde 1 (P-M4p-05); festgehalten in ADR-062 Nr. 11.1",
       "ref": "docs/05 §M4p, Dateien: „Unit-Tests unter `tests/testthat/`, die das Verhalten von v0.2.0 festschreiben, ändert der Builder mit. Bekannt sind `test-parsers.R` (…) und `test-seed-provenance.R` (…).“; ANKER-TODO.md, Zeile ANK-02 (Änderung): Kriterien „K-M4p-7, K-M0-7“",
       "kind": "Hinweis",
       "owner": "Builder, QA, Betreiber",
@@ -138,7 +138,7 @@
     },
     {
       "id": "ACC-12",
-      "status": "Befund des Reviewers aus der Probe (05.12.2026); die Prüfung am Produkt bleibt nach BL-153 Aufgabe von PLAN-REVIEW M4p",
+      "status": "Befund des Reviewers aus der Probe (05.12.2026); die Prüfung am Produkt bleibt nach BL-153 Aufgabe von PLAN-REVIEW M4p; am Produkt geprüft in PLAN-REVIEW M4p r1: der Prompt ist NA, über einen benannten Fehler entscheidet der Betreiber (BL-153); bis dahin PLAN.md Z. 168–173; festgehalten in ADR-062 Nr. 12",
       "ref": "BL-153: „Reviewer prüft das im Plan-Review von M4p am Produkt. Ist der Prompt `NA`, entscheidet der Betreiber über einen benannten Fehler (eigenes ADR). Nicht Teil von K-M4p-3 und K-M4p-4“",
       "kind": "Hinweis",
       "owner": "Reviewer, Betreiber, Builder",
@@ -147,7 +147,7 @@
     },
     {
       "id": "ACC-13",
-      "status": "Hinweis an den Betreiber, nonblocking",
+      "status": "Hinweis an den Betreiber, nonblocking; festgehalten in ADR-062 Nr. 11.2",
       "ref": "orchestrator/config.env: MUT_TEST_DIRS und MUT_TEST_EXCLUDE (m4p- ist nicht ausgenommen); ANK-TOL.parser_cases",
       "kind": "Hinweis",
       "owner": "Betreiber",
