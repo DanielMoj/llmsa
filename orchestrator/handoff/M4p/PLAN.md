@@ -1,9 +1,10 @@
-# PLAN — M4p, Runde 1
+# PLAN — M4p, fortgeschrieben in Runde 2
 
-Builder, PLAN-Phase, 06.12.2026. Planungsstand, keine Implementierung und
-keine Abnahmebehauptung. Schreibumfang dieser Phase ist ausschließlich
-`orchestrator/handoff/M4p/PLAN.md`; die folgenden Produktänderungen sind
-für BUILD vorgesehen.
+Builder, PLAN-Phase, Runde 2, 06.12.2026. Planungsstand, keine Implementierung
+und keine Abnahmebehauptung. Diese Fortschreibung und `PLAN-UPDATE.md`
+liegen ausschließlich unter `orchestrator/handoff/M4p/`; die folgenden
+Produktänderungen sind für BUILD vorgesehen. `PLAN-UPDATE.md` beantwortet
+E1 bis E3 aus PLAN-REVIEW Runde 1. Eine `ARBITER.md` liegt nicht vor.
 
 ## Ziel
 
@@ -32,12 +33,18 @@ betroffenen Produkt- und Unit-Dateien. LESSONS wird durch Prüfungen ganzer
 Fehlerklassen berücksichtigt, insbesondere bei Parsergrenzen, RNG-Fehlerpfaden
 und Eingabetypen.
 
-Die Auslegungen ACC-2 bis ACC-10 in CRITERIA werden als Planbasis
-übernommen: Zeichenklassen, Warnungsinhalt, Fehlervergleich, Vorlagen- und
-Item-Typen, RNG-Zustände, Baseline-Grenzen und Berichtsprüfwege. Das
-angekündigte Reviewer-ADR zu ACC-1 und diesen Auslegungen steht noch aus;
-es ist kein vom Builder zu ersetzendes Artefakt. ACC-11 bis ACC-14 werden
-unten als Bestandstest-, NA-, Laufzeit- und Prüfnachweise berücksichtigt.
+Die Auslegungen ACC-2 bis ACC-10 sind inzwischen in ADR-062 Nr. 1–9
+festgehalten und werden übernommen: Zeichenklassen, Warnungsinhalt,
+Fehlervergleich, Vorlagen- und Item-Typen, RNG-Zustände, Baseline-Grenzen
+und Berichtsprüfwege. Maßgeblich ist ADR-062, insbesondere die gegenüber
+der alten ACC-5-Notiz berichtigte Unicode-Grammatik (Nr. 4.2, E2), die
+Ersetzungsstellen unabhängig von dieser Grammatik (Nr. 13, E1) und die
+Behandlung von explizitem NULL (Nr. 14). ACC-1 ist durch Nr. 10 dokumentiert;
+ACC-11 bis ACC-14 werden unten berücksichtigt. Die vom Reviewer
+vorgeschlagenen Bestandstests aus E3 werden vor dem ersten Gate-Lauf
+ergänzt. Präzedenz bleibt Spec > Reviewer > Builder; die Auslegungen bei
+schweigender Spec sind mit ADR-062 dokumentiert, kein weiterer ADR ist
+für ihre Übernahme nötig.
 
 ## Dateien
 
@@ -49,14 +56,16 @@ Interne Ergänzungen bleiben in diesen Dateien.
 | Datei im späteren BUILD | Geplante Änderung und Bezug |
 | --- | --- |
 | `R/parse.R` | Letztes Argument und drei Zahlenparser-Stufen; Erfassung des fehlenden `whole_word` in der Fabrik und bedingte Warnung des Parsers; Hilfetext und jsonlite-geschütztes Beispiel. K-M4p-1/-2. |
-| `R/utils.R` | Gemeinsame Erkennung der Vorlagenplatzhalter und positionsbezogene Einmal-Ersetzung in `render_prompt()`; unbenutztes `hash_object()` entfernen, `hash_text()` erhalten. K-M4p-3/-4, BL-142 Nr. 2. |
+| `R/utils.R` | Unicode-Erkennung unbekannter Vorlagenplatzhalter; davon getrennte, positionsbezogene Einmal-Ersetzung aller wörtlichen `{Spaltenname}`-Stellen in `render_prompt()` nach ADR-062 Nr. 13. Unbenutztes `hash_object()` entfernen, `hash_text()` erhalten. K-M4p-3/-4, E1/E2, BL-142 Nr. 2. |
 | `R/design.R` | Letztes Argument `placeholders`, einmalige Prüfung der normalisierten Vorlagen gegen die normalisierten Item-Spalten, gesammelte Diagnose, RNG-Helfer statt bedingter Rücksetzung; Dokumentation. K-M4p-3/-4/-5, BL-155. |
 | `R/grr.R` | In `msa_boot()` den RNG-Zustand bei nicht-NULL-Seed mit den vorhandenen Helfern sichern und per `on.exit()` wiederherstellen; RNG-Vertrag dokumentieren. In `?msa_grr` die fehlende Dreifach-Wechselwirkung und deren Anteil in Repeatability erklären. K-M4p-5 und Dokumentationsauftrag. |
 | `R/spc.R` | Regelnamen und nur bei geschätzten Parametern `n_baseline` vorprüfen; Hilfe zu Namen, Typen und Grenzen ergänzen. K-M4p-6, BL-145. |
 | `R/report.R` | `output_file = NULL`, temporäres automatisches Ziel und eine Übergangswarnung nach der Eingabeprüfung; Hilfe nachführen. K-M4p-7. |
 | `man/parsers.Rd`, `man/msa_design.Rd`, `man/msa_boot.Rd`, `man/msa_grr.Rd`, `man/msa_control_chart.Rd`, `man/msa_report.Rd` | Aus den betroffenen roxygen-Blöcken erzeugen; keine manuelle Abweichung von den Quellen. |
 | `tests/testthat/test-parser-transitions.R` (neu) | Zahlenstufen, Warnungen, Fabrik-/Aufruftrennung, Choice-Modi und metamorphe Parserfälle. |
-| `tests/testthat/test-design-placeholders.R` (neu) | Platzhalterdiagnosen, literale Ersetzung, Spaltenreihenfolge, Datentypen und bestehende NA-Behandlung. |
+| `tests/testthat/test-design-placeholders.R` (neu) | Platzhalterdiagnosen einschließlich Unicode-Namen; literale Ersetzung auch bei Leerzeichen, Bindestrich, führender Ziffer/Unterstrich; unabhängige Byte-Erwartungen in allen Stufen, Spaltenreihenfolge, Datentypen und bestehende NA-Behandlung. E1/E2, ADR-062 Nr. 4.2/12/13. |
+| `tests/testthat/test-design-contracts.R` (neu) | Ganze Summary-/Print-Ausgaben, Kürzungsgrenzen, unsichtbare Rückgabe, bestehende Eingabefehler und unabhängige Nachrechnung der zufälligen Blockreihenfolge. E3 Nr. 1/2/6. |
+| `tests/testthat/test-utils-contracts.R` (neu) | `as_items()`, `as_named()`, `stop_if_missing_cols()` und `hash_text()`: Kennungen, Typen, genaue Diagnosen samt `conditionCall()`, Rückgabe und unabhängige MD5-Rechnung. E3 Nr. 3–5. |
 | `tests/testthat/test-boot-rng.R` (neu) | RNG-Zustand und Abwesenheit bei Erfolg/Fehler für Bootstrap und Design, `seed = NULL`, direkte Bootstrap-Gegenrechnung. |
 | `tests/testthat/test-control-chart-input.R` (neu) | Vollständiges Raster der neuen Eingabeprüfungen und unveränderte gültige Grenzfälle. |
 | `tests/testthat/test-report-output-file.R` (neu) | Tatsächliche temporäre Ausgabe, explizite absolute/relative Ziele, Warnungszahl/-inhalt und fehlerhafte Eingaben. |
@@ -78,9 +87,9 @@ DESCRIPTION/NAMESPACE vorgesehen. Roxygen läuft in einer temporären Kopie;
 Anker, Abnahme-/QA-/Simulationstests, Betreiber-Fixtures, Specs,
 Berichtsvorlage, Klasse-B-Dateien und Orchestrator-Zustand sind keine
 Builder-Änderungen dieses Plans. ANK-02 ist bereits durch ACCEPTANCE auf
-`msa_report(output_file = NULL)` vorbereitet. Das zugehörige ADR schreibt
-der Reviewer gemäß ACC-1. Ein zusätzlicher Builder-ADR ist für den
-beschriebenen, durch ADR-061 entschiedenen Umfang nicht vorgesehen.
+`msa_report(output_file = NULL)` vorbereitet; ADR-062 Nr. 10 dokumentiert
+die Änderung sowie ANK-35 und ANK-95. Ein zusätzlicher Builder-ADR ist für
+den durch ADR-061/062 entschiedenen Umfang nicht vorgesehen.
 
 ## Schnittstellen
 
@@ -143,11 +152,29 @@ Die Hilfe erklärt ausdrücklich, dass beide Modi eine Verneinung wie
 ### K-M4p-3 und K-M4p-4: Vorlagen
 
 Nach `as_items()` und `as_named()` werden ausschließlich die ursprünglichen
-Vorlagen gegen die tatsächlichen Item-Spalten geprüft. Das gemeinsame
-Platzhaltermuster ist nach ACC-5 `{[A-Za-z][A-Za-z0-9._]*}`, mit literalen
-äußeren Klammern und Beachtung der Groß-/Kleinschreibung. JSON-Objekte,
-leere Klammern oder Namen mit Bindestrich sind keine Platzhalter.
-In `{{text}}` wird der innere Platzhalter erkannt.
+Vorlagen gegen die tatsächlichen Item-Spalten geprüft. Ersetzungsstellen
+und meldepflichtige unbekannte Platzhalter werden getrennt bestimmt:
+
+- **Ersetzung (E1, ADR-062 Nr. 13):** Jede wörtliche Zeichenfolge aus `{`,
+  einem tatsächlichen Spaltennamen und `}` wird berücksichtigt, auch bei
+  Namen wie `gene symbol`, `1st`, `a-b`, `_x`, `Größe` und `Gewebe.ä`.
+  Vorgesehen ist eine Suche nach Klammerkandidaten mit `\{([^{}]*)\}`
+  und exaktem, groß-/kleinschreibungssensitivem Namensabgleich. Die Stellen
+  werden auf der ursprünglichen Vorlage von links nach rechts ohne
+  Überlappung ermittelt. Das Diagnosemuster beschränkt diese Suche nicht.
+- **Diagnose (E2, ADR-062 Nr. 4.2):** Das Muster
+  `\{\p{L}[\p{L}0-9._]*\}` mit `perl = TRUE` auf UTF-8-Text bestimmt,
+  welche Namen ohne passende Spalte gemeldet werden. Buchstaben sind
+  Unicode-Kategorie L, Ziffern 0–9. `{Größe}`, `{Gewebe.ä}` und `{µg}`
+  werden daher bei fehlender Spalte gemeldet. JSON-Objekte, `{}`, `{1abc}`,
+  `{_x}`, `{a-b}`, `{ text}`, `{text }` und `{.x}` werden ohne passende
+  Spalte nicht gemeldet, bei passender Spalte aber nach der Ersetzungsregel
+  verarbeitet. In `{{text}}` wird das innere `{text}` verarbeitet.
+
+`enc2utf8()` steht vor der Suche; Positionsangaben und Teilstrings werden
+durchgehend in Zeichen behandelt. `?msa_design` beschreibt beide Regeln.
+ADR-062 Nr. 13.4 legt für Spaltennamen mit geschweiften Klammern keinen
+neuen Vertrag fest; daraus wird keine zusätzliche Eingabeabweisung abgeleitet.
 
 Unbekannte Namen werden je Prompt-Kennung gesammelt, doppelte Vorkommen
 desselben Namens innerhalb einer Vorlage zusammengefasst. `"warn"` gibt
@@ -158,19 +185,23 @@ Prompt-Kennung, die zugehörigen unbekannten Namen und
 `placeholders = "keep"`. Die Warnung kündigt `default "error"` in 0.4.0 an.
 
 `render_prompt()` setzt den Text aus unveränderten Vorlagensegmenten und
-Feldwerten an den zuvor ermittelten Positionen zusammen. Jeder bekannte
-Platzhalter wird mit `as.character()` des Feldwerts eingesetzt; unbekannte
-bleiben literal. Eingesetzte Werte werden nie erneut gescannt, auch nicht
-nach anderen Spaltennamen. Backslash, Dollarzeichen, Unicode, Zeilenumbrüche,
-Faktorlabels und wiederholte Platzhalter bleiben damit wörtlich erhalten.
-Eine Umordnung zusätzlicher Item-Spalten ändert das Rendering nicht.
+Feldwerten an den zuvor ermittelten Ersetzungsstellen zusammen. Jede Stelle
+wird genau einmal durch `as.character()` des Feldwerts ersetzt; Kandidaten
+ohne passende Spalte bleiben literal. Eingesetzte Werte werden nie erneut
+gescannt, auch nicht nach anderen Spaltennamen. Backslash, Dollarzeichen,
+Unicode, Zeilenumbrüche, Faktorlabels und wiederholte Stellen bleiben
+wörtlich erhalten. Eine Umordnung zusätzlicher Item-Spalten ändert das
+Rendering nicht. Ohne Klammern in Feldwerten und Spaltennamen bleiben die
+Prompts bytegleich mit v0.2.0, auch außerhalb der Diagnosegrammatik.
 
 Bis zur Betreiberentscheidung zu BL-153 bleibt ein im verwendeten Feld
 fehlender Wert ein fehlender Gesamtprompt (`NA_character_`), ohne neue
 Diagnose; er wird nicht zum Text `"NA"` konvertiert. Fehlende Werte in
 ungenutzten Feldern beeinflussen den Prompt nicht. Dies ist die
-Bestandserhaltung auf Grundlage von ACC-12, kein neuer Abnahmevertrag;
-Prüfauftrag und Entscheidungsgrenze stehen unter P-M4p-01.
+Bestandserhaltung gemäß ADR-062 Nr. 12, kein neuer Abnahmevertrag. Die
+NA-Prüfung erfolgt vor dem Zusammensetzen der Segmente; sie gilt auch für
+Zahl-, Logik- und Faktorspalten. Der Reviewer hat den Produktbefund geprüft;
+die Betreiberentscheidung über eine Abweisung bleibt offen (P-M4p-01).
 
 ### K-M4p-5: Zufallsstrom
 
@@ -221,8 +252,10 @@ tatsächlich entstandenen Dateipfad zurück. Die einmalige Warnung für die
 alte Aufrufform wird erst nach den Prüfungen ausgegeben und nennt
 `output_file` und den temporären Ablageort. Bei explizitem Dateipfad
 bleibt der bestehende absolute/relative Zielpfad maßgeblich, ohne Warnung.
-Die vorgeschlagene Behandlung von explizitem NULL und formatabhängigen
-Endungen wird unter P-M4p-02 für PLAN-REVIEW offengelegt.
+Explizites `output_file = NULL` wählt ebenfalls ein temporäres Ziel, jedoch
+ohne Übergangswarnung: Diese hängt an `missing(output_file)`. Die Endung
+des automatischen Ziels folgt `output_format`; Hilfe und Unit-Test sichern
+das gemäß ADR-062 Nr. 14 (P-M4p-02).
 
 ## Reihenfolge
 
@@ -234,10 +267,12 @@ Endungen wird unter P-M4p-02 für PLAN-REVIEW offengelegt.
 2. Die neuen Parser-Tests formulieren und die drei Zahlenstufen sowie die
    Choice-Übergangslogik umsetzen. Den vorhandenen Warnungsfall in
    `test-parsers.R` ausdrücklich prüfen und den JSON-Namensfall ergänzen.
-3. Platzhaltererkennung und Einmal-Ersetzung gemeinsam implementieren,
-   danach in `msa_design()` anschließen. Diagnosen vor der Expansion
-   bündeln; BL-155 im selben Eingriff beheben. `hash_object()` nach
-   Aufrufsuche entfernen.
+3. Die E3-Bestandstests für `R/design.R` und `R/utils.R` zuerst am
+   unveränderten Ausgangsstand prüfen. Dann die E1/E2-Fälle ergänzen,
+   Unicode-Diagnose und grammatikunabhängige Einmal-Ersetzung umsetzen
+   und in `msa_design()` anschließen. Diagnosen vor der Expansion bündeln;
+   BL-155 im selben Eingriff beheben und die RNG-Fehlerpfade prüfen.
+   `hash_object()` nach Aufrufsuche gemäß BL-142 Nr. 2 entfernen.
 4. Den RNG-Schutz in `msa_boot()` ergänzen und den bisherigen
    Seed-Provenienztest gezielt aufteilen: Seed-Attribut/Serialisierung und
    gleiche Replikate bleiben geprüft; der explizite Aufruf muss den Zustand
@@ -248,9 +283,12 @@ Endungen wird unter P-M4p-02 für PLAN-REVIEW offengelegt.
 6. Hilfen, Einstiegsvignette und NEWS nachführen. Das jsonlite-Beispiel
    erhält `requireNamespace()`; die noch ausstehende generelle
    Suggests-Bereinigung gehört zu M4q.
-7. Gezielte Tests, vollständige Unit-Suite, zugängliche Regressionen und
-   Paketbau/-check ausführen. Jede Abweichung mit tatsächlichem Output
-   zuordnen. Erst nach Korrekturen die betroffenen Prüfungen wiederholen.
+7. Gezielte Tests einschließlich aller E3-Gruppen und ihrer Laufzeiten,
+   vollständige Unit-Suite, zugängliche Regressionen und Paketbau/-check
+   ausführen. Jede Abweichung mit tatsächlichem Output zuordnen. Die
+   ergänzten Tests sind vor dem ersten Gate-Lauf vorhanden und werden
+   nicht von `MUT_TEST_EXCLUDE` erfasst. Erst nach Korrekturen die
+   betroffenen Prüfungen wiederholen.
 8. BUILD-Belege und offene Fremdterritoriumspunkte in PROGRESS/Handoff
    festhalten. Der Orchestrator übernimmt QA, kumulative Gates,
    den einen regulären Mutationslauf nach QA, Territoriumsprüfung und
@@ -291,7 +329,7 @@ weitere Zuordnung vor 0.3.0.
 | BL-21 | NIST-Schachtelungsfall an Reviewer/Betreiber für eigene Projektierung vertagt; kein M4p-Kriterium und kein Fit-Eingriff. |
 | BL-22 | AIAG-Vergleich ohne Interaktionen und dokumentierte Abweichung bleiben Regression; M4p ändert weder Pooling noch Varianzkomponenten. |
 | BL-23 | Bestehende NIST-Prüfungen/Befunde erhalten; Änderungen an Zentrierung/REML sind außerhalb der sechs Dateien und separat zu projektieren. |
-| BL-25 | In M4p beachten: ANK-02/35/95 und Auslegungen durch Reviewer-ADR gemäß ACC-1 festhalten; Builder ändert keine Anker. |
+| BL-25 | In M4p beachten: ANK-02/35/95 sind durch ADR-062 Nr. 10 und die Auslegungen durch Nr. 1–9 dokumentiert. Die Herkunftslücke von ANK-95 bleibt beim Betreiber (P-M4p-03); Builder ändert keine Anker. |
 | BL-28 | API-Schlüssel, Guthaben und Limits bleiben Betreiberaufgabe; kein Schlüsselzugriff im Builder. |
 | BL-29 | Infevers-Anfrage und Veröffentlichungsrecht beim Betreiber; bis zur Entscheidung keine INSAID-Referenzklassen übernehmen. |
 | BL-30 | Pages, About, Topics, Zenodo und Releases bleiben AP2/Betrieb; kein Zusammenhang mit den M4p-Schnittstellen. |
@@ -374,7 +412,7 @@ weitere Zuordnung vor 0.3.0.
 | BL-150 | Übernahme des deutschen Folgeversuchs mit eigener Plandatei/ADR bei `acmg_pb()`-Umstellung; Betreiberauftrag außerhalb M4p, keine Branch-Arbeit durch diese Rolle. |
 | BL-151 | Runner-/apt-Problem und spätere Ubuntu-Matrixpflege bleiben Betrieb; M4p ändert weder Workflows noch Zeitlimits. |
 | BL-152 | Hinweis zur Unabhängigkeit des Biasintervalls im Agreement-Meilenstein nach ADR-061 Nr. 11, zusammen mit BL-132–134. |
-| BL-153 | Prüfauftrag im PLAN-REVIEW und gegebenenfalls Betreiber-ADR beibehalten. Bis dahin Bestandserhaltung bei verwendeten NA-Feldern; keine neue Fehlerregel (P-M4p-01). |
+| BL-153 | Produktprüfung im PLAN-REVIEW erledigt (ADR-062 Nr. 12): verwendetes NA-Feld macht den Gesamtprompt NA, ungenutztes wirkt nicht. Über eine benannte Abweisung entscheidet weiterhin der Betreiber mit eigenem ADR; bis dahin Bestandserhaltung und Unit-Test, keine neue Fehlerregel (P-M4p-01). |
 | BL-154 | Keine Baseline schreiben/zurücksetzen. Für M4p gilt MIN 80; das Gate erzeugt die Dateimengen-Baseline mit dem ersten bestandenen Lauf (ADR-061 Nr. 12). |
 | BL-155 | In M4p beheben: beide vorhandenen RNG-Helfer in `msa_design()`, Tests mit und ohne vorherige `.Random.seed` sowie unverändertem randomisiertem Plan. |
 | BL-156 | Allgemeine Suggests-Absicherung nach M4q; neue M4p-Tests sichern ihre eigenen optionalen Pakete. Das ausdrücklich verlangte Parser-Beispiel wird schon hier geschützt. Depends-only-Releasecheck beim Betreiber. |
@@ -382,37 +420,35 @@ weitere Zuordnung vor 0.3.0.
 
 ## Risiken
 
-- **P-M4p-01 — NA-Feldwerte, Prüfauftrag an Reviewer/Betreiber.**
-  Ref: BL-153, ACC-12, `docs/05` Nr. 4. ACC-12 berichtet am Produkt
-  fehlende Gesamtprompts für tatsächlich verwendete NA-Felder. Die neue
-  Segment-Zusammensetzung darf daraus nicht still den Text `"NA"` machen.
-  PLAN-REVIEW soll den vorgesehenen Produktbefund prüfen; eine neue
-  benannte Abweisung setzt die Betreiberentscheidung und ein eigenes ADR
-  voraus. Der Plan implementiert bis dahin ausschließlich Bestandserhaltung.
-  Die M4p-Abnahme enthält keine NA-Feldwerte und entscheidet diesen Punkt
-  ausdrücklich nicht.
-- **P-M4p-02 — explizites NULL und Ausgabeformat, Auslegungsvorschlag.**
-  Ref: K-M4p-7, Nr. 7.1/7.4, AGENTS-Schnittstellenregel („wenn das Argument
-  fehlt“). Vorschlag: explizites `output_file = NULL` wählt ebenfalls ein
-  temporäres automatisches Ziel, jedoch ohne Übergangswarnung; diese
-  hängt an `missing(output_file)`. Für automatische Ziele soll der
-  Renderer die zum `output_format` passende Endung bestimmen, statt
-  etwa Markdown unter einer erzwungenen HTML-Endung zu speichern.
-  K-M4p-7 prüft nur fehlendes Argument sowie explizite Dateipfade.
-  PLAN-REVIEW soll diesen ergänzenden Vertrag festhalten; er wird
-  dokumentiert und durch einen zusätzlichen Unit-Fall gesichert.
-- **P-M4p-03 — Anker-ADR und Herkunft, Reviewer-Anteil.**
-  Ref: ACC-1, `docs/05` Nr. 7.2. ANK-02, ANK-35 und ANK-95 sind vorhanden;
-  das ADR folgt laut ACCEPTANCE erst in PLAN-REVIEW wegen des dortigen
-  Schreibterritoriums. Der Builder ersetzt diese Pflicht nicht durch
-  einen grünen Snapshotlauf. Die in ACC-1 genannte Begrenzung des zweiten
-  Nachrechnungswegs der Betreiberunterlage bleibt als Reviewer-Hinweis
-  sichtbar; keine eigenen erfundenen Referenzwerte.
+- **P-M4p-01 — NA-Feldwerte, offene Betreiberentscheidung.**
+  Ref: BL-153, ACC-12, ADR-062 Nr. 12. Die Produktprüfung aus PLAN-REVIEW
+  Runde 1 bestätigt fehlende Gesamtprompts bei verwendeten NA-Feldern und
+  die Weitergabe durch `msa_run()`. Die neue Segment-Zusammensetzung prüft
+  deshalb vor `paste0()` auf fehlende verwendete Werte. Eine benannte
+  Abweisung braucht weiter die Betreiberentscheidung und ein eigenes ADR;
+  bis dahin gilt die bestätigte Bestandserhaltung mit Unit-Test. Die
+  M4p-Abnahme enthält keine NA-Feldwerte und entscheidet diesen Punkt nicht.
+- **P-M4p-02 — explizites NULL und Ausgabeformat, entschieden.**
+  Ref: K-M4p-7, Nr. 7.1/7.4, ADR-062 Nr. 14. Explizites
+  `output_file = NULL` wählt ein temporäres automatisches Ziel ohne
+  Übergangswarnung; diese hängt an `missing(output_file)`. Die Endung
+  folgt `output_format`, die Rückgabe der tatsächlich erzeugten Datei.
+  Der ergänzende Unit-Test und `?msa_report` sichern diese Auslegung.
+- **P-M4p-03 — Anker-ADR vorhanden, Herkunftslücke beim Betreiber.**
+  Ref: ACC-1, `docs/05` Nr. 7.2, ADR-062 Nr. 10. ANK-02, ANK-35 und
+  ANK-95 sind dokumentiert. Offen bleibt die Nachrechnung außerhalb von R
+  für die übrigen Fälle des Betreiber-Skripts; sie liegt laut ADR-062
+  nur für die 13 Tabellenfälle vor. Das bleibt ein nonblocking Hinweis
+  an den Betreiber, keine fehlende Builder-Implementierung und kein
+  Anlass für erfundene Referenzwerte oder Ankeränderungen.
 - **P-M4p-04 — Mutation der vollständigen Dateien und Laufzeit.**
   Ref: `docs/05` „Dateien“, ADR-061 Nr. 12, ACC-13, BL-13/85/154.
   Die sechs Dateien umfassen auch unveränderte Helfer und Druckmethoden.
-  Daher vorhandene vollständige Unit-Tests mitführen und die zugewiesenen
-  Testlücken schließen. MIN/Floor 80, Ratchet 2, 14 Worker und
+  Die Reviewer-Probe zu `R/design.R` und `R/utils.R` (ADR-062 Nr. 16.1)
+  zeigt konkrete Lücken. Der Testplan schließt sie nach E3 mit kurzen
+  Verhaltenstests für Druck, Eingaben, Umwandlung, Hash und Reihenfolge.
+  Die Probe ist kein eigener Builder-Score und keine Prognose für das
+  Bestehen des Gates. MIN/Floor 80, Ratchet 2, 14 Worker und
   `MUT_BASELINE_SCOPE=files` bleiben. M4p-Tests sind derzeit nicht
   ausgeschlossen; Ausschluss oder Laufbudgetänderung wäre Betreiberarbeit.
   Keine pauschalen Äquivalenzannahmen und kein Score aus einem Teillauf.
@@ -424,13 +460,18 @@ weitere Zuordnung vor 0.3.0.
   die spezifizierten neuen Warnungen zeigen; ihre Werte bleiben gleich.
   Keine fremden Tests ändern oder Warnungen global unterdrücken.
 - **P-M4p-06 — Plattformen, Literale und Locale.**
-  Ref: K-M4p-4/-7, BL-72/115/138/149. Ersetzung über Positionen statt
-  Ersatztextinterpretation; UTF-8-Bytes, Backslashes und Faktorlabels
-  prüfen. Pfade mit `normalizePath(winslash = "/")` vergleichen, keine
+  Ref: K-M4p-3/-4/-7, E1/E2, BL-72/115/138/149. Unicode-Diagnose mit
+  PCRE auf UTF-8, Zeichenpositionen und Teilstrings konsistent behandeln;
+  Ersetzung auch außerhalb der Diagnosegrammatik. UTF-8-Bytes, Backslashes
+  und Faktorlabels prüfen. Die unabhängige Hash-Erwartung berücksichtigt
+  die bestehenden nativen Text-Zeilenenden (LF auf Unix, CRLF auf Windows;
+  lokale R-Hilfe `?writeLines`); `hash_text()` wird dafür nicht geändert.
+  Pfade mit `normalizePath(winslash = "/")` vergleichen, keine
   feste Tempverzeichnis-Schreibweise voraussetzen. Keine Fork-Parallelität
   unter `R/`; Windows-/macOS-Belege kommen aus Betreiber-CI.
 - **P-M4p-07 — Bootstrap-Provenienz.**
-  Ref: ADR-061 „Konsequenzen“, ADR-053 Nr. 16. Der Funktionskörper ändert
+  Ref: ADR-061 „Konsequenzen“, ADR-053 Nr. 16, bestätigt durch ADR-062
+  Nr. 15.4. Der Funktionskörper ändert
   den zukünftigen Implementierungshash. Bestehende Sessiondateien behalten
   ihre Hashes; keine neue Volllaufrechnung, keine Mischung von Chunks mit
   verschiedenen Implementierungshashes. K-M1c-4 und K-M1d-6 sichern die
@@ -453,8 +494,8 @@ weitere Zuordnung vor 0.3.0.
 | --- | --- |
 | K-M4p-1 — `test-m4p-1-parse-number.R` | Alle 59 Fälle aus ANK-95; generierte Eingaben und K-M3d-2-Grammatik jeweils mit Zahl/Seed aus ANK-TOL.parser_cases (derzeit 10.000 / 20261024). `"first"` gegen v0.2.0, `"na"` gegen unabhängige Reviewer-Mini-Referenz, `"warn"` auf exakten Wert und Anzahl/Inhalt der Warnungen. Beide Dezimalzeichen, Vergleichszeichen, Tausenderfolgen, Bereiche, ±, mehrere Zahlen, Textpotenzen und klebende Ziffern; NULL/NA/Länge 0/2. Eigene kleine synthetische Tests für Grenzzeichen, Unicode-Minus auch im Exponenten, leere/nichtnumerische Texte, wiederholte Parseraufrufe und unveränderte Fabrikdiagnosen. |
 | K-M4p-2 — `test-m4p-2-parse-choice.R` | Prüfform ADR-053 Nr. 3 mit beiden Aliassätzen/Modi; Werte gegen v0.2.0 und feste Fälle gegen K-M2-3-Mini-Referenzen. Fabrik still, Default-Parser warnt exakt bei unterschiedlichen Ergebnissen; explizites FALSE/TRUE über Position, Namen und `do.call()` still. Gleiche Aliaspriorität, Mehrdeutigkeit, Wortgrenzen, Negationen und Längenverhalten. Eigene metamorphe Tests für Groß-/Kleinschreibung und Trenner. |
-| K-M4p-3 — `test-m4p-3-placeholders.R` | Alle Stufen plus implizite Vorgabe; mehrere Vorlagen/Items/Modelle/Replikate/Blöcke, alle Namen samt Prompt-Zuordnung in genau einer Warnung oder einem Fehler. Zeichenvektor-Items, automatisch erzeugte IDs, Groß-/Kleinschreibung, ungültige Platzhalterformen, JSON und Platzhalter ausschließlich in Item-Texten. Keine Warnung beim Fehlerpfad und kein zurückgegebener Plan. |
-| K-M4p-4 — `test-m4p-4-single-substitution.R` | 10.000 Vorlagen nach ANK-TOL.parser_cases gegen `msa_design()` und `render_prompt()` aus v0.2.0; UTF-8-Bytegleichheit und gleiche Schlüsselspalten. 2.000 zusätzliche Vorlagen mit Klammern in Feldwerten gegen die unabhängige Einmal-Referenz (Testparameter ACC-6), beide Spaltenfolgen des festen Falls und JSON-Vorlage aus ANK-69. Unit-Fälle für literal erhaltene Backslashes/Dollarzeichen, doppelte Treffer, unterschiedliche Feldtypen und den interimistischen NA-Vertrag. |
+| K-M4p-3 — `test-m4p-3-placeholders.R` | Alle Stufen plus implizite Vorgabe; mehrere Vorlagen/Items/Modelle/Replikate/Blöcke, alle Namen samt Prompt-Zuordnung in genau einer Warnung oder einem Fehler. Zeichenvektor-Items, automatisch erzeugte IDs, Groß-/Kleinschreibung, ungültige Platzhalterformen, JSON und Platzhalter ausschließlich in Item-Texten. Keine Warnung beim Fehlerpfad und kein zurückgegebener Plan. E2 ergänzt Unit-Tests für `{Größe}`, `{Gewebe.ä}`, `{µg}` ohne/mit passender Spalte: gesammelt melden bzw. bedingungsfrei ersetzen, in allen drei Stufen und bei impliziter Vorgabe. |
+| K-M4p-4 — `test-m4p-4-single-substitution.R` | 10.000 Vorlagen nach ANK-TOL.parser_cases gegen `msa_design()` und `render_prompt()` aus v0.2.0; UTF-8-Bytegleichheit und gleiche Schlüsselspalten. 2.000 zusätzliche Vorlagen mit Klammern in Feldwerten gegen die unabhängige Einmal-Referenz (Testparameter ACC-6), beide Spaltenfolgen des festen Falls und JSON-Vorlage aus ANK-69. E1 ergänzt Unit-Fälle mit `check.names = FALSE` und `gene symbol`, `1st`, `a-b`, `_x`, `Größe`, `Gewebe.ä`, `µg`: aus synthetischen Werten unabhängig zusammengesetzte UTF-8-Bytes, bedingungsfrei in allen Stufen, wiederholte Stellen, zwei Spaltenfolgen und `{{text}}`. Zusätzliche Einmal-Fälle verwenden Feldwerte mit `{a-b}`/`{gene symbol}`, die erhalten bleiben. Backslashes/Dollarzeichen, unterschiedliche Feldtypen und den NA-Vertrag aus ADR-062 Nr. 12 prüfen. |
 | K-M4p-5 — `test-m4p-5-boot-stream.R` | Numerischer und binärer Fit aus K-M1c-1, vorhandener/fehlender RNG-Zustand, zusätzlich L’Ecuyer-CMRG. `identical()` für Replikate/Schätzer/Grenzen gegen v0.2.0; unabhängige FUN mit direktem `lme4::bootMer()` nach K-M1c-1/ACC-9, relative ANK-TOL.engine_boot (derzeit 1e-10), ndc exakt. Enginefehler nach Ziehung injizieren, Zustand/Abwesenheit prüfen. NULL-Seed setzt bisherigen Strom fort. Designplan und RNG mit/ohne Ausgangsstrom, zusätzlich Fehler nach erfolgter Randomisierung im Unit-Test. |
 | K-M4p-6 — `test-m4p-6-control-chart-input.R` | Alle sechs Regeln, falsche Namen/Schreibweisen, Leerzeichen, NA und Kollisionen mit Ergebnisspalten. Baseline-Typen/Längen/Endlichkeit/Ganzzahligkeit sowie Grenzen 1/2 abhängig von geschätztem Parameter. Bei beiden gesetzten Parametern keine Baseline-Prüfung. Leere/NULL/doppelte Regeln, fehlende Kontrollwerte und 1.000 andere Eingaben (ACC-8-Testparameter) gegen v0.2.0: identischer Wert oder ebenfalls Fehler. |
 | K-M4p-7 — `test-m4p-7-report-output-file.R` | Echter HTML-Bericht ohne Ziel in einem neuen leeren Arbeitsverzeichnis: existierender zurückgegebener Pfad unter tempdir außerhalb des Arbeitsverzeichnisses, Arbeitsverzeichnis bleibt leer, genau eine Warnung mit Argument und Ablageort. Explizite absolute/relative Markdown-Ziele ohne Warnung. Ungültiger GRR, Assessment, Chart/Lesart und risk ohne Warnung oder Arbeitsdateien. Signatur gegen ANK-02 und Vignetten-Aufrufe als Ausdrücke prüfen. Zusätzlich explizites NULL/Format nach P-M4p-02, unsichtbare Rückgabe und unveränderte OutDec-Rücksetzung im Unit-Test. |
@@ -493,6 +534,80 @@ die vollständige Harness-Abnahme bereit.
   QA-M3d-FUZZ-1 (bisheriger Zahlenwert trotz neuer Warnung). Neue
   E2E-/Fuzz-Fälle und deren Bewertung gehören zu QA/Reviewer.
 
+### E3: Bestandstests für die vollständig mutierten Dateien
+
+Die folgenden kurzen Tests ergänzen den Nachweis des neuen Verhaltens.
+Sie prüfen beobachtbare Verträge auf kleinen synthetischen Eingaben;
+exakte Darstellungs- und Diagnoseerwartungen werden im Test als solche
+gekennzeichnet. Die erwartete Ausgabe wird aus den bekannten Objektdaten
+aufgebaut, nicht aus der Ausgabe der geprüften Methode übernommen.
+
+1. **`test-design-contracts.R`: Summary und Print (E3 Nr. 1).**
+   Ganze `capture.output()`-Ergebnisse: Kopfzeile, Itemzahl, Prompt- und
+   Modellzahl mit den durch `", "` verbundenen Namen, Replikate, Blöcke,
+   Aufrufzahl, Leerzeile und Überschrift der ersten Zeilen. Die Datenzeilen
+   mit Vorgabe `n = 6` und ausdrücklich anderem `n` prüfen, ohne Zeilennamen.
+   Für Prompts mit 39, 40 und 41 Zeichen stehen die erwarteten Texte separat
+   fest: erst bei 41 Zeichen die ersten 40 plus `"..."`. Ein nachfolgender
+   Ausgabemarker prüft den Zeilenabschluss. `withVisible()` prüft die
+   unsichtbare Rückgabe des ursprünglichen Objekts für beide Methoden.
+2. **`test-design-contracts.R`: Eingabeprüfung (E3 Nr. 2).**
+   `reps` und `blocks` jeweils separat mit 0, 0.5 und `"2"` ablehnen;
+   1 zulassen. Die bestehenden Meldungen
+   `` `reps` must be >= 1. `` und `` `blocks` must be >= 1. `` genau prüfen.
+   Ungültige `models` ergeben
+   `` `model` must be a non-empty character vector. ``. Neben dem Fehler
+   werden `conditionMessage()` vollständig und `conditionCall()` als NULL
+   geprüft; keine Produktänderung an diesen bestehenden Prüfungen.
+3. **`test-utils-contracts.R`: `as_items()` (E3 Nr. 3).**
+   Unbenannter Zeichenvektor, teilweise benannter Vektor und Datenrahmen
+   ohne `item_id`: `I001`, `I002`, … bzw. Auffüllen an der richtigen
+   Position. `identical()` prüft Kennungen und Zeichentypen; Typen weiterer
+   Datenrahmenspalten bleiben erhalten. Ungültiges `items`, fehlendes
+   `text` und doppelte Kennungen prüfen jeweils die vollständige bestehende
+   Meldung und `conditionCall() = NULL`.
+4. **`test-utils-contracts.R`: `as_named()` und
+   `stop_if_missing_cols()` (E3 Nr. 4).** Nicht-Zeichenvektor und leerer
+   Vektor getrennt, doppelte Namen, automatisch aufgefüllte Index- und
+   Wertnamen sowie richtige Argumentnamen in allen Diagnosen. Zwei
+   fehlende Spalten in der erwarteten Folge mit `", "`, Vorgabe
+   `what = "data"` und explizites `what`; bei vollständigen Spalten
+   unsichtbares TRUE. Fehlertexte vollständig und `conditionCall() = NULL`
+   prüfen.
+5. **`test-utils-contracts.R`: `hash_text()` (E3 Nr. 5).**
+   `hash_text(c("a", "b"))` gegen einen unabhängig mit
+   `digest::digest(..., algo = "md5", serialize = FALSE)` berechneten
+   Hash der ausdrücklich gebildeten Rohbytes prüfen: `a\nb\n` im
+   Linux-Gate, gemäß `?writeLines` `a\r\nb\r\n` unter Windows.
+   Zusätzlich Ungleichheit zu `hash_text("ab")`; keine vom Produkt
+   errechnete Erwartung, keine feste empirische Hashkonstante und keine
+   Änderung der bisherigen Hash-Semantik. Den vorhandenen Suggests-Schutz
+   für `digest` beachten.
+6. **`test-design-contracts.R`: Reihenfolge (E3 Nr. 6).**
+   Mit protokolliertem Seed 77 und festem RNGkind unabhängige
+   `sample.int()`-Permutationen pro Block bilden. Die Schlüsselzeilen des
+   randomisierten Plans gleichen diesen Permutationen des festen Plans;
+   ihre Folge unterscheidet sich vom festen Plan. Fortlaufende Positionen
+   pro Block prüfen, den Test-RNG-Zustand anschließend wiederherstellen.
+7. **`test-boot-rng.R` und neue Prüfpfade (E3 Nr. 7/8).**
+   Zustand und Abwesenheit der `.Random.seed` bei Erfolg und nach einer
+   bereits erfolgten Design-Randomisierung mit anschließendem Fehler
+   prüfen (BL-155). Jede Teilbedingung der Regel-/Baseline-Prüfung wird
+   einzeln angesprochen: numerischer Typ, komplex, Skalarlänge,
+   Endlichkeit, Ganzzahligkeit und Grenzen 1/2; bei vollständig gesetzten
+   Parametern keine Baseline-Prüfung. Alle Zahlenparser-Stufen, beide
+   Choice-Modi samt impliziter Übergangsform und alle Platzhalter-Stufen
+   erhalten positive und negative Fälle mit genauen Diagnosen.
+8. **Laufzeit, Einordnung und Äquivalenz (E3 Nr. 9/10).**
+   Die Dateinamen liegen außerhalb des derzeitigen `MUT_TEST_EXCLUDE`;
+   Ziel sind Sekunden je ergänzter Gruppe, gemessen im BUILD, ohne neue
+   Bestehensschwelle. Die bestehenden Tests laufen weiter. Die im Review
+   genannten Äquivalenzkandidaten (`drop`, `substr`, `on.exit`, `useBytes`,
+   `_PACKAGE`) sind nicht freigegeben. Erst ein konkreter aktueller
+   Überlebender mit allgemeinem Beweis rechtfertigt einen einzelnen
+   `MUT-EQUIV.json`-Antrag; die Entscheidung liegt beim Reviewer. Keine
+   Codeumbauten, Mutator- oder Testausschlüsse zum Erhöhen des Scores.
+
 ### Ausführung im BUILD und in GATES
 
 Alle folgenden Läufe sind geplant, nicht bereits in PLAN ausgeführt.
@@ -505,7 +620,8 @@ im zugewiesenen Handoff und PROGRESS festgehalten.
 
 1. Syntax-/Formals-Prüfung, dann gezielte und vollständige Unit-Läufe:
    `testthat::test_dir("tests/testthat", load_package = "source", reporter = "summary")`
-   mit `NOT_CRAN=true`, dokumentierter Locale/Zeitzone und vollständiger
+   mit `NOT_CRAN=true`, `REPO_ROOT`, dokumentierter Locale/Zeitzone und
+   `options(testthat.progress.max_fails = Inf)` für vollständige
    Fehlererfassung. Die beiden angeforderten Altvertrag-Änderungen werden
    einzeln auf Nachweisstärke geprüft, nicht einfach entfernt.
 2. Zugängliche Abnahme-/Regressionsdateien unverändert und mit ihren
@@ -535,7 +651,11 @@ im zugewiesenen Handoff und PROGRESS festgehalten.
    Dateiinventur, echter Gate-Output und Reviewer-Verdict entscheiden,
    nicht dieser Plan.
 
-### Lesende Nachweise dieser PLAN-Phase
+### Historische lesende Nachweise aus PLAN Runde 1
+
+Die folgenden Outputs stammen aus Runde 1 und sind als historische Belege
+erhalten. Die erneute Struktur-/Backlogprüfung und die Inventur dieser
+Fortschreibung stehen in `PLAN-UPDATE.md`, Abschnitt „Testplan“.
 
 Die mit Python `hashlib.sha256()` ausgeführte Prüfung der aktuellen
 Dateien gegen `reference/anchors/ANK-35.json` ergab:
