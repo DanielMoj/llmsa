@@ -165,3 +165,15 @@ test_that("the control plot draws the data, rejection symbols, labels and styled
   expect_identical(recorded$value$value, chart)
   expect_false(recorded$value$visible)
 })
+
+test_that("the control plot keeps finite axis limits when controls are missing", {
+  # Presentation contract, recorded from an actual graphics device (BL-146).
+  chart <- msa_control_chart(c(5, NA, 6.25, 3.75, 5, NA), center = 5, sd = 0.5)
+  recorded <- chart_record_plot(chart)
+  window <- recorded$calls[names(recorded$calls) == "C_plot_window"][[1L]]
+  points <- recorded$calls[names(recorded$calls) == "C_plotXY"][[1L]]
+  expect_true(all(is.finite(window[[2L]])))
+  expect_equal(window[[2L]], c(3.4, 6.6), tolerance = numeric_tolerance("arithmetic", "abs_tol"))
+  expect_identical(points[[1L]]$y, chart$x)
+  expect_identical(recorded$value, list(value = chart, visible = FALSE))
+})

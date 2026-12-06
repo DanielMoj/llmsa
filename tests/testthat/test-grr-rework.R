@@ -163,3 +163,18 @@ test_that("bootstrap print retains intervals, confidence level and failure count
       sprintf("  %d singular replicates retained in the intervals", 4L - failed)))
   }
 })
+
+test_that("GRR printing separates derived-source notes and finishes each line", {
+  fit <- rework_display_fit()
+  attr(fit$vc, "derived") <- c("model", "block")
+  fit$singular <- TRUE
+  grr <- msa_grr(fit)
+  # Exact presentation contract, including the final newline (BL-102).
+  output <- capture.output({
+    returned <- withVisible(print(grr))
+    cat("after-grr\n")
+  })
+  expect_identical(tail(output, 4L), c("  model: range method, see ?msa_fit",
+    "  block: range method, see ?msa_fit", "  note: singular fit, see ?msa_fit", "after-grr"))
+  expect_identical(returned, list(value = grr, visible = FALSE))
+})

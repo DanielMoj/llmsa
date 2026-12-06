@@ -8,7 +8,9 @@ test_that("whole-word matching consumes phrases and rejects ambiguous or embedde
   expect_identical(parse("B/LB"), NA_character_)
   expect_identical(parse("LB__likely-benign"), "Likely benign")
   for (empty in list(NULL, NA_character_, "", character())) expect_identical(parse(empty), NA_character_)
-  expect_identical(parse_choice(c("Benign", "Likely benign"))("benignity"), "Benign")
+  expect_warning(value <- parse_choice(c("Benign", "Likely benign"))("benignity"),
+                 "whole_word.*default.*TRUE.*0.4.0")
+  expect_identical(value, "Benign")
   expect_error(parse_choice("x", whole_word = NA), "whole_word")
 })
 

@@ -81,7 +81,7 @@ backend <- backend_mock(truth, levels = tiers, thresholds = cuts,
                         sd_prompt = 0.25, sd_model = 0.3, sd_rep = 0.45,
                         p_fail = 0.02, seed = 7)
 store <- tempfile(fileext = ".csv")
-runs <- msa_run(design, backend, parse = parse_choice(tiers), store = store, verbose = FALSE)
+runs <- msa_run(design, backend, parse = parse_choice(tiers, whole_word = TRUE), store = store, verbose = FALSE)
 runs
 msa_counts(runs)
 ```
@@ -221,7 +221,7 @@ msa_report(grr, runs = runs, agreement = ag, robustness = res,
            question = "Does the pipeline reproduce the expert tier reliably enough to triage?",
            risk = "medium",
            acceptance = "%GRR < 30 % of study variation; kappa (modal) >= 0.8; no active robustness factor",
-           output_file = "validation_report.html")
+           output_file = tempfile(fileext = ".html"))
 ```
 
 ## Using your own pipeline or results

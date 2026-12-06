@@ -13,7 +13,9 @@ msa_boot(fit, nsim = 200, level = 0.95, seed = NULL, ...)
 
 \item{level}{Confidence level.}
 
-\item{seed}{Optional seed.}
+\item{seed}{Optional seed. With a supplied seed, the caller's random
+state (including its absence) is restored even if bootstrapping fails.
+With \code{NULL}, the current random stream advances normally.}
 
 \item{...}{Passed to \code{\link[lme4:bootMer]{lme4::bootMer()}}, e.g. \code{parallel = "snow"} with
 a caller-supplied cluster \code{cl}.}

@@ -30,8 +30,12 @@
 #'   across its replicates). If `NULL`, estimated from the first
 #'   `n_baseline` values.
 #' @param n_baseline Number of initial values used to estimate `center` and
-#'   `sd` when they are not given.
-#' @param rules Rules to evaluate.
+#'   `sd` when they are not given. In that case it must be one finite numeric
+#'   whole number, at least two if `sd` is estimated, otherwise at least one.
+#'   It is ignored when both parameters are supplied.
+#' @param rules Rules to evaluate, using the exact case-sensitive names
+#'   `1_2s`, `1_3s`, `2_2s`, `R_4s`, `4_1s` and `10_x`. Unknown entries are
+#'   errors; an empty vector or `NULL` evaluates no rules.
 #' @param r4s Reading of R_4s: `"range"` (absolute difference greater than
 #'   4 sd) or `"westgard"` (one value above 2 sd and the other below -2 sd).
 #' @return A data.frame of class `msa_control_chart` with `x`, `z`, a
@@ -49,8 +53,17 @@ msa_control_chart <- function(x, center = NULL, sd = NULL, n_baseline = 10,
                               rules = c("1_2s", "1_3s", "2_2s", "R_4s", "4_1s", "10_x"),
                               r4s = c("range", "westgard")) {
   r4s <- match.arg(r4s)
+  unknown <- setdiff(rules, c("1_2s", "1_3s", "2_2s", "R_4s", "4_1s", "10_x"))
+  if (length(unknown)) {
+    stop("Unknown `rules`: ", paste(unknown, collapse = ", "), ".", call. = FALSE)
+  }
   x <- as.numeric(x)
   if (is.null(center) || is.null(sd)) {
+    minimum <- if (is.null(sd)) 2 else 1
+    if (!is.numeric(n_baseline) || is.complex(n_baseline) || length(n_baseline) != 1L ||
+        !is.finite(n_baseline) || n_baseline != floor(n_baseline) || n_baseline < minimum) {
+      stop("`n_baseline` must be a single finite whole number >= ", minimum, ".", call. = FALSE)
+    }
     base <- x[seq_len(min(n_baseline, length(x)))]
     if (is.null(center)) center <- mean(base, na.rm = TRUE)
     if (is.null(sd)) sd <- stats::sd(base, na.rm = TRUE)

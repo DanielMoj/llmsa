@@ -1,5 +1,443 @@
 # PROGRESS — Langzeitgedächtnis des Builders
 
+## M4p — BUILD, Runde 1 (06.12.2026)
+
+Der freigegebene PLAN (Runde 2) ist einschließlich ADR-062 Nr. 12.3 und
+der berichtigten Nr. 13.4 umgesetzt. Dieser Eintrag dokumentiert lokale
+Builder-Prüfungen; Abnahme, QA und Gate-Verdict bleiben beim Harness.
+Es wurden keine Git-Kommandos ausgeführt und keine Abnahmetests geändert.
+
+### Grundlage und Änderungen
+
+Gelesen: AGENTS, IMPLEMENTATION-RULES, PROTOCOLS, Handoff-Schema, PROGRESS,
+LESSONS, PLAN und PLAN-UPDATE (Runde 2), PLAN-REVIEW (Runde 2, PASS),
+CRITERIA, sämtliche M4p-Abnahmetests und ihre Helfer, docs/05, die
+einschlägigen Querschnittsregeln aus docs/01 sowie ADR-061 und ADR-062.
+Für M4p liegt kein ARBITER vor. Die Auslegungen des Reviewers schließen
+die benannten Vertragsfragen; eine zusätzliche Planabweichung entstand
+nicht und ein weiterer Builder-ADR war nicht erforderlich.
+
+- `R/parse.R`: letztes Argument `ambiguous` mit den drei freigegebenen
+  Stufen. Der strikte Parser prüft vollständige maximale Zahlenausdrücke,
+  Freistellung, Vergleichszeichen und Dezimalmarken; der Altpfad erhält
+  seinen Extraktionsalgorithmus. Die Warnung hängt am Unterschied der
+  beiden Ergebnisse. `parse_choice()` erfasst `missing(whole_word)` in
+  der Fabrik und vergleicht nur im impliziten Modus beide unveränderten
+  Matcher. Warnungen entstehen je betroffenem Parseraufruf, nicht beim
+  Erzeugen der Funktion.
+- `R/utils.R` und `R/design.R`: getrennte Unicode-Diagnose unbekannter
+  Vorlagenfelder und einmalige literale Ersetzung der ursprünglichen
+  Stellen. Nichtsyntaktische Spaltennamen funktionieren unabhängig von
+  der engeren Diagnosegrammatik. Eingesetzte Werte werden nie erneut
+  durchsucht. Fehlende verwendete Felder und fehlende Vorlagen ergeben
+  weiterhin einen fehlenden Gesamtprompt; unbenutzte NA-Felder wirken
+  nicht. `placeholders` ist das neue letzte Argument. Die Diagnose
+  sammelt Namen samt Prompt-Kennungen vor der Planerzeugung.
+  `hash_object()` ist nach Aufrufsuche entfernt; `hash_text()` bleibt
+  einschließlich seiner nativen Zeilenenden unverändert.
+- `R/grr.R` und `R/design.R`: ein ausdrücklich gesetzter Seed sichert
+  den Zustand mit den bestehenden RNG-Helfern und stellt ihn per
+  `on.exit()` auch nach Fehlern wieder her, einschließlich vorheriger
+  Abwesenheit von `.Random.seed`. Bei `seed = NULL` bleibt der
+  Zufallsstrom fortlaufend. Bootstrap-Statistik, Quantile, Refit-Weg und
+  Provenienzattribute bleiben unverändert.
+- `R/spc.R`: genaue Prüfung der sechs erlaubten Regelnamen.
+  `n_baseline` wird nur bei mindestens einem geschätzten Parameter auf
+  Typ, Länge, Endlichkeit, Ganzzahligkeit und die passende Untergrenze
+  geprüft. Beide vorgegebenen Parameter lassen es weiterhin unbenutzt.
+  Reihenfolge, Wiederholungen und leere Regelauswahl behalten ihren
+  bisherigen Ergebnisvertrag.
+- `R/report.R`: `output_file = NULL` wählt ein eindeutiges Verzeichnis
+  unter `tempdir()`; rmarkdown bestimmt die Endung aus dem Ausgabeformat.
+  Die Rückgabe benennt die tatsächlich erzeugte Datei. Nur ein ausgelassenes
+  Argument warnt, nach Eingabe- und Render-Voraussetzungsprüfungen.
+  Explizites NULL und explizite Pfade sind ohne Übergangswarnung.
+- Sechs Hilfeseiten sind aus den Quellen erzeugt. Die Parserhilfe benennt
+  Grenzen bei Wörtern, Einheiten und Negation; das JSON-Beispiel schützt
+  jsonlite. Die GRR-Hilfe erklärt die nicht gesondert geschätzte
+  Dreifach-Wechselwirkung in Repeatability. Die Einstiegsvignette wählt
+  Wortvergleich und einen ausdrücklichen temporären Berichtspfad. NEWS
+  nennt die Änderungen und die Übergänge 0.3.x nach 0.4.0.
+
+Die sieben neuen Unit-Dateien entsprechen dem PLAN. Zusätzlich sind die
+JSON-Feldgenauigkeit, echte Plot-Ausgabe mit NA, Render-Zeitstempel,
+Ablehnung eines benannten Atomvektors als Assessment und die verbleibende
+GRR-Drucklücke aus BL-102 geprüft. Die beiden ausdrücklich freigegebenen
+Altvertrag-Anpassungen erhalten die Wertprüfung (`benignity`) bzw.
+Replikat- und Serialisierungsprüfungen (Bootstrap-Seed). Es wurden keine
+Imports, Suggests, Exporte oder weiteren R-Dateien geändert.
+
+### Antworten auf PLAN-REVIEW
+
+| ID | Umsetzung und Beleg |
+| --- | --- |
+| E1 | Ersetzung aller ursprünglichen literalen `{Spaltenname}`-Stellen, auch für Leerzeichen, Bindestriche, führende Ziffern/Unterstriche und Unicode. `test-design-placeholders.R` prüft unabhängige erwartete Bytes, Datentypen, Reihenfolge und alle Diagnosemodi. |
+| E2 | Diagnosemuster `\\{\\p{L}[\\p{L}0-9._]*\\}` mit PCRE auf UTF-8; Spaltenabgleich ebenfalls UTF-8. Unicode-Fälle, genaue gesammelte Diagnose und unberührte JSON-Objekte sind getestet. |
+| E3 | `test-design-contracts.R` und `test-utils-contracts.R` liefen vor der Produktänderung: 123 Erwartungen bestanden. Ganze Druckausgaben, Kürzungsgrenzen, unsichtbare Rückgaben, genaue Eingabefehler, Umwandlung, unabhängiger MD5 und Blockpermutation sind gesichert. Weitere kurze Tests decken die neuen Fehlerzweige ab; Laufzeiten unten. Keine Mutationsausschlüsse oder pauschalen Äquivalenzanträge. |
+| E4 | `{{text}}` und `{a{gene}b}` werden einmal ersetzt; äußere Klammern bleiben stehen. Unabhängige Byte-Erwartungen und Hilfetext folgen der berichtigten ADR-062 Nr. 13.4. Keine fälschliche Gleichheitsbehauptung gegenüber v0.2.0 für diese Fälle. |
+| E5 | Diagnose und Ersetzung behandeln eine fehlende Vorlage vor der Mustersuche. `NA_character_` bleibt ohne zusätzliche Bedingung erhalten, auch zusammen mit anderen unbekannten Vorlagenfeldern; Unit-Beleg nach ADR-062 Nr. 12.3. |
+
+### Umgebung und Testtreiber
+
+Positivlisten-Kopien unter `/tmp/llmsa-m4p-build-ggc1xe2r/` enthalten
+Produktdateien und benötigte Tests, keine Git- oder Schlüsseldateien.
+Originalanker, geschützte Daten und Betreiberaufzeichnungen wurden nur
+gelesen. Die fünf vor dem Eingriff gesicherten Quellen `parse.R`,
+`utils.R`, `design.R`, `grr.R`, `spc.R` stimmen per SHA-256 mit ANK-35
+überein. Die zusätzliche Ausgangsinventur umfasst 489 Dateien.
+
+Umgebung: R 4.6.1 (2026-06-24), `x86_64-pc-linux-gnu`, C.UTF-8
+(LC_NUMERIC=C, LC_NAME/ADDRESS/TELEPHONE/IDENTIFICATION=C), Testzeitzone
+`Europe/Berlin`. Der rein lesende Abhängigkeitscheck
+`Rscript --vanilla orchestrator/lib/r-deps.R --check-only` endete mit
+Exit 0:
+
+```text
+r-deps: pass — 32 Anforderungen erfüllt (R 4.6.1)
+```
+
+Keine Abhängigkeit wurde installiert oder aktualisiert. Für die folgenden
+Befehle gilt die reine Pfadabkürzung:
+
+```bash
+M4P_BUILD_DIR=/tmp/llmsa-m4p-build-ggc1xe2r
+```
+
+`run-suite.R` nimmt Paketverzeichnis, Testverzeichnis, Filter und
+Ergebnispräfix entgegen. Er setzt `REPO_ROOT` auf das Originalrepo,
+`NOT_CRAN=true`, `TZ=Europe/Berlin` und
+`llmsa.test.ap1_recordings` auf die vorhandenen Betreiberaufzeichnungen.
+Er öffnet `pdf(NULL)`, setzt `testthat.progress.max_fails = Inf` sowie
+`testthat::set_max_fails(Inf)` und führt
+`testthat::test_dir(..., load_package = "source", reporter = "summary",
+stop_on_failure = FALSE)` aus. RDS, CSV und Rohlog bleiben im
+temporären Verzeichnis; fehlerhafte Erwartungen oder Fehlerblöcke ergeben
+Exit 1. Abnahmehelfer und Erwartungen bleiben unverändert.
+
+### Unit- und Baseline-Belege
+
+Vor der Produktänderung liefen die zwei E3-Dateien gegen den Bestand
+(Exit 0, `logs/unit-e3-baseline.log`):
+
+```text
+unit-e3-baseline: 8 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 123 passed expectations; elapsed 1.107 s
+```
+
+Die ersten gezielten Läufe deckten zwei Korrekturen auf:
+Ein PCRE-`$` im Vergleichszeichen-Präfix traf auch vor einem abschließenden
+Zeilenumbruch; der Produktcode verwendet nun `\\z`, damit nur gewöhnliche
+Leerzeichen zulässig sind. Die Warnungsprüfung des bestehenden
+`benignity`-Tests musste den Parserwert innerhalb von `expect_warning()`
+zuweisen, da dessen Rückgabe die Bedingung ist. Ergebnis dieses ersten
+Laufs: 34 Blöcke, 3 fehlgeschlagene und 1.051 erfolgreiche Erwartungen,
+Exit 1 (`unit-parser-design.log`). Ein anschließender Kernlauf hatte
+69 Blöcke, 1 fehlgeschlagene und 1.930 erfolgreiche Erwartungen, Exit 1:
+Der neue Markdown-Berichtstest erwartete einen HTML-Titel. Nach Prüfung
+der realen Markdown-Datei prüft er den tatsächlich in beiden Formaten
+vorhandenen Abschnitt „Context of use and model risk“. Kein bestehender
+Abnahmetest wurde geändert.
+
+Vollständiger Unit-Lauf nach diesen Korrekturen (Exit 0):
+
+```bash
+Rscript --vanilla "$M4P_BUILD_DIR/run-suite.R" "$M4P_BUILD_DIR/package" \
+  tests/testthat '.' "$M4P_BUILD_DIR/logs/unit-full"
+```
+
+```text
+unit-full: 442 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 1 skips; 9350 passed expectations; elapsed 132.073 s
+```
+
+Einziger Skip: der vorhandene Test auf fehlendes ellmer
+(`test-backends.R:32`), weil ellmer installiert ist. Laufzeiten der
+sieben neuen Gruppen aus diesem selben Lauf, keine zusätzlichen
+Laufzeit- oder Bestehensschwellen:
+
+| Neue Testdatei | Blöcke | Erfolgreiche Erwartungen | Sekunden |
+| --- | ---: | ---: | ---: |
+| test-design-contracts.R | 3 | 57 | 0.085 |
+| test-utils-contracts.R | 5 | 66 | 0.099 |
+| test-parser-transitions.R | 5 | 618 | 0.522 |
+| test-design-placeholders.R | 5 | 87 | 0.134 |
+| test-boot-rng.R | 4 | 77 | 1.645 |
+| test-control-chart-input.R | 4 | 293 | 0.341 |
+| test-report-output-file.R | 3 | 69 | 3.821 |
+
+Zusatzdiagnose mit der gesicherten, gegen ANK-35 gehashten Ausgangskopie
+(Exit 0). `compare-baseline.R` lädt die vorhandenen Referenzdefinitionen
+und Generatoren, ruft aber keinen Tagleser auf und ersetzt keinen
+Abnahmehelfer. Das ist ausdrücklich kein offizieller Git-Tagvergleich:
+
+```bash
+Rscript --vanilla "$M4P_BUILD_DIR/compare-baseline.R"
+```
+
+```text
+Baseline: 5/5 pre-edit sources match ANK-35; no tag reader invoked.
+Number ANK95: 59 cases x 4 stages, values and exact warning counts match; 39 ambiguous.
+Number M4p: 10000 cases x 4 stages, values and exact warning counts match; 4909 ambiguous.
+Number M3d: 10000 cases x 4 stages, values and exact warning counts match; 0 ambiguous.
+Choice: 10000 cases x 3 modes, values and exact warning counts match.
+Design braces=FALSE: 10000 templates, 20500 prompt rows, 0 mismatches; 0 intentional differences from baseline.
+Design braces=TRUE: 2000 templates, 3500 prompt rows, 0 mismatches; 696 intentional differences from baseline.
+Control chart: 1000 generated inputs, 0 mismatches (280 baseline error cases).
+Bootstrap numeric: both RNG kinds, state present/absent, seeded and NULL results match baseline.
+Bootstrap binary: both RNG kinds, state present/absent, seeded and NULL results match baseline.
+API: ANK-02 ordered names/defaults and exports preserved; two appended default arguments.
+Local baseline/reference diagnostics completed in 17.898 s; this is not the Git-based acceptance run.
+```
+
+### Klasse-B-Präfixe und bestehende QA-Tests
+
+Die unveränderten Abnahmedateien K-M1c-4 und K-M1d-6 prüfen vorhandene
+Ergebnisdateien und reproduzieren die vorgeschriebenen Kurzlauf-Präfixe
+der vier Klasse-B-Studien. Der Bootstrap-Eingriff verändert den künftigen
+Implementierungshash, nicht diese Replikate. Bestehende Vollergebnisse
+und Sessiondateien bleiben unverändert; es wurde kein neuer Volllauf
+erzeugt (P-M4p-07, ADR-062 Nr. 15.4).
+
+```bash
+Rscript --vanilla "$M4P_BUILD_DIR/run-suite.R" "$M4P_BUILD_DIR/package" \
+  tests/acceptance '^m(1c-4-|1d-6-)' "$M4P_BUILD_DIR/logs/class-b"
+```
+
+```text
+class-b: 25 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 4881 passed expectations; elapsed 370.485 s
+```
+
+Exit 0. Bestehende QA-Tests liefen zusätzlich unverändert als Regression;
+das ersetzt nicht die noch folgende QA-Phase:
+
+```bash
+Rscript --vanilla "$M4P_BUILD_DIR/run-suite.R" "$M4P_BUILD_DIR/package" \
+  tests/fuzz '.' "$M4P_BUILD_DIR/logs/qa-fuzz"
+Rscript --vanilla "$M4P_BUILD_DIR/run-suite.R" "$M4P_BUILD_DIR/package" \
+  tests/e2e '.' "$M4P_BUILD_DIR/logs/qa-e2e"
+```
+
+```text
+qa-fuzz: 17 blocks; 0 failed expectations; 0 error blocks; 1 warnings; 0 skips; 5755 passed expectations; elapsed 13.144 s
+qa-e2e: 31 blocks; 0 failed expectations; 1 error blocks; 0 warnings; 0 skips; 992 passed expectations; elapsed 90.459 s
+```
+
+Fuzz: Exit 0; die eine Zahlenparser-Warnung stammt aus
+`test-m3d-qa-fuzz.R:22` (QA-M3d-FUZZ-1) und entspricht ACC-11/P-M4p-05,
+bei unverändertem Rückgabewert. E2E: Exit 1 mit dem bestehenden
+Infrastrukturfehler M3d-BUILD-INFRA-01 / BL-86:
+
+```text
+Error ('test-m3d-qa-e2e.R:180:5'): QA-M3d-E2E-2: backend_openai_compatible
+Error: System failure for: socket() (Operation not permitted)
+httr2::req_dry_run(req, quiet = TRUE)
+curl::curl_echo(handle, progress = FALSE)
+httpuv::startServer("0.0.0.0", port, list(call = echo_handler))
+curl::find_port()
+```
+
+Der Test benötigt einen lokalen HTTP-Socket, den diese Sandbox verbietet.
+Der Befund bleibt `[INFRA]`, nonblocking für den Builder, beim Betreiber;
+keine Attrappe, kein Skip und keine Änderung an Backend oder QA-Test.
+
+### Hilfen, öffentlicher Paketbau und Paketcheck
+
+Roxygen lief ausschließlich in `docs-src/` mit
+`roxygen2::roxygenise(".", roclets = "rd")` (Exit 0). Übernommen wurden
+nur `parsers.Rd`, `msa_design.Rd`, `msa_boot.Rd`, `msa_grr.Rd`,
+`msa_control_chart.Rd` und `msa_report.Rd`. Die zusätzlich in dieser
+Kopie generierte Paket-Hilfe und Metadaten wurden nicht übernommen.
+
+Die öffentliche Positivlisten-Kopie `public/src/` enthält keine
+Repo-Anker, geschützten Quellen, API-Fixtures oder Harness-Dateien.
+Die bestehende `.Rbuildignore` bleibt wirksam. Aus `public/`:
+
+```bash
+env -u REPO_ROOT TZ=Europe/Berlin R CMD build --no-manual src
+env -u REPO_ROOT TZ=Europe/Berlin _R_CHECK_CRAN_INCOMING_REMOTE_=false \
+  R CMD check --as-cran --no-manual llmsa_0.2.0.9000.tar.gz
+```
+
+Beide Befehle endeten mit Exit 0. Der Schalter für CRAN-Remote-Abfragen
+entspricht dem bestehenden Offline-Weg in `orchestrator/lib/r-check.sh`;
+die Systemzeitprüfung blieb eingeschaltet. Aus `public/build.log`:
+
+```text
+* creating vignettes ... OK
+* checking for LF line-endings in source and make files and shell scripts
+* checking for empty or unneeded directories
+* building ‘llmsa_0.2.0.9000.tar.gz’
+```
+
+Aus `public/check.log` und dem installierten Testlauf:
+
+```text
+* checking R files for syntax errors ... OK
+* checking R code for possible problems ... OK
+* checking for code/documentation mismatches ... OK
+* checking examples ... OK
+* checking examples with --run-donttest ... [54s/54s] OK
+* checking tests ...
+  Running ‘testthat.R’ [130s/130s]
+ [130s/130s] OK
+* checking package vignettes ... OK
+* checking re-building of vignette outputs ... [54s/54s] OK
+* DONE
+
+Status: 2 NOTEs
+
+[ FAIL 0 | WARN 0 | SKIP 10 | PASS 9059 ]
+```
+
+Damit 0 ERROR, 0 WARNING, 2 NOTEs. Die NOTEs lauten:
+
+```text
+* checking CRAN incoming feasibility ... NOTE
+Version contains large components (0.2.0.9000)
+* checking for future file timestamps ... NOTE
+Unable to verify current time.
+```
+
+Die erste NOTE betrifft die unveränderte Entwicklungsversion; die zweite
+ist der bestehende Infrastrukturpunkt BL-86. Zusätzlich meldet die
+Konsolenausgabe beim Abhängigkeitscheck den nicht erreichbaren
+CRAN-Paketindex (`cannot open URL .../src/contrib/PACKAGES`), bei
+anschließendem `OK`. Keine Prüfflag-Abschwächung zur Entfernung dieser
+Meldungen. Die zehn vorhandenen Skips im öffentlichen installierten
+Kontext sind sechs fehlende Betreiberaufzeichnungen, zwei Vergleiche mit
+Repo-Ankern, ein `On CRAN`-Berichtstest und der ellmer-Abwesenheitstest.
+Im vollständigen Ressourcen-Kontext oben wurden alle außer dem
+ellmer-Abwesenheitstest ausgeführt. `--no-manual` liefert keinen
+PDF-Handbuchbeleg (BL-157).
+
+### Unveränderte Abnahmeregressionen
+
+Der zugängliche Teil der Abnahme lief mit den Originaldateien und ihren
+Helfern. Der Filter vermeidet die Git verwendenden Prüfwege; er enthält
+K-M4p-7 sowie die einschlägigen Bootstrap-, Pipeline-, Regelkarten- und
+M3d-Regressionen:
+
+```bash
+Rscript --vanilla "$M4P_BUILD_DIR/run-suite.R" "$M4P_BUILD_DIR/package" \
+  tests/acceptance '^(m4p-7-|m1c-[12]-|m1c-7-latent-note|m2-[356]-|m3d-|m3c-[124]-)' \
+  "$M4P_BUILD_DIR/logs/acceptance-regression"
+```
+
+```text
+acceptance-regression: 98 blocks; 31 failed expectations; 1 error blocks; 6 warnings; 0 skips; 3443 passed expectations; elapsed 776.514 s
+```
+
+Exit 1, also kein bestandener Gesamtlauf. Aufschlüsselung aus der
+gespeicherten Ergebnisdatei:
+
+| Abnahmedatei | Blöcke | Erfolgreiche Erwartungen | Fehlgeschlagen | Fehlerblöcke | Warnungen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| m1c-1-boot-bootmer | 8 | 143 | 0 | 0 | 0 |
+| m1c-2-boot-failed-singular | 5 | 74 | 0 | 0 | 0 |
+| m1c-7-latent-note | 8 | 18 | 0 | 0 | 0 |
+| m2-3-prompts-parser | 8 | 837 | 0 | 0 | 6 |
+| m2-5-plan | 8 | 106 | 0 | 0 | 0 |
+| m2-6-evaluate | 11 | 383 | 0 | 0 | 0 |
+| m3c-1-westgard-rules | 6 | 223 | 0 | 0 | 0 |
+| m3c-2-r4s-reading | 7 | 124 | 0 | 0 | 0 |
+| m3c-4-qcc-limits | 1 | 43 | 0 | 0 | 0 |
+| m3d-1-resume | 2 | 706 | 0 | 0 | 0 |
+| m3d-2-parsers | 3 | 13 | 0 | 0 | 0 |
+| m3d-3-backends | 7 | 100 | 31 | 0 | 0 |
+| m3d-4-report-numbers | 9 | 513 | 0 | 0 | 0 |
+| m3d-5-data-hash | 3 | 89 | 0 | 0 | 0 |
+| m3d-6-report-conventions | 7 | 33 | 0 | 1 | 0 |
+| m4p-7-report-output-file | 5 | 38 | 0 | 0 | 0 |
+
+Alle sechs Warnungen entstehen in `test-m2-3-prompts-parser.R:57`
+bei implizitem `whole_word` und entsprechen ACC-11/P-M4p-05; sämtliche
+Wertvergleiche dieser Datei bestehen.
+
+Sämtliche 31 fehlgeschlagenen Erwartungen und der Fehlerblock wurden
+aus dem RDS einzeln gelesen; der Konsolenreporter zeigt nur die ersten
+zehn Fehlerdetails. Die vollständigen Details stehen zusätzlich in
+`logs/acceptance-regression-all-failures.log`. Sie gehören zum bereits
+belegten **M3d-BUILD-INFRA-01 / BL-86 [INFRA]**:
+
+- Ref: K-M3d-3, `test-m3d-3-backends.R:49/67`,
+  `setup-m3d.R:385`. Sechs direkte Aufrufe scheitern an
+  `req_dry_run()`; weitere Erwartungen betreffen die deshalb fehlenden
+  Werte/Metadaten der erwarteten Erfolgszeilen.
+- Ref: K-M3d-6, `test-m3d-6-report-conventions.R:119`,
+  `setup-m3d.R:532`. Der Abnahmehelfer liest die daraus fehlenden
+  Metadaten als JSON und bricht vor dem Berichtstest ab.
+
+Echte Fehlerauszüge:
+
+```text
+Expected sol: call (System failure for: socket() (Operation not permitted)) to be FALSE.
+Expected sol value to be identical to `files[[paste0(key, ".json")]]$content`.
+Differences:
+`actual`:   NA
+`expected`: "Uncertain significance"
+missing value where TRUE/FALSE needed
+```
+
+Diese Befunde sind nonblocking für den Builder und verlangen den
+Betreiberlauf mit lokalen Sockets. Es wurden weder Backendcode noch
+Abnahmehelfer verändert. K-M4p-7 lief im selben Prozess danach vollständig
+mit 38 erfolgreichen Erwartungen. Die offiziellen M4p-Tagvergleiche
+bleiben aus dem dokumentierten Git-Verbot weiterhin offen.
+
+### Dateiumfang und Übergabe
+
+Die abschließende SHA-256-Inventur über die ursprüngliche Positivliste
+ergab:
+
+```text
+Inventoried files: 489 ; changed: 21 ; deleted: 0
+Protected files checked: 365 ; changes: 0
+Added unit files: 7
+Assigned handoff exists: True
+```
+
+Die 21 Änderungen sind genau sechs R-Dateien, sechs Rd-Dateien,
+sechs vorhandene Unit-Dateien, Einstiegsvignette, NEWS und dieser
+PROGRESS-Eintrag. Hinzu kommen die sieben geplanten Unit-Dateien und
+der zugewiesene `orchestrator/handoff/M4p/REVIEW-INPUT.md`.
+Die 365 geprüften unveränderten Dateien umfassen Abnahme-, QA- und
+Simulationstests, Fixtures, Anker, Specs/ADRs, Verträge, alle vorhandenen
+`inst/`-Dateien und die inventarisierten geschützten Wurzeldateien
+einschließlich `tests/testthat.R`. Das ist eine lokale Dateiinventur,
+kein Ersatz für die Territoriumsprüfung des Orchestrators.
+
+Quellen, Hilfen und Unit-Tests sowohl der ausgeführten Paketkopie als
+auch der öffentlichen Build-Kopie stimmen bytegleich mit dem Arbeitsbaum
+überein. Die bisherigen PROGRESS-Einträge wurden durch Rückvergleich
+ihres SHA-256 vollständig unverändert nachgewiesen. Es wurden keine
+Gates, Schwellen, Testausschlüsse, Anker, Golden-Daten oder
+Provenienzdateien angepasst.
+
+Offen beim Betreiber/Reviewer:
+
+- **P-M4p-08:** unveränderte offizielle Git-Tagvergleiche in der M4p-Abnahme
+  und der K-M1c-Altversionsprüfung sowie der Git verwendende
+  K-M0-Golden-ADR-Prüfweg. Lokale Diagnosen ersetzen sie nicht.
+- **P-M4p-04 / [QA-PENDING]:** M4p-QA, vollständiger konfigurierter
+  Testlauf und Gates einschließlich Mutation über die sechs ganzen
+  R-Dateien. Kein eigener Mutationsscore und kein Äquivalenzantrag.
+- **M3d-BUILD-INFRA-01 / BL-86 [INFRA]:** Socket und Zeitprüfung in einer
+  geeigneten Betreiberumgebung prüfen; keine produktseitige Umgehung.
+- **P-M4p-01 / BL-153:** spätere benannte Fehler für fehlende Felder oder
+  Vorlagen benötigen eine Betreiberentscheidung mit ADR. **P-M4p-03:**
+  dokumentierte ANK-95-Herkunftslücke bleibt beim Betreiber.
+- **P-M4p-06 / BL-138:** Windows und macOS wurden lokal nicht ausgeführt.
+  Suggests-Abwesenheitsprüfung und PDF-Handbuch bleiben BL-156/157.
+- Redaktionelle Ergänzung von docs/05 Nr. 4.4 zu äußeren Klammern und
+  Backlog-Hinweis zur bestehenden Plattformabhängigkeit von
+  `prompt_hash` bleiben gemäß PLAN-REVIEW beim Betreiber/Reviewer.
+
+Zum Backlog-Abschluss vorgeschlagen: BL-142 Nr. 1/2, BL-145,
+BL-146 Nr. 1, BL-155 und der GRR-Anteil von BL-102. Die übrigen
+Zuordnungen und Vertagungsgründe aus PLAN bleiben
+unverändert; `BACKLOG.md` wird vom Builder nicht geschrieben.
+Der zugewiesene Handoff ist `orchestrator/handoff/M4p/REVIEW-INPUT.md`.
+Territoriumsprüfung, Phasen-Commit und Abnahme-Verdict folgen durch
+die zuständigen Rollen.
+
 ## M3c — BUILD, Runde 1 (08.11.2026)
 
 Der freigegebene PLAN ist nach ADR-054 umgesetzt. Die vollständige lokale

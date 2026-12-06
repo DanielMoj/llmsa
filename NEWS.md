@@ -1,5 +1,44 @@
 # llmsa (development version)
 
+* `parse_number()` adds `ambiguous = c("warn", "na", "first")`. The default
+  returns the previous first-number result and warns when a strict reading
+  would reject it. `"na"` requires one freestanding valid number without a
+  preceding comparison sign; `"first"` explicitly retains the old parser.
+* `parse_choice()` warns when `whole_word` is omitted and substring and word
+  matching disagree. Explicit `FALSE` and `TRUE` select their previous
+  behavior without a transition warning. Neither mode interprets negation.
+* `msa_design()` adds `placeholders = c("warn", "error", "keep")`. Unknown
+  placeholders in templates are reported together with their prompt ids;
+  their names may contain Unicode letters. Actual item columns remain usable
+  even when their names contain spaces or start with digits.
+* Prompt substitution now processes each original `{column}` site once.
+  Inserted text is never searched again. This affects field values containing
+  `{column}` and sites inside extra braces, such as `{{text}}`; outer braces
+  remain around the inserted value. Missing templates and used missing field
+  values retain their existing missing-prompt behavior.
+* With an explicit seed, `msa_boot()` and `msa_design()` restore the caller's
+  random state, including its absence, on success and on error. Bootstrap
+  statistics and the behavior of `seed = NULL` are unchanged.
+* `msa_control_chart()` rejects unknown rule names, including incorrect case.
+  When estimating a parameter, `n_baseline` must be one finite whole number:
+  at least two for an estimated SD, otherwise at least one.
+* `msa_report()` defaults to `output_file = NULL` and writes an automatic
+  target under `tempdir()`, with an extension chosen by the output format.
+  It returns the actual file path. An explicit path still selects that path;
+  explicit `NULL` selects a temporary target without a transition warning.
+* `?msa_grr` explains that the model does not estimate the item-by-prompt-by-
+  model interaction and includes its variation in Repeatability. The parser
+  help documents limits concerning words, units and negation; its JSON
+  example checks for jsonlite. The introduction selects whole-word matching
+  and an explicit temporary report path.
+
+The 0.3.x transition announces defaults of `ambiguous = "na"`,
+`whole_word = TRUE` and `placeholders = "error"` for version 0.4.0.
+Until then, calls use the warning behavior described above. Omitting
+`output_file` also warns during 0.3.x, after input and rendering-prerequisite
+checks; the report location changes to the session's temporary directory
+immediately.
+
 # llmsa 0.2.0
 
 * Reports of the internal AP1 pipeline no longer carry the label

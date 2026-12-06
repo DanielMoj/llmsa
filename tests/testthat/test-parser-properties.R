@@ -26,6 +26,8 @@ test_that("JSON extraction decodes strings and reads only the first object's top
   }
   expect_identical(parse_json_field("a.b")('{"axb":"wrong","a.b":"right"}'), "right")
   expect_identical(parse_json_field("a\"b")('{"a\\\"b":"escaped key"}'), "escaped key")
+  expect_identical(parse_json_field("class")('{"classification":"not an exact field"}'), NA_character_)
+  expect_identical(parse_json_field("class")('{"classification":"wrong","class":"right"}'), "right")
 })
 
 test_that("malformed or non-scalar JSON cannot yield an apparent field value", {

@@ -45,7 +45,13 @@
 #' @param acceptance Free-text acceptance criteria (e.g. "%GRR < 20 % of
 #'   study variation, ndc >= 5, accuracy >= 90 %").
 #' @param title,author Report title and author.
-#' @param output_file Path of the rendered file.
+#' @param output_file Path of the rendered file. The default `NULL` chooses
+#'   a unique target under the session's `tempdir()`, with an extension
+#'   determined by `output_format`; the returned path is the file actually
+#'   rendered. During the 0.3.x transition, omitting this argument gives a
+#'   warning naming the temporary location. Explicit `NULL` selects an
+#'   automatic target without that warning; an explicit path selects the
+#'   supplied location without that warning.
 #' @param output_format Any rmarkdown output format, e.g. `"html_document"`
 #'   (default) or `"pdf_document"` (needs LaTeX).
 #' @param quiet Suppress rendering output.
@@ -79,9 +85,10 @@ msa_report <- function(grr, runs = NULL, boot = NULL, agreement = NULL, bias = N
                        robustness = NULL, cou = "", question = "",
                        risk = c("medium", "low", "high"), acceptance = "",
                        title = "Validation report: LLM pipeline as a measurement system",
-                       author = "", output_file = "validation_report.html",
+                       author = "", output_file = NULL,
                        output_format = "html_document", quiet = TRUE,
                        assessment = NULL, control_chart = NULL) {
+  output_missing <- missing(output_file)
   if (!inherits(grr, "msa_grr")) stop("`grr` must come from msa_grr().", call. = FALSE)
   if (!is.null(assessment)) validate_assessment(assessment)
   if (!is.null(control_chart) && !inherits(control_chart, "msa_control_chart")) {
@@ -111,11 +118,18 @@ msa_report <- function(grr, runs = NULL, boot = NULL, agreement = NULL, bias = N
     ndc_constant = 1.41, contribution_thresholds = c(1, 9),
     package_version = as.character(utils::packageVersion("llmsa")),
     rendered_at = format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z"))
-  tmp <- file.path(tempdir(), "llmsa_report")
+  tmp <- tempfile("llmsa_report_")
   dir.create(tmp, showWarnings = FALSE, recursive = TRUE)
   file.copy(template, file.path(tmp, "validation_report.Rmd"), overwrite = TRUE)
   old_options <- options(OutDec = ".")
   on.exit(options(old_options), add = TRUE)
+  # An extensionless name lets rmarkdown select the output format's suffix.
+  if (is.null(output_file)) output_file <- file.path(tmp, "validation_report")
+  if (output_missing) {
+    warning("No `output_file` supplied; writing the report to the temporary directory '", tmp,
+            "'. Supply `output_file` explicitly; this warning applies during the 0.3.x transition.",
+            call. = FALSE)
+  }
   out <- rmarkdown::render(file.path(tmp, "validation_report.Rmd"), output_format = output_format,
                            output_file = basename(output_file), output_dir = dirname(normalizePath(output_file, mustWork = FALSE)),
                            params = params, envir = new.env(parent = globalenv()), quiet = quiet)

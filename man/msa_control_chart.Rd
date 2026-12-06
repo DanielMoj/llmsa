@@ -22,9 +22,13 @@ across its replicates). If \code{NULL}, estimated from the first
 \code{n_baseline} values.}
 
 \item{n_baseline}{Number of initial values used to estimate \code{center} and
-\code{sd} when they are not given.}
+\code{sd} when they are not given. In that case it must be one finite numeric
+whole number, at least two if \code{sd} is estimated, otherwise at least one.
+It is ignored when both parameters are supplied.}
 
-\item{rules}{Rules to evaluate.}
+\item{rules}{Rules to evaluate, using the exact case-sensitive names
+\verb{1_2s}, \verb{1_3s}, \verb{2_2s}, \code{R_4s}, \verb{4_1s} and \verb{10_x}. Unknown entries are
+errors; an empty vector or \code{NULL} evaluates no rules.}
 
 \item{r4s}{Reading of R_4s: \code{"range"} (absolute difference greater than
 4 sd) or \code{"westgard"} (one value above 2 sd and the other below -2 sd).}

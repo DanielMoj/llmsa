@@ -11,7 +11,8 @@ msa_design(
   reps = 3,
   blocks = 1,
   order = c("random", "fixed"),
-  seed = NULL
+  seed = NULL,
+  placeholders = c("warn", "error", "keep")
 )
 }
 \arguments{
@@ -23,7 +24,10 @@ placeholders in prompts.}
 \item{prompts}{A character vector of prompt templates. Placeholders in
 braces are replaced by the item fields: \code{{text}} is always available,
 \code{{item_id}} and any other column of \code{items} can be used as well. Names
-become prompt ids (default \code{P1}, \code{P2}, ...).}
+become prompt ids (default \code{P1}, \code{P2}, ...). Every literal \code{{column}}
+occurrence in the original template is replaced once, from left to
+right, including column names containing spaces or starting with digits.
+Inserted field values are never searched for further placeholders.}
 
 \item{models}{A character vector of model identifiers passed to the
 backend. Names become model ids (default: the identifiers themselves).}
@@ -36,7 +40,16 @@ time to capture temporal drift of the endpoint.}
 \item{order}{\code{"random"} randomises the run order within each block
 (recommended), \code{"fixed"} keeps the crossing order.}
 
-\item{seed}{Optional seed for the randomisation.}
+\item{seed}{Optional seed for the randomisation. When supplied, the
+caller's random state (including its absence) is restored on exit.}
+
+\item{placeholders}{Handling of unknown placeholders: \code{"warn"} gives
+one warning naming each unknown field and its prompt id; \code{"error"}
+stops before creating a plan; \code{"keep"} keeps them without a diagnostic.
+Only original templates are checked. For this check, names start with
+a Unicode letter and contain letters, digits 0-9, dots or underscores;
+matching is case-sensitive. Literal JSON objects are not placeholders.
+The default is \code{"warn"} during 0.3.x and will become \code{"error"} in 0.4.0.}
 }
 \value{
 A data.frame of class \code{msa_design} with one row per planned call:
@@ -53,6 +66,15 @@ role of \emph{appraisers} and \emph{instruments}, replicates measure repeatabili
 and blocks separate replicates in time (different hours or days), which is
 necessary because inference endpoints are not deterministic at
 temperature 0 and their behaviour drifts with load.
+}
+\details{
+Single substitution also applies to sites inside extra braces:
+with \code{text = "reference"}, \code{{{text}}} becomes \code{{reference}}, which is
+not replaced again. Results can differ from version 0.2.0 when field
+values contain \code{{column}} or a substitution site is inside extra braces.
+Without those cases and without braces in column names, prompt bytes
+remain unchanged. A missing template or a missing value of a field used
+in a template yields \code{NA_character_}; unused missing fields have no effect.
 }
 \examples{
 items <- c(v1 = "NM_000059.4:c.1813dupA", v2 = "NM_000059.4:c.7397T>C")

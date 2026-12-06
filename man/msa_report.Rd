@@ -17,7 +17,7 @@ msa_report(
   acceptance = "",
   title = "Validation report: LLM pipeline as a measurement system",
   author = "",
-  output_file = "validation_report.html",
+  output_file = NULL,
   output_format = "html_document",
   quiet = TRUE,
   assessment = NULL,
@@ -46,7 +46,13 @@ study variation, ndc >= 5, accuracy >= 90 \%").}
 
 \item{title, author}{Report title and author.}
 
-\item{output_file}{Path of the rendered file.}
+\item{output_file}{Path of the rendered file. The default \code{NULL} chooses
+a unique target under the session's \code{tempdir()}, with an extension
+determined by \code{output_format}; the returned path is the file actually
+rendered. During the 0.3.x transition, omitting this argument gives a
+warning naming the temporary location. Explicit \code{NULL} selects an
+automatic target without that warning; an explicit path selects the
+supplied location without that warning.}
 
 \item{output_format}{Any rmarkdown output format, e.g. \code{"html_document"}
 (default) or \code{"pdf_document"} (needs LaTeX).}

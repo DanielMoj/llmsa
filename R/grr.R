@@ -35,6 +35,8 @@
 #' On the latent scale, Repeatability is the residual variance fixed by the
 #' link, not a measurement of disagreement between replicates; see the share
 #' of cells with identical replicates from [msa_agreement()].
+#' The model does not estimate an item-by-prompt-by-model interaction;
+#' variation from that three-way interaction is included in Repeatability.
 #'
 #' @param fit An `msa_fit`.
 #' @param threshold Length-two vector of thresholds (acceptable / marginal)
@@ -155,7 +157,9 @@ print.msa_grr <- function(x, digits = 4, ...) {
 #' @param fit An `msa_fit` of type numeric or binary.
 #' @param nsim Number of bootstrap samples.
 #' @param level Confidence level.
-#' @param seed Optional seed.
+#' @param seed Optional seed. With a supplied seed, the caller's random
+#'   state (including its absence) is restored even if bootstrapping fails.
+#'   With `NULL`, the current random stream advances normally.
 #' @details Numeric default fits use ordinary lme4 REML refits with `nloptwrap` and
 #' its usual control settings; the analytical completion of the original
 #' fit is not repeated for each bootstrap sample. An explicit fitting
@@ -193,6 +197,10 @@ print.msa_grr <- function(x, digits = 4, ...) {
 #' }
 #' @export
 msa_boot <- function(fit, nsim = 200, level = 0.95, seed = NULL, ...) {
+  if (!is.null(seed)) {
+    old <- .Random.seed_get()
+    on.exit(.Random.seed_set(old), add = TRUE)
+  }
   if (!inherits(fit, "msa_fit")) stop("`fit` must come from msa_fit().", call. = FALSE)
   if (!inherits(fit$model, "merMod")) {
     stop("msa_boot() supports numeric and binary fits (lme4). See ?msa_boot for ordinal outcomes.",

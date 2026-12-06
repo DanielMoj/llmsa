@@ -64,6 +64,8 @@ bias and the \code{two_level} study in \code{vignette("validation")}.
 On the latent scale, Repeatability is the residual variance fixed by the
 link, not a measurement of disagreement between replicates; see the share
 of cells with identical replicates from \code{\link[=msa_agreement]{msa_agreement()}}.
+The model does not estimate an item-by-prompt-by-model interaction;
+variation from that three-way interaction is included in Repeatability.
 }
 \examples{
 g <- msa_grr(msa_fit(ic50_demo, type = "numeric"))

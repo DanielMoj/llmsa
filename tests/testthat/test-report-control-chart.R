@@ -22,7 +22,8 @@ test_that("assessment validation names each malformed field and preserves valid 
                 verdict = "marginal", sections = list(Note = list(text = "A synthetic note.")))
   message <- paste0("`assessment` requires criteria (criterion, band), a verdict string and named sections ",
                     "with text and optional data.frame table.")
-  invalid <- list(NULL, "text", list(), valid[-1L], valid[-2L], valid[-3L])
+  invalid <- list(NULL, "text", c(criteria = "x", verdict = "x", sections = "x"),
+                   list(), valid[-1L], valid[-2L], valid[-3L])
   replace <- function(field, value) { x <- valid; x[field] <- list(value); x }
   invalid <- c(invalid, list(replace("criteria", list(criterion = "x", band = "x")),
     replace("criteria", data.frame(criterion = "x")), replace("criteria", data.frame(band = "x"))))
@@ -139,4 +140,21 @@ test_that("actual HTML reports distinguish both readings and support old cards",
     expect_true(grepl("<th[^>]*>Positions</th>", text))
     expect_identical(chart, before)
   }
+})
+
+test_that("the report render timestamp has the documented date time and timezone", {
+  skip_if_not_installed("rmarkdown")
+  skip_if_not_installed("knitr")
+  recorded <- NULL
+  local_mocked_bindings(pandoc_available = function(...) TRUE,
+    render = function(input, output_format, output_file, output_dir, params, envir, quiet) {
+      recorded <<- params$rendered_at
+      file.path(output_dir, output_file)
+    }, .package = "rmarkdown")
+  render <- msa_report
+  environment(render) <- new.env(parent = environment(msa_report))
+  environment(render)$Sys.time <- function() as.POSIXct("2001-02-03 04:05:06", tz = "UTC")
+  render(structure(list(), class = "msa_grr"), output_file = tempfile(fileext = ".html"))
+  # Presentation contract from a controlled instant, independent of the clock.
+  expect_identical(recorded, "2001-02-03 04:05:06 UTC")
 })
