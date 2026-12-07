@@ -1,0 +1,50 @@
+{
+  "milestone": "M4p",
+  "phase": "code",
+  "round": 1,
+  "verdict": "REWORK",
+  "blocking": [
+    {
+      "id": "E6",
+      "ref": "PLAN.md (Runde 2) Z. 469–470, P-M4p-06; docs/05 §M4p Release-Bedingungen Z. 107 (BL-138); AGENTS.md Z. 147; BL-149",
+      "note": "tests/testthat/test-report-output-file.R:46 sucht dirname() des normalisierten Rückgabepfads wörtlich in der Warnung, die das Verzeichnis in der Schreibweise von tempdir() nennt. Unter macOS (Symlink /var → /private/var, TMPDIR mit / am Ende) und Windows (\\ und kurze Namen gegen /) schlägt der Test fehl; unter Linux mit symlinkiertem TMPDIR reproduziert (Prüflauf B). Beide Seiten mit normalizePath(winslash = \"/\") vergleichen, ohne die Prüfung abzuschwächen. Das Produkt ist richtig."
+    },
+    {
+      "id": "E7",
+      "ref": "ADR-062 Nr. 13.4 (Z. 172, 175); ADR-062 Konsequenzen (Code-Review prüft gegen Nr. 1 bis 14); docs/05 §M4p Dokumentation Z. 79, 84",
+      "note": "R/design.R:41–44 (man/msa_design.Rd:73–76) und NEWS.md:14–18 versprechen Bytegleichheit mit v0.2.0 schon für Feldwerte ohne {column}; das ADR erlaubt die Aussage nur für klammerfreie Feldwerte. Gegenbeispiel (Prüflauf F): Vorlage \"{a}x}\" mit a = \"{\" und x = \"SECRET\" gibt in v0.2.0 \"SECRET\", in M4p \"{x}\". Nur den Text ändern (\"field values contain braces\"), Rd aus roxygen erzeugen, NEWS anpassen; empfohlen ein Unit-Test mit diesem Fall."
+    }
+  ],
+  "nonblocking": [
+    {
+      "id": "E8",
+      "ref": "PLAN.md Z. 541–543; Auftrag Code-Review (Momentaufnahme der eigenen Ausgabe kennzeichnen)",
+      "note": "Exakte eigene Meldungstexte ohne Kennzeichnung: tests/testthat/test-parser-transitions.R:40–41 und :83–84, tests/testthat/test-design-placeholders.R:14–16. Kommentar als Own-output contract ergänzen (BL-158)."
+    },
+    {
+      "id": "E9",
+      "ref": "mutgate M4p r1 (grün); ADR-035 Nr. 1",
+      "note": "Nicht äquivalente Überlebende in neuem Code: call. = FALSE → TRUE an R/design.R:85, R/parse.R:86, R/parse.R:181 und R/report.R:131; R/report.R:129 erster Meldungsteil → \"\". conditionCall() der Übergangswarnungen und den Meldungsanfang prüfen (BL-158)."
+    },
+    {
+      "id": "E10",
+      "ref": "[QA-PENDING] tests/e2e/test-m4p-qa-e2e.R:314; P-M4p-06",
+      "note": "Dieselbe rohe Pfadprüfung wie E6 im QA-Test; unter macOS und Windows rot, läuft nicht in R CMD check. QA vergleicht beide Seiten normalisiert (BL-159)."
+    },
+    {
+      "id": "E11",
+      "ref": "docs/05 §M4p Nr. 4.4 Z. 56; ADR-062 Nr. 13.4 und 16.3",
+      "note": "Betreiber: Der Wortlaut übersieht neben Ersetzungsstellen in weiteren Klammern auch Feldwerte mit einer einzelnen Klammer (Prüflauf F). Kein Widerspruch, ADR-062 Nr. 13.4 nennt die richtige Bedingung (BL-160)."
+    },
+    {
+      "id": "E12",
+      "ref": "docs/05 §M4p Dateien (man/ aus roxygen); Prüflauf E",
+      "note": "man/llmsa-package.Rd weicht von einer roxygen-Neuerzeugung aus DESCRIPTION ab (Beschreibung, URL-Liste, Autorenangaben); vorbestehend, nicht durch M4p (BL-161)."
+    },
+    {
+      "id": "E13",
+      "ref": "PLAN-REVIEW M4p Runde 2, An den Betreiber Nr. 4; PLAN.md Z. 466–468",
+      "note": "Betreiber: prompt_hash (R/run.R:106) hängt über writeLines() von nativen Zeilenenden ab und unterscheidet sich zwischen Windows und Linux/macOS; vorbestehend (BL-162)."
+    }
+  ]
+}
