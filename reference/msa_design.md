@@ -18,7 +18,8 @@ msa_design(
   reps = 3,
   blocks = 1,
   order = c("random", "fixed"),
-  seed = NULL
+  seed = NULL,
+  placeholders = c("warn", "error", "keep")
 )
 ```
 
@@ -36,7 +37,11 @@ msa_design(
   A character vector of prompt templates. Placeholders in braces are
   replaced by the item fields: `{text}` is always available, `{item_id}`
   and any other column of `items` can be used as well. Names become
-  prompt ids (default `P1`, `P2`, ...).
+  prompt ids (default `P1`, `P2`, ...). Every literal `{column}`
+  occurrence in the original template is replaced once, from left to
+  right, including column names containing spaces or starting with
+  digits. Inserted field values are never searched for further
+  placeholders.
 
 - models:
 
@@ -59,7 +64,18 @@ msa_design(
 
 - seed:
 
-  Optional seed for the randomisation.
+  Optional seed for the randomisation. When supplied, the caller's
+  random state (including its absence) is restored on exit.
+
+- placeholders:
+
+  Handling of unknown placeholders: `"warn"` gives one warning naming
+  each unknown field and its prompt id; `"error"` stops before creating
+  a plan; `"keep"` keeps them without a diagnostic. Only original
+  templates are checked. For this check, names start with a Unicode
+  letter and contain letters, digits 0-9, dots or underscores; matching
+  is case-sensitive. Literal JSON objects are not placeholders. The
+  default is `"warn"` during 0.3.x and will become `"error"` in 0.4.0.
 
 ## Value
 
@@ -68,6 +84,16 @@ A data.frame of class `msa_design` with one row per planned call:
 `model_id`, `rep`, `prompt` (the rendered prompt) and `model` (the
 backend model identifier). The design parameters are stored as
 attributes.
+
+## Details
+
+Single substitution also applies to sites inside extra braces: with
+`text = "reference"`, `{{text}}` becomes `{reference}`, which is not
+replaced again. Prompt bytes remain unchanged from version 0.2.0 when
+field values and column names contain no braces (`{` or `}`) and no
+substitution site is inside extra braces. A missing template or a
+missing value of a field used in a template yields `NA_character_`;
+unused missing fields have no effect.
 
 ## Examples
 

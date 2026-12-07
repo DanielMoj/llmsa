@@ -69,7 +69,7 @@ the data hash, R and package versions and the session information.</p>
 <span>  acceptance <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  title <span class="op">=</span> <span class="st">"Validation report: LLM pipeline as a measurement system"</span>,</span>
 <span>  author <span class="op">=</span> <span class="st">""</span>,</span>
-<span>  output_file <span class="op">=</span> <span class="st">"validation_report.html"</span>,</span>
+<span>  output_file <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  output_format <span class="op">=</span> <span class="st">"html_document"</span>,</span>
 <span>  quiet <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  assessment <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -119,7 +119,13 @@ study variation, ndc &gt;= 5, accuracy &gt;= 90 %").</p></dd>
 
 
 <dt id="arg-output-file">output_file<a class="anchor" aria-label="anchor" href="#arg-output-file"></a></dt>
-<dd><p>Path of the rendered file.</p></dd>
+<dd><p>Path of the rendered file. The default <code>NULL</code> chooses
+a unique target under the session's <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir()</a></code>, with an extension
+determined by <code>output_format</code>; the returned path is the file actually
+rendered. During the 0.3.x transition, omitting this argument gives a
+warning naming the temporary location. Explicit <code>NULL</code> selects an
+automatic target without that warning; an explicit path selects the
+supplied location without that warning.</p></dd>
 
 
 <dt id="arg-output-format">output_format<a class="anchor" aria-label="anchor" href="#arg-output-format"></a></dt>
@@ -191,7 +197,7 @@ are shown as "not reported"; the current RNG state is never used.</p>
 <span class="r-in"><span>                    output_file <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".html"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="va">out</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/Rtmp4f01Jh/file1c891f141d3b.html"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpDOa2ci/file1c875b3d19bc.html"</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

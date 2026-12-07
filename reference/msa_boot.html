@@ -73,7 +73,9 @@ the honest answer; <code><a href="msa_plan.html">msa_plan()</a></code> shows how
 
 
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
-<dd><p>Optional seed.</p></dd>
+<dd><p>Optional seed. With a supplied seed, the caller's random
+state (including its absence) is restored even if bootstrapping fails.
+With <code>NULL</code>, the current random stream advances normally.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

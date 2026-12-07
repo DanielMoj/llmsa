@@ -36,6 +36,21 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="llmsa-development-version">llmsa (development version)<a class="anchor" aria-label="anchor" href="#llmsa-development-version"></a></h2>
+<ul><li>
+<code><a href="../reference/parsers.html">parse_number()</a></code> adds <code>ambiguous = c("warn", "na", "first")</code>. The default returns the previous first-number result and warns when a strict reading would reject it. <code>"na"</code> requires one freestanding valid number without a preceding comparison sign; <code>"first"</code> explicitly retains the old parser.</li>
+<li>
+<code><a href="../reference/parsers.html">parse_choice()</a></code> warns when <code>whole_word</code> is omitted and substring and word matching disagree. Explicit <code>FALSE</code> and <code>TRUE</code> select their previous behavior without a transition warning. Neither mode interprets negation.</li>
+<li>
+<code><a href="../reference/msa_design.html">msa_design()</a></code> adds <code>placeholders = c("warn", "error", "keep")</code>. Unknown placeholders in templates are reported together with their prompt ids; their names may contain Unicode letters. Actual item columns remain usable even when their names contain spaces or start with digits.</li>
+<li>Prompt substitution now processes each original <code>{column}</code> site once. Inserted text is never searched again. This can affect field values containing braces (<code>{</code> or <code>}</code>), such as <code>{column}</code>, and sites inside extra braces, such as <code>{{text}}</code>; outer braces remain around the inserted value. Prompt bytes remain unchanged from version 0.2.0 when field values and column names contain no braces and no substitution site is inside extra braces. Missing templates and used missing field values retain their existing missing-prompt behavior.</li>
+<li>With an explicit seed, <code><a href="../reference/msa_boot.html">msa_boot()</a></code> and <code><a href="../reference/msa_design.html">msa_design()</a></code> restore the caller’s random state, including its absence, on success and on error. Bootstrap statistics and the behavior of <code>seed = NULL</code> are unchanged.</li>
+<li>
+<code><a href="../reference/msa_control_chart.html">msa_control_chart()</a></code> rejects unknown rule names, including incorrect case. When estimating a parameter, <code>n_baseline</code> must be one finite whole number: at least two for an estimated SD, otherwise at least one.</li>
+<li>
+<code><a href="../reference/msa_report.html">msa_report()</a></code> defaults to <code>output_file = NULL</code> and writes an automatic target under <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir()</a></code>, with an extension chosen by the output format. It returns the actual file path and names the normalized temporary directory in its warning. An explicit path still selects that path; explicit <code>NULL</code> selects a temporary target without a transition warning.</li>
+<li>
+<code><a href="../reference/msa_grr.html">?msa_grr</a></code> explains that the model does not estimate the item-by-prompt-by- model interaction and includes its variation in Repeatability. The parser help documents limits concerning words, units and negation; its JSON example checks for jsonlite. The introduction selects whole-word matching and an explicit temporary report path.</li>
+</ul><p>The 0.3.x transition announces defaults of <code>ambiguous = "na"</code>, <code>whole_word = TRUE</code> and <code>placeholders = "error"</code> for version 0.4.0. Until then, calls use the warning behavior described above. Omitting <code>output_file</code> also warns during 0.3.x, after input and rendering-prerequisite checks; the report location changes to the session’s temporary directory immediately.</p>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.0" id="llmsa-020">llmsa 0.2.0<a class="anchor" aria-label="anchor" href="#llmsa-020"></a></h2>

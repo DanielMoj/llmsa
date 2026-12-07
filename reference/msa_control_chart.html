@@ -86,11 +86,15 @@ across its replicates). If <code>NULL</code>, estimated from the first
 
 <dt id="arg-n-baseline">n_baseline<a class="anchor" aria-label="anchor" href="#arg-n-baseline"></a></dt>
 <dd><p>Number of initial values used to estimate <code>center</code> and
-<code>sd</code> when they are not given.</p></dd>
+<code>sd</code> when they are not given. In that case it must be one finite numeric
+whole number, at least two if <code>sd</code> is estimated, otherwise at least one.
+It is ignored when both parameters are supplied.</p></dd>
 
 
 <dt id="arg-rules">rules<a class="anchor" aria-label="anchor" href="#arg-rules"></a></dt>
-<dd><p>Rules to evaluate.</p></dd>
+<dd><p>Rules to evaluate, using the exact case-sensitive names
+<code>1_2s</code>, <code>1_3s</code>, <code>2_2s</code>, <code>R_4s</code>, <code>4_1s</code> and <code>10_x</code>. Unknown entries are
+errors; an empty vector or <code>NULL</code> evaluates no rules.</p></dd>
 
 
 <dt id="arg-r-s">r4s<a class="anchor" aria-label="anchor" href="#arg-r-s"></a></dt>

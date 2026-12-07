@@ -77,6 +77,8 @@ On the latent scale, Repeatability is the residual variance fixed by the
 link, not a measurement of disagreement between replicates; see the
 share of cells with identical replicates from
 [`msa_agreement()`](https://danielmoj.github.io/llmsa/reference/msa_agreement.md).
+The model does not estimate an item-by-prompt-by-model interaction;
+variation from that three-way interaction is included in Repeatability.
 
 ## Examples
 

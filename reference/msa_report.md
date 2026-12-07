@@ -23,7 +23,7 @@ msa_report(
   acceptance = "",
   title = "Validation report: LLM pipeline as a measurement system",
   author = "",
-  output_file = "validation_report.html",
+  output_file = NULL,
   output_format = "html_document",
   quiet = TRUE,
   assessment = NULL,
@@ -76,7 +76,14 @@ msa_report(
 
 - output_file:
 
-  Path of the rendered file.
+  Path of the rendered file. The default `NULL` chooses a unique target
+  under the session's
+  [`tempdir()`](https://rdrr.io/r/base/tempfile.html), with an extension
+  determined by `output_format`; the returned path is the file actually
+  rendered. During the 0.3.x transition, omitting this argument gives a
+  warning naming the temporary location. Explicit `NULL` selects an
+  automatic target without that warning; an explicit path selects the
+  supplied location without that warning.
 
 - output_format:
 
@@ -153,6 +160,6 @@ if (requireNamespace("rmarkdown", quietly = TRUE) && rmarkdown::pandoc_available
                     output_file = tempfile(fileext = ".html"))
   out
 }
-#> [1] "/tmp/Rtmp4f01Jh/file1c891f141d3b.html"
+#> [1] "/tmp/RtmpDOa2ci/file1c875b3d19bc.html"
 # }
 ```

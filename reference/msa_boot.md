@@ -31,7 +31,9 @@ msa_boot(fit, nsim = 200, level = 0.95, seed = NULL, ...)
 
 - seed:
 
-  Optional seed.
+  Optional seed. With a supplied seed, the caller's random state
+  (including its absence) is restored even if bootstrapping fails. With
+  `NULL`, the current random stream advances normally.
 
 - ...:
 

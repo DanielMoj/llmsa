@@ -36,11 +36,15 @@ msa_control_chart(
 - n_baseline:
 
   Number of initial values used to estimate `center` and `sd` when they
-  are not given.
+  are not given. In that case it must be one finite numeric whole
+  number, at least two if `sd` is estimated, otherwise at least one. It
+  is ignored when both parameters are supplied.
 
 - rules:
 
-  Rules to evaluate.
+  Rules to evaluate, using the exact case-sensitive names `1_2s`,
+  `1_3s`, `2_2s`, `R_4s`, `4_1s` and `10_x`. Unknown entries are errors;
+  an empty vector or `NULL` evaluates no rules.
 
 - r4s:
 
