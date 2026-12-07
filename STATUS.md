@@ -1,6 +1,6 @@
 # STATUS — llmsa
 
-Stand: 2026-12-07T04:45:53+01:00 · Fortschritt: **10/11 fertig**
+Stand: 2026-12-07T20:02:25+01:00 · Fortschritt: **10/11 fertig**
 
 `▓▓▓▓▓▓▓▓▓▓▒`  (▓ fertig · ▒ in Arbeit · ░ offen · ✖ geparkt)
 
@@ -16,6 +16,6 @@ Stand: 2026-12-07T04:45:53+01:00 · Fortschritt: **10/11 fertig**
 | M3b | Robustheit: Plackett-Burman-Pläne, Lenth, Half-Normal-Plot, Fehlalarmrate | ✅ | fertig |
 | M3c | Systemeignung: Westgard-Regelkarte, Simulator und Fallzahlplanung | ✅ | fertig |
 | M3d | Ausführung mit Fortsetzen, Parser, Backends gegen Aufzeichnungen, zahlentreuer Bericht mit SHA-256 | ✅ | fertig |
-| M4p | Stille Fehlwerte und Vorgabepfad: Parser mit Übergangsfrist, Platzhalter und Einmal-Ersetzung in msa_design(), Zufallsstrom in msa_boot(), Eingabeprüfung in msa_control_chart(), Ablageort von msa_report() | 🔨 | Phase 60-rework · Runde 2 |
+| M4p | Stille Fehlwerte und Vorgabepfad: Parser mit Übergangsfrist, Platzhalter und Einmal-Ersetzung in msa_design(), Zufallsstrom in msa_boot(), Eingabeprüfung in msa_control_chart(), Ablageort von msa_report() | 🔨 | Phase gates · Runde 2 |
 
 _Automatisch aus `orchestrator/state/` erzeugt; Maschinenvertrag: `orchestrator/state/summary.json`._

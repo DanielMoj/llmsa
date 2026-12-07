@@ -1,8 +1,8 @@
 # stdout
-r-mutation: 1073 Mutanten in R/design.R, R/grr.R, R/parse.R, R/report.R, R/spc.R, R/utils.R; Tests: tests/testthat, tests/acceptance, tests/e2e, tests/fuzz; ausgelassen nach MUT_TEST_EXCLUDE='^(m2-[0-9]|m0-testthat-count$|m1b-[23]-|m1b-7-vignette-full|m1c-[34]-|m1c-5-vignette-full|m1c-8-check-runs|m1d-)': tests/testthat/test-m1d-data.R, tests/testthat/test-m1d-findings.R, tests/acceptance/test-m0-testthat-count.R, tests/acceptance/test-m1b-2-recovery-scripts.R, tests/acceptance/test-m1b-3-two-level-script.R, tests/acceptance/test-m1b-7-vignette-full-results.R, tests/acceptance/test-m1c-3-coverage-script.R, tests/acceptance/test-m1c-4-coverage-rerun.R, tests/acceptance/test-m1c-5-vignette-full-results.R, tests/acceptance/test-m1c-8-check-runs.R, tests/acceptance/test-m1d-1-llm-stability-data.R, tests/acceptance/test-m1d-2-llm-stability-vignette.R, tests/acceptance/test-m1d-3-clinvar-data.R, tests/acceptance/test-m1d-4-clinvar-vignette.R, tests/acceptance/test-m1d-5-size-licence-network.R, tests/acceptance/test-m1d-6-full-runs.R, tests/acceptance/test-m1d-7-findings.R, tests/acceptance/test-m1d-8-robustness-wording.R, tests/acceptance/test-m2-1-items.R, tests/acceptance/test-m2-2-memorisation.R, tests/acceptance/test-m2-3-prompts-parser.R, tests/acceptance/test-m2-4-backends.R, tests/acceptance/test-m2-5-plan.R, tests/acceptance/test-m2-6-evaluate.R, tests/acceptance/test-m2-7-robustness-pilot.R, tests/e2e/test-m1d-qa-e2e.R, tests/fuzz/test-m1d-qa-fuzz.R
-r-mutation: unmutierter Testlauf: 350 s; 782 Tests, davon 0 fehlgeschlagen, 0 abgebrochen
-r-mutation: Zeitlimit je Mutant: 1750 s (MUT_TEST_TIMEOUT=353 s, 5 × unmutierter Lauf = 1750 s)
-mut-watch: aktiv: Fenster 1200s, ab 90 % CPU ohne Kindprozess, höchstens 5 Maßnahmen (Steuerprozess 480726)
+r-mutation: 1074 Mutanten in R/design.R, R/grr.R, R/parse.R, R/report.R, R/spc.R, R/utils.R; Tests: tests/testthat, tests/acceptance, tests/e2e, tests/fuzz; ausgelassen nach MUT_TEST_EXCLUDE='^(m2-[0-9]|m0-testthat-count$|m1b-[23]-|m1b-7-vignette-full|m1c-[34]-|m1c-5-vignette-full|m1c-8-check-runs|m1d-)': tests/testthat/test-m1d-data.R, tests/testthat/test-m1d-findings.R, tests/acceptance/test-m0-testthat-count.R, tests/acceptance/test-m1b-2-recovery-scripts.R, tests/acceptance/test-m1b-3-two-level-script.R, tests/acceptance/test-m1b-7-vignette-full-results.R, tests/acceptance/test-m1c-3-coverage-script.R, tests/acceptance/test-m1c-4-coverage-rerun.R, tests/acceptance/test-m1c-5-vignette-full-results.R, tests/acceptance/test-m1c-8-check-runs.R, tests/acceptance/test-m1d-1-llm-stability-data.R, tests/acceptance/test-m1d-2-llm-stability-vignette.R, tests/acceptance/test-m1d-3-clinvar-data.R, tests/acceptance/test-m1d-4-clinvar-vignette.R, tests/acceptance/test-m1d-5-size-licence-network.R, tests/acceptance/test-m1d-6-full-runs.R, tests/acceptance/test-m1d-7-findings.R, tests/acceptance/test-m1d-8-robustness-wording.R, tests/acceptance/test-m2-1-items.R, tests/acceptance/test-m2-2-memorisation.R, tests/acceptance/test-m2-3-prompts-parser.R, tests/acceptance/test-m2-4-backends.R, tests/acceptance/test-m2-5-plan.R, tests/acceptance/test-m2-6-evaluate.R, tests/acceptance/test-m2-7-robustness-pilot.R, tests/e2e/test-m1d-qa-e2e.R, tests/fuzz/test-m1d-qa-fuzz.R
+r-mutation: unmutierter Testlauf: 350.6 s; 782 Tests, davon 0 fehlgeschlagen, 0 abgebrochen
+r-mutation: Zeitlimit je Mutant: 1754 s (MUT_TEST_TIMEOUT=353 s, 5 × unmutierter Lauf = 1754 s)
+mut-watch: aktiv: Fenster 1200s, ab 90 % CPU ohne Kindprozess, höchstens 5 Maßnahmen (Steuerprozess 1558874)
 ℹ Mutation Testing
   |   K |   S |   N |   E |   T |   % | Mutator  | File 
 ✔ |   1 |   0 |   0 |   0 |   1 | 100 | !<condit | design.R 
@@ -666,51 +666,52 @@ x |  55 |   2 |   0 |   5 |  62 |  94 | <non-emp | report.R
 ✔ |  56 |   2 |   0 |   5 |  63 |  94 | <non-emp | report.R 
 ✔ |  57 |   2 |   0 |   5 |  64 |  94 | <non-emp | report.R 
 x |  57 |   3 |   0 |   5 |  65 |  94 | <non-emp | report.R 
-✔ |  58 |   3 |   0 |   5 |  66 |  94 | <non-emp | report.R 
-✔ |  59 |   3 |   0 |   5 |  67 |  94 | <non-emp | report.R 
-✔ |  60 |   3 |   0 |   5 |  68 |  94 | <non-emp | report.R 
-x |  60 |   3 |   0 |   6 |  69 |  94 | <non-emp | report.R 
-x |  60 |   3 |   0 |   7 |  70 |  94 | <non-emp | report.R 
-x |  60 |   3 |   0 |   8 |  71 |  94 | <non-emp | report.R 
-x |  60 |   3 |   0 |   9 |  72 |  94 | <non-emp | report.R 
-x |  60 |   3 |   0 |  10 |  73 |  94 | <non-emp | report.R 
-✔ |  61 |   3 |   0 |  10 |  74 |  94 | || → &&  | report.R 
-✔ |  62 |   3 |   0 |  10 |  75 |  94 | || → &&  | report.R 
-✔ |  63 |   3 |   0 |  10 |  76 |  94 | || → &&  | report.R 
-✔ |  64 |   3 |   0 |  10 |  77 |  94 | || → &&  | report.R 
-✔ |  65 |   3 |   0 |  10 |  78 |  94 | || → &&  | report.R 
-✔ |  66 |   3 |   0 |  10 |  79 |  94 | || → &&  | report.R 
-✔ |  67 |   3 |   0 |  10 |  80 |  94 | || → &&  | report.R 
-✔ |  68 |   3 |   0 |  10 |  81 |  94 | || → &&  | report.R 
-✔ |  69 |   3 |   0 |  10 |  82 |  94 | || → &&  | report.R 
-✔ |  70 |   3 |   0 |  10 |  83 |  94 | || → &&  | report.R 
-✔ |  71 |   3 |   0 |  10 |  84 |  94 | || → &&  | report.R 
-✔ |  72 |   3 |   0 |  10 |  85 |  94 | || → &&  | report.R 
-✔ |  73 |   3 |   0 |  10 |  86 |  94 | FALSE →  | report.R 
-✔ |  74 |   3 |   0 |  10 |  87 |  94 | FALSE →  | report.R 
-✔ |  75 |   3 |   0 |  10 |  88 |  94 | FALSE →  | report.R 
-✔ |  76 |   3 |   0 |  10 |  89 |  94 | FALSE →  | report.R 
-✔ |  77 |   3 |   0 |  10 |  90 |  94 | FALSE →  | report.R 
-x |  77 |   4 |   0 |  10 |  91 |  94 | FALSE →  | report.R 
+x |  57 |   4 |   0 |   5 |  66 |  94 | <non-emp | report.R 
+✔ |  58 |   4 |   0 |   5 |  67 |  94 | <non-emp | report.R 
+✔ |  59 |   4 |   0 |   5 |  68 |  94 | <non-emp | report.R 
+✔ |  60 |   4 |   0 |   5 |  69 |  94 | <non-emp | report.R 
+x |  60 |   4 |   0 |   6 |  70 |  94 | <non-emp | report.R 
+x |  60 |   4 |   0 |   7 |  71 |  94 | <non-emp | report.R 
+x |  60 |   4 |   0 |   8 |  72 |  94 | <non-emp | report.R 
+x |  60 |   4 |   0 |   9 |  73 |  94 | <non-emp | report.R 
+x |  60 |   4 |   0 |  10 |  74 |  94 | <non-emp | report.R 
+✔ |  61 |   4 |   0 |  10 |  75 |  94 | || → &&  | report.R 
+✔ |  62 |   4 |   0 |  10 |  76 |  94 | || → &&  | report.R 
+✔ |  63 |   4 |   0 |  10 |  77 |  94 | || → &&  | report.R 
+✔ |  64 |   4 |   0 |  10 |  78 |  94 | || → &&  | report.R 
+✔ |  65 |   4 |   0 |  10 |  79 |  94 | || → &&  | report.R 
+✔ |  66 |   4 |   0 |  10 |  80 |  94 | || → &&  | report.R 
+✔ |  67 |   4 |   0 |  10 |  81 |  94 | || → &&  | report.R 
+✔ |  68 |   4 |   0 |  10 |  82 |  94 | || → &&  | report.R 
+✔ |  69 |   4 |   0 |  10 |  83 |  94 | || → &&  | report.R 
+✔ |  70 |   4 |   0 |  10 |  84 |  94 | || → &&  | report.R 
+✔ |  71 |   4 |   0 |  10 |  85 |  94 | || → &&  | report.R 
+✔ |  72 |   4 |   0 |  10 |  86 |  94 | || → &&  | report.R 
+✔ |  73 |   4 |   0 |  10 |  87 |  94 | FALSE →  | report.R 
+✔ |  74 |   4 |   0 |  10 |  88 |  94 | FALSE →  | report.R 
+✔ |  75 |   4 |   0 |  10 |  89 |  94 | FALSE →  | report.R 
+✔ |  76 |   4 |   0 |  10 |  90 |  94 | FALSE →  | report.R 
+✔ |  77 |   4 |   0 |  10 |  91 |  94 | FALSE →  | report.R 
 x |  77 |   5 |   0 |  10 |  92 |  94 | FALSE →  | report.R 
-✔ |  78 |   5 |   0 |  10 |  93 |  94 | FALSE →  | report.R 
-✔ |  79 |   5 |   0 |  10 |  94 |  94 | FALSE →  | report.R 
-✔ |  80 |   5 |   0 |  10 |  95 |  94 | NULL → N | report.R 
-✔ |  81 |   5 |   0 |  10 |  96 |  94 | NULL → N | report.R 
-✔ |  82 |   5 |   0 |  10 |  97 |  94 | NULL → N | report.R 
-✔ |  83 |   5 |   0 |  10 |  98 |  94 | NULL → N | report.R 
-✔ |  84 |   5 |   0 |  10 |  99 |  94 | NULL → N | report.R 
-✔ |  85 |   5 |   0 |  10 | 100 |  94 | NULL → N | report.R 
-✔ |  86 |   5 |   0 |  10 | 101 |  94 | NULL → N | report.R 
-✔ |  87 |   5 |   0 |  10 | 102 |  94 | NULL → N | report.R 
-✔ |  88 |   5 |   0 |  10 | 103 |  94 | NULL → N | report.R 
-✔ |  89 |   5 |   0 |  10 | 104 |  94 | TRUE → F | report.R 
-x |  89 |   6 |   0 |  10 | 105 |  94 | TRUE → F | report.R 
+x |  77 |   6 |   0 |  10 |  93 |  94 | FALSE →  | report.R 
+✔ |  78 |   6 |   0 |  10 |  94 |  94 | FALSE →  | report.R 
+✔ |  79 |   6 |   0 |  10 |  95 |  94 | FALSE →  | report.R 
+✔ |  80 |   6 |   0 |  10 |  96 |  94 | NULL → N | report.R 
+✔ |  81 |   6 |   0 |  10 |  97 |  94 | NULL → N | report.R 
+✔ |  82 |   6 |   0 |  10 |  98 |  94 | NULL → N | report.R 
+✔ |  83 |   6 |   0 |  10 |  99 |  94 | NULL → N | report.R 
+✔ |  84 |   6 |   0 |  10 | 100 |  94 | NULL → N | report.R 
+✔ |  85 |   6 |   0 |  10 | 101 |  94 | NULL → N | report.R 
+✔ |  86 |   6 |   0 |  10 | 102 |  94 | NULL → N | report.R 
+✔ |  87 |   6 |   0 |  10 | 103 |  94 | NULL → N | report.R 
+✔ |  88 |   6 |   0 |  10 | 104 |  94 | NULL → N | report.R 
+✔ |  89 |   6 |   0 |  10 | 105 |  94 | TRUE → F | report.R 
 x |  89 |   7 |   0 |  10 | 106 |  94 | TRUE → F | report.R 
 x |  89 |   8 |   0 |  10 | 107 |  94 | TRUE → F | report.R 
 x |  89 |   9 |   0 |  10 | 108 |  93 | TRUE → F | report.R 
 x |  89 |  10 |   0 |  10 | 109 |  93 | TRUE → F | report.R 
 x |  89 |  11 |   0 |  10 | 110 |  93 | TRUE → F | report.R 
+x |  89 |  12 |   0 |  10 | 111 |  93 | TRUE → F | report.R 
 ✔ |   1 |   0 |   0 |   0 |   1 |  93 | - → +    | spc.R 
 ✔ |   2 |   0 |   0 |   0 |   2 |  93 | - → +    | spc.R 
 ✔ |   3 |   0 |   0 |   0 |   3 |  93 | - → +    | spc.R 
@@ -804,22 +805,22 @@ x |  72 |   3 |   0 |   7 |  82 |  93 | <n> - 1  | spc.R
 ✔ |  81 |   3 |   0 |   7 |  91 |  93 | <n> - 1  | spc.R 
 ✔ |  82 |   3 |   0 |   7 |  92 |  93 | <n> - 1  | spc.R 
 ✔ |  83 |   3 |   0 |   7 |  93 |  93 | <n> - 1  | spc.R 
-✔ |  84 |   3 |   0 |   7 |  94 |  94 | <n> - 1  | spc.R 
-✔ |  85 |   3 |   0 |   7 |  95 |  94 | <n> - 1  | spc.R 
-✔ |  86 |   3 |   0 |   7 |  96 |  94 | <n> - 1  | spc.R 
-✔ |  87 |   3 |   0 |   7 |  97 |  94 | <n> + 1  | spc.R 
-✔ |  88 |   3 |   0 |   7 |  98 |  94 | <n> + 1  | spc.R 
-✔ |  89 |   3 |   0 |   7 |  99 |  94 | <n> + 1  | spc.R 
-✔ |  90 |   3 |   0 |   7 | 100 |  94 | <n> + 1  | spc.R 
-✔ |  91 |   3 |   0 |   7 | 101 |  94 | <n> + 1  | spc.R 
-✔ |  92 |   3 |   0 |   7 | 102 |  94 | <n> + 1  | spc.R 
-✔ |  93 |   3 |   0 |   7 | 103 |  94 | <n> + 1  | spc.R 
-✔ |  94 |   3 |   0 |   7 | 104 |  94 | <n> + 1  | spc.R 
-✔ |  95 |   3 |   0 |   7 | 105 |  94 | <n> + 1  | spc.R 
-✔ |  96 |   3 |   0 |   7 | 106 |  94 | <n> + 1  | spc.R 
-✔ |  97 |   3 |   0 |   7 | 107 |  94 | <n> + 1  | spc.R 
-✔ |  98 |   3 |   0 |   7 | 108 |  94 | <n> + 1  | spc.R 
-✔ |  99 |   3 |   0 |   7 | 109 |  94 | <n> + 1  | spc.R 
+✔ |  84 |   3 |   0 |   7 |  94 |  93 | <n> - 1  | spc.R 
+✔ |  85 |   3 |   0 |   7 |  95 |  93 | <n> - 1  | spc.R 
+✔ |  86 |   3 |   0 |   7 |  96 |  93 | <n> - 1  | spc.R 
+✔ |  87 |   3 |   0 |   7 |  97 |  93 | <n> + 1  | spc.R 
+✔ |  88 |   3 |   0 |   7 |  98 |  93 | <n> + 1  | spc.R 
+✔ |  89 |   3 |   0 |   7 |  99 |  93 | <n> + 1  | spc.R 
+✔ |  90 |   3 |   0 |   7 | 100 |  93 | <n> + 1  | spc.R 
+✔ |  91 |   3 |   0 |   7 | 101 |  93 | <n> + 1  | spc.R 
+✔ |  92 |   3 |   0 |   7 | 102 |  93 | <n> + 1  | spc.R 
+✔ |  93 |   3 |   0 |   7 | 103 |  93 | <n> + 1  | spc.R 
+✔ |  94 |   3 |   0 |   7 | 104 |  93 | <n> + 1  | spc.R 
+✔ |  95 |   3 |   0 |   7 | 105 |  93 | <n> + 1  | spc.R 
+✔ |  96 |   3 |   0 |   7 | 106 |  93 | <n> + 1  | spc.R 
+✔ |  97 |   3 |   0 |   7 | 107 |  93 | <n> + 1  | spc.R 
+✔ |  98 |   3 |   0 |   7 | 108 |  93 | <n> + 1  | spc.R 
+✔ |  99 |   3 |   0 |   7 | 109 |  93 | <n> + 1  | spc.R 
 ✔ | 100 |   3 |   0 |   7 | 110 |  94 | <n> + 1  | spc.R 
 ✔ | 101 |   3 |   0 |   7 | 111 |  94 | <n> + 1  | spc.R 
 ✔ | 102 |   3 |   0 |   7 | 112 |  94 | <n> + 1  | spc.R 
@@ -1079,7 +1080,7 @@ x |  87 |   5 |   0 |   4 |  96 |  94 | TRUE → F | utils.R
 ✔ | 108 |   5 |   0 |   4 | 117 |  94 | x[<i>] → | utils.R 
 ✔ | 109 |   5 |   0 |   4 | 118 |  94 | x[<i>] → | utils.R 
 
-Duration: 52900.57 s
+Duration: 51276.25 s
 
 ── Survived Mutants ────────────────────────────────────────────────────────────
 design.R  <n> - 1 → <n> - 1
@@ -1191,14 +1192,17 @@ report.R  <non-empty string> → ""
   123-   file.copy(template, file.path(tmp, "validation_report.Rmd"), overwrite = TRUE)
   123+   file.copy(template, file.path(tmp, ""), overwrite = TRUE)
 report.R  <non-empty string> → ""
-  129-     warning("No `output_file` supplied; writing the report to the temporary directory '", tmp,
-  129+     warning("", tmp,
+  129-     warning("No `output_file` supplied; writing the report to the temporary directory '",
+  129+     warning("",
+report.R  <non-empty string> → ""
+  130-             normalizePath(tmp, winslash = "/"),
+  130+             normalizePath(tmp, winslash = ""),
 report.R  FALSE → TRUE
   122-   dir.create(tmp, showWarnings = FALSE, recursive = TRUE)
   122+   dir.create(tmp, showWarnings = TRUE, recursive = TRUE)
 report.R  FALSE → TRUE
-  131-             call. = FALSE)
-  131+             call. = TRUE)
+  132-             call. = FALSE)
+  132+             call. = TRUE)
 report.R  TRUE → FALSE
   99-   if (!requireNamespace("rmarkdown", quietly = TRUE) || !requireNamespace("knitr", quietly = TRUE)) {
   99+   if (!requireNamespace("rmarkdown", quietly = FALSE) || !requireNamespace("knitr", quietly = TRUE)) {
@@ -1252,12 +1256,12 @@ utils.R  TRUE → FALSE
   46+   m <- gregexpr("\\{([^{}]*)\\}", template, perl = FALSE)[[1L]]
 
 ── Results ─────────────────────────────────────────────────────────────────────
-[ KILLED 970 | SURVIVED 56 | NO COVERAGE 0 | ERRORS 47 | TOTAL 1073 | SCORE 94.8% ]
+[ KILLED 970 | SURVIVED 57 | NO COVERAGE 0 | ERRORS 47 | TOTAL 1074 | SCORE 94.7% ]
 
 mut-watch: beendet: 0 Maßnahmen
 r-mutation: 3 Mutanten über dem Zeitlimit, im Bericht als Timeout
 r-mutation: Bericht: /mnt/c/Users/Danie/dev/Llmsa/llmsa/reports/mutation/mutation.json
-mutgate: pass (score=94.56 required=80 baseline=94.56 floor=80)
+mutgate: pass (score=94.47 required=92.56 baseline=94.56 floor=80)
 
 # stderr
 JSON report: /mnt/c/Users/Danie/dev/Llmsa/llmsa/reports/mutation/mutation.json

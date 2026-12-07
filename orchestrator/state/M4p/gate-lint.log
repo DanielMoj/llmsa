@@ -8,7 +8,7 @@
 * checking for empty or unneeded directories
 * building ‘llmsa_0.2.0.9000.tar.gz’
 
-* using log directory ‘/tmp/harness-r-check.Bs1AQB/llmsa.Rcheck’
+* using log directory ‘/tmp/harness-r-check.X9mE92/llmsa.Rcheck’
 * using R version 4.6.1 (2026-06-24)
 * using platform: x86_64-pc-linux-gnu
 * R was compiled by
@@ -16,7 +16,7 @@
     GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0
 * running under: Ubuntu 26.04 LTS
 * using session charset: UTF-8
-* current time: 2026-12-06 11:15:55 UTC
+* current time: 2026-12-07 03:47:00 UTC
 * using options ‘--no-manual --as-cran’
 * checking for file ‘llmsa/DESCRIPTION’ ... OK
 * checking extension type ... Package
@@ -88,7 +88,7 @@ Version contains large components (0.2.0.9000)
 
 Status: 1 NOTE
 See
-  ‘/tmp/harness-r-check.Bs1AQB/llmsa.Rcheck/00check.log’
+  ‘/tmp/harness-r-check.X9mE92/llmsa.Rcheck/00check.log’
 for details.
 
 r-check: pass — Status: 1 NOTE
