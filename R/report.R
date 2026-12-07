@@ -126,7 +126,8 @@ msa_report <- function(grr, runs = NULL, boot = NULL, agreement = NULL, bias = N
   # An extensionless name lets rmarkdown select the output format's suffix.
   if (is.null(output_file)) output_file <- file.path(tmp, "validation_report")
   if (output_missing) {
-    warning("No `output_file` supplied; writing the report to the temporary directory '", tmp,
+    warning("No `output_file` supplied; writing the report to the temporary directory '",
+            normalizePath(tmp, winslash = "/"),
             "'. Supply `output_file` explicitly; this warning applies during the 0.3.x transition.",
             call. = FALSE)
   }

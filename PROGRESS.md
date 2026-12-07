@@ -1,5 +1,127 @@
 # PROGRESS — Langzeitgedächtnis des Builders
 
+## M4p — REWORK, Runde 2 (07.12.2026)
+
+REVIEW Runde 1 verlangt REWORK wegen E6/E7; alle acht Gates aus Runde 1
+sind `pass` (mutgate 94,56 %, mutfull nicht fällig). Keine ARBITER.md für
+M4p. Die blocking-Punkte sind im Produkt bzw. in seiner Dokumentation
+bearbeitet. Vollständige Antworten auf E6–E13, Prüfbefehle, echte Outputs
+und Einschränkungen stehen in `orchestrator/handoff/M4p/REWORK-NOTES.md`;
+`REVIEW-INPUT.md` ist auf diese Runde aktualisiert. Dies sind lokale
+Builder-Belege, keine Gate-Abnahme für Runde 2.
+
+- **E6:** `R/report.R` normalisiert nur den Ordner in der Übergangswarnung
+  mit `normalizePath(tmp, winslash = "/")`. Die Warnung nennt dadurch
+  denselben realen Ordner wie der rmarkdown-Rückgabepfad, auch bei
+  Symlinks und einem abschließenden Trenner im TMPDIR. ADR-062 Nr. 9.1
+  erlaubt diese Form. Der ausdrückliche REWORK-Auftrag verbietet
+  Änderungen an bestehenden Tests; deshalb bleibt die vom Reviewer
+  benannte Testzeile unverändert. Warnungszeitpunkt und -zahl,
+  Zielauswahl und Rückgabe bleiben erhalten.
+- **E7:** Roxygen-Hilfe von `msa_design()`, erzeugte Rd-Datei und NEWS
+  beschränken die Zusage der Bytegleichheit auf Feldwerte und
+  Spaltennamen ohne geschweifte Klammern und Vorlagen ohne
+  Ersetzungsstelle in weiteren Klammern (ADR-062 Nr. 13.4). Die
+  ausführbaren Ausdrücke von `R/design.R` sind unverändert. Alle drei
+  Gegenbeispiele aus REVIEW F bestehen 24 regelbasierte Vergleiche
+  über Spaltenfolgen und Platzhaltermodi.
+- **E8/E9 / BL-158:** nonblocking offen. Die drei vollständigen
+  Meldungserwartungen sind im Handoff als eigene Ausgabeverträge
+  eingeordnet; die gewünschten Kommentare und zusätzlichen
+  Mutationserwartungen sind nicht in die bestehenden Tests eingebaut.
+  Die fünf Überlebenden aus mutation.json sind keine Äquivalente.
+  Beide Mutationsgates sind grün; die im REWORK-Auftrag genannte
+  Ausnahme für neue Tests bei einem roten Mutationsgate greift nicht.
+- **E10 / BL-159:** OUT-OF-TERRITORY [QA-PENDING]. Der Fehler der
+  unveränderten QA-Datei ist vor E6 reproduziert und nach E6 lokal
+  beseitigt (67 Erwartungen bestanden). QA-Testpflege und Bewertung
+  bleiben QA/Reviewer.
+- **E11 / BL-160 und E13 / BL-162:** OUT-OF-TERRITORY. Spec-Formulierung
+  und Entscheidung zur plattformübergreifenden Hash-Bedeutung bleiben
+  beim Betreiber. Quellen- und Log-Belege im Handoff; keine Änderung
+  an Spec, `R/run.R` oder `R/utils.R`.
+- **E12 / BL-161:** wie vom Reviewer verlangt vertagt. Die isolierte
+  roxygen-Erzeugung bestätigt die vorbestehende Paket-Hilfeseite;
+  übernommen wurde nur `man/msa_design.Rd`. Die zusätzliche Migration
+  von RoxygenNote in DESCRIPTION wurde ebenfalls verworfen.
+
+### Ausgeführte gezielte Prüfungen
+
+Treiber, Paketkopie und vollständige Logs liegen unter
+`/tmp/llmsa-m4p-rework-r2-_z8q2o8k/`. Die Bestandsprüfungen wurden
+unverändert mit `testthat::test_dir(..., load_package = "source")`
+ausgeführt; `REPO_ROOT`, `NOT_CRAN=true` und `TZ=Europe/Berlin` sind
+explizit gesetzt. Der Handoff nennt jede vollständige Kommandozeile.
+
+Vor E6: echtes TMPDIR ohne abschließenden Trenner 69 Erwartungen grün;
+mit `/` bzw. als Symlink mit `/` jeweils 68 bestanden und eine
+fehlgeschlagen (Testzeile 46, Exit 1). QA-E2E im Symlink-Fall: 66
+bestanden, eine fehlgeschlagen (Testzeile 314, Exit 1). Danach:
+
+```text
+after-unit-linked: 36 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 529 passed expectations; elapsed 10.545 s
+after-qa-linked: 3 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 67 passed expectations; elapsed 5.305 s
+after-acceptance-linked: 5 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 38 passed expectations; elapsed 1.660 s
+after-unit-plain: 3 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 69 passed expectations; elapsed 3.411 s
+after-unit-real: 3 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 69 passed expectations; elapsed 3.501 s
+```
+
+Alle fünf Prozesse: Exit 0. Die 38 Erwartungen sind die vollständige
+Abnahme K-M4p-7. Die E7-Probe liefert `"{x}"`, `"{x}"` und
+`"Classify {ref}."` aus der Einmal-Ersetzungsregel. Auch mit Apostroph
+im symlinkierten TMPDIR ist der Warnungspfad identisch mit dem
+normalisierten tatsächlichen Ausgabeordner. Vier Warnungsobjekte haben
+`conditionCall() == NULL`; diese lokale Beobachtung ergänzt keine
+Mutationsabdeckung und erledigt E9 nicht.
+
+`roxygen2::roxygenise(..., roclets = "rd")` lief isoliert; nur die
+Design-Hilfe wurde übernommen. `tools::checkRd()` und `tools::Rd2txt()`
+für diese Datei endeten mit Exit 0:
+
+```text
+msa_design.Rd: checkRd and Rd2txt passed
+```
+
+### Infrastruktur und Grenzen
+
+- **M4p-R2-INFRA-TMPDIR — OUT-OF-TERRITORY [INFRA]:** Eine Zusatzprobe
+  mit Leerzeichen im TMPDIR startet R nicht. Auch der isolierte Aufruf
+  ohne llmsa bestätigt in `logs/probe-r-startup.log` (Exit 2):
+  `Fatal error: 'R_TempDir' contains space`. Kein Produkttest lief in
+  diesem Prozess; keine Umgehung.
+- **M4p-R2-INFRA-BUS — OUT-OF-TERRITORY [INFRA]:** Die separaten
+  Diagnoseproben melden nach stderr `Failed to connect to system scope
+  bus via local transport: Operation not permitted`; vollständiger
+  Text im Handoff und in beiden `probe-rework-*.log`. Sie liefern die
+  Berichte und bestehen mit Exit 0. Kein Produkt- oder Berechtigungsfix.
+- Die alten Socket-Befunde aus BUILD traten laut REVIEW im regulären
+  Gate nicht auf. Es gibt kein aktuell rotes Gate und keinen Status
+  `error` in gates.json.
+- Nur Linux ausgeführt; Windows/macOS bleiben BL-138. Git verwendende
+  Abnahmewege und der volle Mutationslauf bleiben beim Orchestrator.
+  Keine neuen Gate-Fakten, kein neuer Mutationsscore und kein Claim.
+
+Keine bestehenden oder neuen Testdateien geschrieben, keine Git-Kommandos
+ausgeführt, keine Abhängigkeiten installiert und keine Anker, Golden-
+Daten, Spezifikationen, Gate-Regeln oder Schwellen geändert.
+
+Die abschließende SHA-256-Inventur
+`python3 /tmp/llmsa-m4p-rework-r2-_z8q2o8k/integrity.py` endet mit Exit 0:
+
+```text
+Inventory: 518 baseline files; 6 changed; 1 new; 0 removed
+Other baseline files unchanged: 512/512
+Existing test files unchanged: 202/202; no new tests
+Tested package sources, help, tests and metadata match the repository: 227/227
+Earlier PROGRESS entries: byte-identical UTF-8 text
+Gate facts: still round 1; all eight gates pass; gate logs unchanged
+Integrity exit: 0
+```
+
+Diese Inventur ersetzt nicht das Territoriums-Gate. Der Orchestrator
+erzeugt den Phasen-Commit; Abnahme und Backlog-Bewertung bleiben beim
+Reviewer.
+
 ## M4p — BUILD, Runde 1 (06.12.2026)
 
 Der freigegebene PLAN (Runde 2) ist einschließlich ADR-062 Nr. 12.3 und

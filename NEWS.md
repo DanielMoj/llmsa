@@ -12,10 +12,13 @@
   their names may contain Unicode letters. Actual item columns remain usable
   even when their names contain spaces or start with digits.
 * Prompt substitution now processes each original `{column}` site once.
-  Inserted text is never searched again. This affects field values containing
-  `{column}` and sites inside extra braces, such as `{{text}}`; outer braces
-  remain around the inserted value. Missing templates and used missing field
-  values retain their existing missing-prompt behavior.
+  Inserted text is never searched again. This can affect field values
+  containing braces (`{` or `}`), such as `{column}`, and sites inside extra
+  braces, such as `{{text}}`; outer braces remain around the inserted value.
+  Prompt bytes remain unchanged from version 0.2.0 when field values and
+  column names contain no braces and no substitution site is inside extra
+  braces. Missing templates and used missing field values retain their
+  existing missing-prompt behavior.
 * With an explicit seed, `msa_boot()` and `msa_design()` restore the caller's
   random state, including its absence, on success and on error. Bootstrap
   statistics and the behavior of `seed = NULL` are unchanged.
@@ -24,7 +27,8 @@
   at least two for an estimated SD, otherwise at least one.
 * `msa_report()` defaults to `output_file = NULL` and writes an automatic
   target under `tempdir()`, with an extension chosen by the output format.
-  It returns the actual file path. An explicit path still selects that path;
+  It returns the actual file path and names the normalized temporary
+  directory in its warning. An explicit path still selects that path;
   explicit `NULL` selects a temporary target without a transition warning.
 * `?msa_grr` explains that the model does not estimate the item-by-prompt-by-
   model interaction and includes its variation in Repeatability. The parser

@@ -70,11 +70,11 @@ temperature 0 and their behaviour drifts with load.
 \details{
 Single substitution also applies to sites inside extra braces:
 with \code{text = "reference"}, \code{{{text}}} becomes \code{{reference}}, which is
-not replaced again. Results can differ from version 0.2.0 when field
-values contain \code{{column}} or a substitution site is inside extra braces.
-Without those cases and without braces in column names, prompt bytes
-remain unchanged. A missing template or a missing value of a field used
-in a template yields \code{NA_character_}; unused missing fields have no effect.
+not replaced again. Prompt bytes remain unchanged from version 0.2.0
+when field values and column names contain no braces (\verb{\{} or \verb{\}}) and
+no substitution site is inside extra braces. A missing template or a
+missing value of a field used in a template yields \code{NA_character_};
+unused missing fields have no effect.
 }
 \examples{
 items <- c(v1 = "NM_000059.4:c.1813dupA", v2 = "NM_000059.4:c.7397T>C")
