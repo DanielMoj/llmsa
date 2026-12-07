@@ -1,13 +1,13 @@
 {
   "contract": 1,
   "project": "llmsa",
-  "ts": "2026-12-07T20:29:01+01:00",
+  "ts": "2026-12-07T20:29:03+01:00",
   "milestone": {
     "id": "M4p",
     "index": 11,
     "total": 11
   },
-  "phase": "50-code-review",
+  "phase": "done",
   "round": 2,
   "needs_human": false,
   "reason": "",
