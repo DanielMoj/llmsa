@@ -1,0 +1,293 @@
+{
+  "key": "605ca7adb5634b5b4014b4f2292f9a140e52c75c70741ebe3ff910c6f41b10c7",
+  "milestone": "M4p",
+  "round": 1,
+  "sha": "2d42d5c099013926c0b750d58020120dfdb634e5",
+  "ts": "2026-12-07T03:58:34+01:00",
+  "files": "R/design.R,R/grr.R,R/parse.R,R/report.R,R/spc.R,R/utils.R",
+  "score": 94.56,
+  "report_sha256": "47171690c0ae70d272ea2b930b4fbcfd0b1385ed1bb30f56ffd15f172cf3cbc5",
+  "detected": 973,
+  "survivors": [
+    {
+      "file": "R/design.R",
+      "mutator": "<n> - 1 → <n> - 1",
+      "line": 142
+    },
+    {
+      "file": "R/design.R",
+      "mutator": "FALSE → TRUE",
+      "line": 85
+    },
+    {
+      "file": "R/design.R",
+      "mutator": "FALSE → TRUE",
+      "line": 110
+    },
+    {
+      "file": "R/design.R",
+      "mutator": "TRUE → FALSE",
+      "line": 97
+    },
+    {
+      "file": "R/grr.R",
+      "mutator": "<n> - 1 → <n> - 1",
+      "line": 104
+    },
+    {
+      "file": "R/grr.R",
+      "mutator": "> → >=",
+      "line": 104
+    },
+    {
+      "file": "R/grr.R",
+      "mutator": "NA_real_ → NA",
+      "line": 84
+    },
+    {
+      "file": "R/grr.R",
+      "mutator": "NA_real_ → NA",
+      "line": 92
+    },
+    {
+      "file": "R/grr.R",
+      "mutator": "NA_real_ → NA",
+      "line": 104
+    },
+    {
+      "file": "R/grr.R",
+      "mutator": "TRUE → FALSE",
+      "line": 202
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "+ → -",
+      "line": 152
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "< → <=",
+      "line": 200
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "<condition> → !(<condition>)",
+      "line": 70
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "<n> - 1 → <n> - 1",
+      "line": 71
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "<n> + 1 → <n> + 1",
+      "line": 71
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "|| → &&",
+      "line": 70
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "|| → &&",
+      "line": 197
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "FALSE → TRUE",
+      "line": 86
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "FALSE → TRUE",
+      "line": 181
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "FALSE → TRUE",
+      "line": 204
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "NA_character_ → NA",
+      "line": 70
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "NA_character_ → NA",
+      "line": 226
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "NA_integer_ → NA",
+      "line": 205
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "NULL → NA",
+      "line": 65
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "TRUE → FALSE",
+      "line": 94
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "TRUE → FALSE",
+      "line": 95
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "TRUE → FALSE",
+      "line": 106
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "TRUE → FALSE",
+      "line": 119
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "TRUE → FALSE",
+      "line": 120
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "TRUE → FALSE",
+      "line": 172
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "TRUE → FALSE",
+      "line": 190
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "TRUE → FALSE",
+      "line": 201
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "x[<i>] → x[<i> + 1L]",
+      "line": 71
+    },
+    {
+      "file": "R/parse.R",
+      "mutator": "x[<i>] → x[<i> - 1L]",
+      "line": 71
+    },
+    {
+      "file": "R/report.R",
+      "mutator": "<non-empty string> → \"\"",
+      "line": 121
+    },
+    {
+      "file": "R/report.R",
+      "mutator": "<non-empty string> → \"\"",
+      "line": 123
+    },
+    {
+      "file": "R/report.R",
+      "mutator": "<non-empty string> → \"\"",
+      "line": 129
+    },
+    {
+      "file": "R/report.R",
+      "mutator": "FALSE → TRUE",
+      "line": 122
+    },
+    {
+      "file": "R/report.R",
+      "mutator": "FALSE → TRUE",
+      "line": 131
+    },
+    {
+      "file": "R/report.R",
+      "mutator": "TRUE → FALSE",
+      "line": 99
+    },
+    {
+      "file": "R/report.R",
+      "mutator": "TRUE → FALSE",
+      "line": 99
+    },
+    {
+      "file": "R/report.R",
+      "mutator": "TRUE → FALSE",
+      "line": 111
+    },
+    {
+      "file": "R/report.R",
+      "mutator": "TRUE → FALSE",
+      "line": 122
+    },
+    {
+      "file": "R/report.R",
+      "mutator": "TRUE → FALSE",
+      "line": 123
+    },
+    {
+      "file": "R/report.R",
+      "mutator": "TRUE → FALSE",
+      "line": 125
+    },
+    {
+      "file": "R/spc.R",
+      "mutator": "+ → -",
+      "line": 134
+    },
+    {
+      "file": "R/spc.R",
+      "mutator": "+ → -",
+      "line": 135
+    },
+    {
+      "file": "R/spc.R",
+      "mutator": "+ → -",
+      "line": 136
+    },
+    {
+      "file": "R/spc.R",
+      "mutator": "NA → NA_real_",
+      "line": 74
+    },
+    {
+      "file": "R/spc.R",
+      "mutator": "NA → NA_integer_",
+      "line": 74
+    },
+    {
+      "file": "R/spc.R",
+      "mutator": "TRUE → FALSE",
+      "line": 103
+    },
+    {
+      "file": "R/utils.R",
+      "mutator": "<n> - 1 → <n> - 1",
+      "line": 98
+    },
+    {
+      "file": "R/utils.R",
+      "mutator": "<non-empty string> → \"\"",
+      "line": 2
+    },
+    {
+      "file": "R/utils.R",
+      "mutator": "TRUE → FALSE",
+      "line": 8
+    },
+    {
+      "file": "R/utils.R",
+      "mutator": "TRUE → FALSE",
+      "line": 9
+    },
+    {
+      "file": "R/utils.R",
+      "mutator": "TRUE → FALSE",
+      "line": 46
+    }
+  ]
+}

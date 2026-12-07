@@ -8,7 +8,7 @@
 * checking for empty or unneeded directories
 * building ‘llmsa_0.2.0.9000.tar.gz’
 
-* using log directory ‘/tmp/harness-r-check.DspUtg/llmsa.Rcheck’
+* using log directory ‘/tmp/harness-r-check.Bs1AQB/llmsa.Rcheck’
 * using R version 4.6.1 (2026-06-24)
 * using platform: x86_64-pc-linux-gnu
 * R was compiled by
@@ -16,7 +16,7 @@
     GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0
 * running under: Ubuntu 26.04 LTS
 * using session charset: UTF-8
-* current time: 2026-12-06 09:52:58 UTC
+* current time: 2026-12-06 11:15:55 UTC
 * using options ‘--no-manual --as-cran’
 * checking for file ‘llmsa/DESCRIPTION’ ... OK
 * checking extension type ... Package
@@ -81,14 +81,14 @@ Version contains large components (0.2.0.9000)
  [105s/105s] OK
 * checking for unstated dependencies in vignettes ... OK
 * checking package vignettes ... OK
-* checking re-building of vignette outputs ... [51s/51s] OK
+* checking re-building of vignette outputs ... [51s/52s] OK
 * checking for non-standard things in the check directory ... OK
 * checking for detritus in the temp directory ... OK
 * DONE
 
 Status: 1 NOTE
 See
-  ‘/tmp/harness-r-check.DspUtg/llmsa.Rcheck/00check.log’
+  ‘/tmp/harness-r-check.Bs1AQB/llmsa.Rcheck/00check.log’
 for details.
 
 r-check: pass — Status: 1 NOTE
