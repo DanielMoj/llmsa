@@ -1,0 +1,140 @@
+{
+  "criteria": [
+    {
+      "id": "K-M4q-1",
+      "quote": "**K-M4q-1:** `msa_design()` endet mit einem benannten Fehler und gibt keinen Plan zurück, wenn eine Vorlage in `prompts` fehlt (`NA`) oder wenn eine Vorlage eine Ersetzungsstelle einer Spalte von `items` enthält, deren Wert bei mindestens einem Item fehlt. Die Meldung nennt im ersten Fall die Prompt-Kennungen, im zweiten je Prompt-Kennung die Spalten und die Kennungen der betroffenen Items (§M4q Nr. 1). Fehlende Werte in Spalten, die keine Vorlage nutzt, ändern nichts; für jede Eingabe ohne einen der beiden Fälle ist der Plan wie nach M4p. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    },
+    {
+      "id": "K-M4q-2",
+      "quote": "**K-M4q-2:** `prompt_hash` in der Rückgabe von `msa_run()` ist für jeden Prompt die MD5-Prüfsumme der Bytefolge aus dem Prompt in UTF-8 und genau einem angehängten Zeilenvorschub (LF, Byte 0x0A); Zeilenumbrüche im Prompt gehen unverändert ein. Geprüft für Prompts mit ASCII-Text, mit Zeichen außerhalb von ASCII und mit eingebetteten Zeilenumbrüchen, gegen die zwei Rechenwege aus §M4q Nr. 2. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    },
+    {
+      "id": "K-M4q-3",
+      "quote": "**K-M4q-3:** `msa_plan()` erfüllt die vier Randfälle aus §M4q Nr. 3: Schätzwerte gleich 0 und gleich 100 sind gültig, Werte außerhalb von [0, 100] enden mit dem benannten Fehler; mit `nsim = 2` sind `empse`, `mcse_bias` und `mcse_empse` endlich und folgen den Formeln aus Nr. 3.2; der Druck eines Plans mit genau einer Zeile nennt dessen wahren %GRR; ein komplexes `nsim` endet mit dem benannten Fehler zu `nsim`. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    },
+    {
+      "id": "K-M4q-4",
+      "quote": "**K-M4q-4:** Im HTML-Bericht von `msa_report()` steht in Abschnitt 3 ohne Ergebnis von `msa_boot()` der Satz „Not assessed in this validation.“ kursiv als Fließtext wie in den übrigen Abschnitten und in keinem Code- oder Ausgabeblock; mit Ergebnis steht dort die Bootstrap-Tabelle mit ihrer Beschriftung. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    },
+    {
+      "id": "K-M4q-5",
+      "quote": "**K-M4q-5:** Der Bericht von `msa_report()` enthält den Satz zur Lesart von `R_4s` genau dann, wenn `R_4s` zu den Regeln der übergebenen Regelkarte gehört; das gilt für beide Lesarten. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    },
+    {
+      "id": "K-M4q-6",
+      "quote": "**K-M4q-6:** Ohne `inst/validation/sim/ordinal_recovery_replicates.csv` liefert `m1d_convergence_sensitivity()` die Tabellen der Konvergenz-Sensitivität aus den Ergebnisdateien nach §M4q Nr. 6. Ihre Werte stimmen mit einer vom Produkt unabhängigen Neuberechnung aus der Replikatdatei im Repo innerhalb von `ankerRef: ANK-TOL.arithmetic` überein, und die Vignette `validation.Rmd`, gerendert gegen das nach §M4q Nr. 7 aus dem Tarball installierte Paket, zeigt diese Tabellen und nennt die Ergebnisdateien als Quelle. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    },
+    {
+      "id": "K-M4q-7",
+      "quote": "**K-M4q-7:** Das nach §M4q Nr. 7 gebaute Quellpaket enthält keine der acht Volllauf-Dateien (BL-114) und ist nicht größer als `ankerRef: ANK-96` (Quelltarball); die Summe der Dateigrößen des daraus installierten Pakets ist nicht größer als `ankerRef: ANK-96` (Daten und Dokumentation). (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    }
+  ],
+  "open": [
+    {
+      "id": "ACC-1",
+      "status": "Anker erhoben in ACCEPTANCE M4q (09.12.2026); das ADR zu ANK-96, ANK-36 und den Auslegungen ACC-2 bis ACC-9 schreibt der Reviewer in PLAN-REVIEW M4q, weil ACCEPTANCE docs/decisions/ nicht schreiben darf (Vorbild ADR-062 Nr. 10); offen bleibt die Lesung der CRAN Repository Policy am Original",
+      "ref": "ANKER-TODO.md, Abschnitt „M4q — CRAN-Vorbereitung, Teil 2“, Zeilen ANK-96 („offen; der Reviewer erhebt Werte, Wortlaut und Revision am Original (ADR-063 Nr. 5)“) und ANK-TOL.arithmetic; ADR-063 Nr. 5: „Ein Abnahmetest baut das Paket und prüft die Größe gegen ANK-96: 5 MB für das installierte Paket in der strengeren Lesart von 10^6 Byte, 10 MB für den Quelltarball.“; ADR-063, Konsequenzen: „Der Reviewer erhebt ANK-96 in der ACCEPTANCE-Phase; das Gate golden-adr verlangt dazu ein ADR im Diff des Meilensteins.“; docs/05 §M4q Z. 115: „Vergleichsstand in diesem Abschnitt ist das Tag `done/M4p` (`b7d4bdf`).“",
+      "kind": "Anker",
+      "owner": "Reviewer, Betreiber",
+      "blocking_builder": false,
+      "note": "ANK-96 neu (K-M4q-7): installed_max_bytes 5.000.000 und tarball_max_bytes 10.000.000 Byte, Grenzen eingeschlossen, MB als 10^6 Byte nach ADR-063 Nr. 5. Am Original gelesen hat der Reviewer die Belege aus R 4.6.1: R-ints.html, Kapitel „Tools“, Eintrag _R_CHECK_PKG_SIZES_THRESHOLD_ („Default: 5“, in Mb; der zweite Beleg nach ANKER-TODO.md), und den Quelltext von tools:::.check_package_CRAN_incoming (Tarballgrenze 1e7 Byte) und tools:::.check_packages (1024 × 5 KB aus du -k); ANK-96 ist damit für das installierte Paket strenger als R selbst (5.242.880 Byte). Lücke: Wortlaut und Revision 6985 der CRAN Repository Policy hat der Reviewer nicht am Original gelesen; der Abruf der Seite war in dieser Sitzung nicht freigegeben, und unter ../quellen/ liegt keine Kopie. Die Werte tragen die Betreiberentscheidung ADR-063 Nr. 5 und die Lesung des Betreibers vom 03.12. und 07.12.2026 (ADR-063, Kontext; ANKER-TODO.md Zeile 150). Zu tun: Der Betreiber oder der Reviewer in PLAN-REVIEW M4q liest die Seite gegen und trägt Wortlaut und Revision in ANK-96 nach; eine andere Lesart ändert nur den Anker, nicht den Test. ANK-36 neu (freie Nummer nach ANKER-TODO.md, „Nicht vergeben“; K-M4q-1 bis K-M4q-6; ändert kein Kriterium): Vergleichsstand done/M4p mit Tag-Objekt 17dbb420…c157c1, Commit b7d4bdf1…d7c und je Datei SHA-256, Größe und Blob-Kennung von R/design.R, R/utils.R, R/plan.R, inst/templates/validation_report.Rmd und inst/validation/m1d/findings.R; die fünf Blobs gleichen den Dateien im Arbeitsbaum bei ea96359. Die Tests lesen die Dateien mit git cat-file in temporäre Dateien (wie ANK-33 bis ANK-35), prüfen die SHA-256 und laden die drei R-Dateien in eine Umgebung über dem Namensraum unter Test; weil M4q unter R/ nur diese drei Dateien ändert (ADR-063 Nr. 1), sind die übrigen Helfer die von done/M4p. Unverändert genutzt: ANK-TOL.arithmetic (abs_tol 1e-10; K-M4q-3, K-M4q-6), ANK-TOL.parser_cases (10.000 Vorlagen, Seed 20261024; K-M4q-1) und ANK-93 (Rundung der Bootstrap-Tabelle; K-M4q-4). Das Gate golden-adr vergleicht ab dem Tag plan/M4q und sieht die Anker aus ACCEPTANCE nicht."
+    },
+    {
+      "id": "ACC-2",
+      "status": "Auslegung des Reviewers (Spec schweigt zur Form des benannten Fehlers, zur Prüfung der Paarung, zur Bedeutung von „die Anzahl“ und zu Namen, die die Meldung nicht nennen darf)",
+      "ref": "K-M4q-1: „Die Meldung nennt im ersten Fall die Prompt-Kennungen, im zweiten je Prompt-Kennung die Spalten und die Kennungen der betroffenen Items (§M4q Nr. 1).“; §M4q Nr. 1.4: „Bei mehr als zehn betroffenen Items nennt die Meldung die ersten zehn Item-Kennungen und die Anzahl.“; ADR-062 Nr. 1.1 (benannter Fehler)",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Benannter Fehler wie ADR-062 Nr. 1.1: eine Bedingung der Klasse error, deren Meldung jeden verlangten Namen als Zeichenkette enthält (grepl(fixed = TRUE)); Klasse und übriger Wortlaut sind frei, die Sprache ist Englisch; msa_design() gibt keinen Plan zurück. Verlangt sind im ersten Fall alle Prompt-Kennungen mit fehlender Vorlage; im zweiten je betroffener Prompt-Kennung die Kennung selbst, jede von ihrer Vorlage genutzte Spalte mit mindestens einem fehlenden Wert und die Kennungen der Items, bei denen mindestens eine dieser Spalten fehlt, in der Zeilenfolge von items. Die Zuordnung zur Prompt-Kennung prüft der Test nur über verlangte und verbotene Namen (Fälle: je Spaltentyp ein Aufruf mit einer Vorlage; drei Vorlagen, davon zwei mit verschiedenen Spalten und Items betroffen); Reihenfolge und Gruppierung im Text verlangt er nicht. Nicht nennen darf die Meldung in den Testfällen: Prompt-Kennungen ohne einen der beiden Fälle, Item-Kennungen ohne fehlenden genutzten Wert, nicht genutzte Spalten mit fehlenden Werten und Item-Kennungen nach den ersten zehn. Mehr als zehn betroffene Items (Nr. 1.4): die ersten zehn in der Zeilenfolge und die Anzahl aller betroffenen Items dieser Prompt-Kennung als freistehende Zahl (acc_m3d_has_number(); bei 13 betroffenen Items die Zahl 13, nicht nur die 3 nicht genannten); bei genau zehn alle zehn, eine Anzahl ist dann nicht verlangt. In den festen Fällen ist kein verlangter Name Teilzeichenkette eines anderen Namens der Eingabe; in den Zufallsgruppen von K-M4p-6 ist das nicht ausgeschlossen."
+    },
+    {
+      "id": "ACC-3",
+      "status": "Auslegung des Reviewers (Spec schweigt zu Meldungen neben Warnungen, zu NaN, zu Items als Zeichenvektor, zu Spaltennamen außerhalb der Platzhaltergrammatik und zum Prüfumfang von „für jede Eingabe“)",
+      "ref": "§M4q Nr. 1.1: „Geprüft wird vor jeder Ersetzung und vor der Diagnose unbekannter Platzhalter. Endet der Aufruf mit diesem Fehler, entsteht vorher keine Warnung, auch nicht mit `placeholders = \"warn\"`.“; Nr. 1.2: „Fehlend heißt `is.na()` des Feldwerts, für Zeichen-, Zahl-, Logik- und Faktorspalten. Eine leere Zeichenkette fehlt nicht.“; Nr. 1.3: „Ob eine Vorlage eine Spalte nutzt, entscheidet dieselbe Regel, nach der `msa_design()` ersetzt (Ersetzungsstellen nach ADR-062 Nr. 13).“; K-M4q-1: „für jede Eingabe ohne einen der beiden Fälle ist der Plan wie nach M4p“; ADR-062 Nr. 13.1",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Vor dem Fehler entsteht weder eine Warnung noch eine Meldung (message), in allen vier Stufen von placeholders (nicht übergeben, \"warn\", \"error\", \"keep\"); steht in einer anderen Vorlage ein unbekannter Platzhalter, verlangt der Test auch mit \"error\" den Fehler zu den fehlenden Werten mit deren Namen. Fehlend ist is.na(): NA in Zeichen-, Zahl-, Ganzzahl-, Logik- und Faktorspalten und NaN in Zahlspalten (is.na(NaN) ist TRUE); \"\" und die Zeichenkette \"NA\" fehlen nicht. Genutzte Spalten bestimmt die Mini-Referenz acc_m4q_used_columns() unabhängig vom Produkt nach ADR-062 Nr. 13.1: jede Stelle „{“ + Spaltenname + „}“ der Originalvorlage, von links nach rechts ohne Überlappung. Geprüft auch mit Spaltennamen außerhalb der Grammatik (Leerzeichen, Ziffer oder Unterstrich am Anfang, Bindestrich), mit Umlaut und ß, mit einer Ersetzungsstelle in einem JSON-Beispiel und in doppelten Klammern und mit Klammern, die keine Ersetzungsstelle sind ({ a-b}, {1st }, andere Groß- und Kleinschreibung); Spaltennamen mit geschweiften Klammern prüft der Test nicht. Items als Zeichenvektor und unbenannte Vorlagen: Item- und Prompt-Kennungen, wie done/M4p sie vergibt (as_items(), as_named(); I001 …, P1 …). „Wie nach M4p“ (docs/05 Z. 115): Rückgabewert identical() und dieselben Warnungen und Meldungen wie msa_design() aus done/M4p (ANK-36); geprüft für feste Eingaben in allen vier Stufen, für zufällige Reihenfolge mit Seed und zwei Blöcken, für 100 Zufallsgruppen mit zusammen 10.000 Vorlagen aus dem Generator von K-M4p-6 (Zahl und Seed nach ANK-TOL.parser_cases), denen der Test fehlende Werte in nicht genutzten Spalten, eine zusätzliche Spalte mit NA und \"\" in genutzten Zeichenspalten gibt (Seed 20261209), und für die Gruppen mit Klammern in Feldwerten. Dieselben Gruppen mit fehlenden Werten in einer zufälligen genutzten Spalte enden mit dem benannten Fehler ohne Warnung und mit den verlangten Namen; mehr als die Hälfte der Gruppen hat eine solche Spalte."
+    },
+    {
+      "id": "ACC-4",
+      "status": "Auslegung des Reviewers (Spec schweigt zu den geprüften Prompts, zur Zuordnung der Hashes und zur Prüfung von „unverändert“)",
+      "ref": "K-M4q-2; §M4q Nr. 2.3: „Zwei Rechenwege im Abnahmetest: `tools::md5sum()` einer mit `writeBin()` geschriebenen Datei und `digest::digest(..., algo = \"md5\", serialize = FALSE)` der Bytefolge als Rohvektor. Unter Linux dazu der Helfer aus dem Tag `done/M4p` als Mini-Referenz.“; Nr. 2.1 und 2.4",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Vorlagen (Testparameter): ASCII; Zeichen mit zwei, drei und vier Byte in UTF-8; eingebettete LF, CRLF und CR; Zeilenumbrüche an beiden Enden; leere Vorlage; Tabulator, vertikaler Tabulator und Seitenvorschub. Items: ein ASCII-Text und ein als latin1 markierter Text, der nach UTF-8 zu wandeln ist. msa_run() läuft mit einem Test-Backend, das jeden gesendeten Prompt aufzeichnet; Zuordnung zu prompt_hash über Block und Position. Verlangt: prompt_hash gleich beiden Rechenwegen über charToRaw(enc2utf8(Prompt)) + 0x0A, die Rechenwege stimmen überein, unter Linux zusätzlich gleich hash_text() aus done/M4p (ANK-36). „Zeilenumbrüche gehen unverändert ein“: fünf Prompts, die sich nur in ihren Zeilenumbrüchen unterscheiden (LF, CRLF, CR, keiner, LF am Ende), haben fünf verschiedene Hashes, je gleich dem Rechenweg. Der Abnahmetest läuft im Gate unter Linux; Windows prüft die CI auf drei Betriebssystemen (Nr. 2.4, Release-Bedingung)."
+    },
+    {
+      "id": "ACC-5",
+      "status": "Auslegung des Reviewers nach §M4q Nr. 3.1 („Wie der Test die Randwerte erzeugt …, entscheidet der Reviewer.“); Hinweis an den Builder",
+      "ref": "K-M4q-3; §M4q Nr. 3.1: „Gültig sind endliche Schätzwerte mit 0 ≤ Wert ≤ 100; außerhalb endet der Aufruf mit dem bestehenden Fehler „Planning scenario …: invalid %GRR estimate.“. Wie der Test die Randwerte erzeugt (Szenario mit Item-Varianz null für den Wert 100, Testattrappe für den Rechenweg), entscheidet der Reviewer.“; Nr. 3.2 bis 3.4",
+      "kind": "Auslegung",
+      "owner": "Reviewer, Builder",
+      "blocking_builder": false,
+      "note": "Wert 100 auf dem echten Rechenweg: Szenario mit Item-Varianz null (6 Items, 2 Prompts, 2 Modelle, 2 Wiederholungen, nsim = 2, Seed 2), dessen REML-Fits die Item-Varianz genau null schätzen; verlangt sind ein Plan, ein Schätzwert gleich 100 und grr_true gleich 100. Testattrappe: testthat::local_mocked_bindings() ersetzt grr_stats() im Namensraum unter Test; die Attrappe ruft das echte grr_stats() und setzt summary$grr_pct_study_var der Reihe nach auf vorgegebene Werte. Der Test prüft die Zahl der Aufrufe. Hinweis an den Builder: msa_plan() bezieht den Schätzwert wie in done/M4p über grr_stats(); ein Weg daran vorbei umgeht die Attrappe, und der Test ist rot. Gültig: 0, 100, 1e-300 und 100 - 1e-12 (Plan; Schätzwerte unverändert in den Replikaten, Mittelwerte). Ungültig: -.Machine$double.xmin, -1e-9, -0,5, 100 · (1 + .Machine$double.eps), 100 + 1e-9, 100,5, 1e300, NaN, NA, Inf und -Inf (nicht endlich ist ungültig), je in der ersten Simulation, drei davon zusätzlich in Szenario 2, Simulation 2; verlangt ist dieselbe Fehlermeldung wie die von msa_plan() aus done/M4p unter derselben Attrappe („bestehender Fehler“). nsim = 2: empse, mcse_bias und mcse_empse endlich und gleich stats::sd(), empse/sqrt(nsim) und empse/sqrt(2 · (nsim - 1)) der Schätzwerte innerhalb ANK-TOL.arithmetic, auf dem echten Weg und mit der Attrappe (12,5 und 20,25); zusätzlich nsim = 3 (12,5, 20,25 und 31); nsim = 1 (33): empse und mcse_empse NA. Druck eines Plans mit genau einer Zeile: genau eine Zeile mit „true %GRR (study variation)“, die grr_true mit einer Nachkommastelle (sprintf(\"%.1f\")) als freistehende Zahl enthält. Komplexes nsim (2+0i, complex(real = 2, imaginary = 1), 1i, c(1+0i, 2+0i), complex(real = NA_real_, imaginary = 0)): dieselbe Meldung wie msa_plan() aus done/M4p."
+    },
+    {
+      "id": "ACC-6",
+      "status": "Auslegung des Reviewers (Spec schweigt dazu, wie „kursiv als Fließtext wie in den übrigen Abschnitten“, „Code- oder Ausgabeblock“ und „mit ihrer Beschriftung“ im HTML geprüft werden)",
+      "ref": "K-M4q-4; §M4q Nr. 4.1: „`results = 'asis'`, die Tabelle über `print(knitr::kable(…))` mit derselben Beschriftung wie nach M4p.“; Nr. 4.2 (Rundung nach ANK-93)",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "HTML-Bericht von msa_report() in eine temporäre Datei, gelesen mit xml2. Abschnitt 3 sind die Geschwister nach der Überschrift h2, die mit „3.“ beginnt, bis zur nächsten h2. Ohne Ergebnis von msa_boot() (vier Berichte, einer ohne und drei mit verschiedenen Regelkarten): genau ein Element p, dessen Text gleich dem Satz ist und das genau ein Kind em oder i mit demselben Text hat; kein pre oder code enthält den Satz; der Satz steht genau einmal im Abschnitt; die Markdown-Quelle des Satzes (mit Sternen) erscheint nicht als Text; das Markup gleicht dem des Satzes in Abschnitt 4 („wie in den übrigen Abschnitten“). Den Satz und seine Markdown-Quelle entnimmt der Test der Vorlage von done/M4p (na_text im Chunk setup, ANK-36). Mit Ergebnis: genau eine Tabelle in Abschnitt 3, deren Beschriftung (caption) der gleicht, die der Chunk boot von done/M4p mit demselben Ergebnis erzeugt; kein pre oder code enthält die Beschriftung; der Satz fehlt; die Kopfzeile gleicht den Spalten von as.data.frame(boot); die Werte je Kennzahl sind mit den Nachkommastellen aus ANK-93 gerundet (acc_m3d_expect_rounded())."
+    },
+    {
+      "id": "ACC-7",
+      "status": "Auslegung des Reviewers (Spec schweigt zu den geprüften Regelkarten und zur Zählung der Sätze)",
+      "ref": "K-M4q-5; §M4q Nr. 5.1: „Bedingung: `\"R_4s\"` steht in der Spalte `Rule` der Regelkartentabelle des Berichts, also in den Regeln der übergebenen Regelkarte.“; Nr. 5.2: „Ohne Regelkarte bleibt der Abschnitt wie nach M4p. Der Wortlaut beider Sätze bleibt.“",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Die zwei Sätze (Lesart range und westgard) entnimmt der Test der Vorlage von done/M4p, deren Chunk zur Regelkarte er je Lesart auswertet (ANK-36). Berichte (Testparameter): westgard mit 1_3s und R_4s; range mit allen sechs Regeln; range ohne R_4s (1_2s, 2_2s, 10_x); westgard ohne Regeln. Verlangt: Der Satz der eigenen Lesart steht genau einmal im Bericht, wenn R_4s in der Spalte Rule der Regeltabelle des HTML-Berichts steht, sonst nie; der Satz der anderen Lesart steht nie im Bericht; die Regeltabelle enthält R_4s genau dann, wenn die übergebene Regelkarte die Regel hat (Probe der Bedingung aus Nr. 5.1). Ohne Regelkarte besteht Abschnitt 7 wie nach M4p aus genau einem p mit dem kursiven Satz zum fehlenden Ergebnis und ohne Satz zu R_4s; das ist eine Strukturprüfung, kein Vergleich mit einem Bericht aus done/M4p."
+    },
+    {
+      "id": "ACC-8",
+      "status": "Auslegung des Reviewers (Spec schweigt zu Prozess und Umgebung der Prüfung, zu Schlüsseln, Spaltenfolge und Bezeichnungen, zur Form der Quellnennung und zur Prüfung von Sortierung und Zahlformat)",
+      "ref": "K-M4q-6; §M4q Nr. 6.1: „je mit den Spalten der heutigen Rückgabe von `m1d_convergence_sensitivity()` (`tables`, `diagnostics`) und einer Spalte `replicates_sha256` mit der SHA-256 der Replikatdatei, aus der sie stammen. Geschrieben wie die übrigen Ergebnisdateien: `write.csv(row.names = FALSE)`, deterministisch sortiert, Zahlen mit `format(x, digits = 15)`.“; Nr. 6.3 bis 6.5; Nr. 7.1",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "„Heutige Rückgabe“: Spaltennamen von tables und diagnostics, die m1d_convergence_sensitivity() aus findings.R von done/M4p (ANK-36) auf der Replikatdatei im Repo liefert; die Spalte status ist eine Bezeichnung und wird gegen deren Werte verglichen. Ergebnisdateien im Repo: genau diese Spalten und replicates_sha256, Spaltenfolge frei; replicates_sha256 in jeder Zeile gleich der SHA-256 der Replikatdatei im Repo; jede Zeile (Schlüssel scenario, estimand, selection, bei den Diagnosen scenario) genau einmal und gleich der Mini-Referenz innerhalb ANK-TOL.arithmetic, NA gleich NA. Mini-Referenz acc_m4q_convergence_reference() nach inst/validation/m1d/README.md: Gruppen scenario × estimand; Auswahl aller endlichen Schätzwerte und der konvergierten (converged TRUE) endlichen; n, Verzerrung, relative Verzerrung, empirischer SE und je ihr MCSE; NA unter zwei Werten; Diagnosen je Szenario über die eindeutigen Zeilen aus scenario, rep, converged und singular. Bau nach Nr. 7.1, einmal je Testlauf (acc_m4q_build()): beide Dateien im Tarball (Nr. 6.4); im installierten Paket fehlt die Replikatdatei, die Ergebnisdateien gleichen byte für byte denen im Repo. Ein eigener R-Prozess (Rscript --vanilla, R_LIBS mit der temporären Bibliothek zuerst, REPO_ROOT entfernt) lädt findings.R aus dem installierten Paket, ruft m1d_convergence_sensitivity() mit der Vorgabe des Pfads und verlangt available TRUE und die Werte der Mini-Referenz; dann knittet er vignettes/validation.Rmd aus dem entpackten Tarball nach Markdown (Arbeitsverzeichnis: Vignettenordner des Tarballs). „Zeigt diese Tabellen“: Im Abschnitt „Ordinal convergence sensitivity“ steht jede Zeile genau einmal (Szenario aus der Spalte oder aus der Zeile davor), jede Zahl innerhalb einer halben Einheit der letzten gezeigten Stelle plus ANK-TOL.arithmetic, status als Bezeichnung von heute, dazu genau eine Diagnosetabelle mit allen Szenarien. „Nennt die Ergebnisdateien als Quelle“: Der Text des Abschnitts außerhalb der Tabellen enthält beide Dateinamen. Nicht geprüft: Sortierung der Zeilen (Nr. 6.1 legt keine Folge fest) und Zahlformat der Dateien; format(x, digits = 15) sichert der Vergleich innerhalb abs_tol 1e-10 nur mittelbar. Beides bleibt dem Code-Review."
+    },
+    {
+      "id": "ACC-9",
+      "status": "Auslegung des Reviewers (Spec schweigt zu den Messverfahren im Einzelnen)",
+      "ref": "K-M4q-7; §M4q Nr. 7.1 bis 7.3; ADR-063 Nr. 5; ANK-96",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Derselbe Bau wie ACC-8: die versionierten Dateien (git ls-files), die im Arbeitsbaum vorhanden sind, in ein temporäres Verzeichnis außerhalb des Repos, R CMD build --no-manual mit Vignetten, R CMD INSTALL des Tarballs in eine temporäre Bibliothek. Quelltarball: file.size() der Datei, die R CMD build schreibt. Installiertes Paket: Summe von file.size() aller Dateien unter <Bibliothek>/llmsa, rekursiv und mit versteckten Dateien, nicht du -k. Volllauf-Dateien: keiner der acht Pfade llmsa/inst/validation/sim/<Studie>_replicates.csv und <Studie>_session.txt (Nr. 7.2) steht in der Liste von untar(list = TRUE). Grenzen eingeschlossen; die Messung des Betreibers (Nr. 7.3) ist kein Anker."
+    },
+    {
+      "id": "ACC-10",
+      "status": "Hinweis des Reviewers, nonblocking",
+      "ref": "§M4q Nr. 7.4: „Die Abnahmetests zu K-M4q-6 und K-M4q-7 enden im Dateinamen auf `-build` (etwa `tests/acceptance/test-m4q-7-package-size-build.R`). `MUT_TEST_EXCLUDE` nimmt sie im Mutationslauf aus (ADR-063 Nr. 10). Alle übrigen Abnahmetests von M4q bauen das Paket nicht und rendern keine Vignette.“",
+      "kind": "Hinweis",
+      "owner": "Builder, QA, Betreiber",
+      "blocking_builder": false,
+      "note": "test-m4q-6-convergence-sensitivity-build.R und test-m4q-7-package-size-build.R passen auf m4q-[0-9]+-[a-z0-9-]+-build$ in MUT_TEST_EXCLUDE (Testname: Dateiname ohne „test-“ und „.R“, orchestrator/lib/r-mutation.R) und laufen im Mutationslauf nicht. Die übrigen fünf Dateien (19 Tests) laufen je Mutant mit: in der Probe 13 bis 14 s je Durchlauf, davon rund 5,6 s für die 100 Zufallsgruppen von K-M4q-1, 2,5 s für die ungültigen Schätzwerte von K-M4q-3 und 1,5 bis 2 s für die vier Berichte ohne Bootstrap von K-M4q-4; dazu kommen die rund 30 s der Abnahmetests von M4p (ADR-063 Nr. 10). Die Berichte von K-M4q-4 und K-M4q-5 rendern HTML über msa_report() (rmarkdown, pandoc), aber keine Vignette, und bauen das Paket nicht. Die zwei -build-Dateien bauen einmal je Testlauf: in der Probe rund 95 s für Bau, Installation und das Knitten der Vignette; Zeitgrenze je Befehl 3600 s wie in orchestrator/lib/r-check.sh. Lokal ohne die -build-Dateien: testthat::test_dir(\"tests/acceptance\", filter = \"m4q-[1-5]\", load_package = \"source\")."
+    },
+    {
+      "id": "ACC-11",
+      "status": "erledigt (Reviewer-Probe, 09.12.2026)",
+      "ref": "docs/01 §2 Nr. 1: „Ein Test zählt erst, wenn er ein falsches Ergebnis erkennen würde.“",
+      "kind": "Prüflauf",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Lauf der M4q-Abnahmetests in Paketkopien unter /tmp: versionierte Dateien des Arbeitsbaums bei ea96359 mit den Ankern und Tests dieser Phase; git cat-file und git ls-files aus den Git-Objekten nachgebildet, ohne Git-Kommando. Heutiger Stand: 26 Tests, 13 rot, 81 fehlgeschlagene Erwartungen, 0 Fehler, 0 übersprungen; die fünf schnellen Dateien 14 s, die zwei -build-Dateien 97 s. Rot: K-M4q-1 (7 von 8 Tests; kein Fehler bei fehlender Vorlage oder fehlendem genutztem Wert), K-M4q-4 ohne Ergebnis (Markdown-Quelle des Satzes in einem Codeblock), K-M4q-5 (Satz zu R_4s auch ohne R_4s in den Regeln), K-M4q-6 (4 von 4; keine Ergebnisdateien, Rückfallsatz). Grün, weil sich dort heute nichts ändert: K-M4q-1 mit fehlenden Werten nur in nicht genutzten Spalten; K-M4q-2 unter Linux (dort gilt der Wert schon); K-M4q-3 (die Ränder gelten schon, is.complex(nsim) ist unerreichbar); K-M4q-4 mit Ergebnis; K-M4q-5 ohne Regelkarte; K-M4q-7 (Größen in ANK-96, observations). Attrappe (Overlay: Prüfung in msa_design(), hash_text() über writeBin(), R/plan.R ohne is.complex(nsim), Vorlage mit results = 'asis' und Bedingung auf die Spalte Rule, findings.R mit Rückfall auf die Ergebnisdateien und einer Schreibfunktion, daraus erzeugte Ergebnisdateien, Vignette mit Quellsatz): 26 Tests, alle grün. Vier verfälschte Varianten der Attrappe sind am vorgesehenen Test rot: (1) Meldung ohne Item-Kennungen, Hash mit CRLF nach LF, Schätzwert 0 ungültig, Satz ohne Kursivsetzung; (2) Prüfung nach der Diagnose unbekannter Platzhalter, NaN nicht fehlend, alle Items statt der ersten zehn; (3) ein Wert der Ergebnisdatei um 1e-6 verschoben, Vignette ohne Dateinamen; (4) geänderte Beschriftung der Bootstrap-Tabelle, Satz zu R_4s nie, .Rbuildignore ohne die Zeile zu BL-114 (installiert 23.438.074 Byte, über ANK-96; Tarball unter der Grenze). Die Mini-Referenz der genutzten Spalten und die Attrappe (regulärer Ausdruck) stimmen auf allen 10.000 Zufallsvorlagen überein. Zwei Schwächen der Tests selbst fielen auf und sind behoben: Der Spaltenvergleich der Mini-Referenz lässt die Bezeichnungsspalte status aus (Probe), und die Prompt-Kennung eines Falls von K-M4q-1 heißt pc_cls statt pc_text, weil der verlangte Spaltenname text sonst schon in der Kennung stünde (Gegenlesen; Nachprüfung über alle 51 Aufrufe der festen Fälle). Alle Proben liegen unter tests/acceptance/.probe-m4q/ und /tmp und sind nach der Phase gelöscht."
+    }
+  ]
+}

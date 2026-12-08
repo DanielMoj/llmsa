@@ -1,0 +1,41 @@
+{
+  "id": "ANK-96",
+  "title": "Größengrenzen für das gebaute Paket: installiertes Paket (Summe der Dateigrößen) und Quelltarball",
+  "criteria": ["K-M4q-7"],
+  "value": {
+    "installed_max_bytes": 5000000,
+    "tarball_max_bytes": 10000000,
+    "byte_reading": "MB als 10^6 Byte, die strengere Lesart wie ANK-TOL.data_size (ADR-063 Nr. 5); R selbst rechnet die 5 MB der Paketgröße als 5 × 1024 KB",
+    "installed_measure": "Summe der Dateigrößen aller Dateien des aus dem Tarball installierten Pakets (docs/05 K-M4q-7)",
+    "tarball_measure": "Größe der Datei, die R CMD build erzeugt (docs/05 K-M4q-7, §M4q Nr. 7.1)"
+  },
+  "unit": "Byte; installed_max_bytes gilt für die Summe der Dateigrößen des installierten Pakets („Daten und Dokumentation“), tarball_max_bytes für den Quelltarball; Grenze eingeschlossen („nicht größer als“)",
+  "tolerance": 0,
+  "tolerance_note": "Obergrenzen, exakt; eine Messung gleich der Grenze besteht.",
+  "source_url": "docs/decisions/ADR-063-betreiberentscheidungen-vor-m4q.md, Nr. 5 und Kontext; CRAN Repository Policy, Revision 6985 (Lesung des Betreibers am Spiegel https://stat.ethz.ch/CRAN/web/packages/policies.html, ANKER-TODO.md Zeile 150); R 4.6.1: /usr/share/R/doc/manual/R-ints.html, Abschnitt „Tools“, und tools:::.check_package_CRAN_incoming",
+  "source": "Betreiberentscheidung ADR-063 Nr. 5 nach der CRAN Repository Policy (Revision 6985); zwei Belege des Reviewers aus R 4.6.1 selbst",
+  "quote": "Ein Abnahmetest baut das Paket und prüft die Größe gegen ANK-96: 5 MB für das installierte Paket in der strengeren Lesart von 10^6 Byte, 10 MB für den Quelltarball.",
+  "quote_location": "docs/decisions/ADR-063-betreiberentscheidungen-vor-m4q.md, Entscheidung Nr. 5",
+  "further_quotes": [
+    {
+      "quote": "Die CRAN Repository Policy (Revision 6985) begrenzt Daten und Dokumentation je auf 5 MB und Quelltarballs nach Möglichkeit auf 10 MB.",
+      "location": "docs/decisions/ADR-063-betreiberentscheidungen-vor-m4q.md, Kontext"
+    },
+    {
+      "quote": "Threshold used for _R_CHECK_PKG_SIZES_ (in Mb). Default: 5",
+      "location": "R Internals (R 4.6.1), Kapitel 8 „Tools“, Eintrag _R_CHECK_PKG_SIZES_THRESHOLD_; Datei /usr/share/R/doc/manual/R-ints.html, Zeile 4745 ff., SHA-256 a3bc30bfb11f364f2ce5d29683037cddd428436e4dbb41f990eb1f71486f6fcc, 448042 Byte"
+    },
+    {
+      "quote": "size > as.numeric(Sys.getenv(\"_R_CHECK_CRAN_INCOMING_TARBALL_THRESHOLD_\", unset = \"1e7\"))",
+      "location": "R 4.6.1, Paket tools, Funktion .check_package_CRAN_incoming (deparse), Prüfung der Tarballgröße in Byte"
+    },
+    {
+      "quote": "total > 1024 * as.numeric(Sys.getenv(\"_R_CHECK_PKG_SIZES_THRESHOLD_\", unset = 5))",
+      "location": "R 4.6.1, Paket tools, Funktion .check_packages (deparse), Prüfung der installierten Größe in KB aus du -k"
+    }
+  ],
+  "observations": "Messung des Betreibers am 08.12.2026 auf b7d4bdf: Quelltarball 1.052.858 Byte, installiertes Paket 2.503.379 Byte; das ist kein Anker (docs/05 §M4q Nr. 7.3). Probe des Reviewers am 08.12.2026 auf demselben Stand (versionierte Dateien in ein temporäres Verzeichnis außerhalb des Repos, R CMD build --no-manual, R CMD INSTALL in eine temporäre Bibliothek, R 4.6.1): Quelltarball 1.052.868 Byte, installiertes Paket 2.502.579 Byte in 134 Dateien, keine der acht Volllauf-Dateien im Tarball. Die Abweichung zur Messung des Betreibers liegt bei unter 0,1 %; Zeitstempel und Pfade im Bau ändern die Größe geringfügig. Beide Messungen liegen weit unter den Grenzen.",
+  "retrieved": "2026-12-09",
+  "method": "Werte aus ADR-063 Nr. 5 (5 MB und 10 MB, MB als 10^6 Byte) in Byte umgerechnet: 5 × 10^6 = 5.000.000 und 10 × 10^6 = 10.000.000. Zweitbeleg am installierten R 4.6.1 gelesen: R-ints.html mit readLines() (Eintrag _R_CHECK_PKG_SIZES_THRESHOLD_, Vorgabe 5 in Mb), Quelltext der Funktionen tools:::.check_package_CRAN_incoming (Vorgabe 1e7 Byte für die Tarballgröße) und tools:::.check_packages (1024 × 5 KB) mit deparse().",
+  "verification": "Die Grenze des Quelltarballs (10.000.000 Byte) gleicht der Vorgabe 1e7, mit der R CMD check --as-cran die Tarballgröße meldet. Die Grenze des installierten Pakets (5.000.000 Byte) ist strenger als die Vorgabe von R (5 × 1024 KB = 5.242.880 Byte, gemessen mit du -k). Lücke: Wortlaut und Revision der CRAN Repository Policy hat der Reviewer in dieser Phase nicht am Original gelesen (der Abruf der Seite war in der Sitzung nicht freigegeben); belegt sind sie durch die Lesung des Betreibers vom 03.12. und 07.12.2026 (ADR-063, Kontext; ANKER-TODO.md Zeile 150). Eintrag ACC-1 in orchestrator/handoff/M4q/CRITERIA.json unter open."
+}

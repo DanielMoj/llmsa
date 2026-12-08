@@ -1,0 +1,82 @@
+{
+  "id": "ANK-36",
+  "title": "Vergleichsstand done/M4p für M4q: R/design.R, R/utils.R, R/plan.R, inst/templates/validation_report.Rmd und inst/validation/m1d/findings.R im Tag done/M4p",
+  "criteria": ["K-M4q-1", "K-M4q-2", "K-M4q-3", "K-M4q-4", "K-M4q-5", "K-M4q-6"],
+  "value": {
+    "ref": "done/M4p",
+    "tag_object": "17dbb4202720d6b38f7fbe0c6842c38e108157c1",
+    "commit": "b7d4bdf1cb91851934479c3c7067d445ecf69d7c",
+    "files": {
+      "R/design.R": {
+        "sha256": "6f931ff64401535e48cb5fbd1c5e3cca99e8c0fc117aadbb89976e1a6a45bbe3",
+        "bytes": 7323,
+        "git_blob": "3ace21f9b40de7d10959e6f984975a65babbcb57"
+      },
+      "R/utils.R": {
+        "sha256": "785853c1e817f9daa3e8fd58aeefea86ded81861a742cea1700d6c459a84cd14",
+        "bytes": 3833,
+        "git_blob": "7463c655a2bc4f73045de854d8c9cbad570bc20b"
+      },
+      "R/plan.R": {
+        "sha256": "da7973832f5eb7bd16e2e6369d0d94db6fccaf8b57629efdc3de823f1aecfb6a",
+        "bytes": 8915,
+        "git_blob": "0fba7e87aaeee8ebc2c412bf4ad1ff8e0f81f715"
+      },
+      "inst/templates/validation_report.Rmd": {
+        "sha256": "0af8d9ee7e70ed4468291482dbd9b96a075e0be809f856c2615b2ab19b568755",
+        "bytes": 14274,
+        "git_blob": "a60ad4bf878c5ccdcbd2a10ee0cd9351dc5be254"
+      },
+      "inst/validation/m1d/findings.R": {
+        "sha256": "9ca328a24416c9b7aa3639703481f48e95614865c8b300da8b332c52f1ddedf8",
+        "bytes": 8322,
+        "git_blob": "11b7e56b08b250901f4287ec77ab0ffc2ddf2367"
+      }
+    }
+  },
+  "unit": "ref: Tag des abgenommenen Meilensteins M4p; tag_object: Objekt-ID des annotierten Tags; commit: Objekt-ID des getaggten Commits; je Datei sha256 = SHA-256 des Inhalts (hexadezimal), bytes = Größe in Byte, git_blob = Git-Objekt-ID (SHA-1) des Blobs",
+  "tolerance": 0,
+  "tolerance_note": "Datenstand, exakt.",
+  "source_url": "Tag done/M4p (.git/refs/tags/done/M4p); docs/05-ausbau-stufe1-2.md, §M4q (Zeile 115)",
+  "source": "Tag done/M4p des abgenommenen Meilensteins M4p; eigene Nachrechnung aus den Git-Objekten ohne Git-Kommando",
+  "quote": "Vergleichsstand in diesem Abschnitt ist das Tag `done/M4p` (`b7d4bdf`). „Wie nach M4p“ heißt: derselbe Rückgabewert, verglichen mit `identical()`, wo nichts anderes steht.",
+  "quote_location": "docs/05-ausbau-stufe1-2.md, §M4q, Zeile 115",
+  "further_quotes": [
+    {
+      "quote": "Fehlende Werte in Spalten, die keine Vorlage nutzt, ändern nichts; für jede Eingabe ohne einen der beiden Fälle ist der Plan wie nach M4p.",
+      "location": "docs/05-ausbau-stufe1-2.md, K-M4q-1"
+    },
+    {
+      "quote": "Unter Linux dazu der Helfer aus dem Tag `done/M4p` als Mini-Referenz.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4q Nr. 2.3"
+    },
+    {
+      "quote": "Gültig sind endliche Schätzwerte mit 0 ≤ Wert ≤ 100; außerhalb endet der Aufruf mit dem bestehenden Fehler „Planning scenario …: invalid %GRR estimate.“.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4q Nr. 3.1"
+    },
+    {
+      "quote": "Ein komplexes `nsim` endet weiter mit „`nsim` must be a positive integer.“.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4q Nr. 3.4"
+    },
+    {
+      "quote": "`results = 'asis'`, die Tabelle über `print(knitr::kable(…))` mit derselben Beschriftung wie nach M4p.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4q Nr. 4.1"
+    },
+    {
+      "quote": "Ohne Regelkarte bleibt der Abschnitt wie nach M4p. Der Wortlaut beider Sätze bleibt.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4q Nr. 5.2"
+    },
+    {
+      "quote": "je mit den Spalten der heutigen Rückgabe von `m1d_convergence_sensitivity()` (`tables`, `diagnostics`) und einer Spalte `replicates_sha256` mit der SHA-256 der Replikatdatei, aus der sie stammen.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4q Nr. 6.1"
+    },
+    {
+      "quote": "Unter `R/` ändern sich nur `design.R`, `utils.R` und `plan.R`; `R/run.R` bleibt unverändert (ADR-063 Nr. 1).",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4q, Abschnitt „Dateien“"
+    }
+  ],
+  "observations": "Die Abnahmetests von M4q vergleichen das Paket unter Test mit dem Stand done/M4p: msa_design() für jede Eingabe ohne fehlende Vorlage und ohne fehlenden genutzten Feldwert (K-M4q-1), hash_text() als Mini-Referenz unter Linux (K-M4q-2), die Meldungen von msa_plan() zu ungültigen Schätzwerten und zu nsim (K-M4q-3), die Beschriftung der Bootstrap-Tabelle (K-M4q-4) und den Wortlaut der zwei Sätze zu R_4s (K-M4q-5) aus der Berichtsvorlage sowie die Spaltennamen der heutigen Rückgabe von m1d_convergence_sensitivity() (K-M4q-6, Nr. 6.1; die Werte prüft dort eine unabhängige Mini-Referenz). Der Test liest die Dateien mit git cat-file aus dem Tag (wie ANK-33 bis ANK-35), prüft sie gegen sha256 und lädt die drei R-Dateien in eine gemeinsame Umgebung, deren Eltern der Namensraum des Pakets unter Test ist; die Vorlage liest er als Text, findings.R lädt er in eine eigene Umgebung. Andere Dateien unter R/ ändern sich in M4q nicht (Abschnitt „Dateien“); ihre Helfer sind daher die von done/M4p. Zu Beginn von ACCEPTANCE M4q gleichen die fünf Dateien im Arbeitsbaum den Blobs des Tags byte für byte; der Tag plan/M4q entsteht erst nach der Planfreigabe.",
+  "retrieved": "2026-12-09",
+  "method": "Ohne Git-Kommando: .git/refs/tags/done/M4p gelesen (Tag-Objekt 17dbb420…), Git-Objekte (lose und aus Pack-Dateien, Deltas aufgelöst) mit memDecompress() entpackt und je Objekt gegen seine SHA-1 geprüft; Tag → Commit b7d4bdf1… → Baum → Blobs; Größe und SHA-256 (tools::sha256sum) je Blob berechnet und mit dem Arbeitsbaum verglichen.",
+  "verification": "SHA-256 und Inhalt der fünf Blobs gleich den Dateien im Arbeitsbaum zu Beginn von ACCEPTANCE M4q (Stand ea96359); der Git-Status der Sitzung zeigte unter R/ und inst/ keine Änderung. Die drei R-Dateien lassen sich mit sys.source() in eine Umgebung laden, findings.R ebenso (Probe des Reviewers, R 4.6.1)."
+}
