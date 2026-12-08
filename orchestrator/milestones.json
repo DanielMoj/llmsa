@@ -75,5 +75,12 @@
     "criteriaRef": ["K-M4p-1", "K-M4p-2", "K-M4p-3", "K-M4p-4", "K-M4p-5", "K-M4p-6", "K-M4p-7"],
     "deps": ["M1c", "M3c", "M3d"],
     "effort": "high"
+  },
+  {
+    "id": "M4q",
+    "title": "CRAN-Vorbereitung, Teil 2: benannter Fehler bei fehlenden Feldwerten in msa_design(), plattformunabhängiger prompt_hash, Ränder von msa_plan(), Bericht und Vignette ohne Volllauf-Dateien, Paketgröße",
+    "criteriaRef": ["K-M4q-1", "K-M4q-2", "K-M4q-3", "K-M4q-4", "K-M4q-5", "K-M4q-6", "K-M4q-7"],
+    "deps": ["M1d", "M3c", "M3d", "M4p"],
+    "effort": "high"
   }
 ]

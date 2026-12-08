@@ -120,8 +120,8 @@ Wechsel je Phase (Betreiber-Commits zwischen Meilensteinen):
 | Prüfweg | Kriterien |
 | --- | --- |
 | Gate deps | K-M0-1 |
-| Gate lint | K-M0-3; Bauanteil von K-M1a-7, K-M1b-7, K-M1c-5, K-M1d-2, K-M1d-4, K-M1d-5; Bauanteil von K-M4p-1 (Beispiele in `?parsers`) und K-M4p-7 (Vignette `llmsa.Rmd`) |
-| Gate tests (Abnahmetests, Klasse-A-Simulationen, Kurzläufe der Klasse B) | K-M0-2, K-M0-4, K-M0-5, K-M0-7; K-M1a-1 bis K-M1a-7; K-M1b-1 bis K-M1b-7; K-M1c-1 bis K-M1c-5, K-M1c-7, K-M1c-8; K-M1d-1 bis K-M1d-8; K-M2-1 bis K-M2-7; K-M3a-1 bis K-M3a-7; K-M3b-1 bis K-M3b-6; K-M3c-1 bis K-M3c-6; K-M3d-1 bis K-M3d-6; K-M4p-1 bis K-M4p-7 |
+| Gate lint | K-M0-3; Bauanteil von K-M1a-7, K-M1b-7, K-M1c-5, K-M1d-2, K-M1d-4, K-M1d-5; Bauanteil von K-M4p-1 (Beispiele in `?parsers`) und K-M4p-7 (Vignette `llmsa.Rmd`); ab M4q zwei Läufe, der zweite ohne Suggests (ADR-063 Nr. 6) |
+| Gate tests (Abnahmetests, Klasse-A-Simulationen, Kurzläufe der Klasse B) | K-M0-2, K-M0-4, K-M0-5, K-M0-7; K-M1a-1 bis K-M1a-7; K-M1b-1 bis K-M1b-7; K-M1c-1 bis K-M1c-5, K-M1c-7, K-M1c-8; K-M1d-1 bis K-M1d-8; K-M2-1 bis K-M2-7; K-M3a-1 bis K-M3a-7; K-M3b-1 bis K-M3b-6; K-M3c-1 bis K-M3c-6; K-M3d-1 bis K-M3d-6; K-M4p-1 bis K-M4p-7; K-M4q-1 bis K-M4q-7 |
 | Gate trace, territory, golden-adr, mutgate | K-M0-6 (Aggregat); Querschnitt aller Meilensteine |
 | Gate mutfull | K-M1c-6 |
 | Judge | keines; alle Kriterien sind maschinell entscheidbar |
@@ -288,3 +288,30 @@ Neue Abnahmetests laufen im Mutationslauf mit (`MUT_TEST_EXCLUDE` nimmt nur ält
 
 - `MUT_REUSE_PATHS`: `docs/05-ausbau-stufe1-2.md` hinter `docs/04-weitere-bausteine.md` ergänzen. Die Datei ist nicht versioniert; die Änderung ist lokal und kein Commit.
 - `BUILDER_EXTRA_PATHS_REGEX`, `REVIEWER_EXTRA_PATHS_REGEX`, `MUT_SCOPE_REGEX`, `MUT_SCORE_MIN`, `QA_REQUIRED_FROM`: unverändert. `QA_REQUIRED_FROM=M2` schließt M4p ein, weil M4p im Manifest hinter M2 steht.
+
+## 7. Nachtrag M4q (08.12.2026)
+
+Kein neues Gate. Das Gate lint prüft ab M4q zweimal (ADR-063 Nr. 6); `mutfull` ist nicht fällig (`MUTFULL_MILESTONES='M1c'`).
+
+### 7.1 Gates in M4q
+
+| Gate | Was es in M4q entscheidet | Trägt |
+| --- | --- | --- |
+| deps | keine neue Abhängigkeit; `DESCRIPTION` bleibt in Imports und Suggests unverändert | K-M0-1 (Querschnitt) |
+| lint | zwei Läufe von `orchestrator/lib/r-check.sh`: wie bisher und mit `_R_CHECK_DEPENDS_ONLY_=true` und `_R_CHECK_FORCE_SUGGESTS_=false` (Prüfung ohne Suggests, BL-156); baut die Vignetten `validation.Rmd` und `llmsa.Rmd` und die neu erzeugte Hilfeseite `llmsa-package.Rd`. Messung am 08.12.2026 auf `b7d4bdf`: der zweite Lauf brauchte 168 s, Status 1 NOTE (Versionsnummer) | K-M0-3 (Querschnitt) |
+| tests | Abnahmetests `tests/acceptance/test-m4q-*.R`, darunter die Tests zu K-M4q-6 und K-M4q-7 mit Bau des Pakets (Name endet auf `-build`), Unit-Tests, QA-Tests; keine Simulation | K-M4q-1 bis K-M4q-7 |
+| trace | wie in M4p: Zitat aus `CRITERIA.json` in `docs/05-ausbau-stufe1-2.md`, ID in einem Abnahmetest, jede ID aus dem Manifest in `CRITERIA.json` | Querschnitt |
+| territory | Pfadregeln wie bisher; die zwei Ergebnisdateien nach docs/05 §M4q Nr. 6 liegen unter `inst/validation/**` (Builder). Dass die Volllauf-Dateien unverändert bleiben, prüft das Code-Review | Querschnitt |
+| mutgate | Dateimenge `R/design.R`, `R/utils.R`, `R/plan.R`; für diese Menge gibt es keine Baseline, es gilt `MUT_SCORE_MIN`. In den letzten Läufen hatten die drei Dateien 489 Mutanten bei einem Score von 94,7. Die `-build`-Tests laufen im Mutationslauf nicht mit | Querschnitt |
+| golden-adr | ANK-96 (neu) ändert `reference/anchors/`; das Gate verlangt ein ADR im Diff des Meilensteins. ADR-063 liegt davor; der Reviewer legt sein ADR mit dem Anker an, wie ADR-062 in M4p | K-M0-7 (Querschnitt) |
+
+Neue Abnahmetests ohne Bau laufen im Mutationslauf mit und müssen kurz bleiben; jeder Test verlängert jeden Mutantenlauf.
+
+### 7.2 Konfiguration (`orchestrator/config.env`), Betreiber vor dem Start
+
+- `LINT_CMD` (letzte Zuweisung): `'bash orchestrator/lib/r-check.sh && _R_CHECK_DEPENDS_ONLY_=true _R_CHECK_FORCE_SUGGESTS_=false bash orchestrator/lib/r-check.sh'`.
+- `MUT_TEST_EXCLUDE` (letzte Zuweisung): in der Gruppe am Ende `|m4q-[0-9]+-[a-z0-9-]+-build$` ergänzen.
+- `AUTONOMY_LEVEL` (letzte Zuweisung): 0, für den Halt nach der ACCEPTANCE-Phase.
+- Unverändert: `MUT_REUSE_PATHS`, `MUT_SCOPE_REGEX`, `MUT_SCORE_MIN`, `QA_REQUIRED_FROM`, `PUSH_REMOTE=0`.
+
+Die Datei ist nicht versioniert; die Änderungen sind lokal und kein Commit. Der Stand, mit dem M4p lief, ist außerhalb des Repos gesichert.

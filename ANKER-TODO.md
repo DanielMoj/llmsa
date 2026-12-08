@@ -141,13 +141,16 @@ Vorschläge der Projektierung, am 24.10.2026, 22:20 vom Betreiber mit den Änder
 | ANK-TOL.parser_cases | Anzahl und Seed der zufällig erzeugten Eingaben; gilt auch für K-M4p-2 und K-M4p-4 | K-M4p-1, K-M4p-2, K-M4p-4 | vorhanden | Betreiberfestlegung | vorhanden, unverändert |
 | ANK-69 | Klassen und Aliase für die Eingaben zu `parse_choice()` | K-M4p-2 | vorhanden (ADR-053 Nr. 3.1) | Datenstand | vorhanden, unverändert |
 
-Vorgemerkt für M4q, noch nicht erheben:
+Kein Anker: Die Formeln für den Monte-Carlo-Standardfehler des Variationskoeffizienten und von 1/ARL (BL-147) stehen mit (!) in der Formelsammlung des Betreibers und bleiben offen, bis sie an der Quelle geprüft sind. M4p hat dazu kein Kriterium.
+
+## M4q — CRAN-Vorbereitung, Teil 2
 
 | ANK | Was | Kriterien | Vermutete Quelle und Fundstelle | Art | Status |
 | --- | --- | --- | --- | --- | --- |
-| ANK-96 | Größengrenze für Daten und Dokumentation eines Pakets auf CRAN | Kriterium zur Größe in M4q | CRAN Repository Policy, Revision 6985, gelesen am 03.12.2026 am Spiegel `https://stat.ethz.ch/CRAN/web/packages/policies.html`; Kurzzitat „neither data nor documentation should exceed 5MB“ | Regelwerk | Wert, Wortlaut und Revision am Original prüfen |
+| ANK-96 | Größengrenzen von CRAN mit zwei Werten: Daten und Dokumentation, angewandt auf das installierte Paket (Summe der Dateigrößen), und Quelltarball | K-M4q-7 | CRAN Repository Policy, Revision 6985, am 03.12. und 07.12.2026 am Spiegel `https://stat.ethz.ch/CRAN/web/packages/policies.html` gelesen: Daten und Dokumentation je höchstens 5 MB, Quelltarball nach Möglichkeit höchstens 10 MB. Zweiter Beleg für 5 MB: Vorgabe von `_R_CHECK_PKG_SIZES_THRESHOLD_` im Handbuch „R Internals“, Abschnitt „Tools“ (am Original prüfen). MB als 10^6 Byte, die strengere Lesart wie ANK-TOL.data_size | Regelwerk | offen; der Reviewer erhebt Werte, Wortlaut und Revision am Original (ADR-063 Nr. 5) |
+| ANK-TOL.arithmetic | Vergleich der Ergebnisdateien der Konvergenz-Sensitivität mit der Neuberechnung aus der Replikatdatei | K-M4q-6 | vorhanden | Betreiberfestlegung | vorhanden, unverändert |
 
-Kein Anker: Die Formeln für den Monte-Carlo-Standardfehler des Variationskoeffizienten und von 1/ARL (BL-147) stehen mit (!) in der Formelsammlung des Betreibers und bleiben offen, bis sie an der Quelle geprüft sind. M4p hat dazu kein Kriterium.
+Kein Anker: Die Definition von `prompt_hash` (K-M4q-2) ist eine Festlegung (ADR-063 Nr. 4) und kein Messwert; ihre zwei Rechenwege nennt die Spec. Die Randwerte von `msa_plan()` (K-M4q-3) folgen aus Code und Spec.
 
 ## Nicht vergeben
 
