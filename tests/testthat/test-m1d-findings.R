@@ -189,7 +189,10 @@ test_that("convergence files reproduce numeric cells and bytes independently of 
   expect_match(text, ",[0-9.e+-]+,NA,")
   read <- e$m1d_convergence_sensitivity(file.path(dirs[1], "absent.csv"))
   expect_identical(read$source, "results")
-  expect_identical(read$source_files, first$value)
+  # On Windows dirname() returns forward slashes; compare names and normalized paths (as in BL-149).
+  expect_identical(names(read$source_files), names(first$value))
+  expect_identical(unname(normalizePath(read$source_files, winslash = "/")),
+                   unname(normalizePath(first$value, winslash = "/")))
   expect_identical(read$replicates_sha256, hash)
   for (part in names(expected)) {
     expect_identical(names(read[[part]]), names(expected[[part]]))
