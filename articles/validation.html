@@ -4407,8 +4407,861 @@ Selecting on convergence can itself introduce selection bias: this
 comparison is a descriptive sensitivity analysis, not a replacement
 estimator or a reason to discard inconvenient estimates from the main
 study.</p>
-<p>not available: ordinal_recovery_replicates.csv is missing. The
-full-run acceptance still requires the replicate file.</p>
+<p>Source: ordinal_recovery_convergence.csv and
+ordinal_recovery_convergence_diagnostics.csv (packaged convergence
+results derived from the recorded replicates).</p>
+<table class="table">
+<caption>Diagnostics over actual outer repetitions; unknown flags are
+shown separately.</caption>
+<colgroup>
+<col width="6%">
+<col width="3%">
+<col width="9%">
+<col width="14%">
+<col width="13%">
+<col width="12%">
+<col width="6%">
+<col width="12%">
+<col width="10%">
+<col width="10%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">scenario</th>
+<th align="left">n</th>
+<th align="left">nonconverged</th>
+<th align="left">convergence_unknown</th>
+<th align="left">nonconverged_share</th>
+<th align="left">nonconverged_mcse</th>
+<th align="left">singular</th>
+<th align="left">singular_unknown</th>
+<th align="left">singular_share</th>
+<th align="left">singular_mcse</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S-ord-1</td>
+<td align="left">1000</td>
+<td align="left">9</td>
+<td align="left">0</td>
+<td align="left">0.009</td>
+<td align="left">0.00298647</td>
+<td align="left">812</td>
+<td align="left">0</td>
+<td align="left">0.812</td>
+<td align="left">0.0123554</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-2</td>
+<td align="left">1000</td>
+<td align="left">18</td>
+<td align="left">0</td>
+<td align="left">0.018</td>
+<td align="left">0.00420428</td>
+<td align="left">797</td>
+<td align="left">0</td>
+<td align="left">0.797</td>
+<td align="left">0.0127197</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-3</td>
+<td align="left">1000</td>
+<td align="left">20</td>
+<td align="left">0</td>
+<td align="left">0.02</td>
+<td align="left">0.00442719</td>
+<td align="left">812</td>
+<td align="left">0</td>
+<td align="left">0.812</td>
+<td align="left">0.0123554</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-4</td>
+<td align="left">1000</td>
+<td align="left">16</td>
+<td align="left">0</td>
+<td align="left">0.016</td>
+<td align="left">0.00396787</td>
+<td align="left">789</td>
+<td align="left">0</td>
+<td align="left">0.789</td>
+<td align="left">0.0129027</td>
+</tr>
+</tbody>
+</table>
+<p>S-ord-1</p>
+<table class="table">
+<colgroup>
+<col width="6%">
+<col width="12%">
+<col width="19%">
+<col width="3%">
+<col width="8%">
+<col width="8%">
+<col width="8%">
+<col width="9%">
+<col width="7%">
+<col width="8%">
+<col width="7%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">scenario</th>
+<th align="left">estimand</th>
+<th align="left">selection</th>
+<th align="left">n</th>
+<th align="left">bias</th>
+<th align="left">bias_mcse</th>
+<th align="left">rel_bias</th>
+<th align="left">rel_bias_mcse</th>
+<th align="left">empse</th>
+<th align="left">empse_mcse</th>
+<th align="left">status</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S-ord-1</td>
+<td align="left">grr_pct_study_var</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">-0.125273</td>
+<td align="left">0.110754</td>
+<td align="left">-0.00168297</td>
+<td align="left">0.00148791</td>
+<td align="left">3.50234</td>
+<td align="left">0.0783538</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-1</td>
+<td align="left">grr_pct_study_var</td>
+<td align="left">converged finite estimates</td>
+<td align="left">991</td>
+<td align="left">-0.117658</td>
+<td align="left">0.111316</td>
+<td align="left">-0.00158067</td>
+<td align="left">0.00149546</td>
+<td align="left">3.50425</td>
+<td align="left">0.0787521</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-1</td>
+<td align="left">icc_items</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">0.000637983</td>
+<td align="left">0.00165117</td>
+<td align="left">0.00143068</td>
+<td align="left">0.00370276</td>
+<td align="left">0.0522147</td>
+<td align="left">0.00116814</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-1</td>
+<td align="left">icc_items</td>
+<td align="left">converged finite estimates</td>
+<td align="left">991</td>
+<td align="left">0.000523478</td>
+<td align="left">0.00165959</td>
+<td align="left">0.0011739</td>
+<td align="left">0.00372162</td>
+<td align="left">0.052244</td>
+<td align="left">0.0011741</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-1</td>
+<td align="left">item</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">0.00395243</td>
+<td align="left">0.00635032</td>
+<td align="left">0.00395243</td>
+<td align="left">0.00635032</td>
+<td align="left">0.200815</td>
+<td align="left">0.0044926</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-1</td>
+<td align="left">item</td>
+<td align="left">converged finite estimates</td>
+<td align="left">991</td>
+<td align="left">0.00390423</td>
+<td align="left">0.00638922</td>
+<td align="left">0.00390423</td>
+<td align="left">0.00638922</td>
+<td align="left">0.201134</td>
+<td align="left">0.00452014</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-1</td>
+<td align="left">item:model</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">0.00211939</td>
+<td align="left">0.000972256</td>
+<td align="left">0.0235487</td>
+<td align="left">0.0108028</td>
+<td align="left">0.0307454</td>
+<td align="left">0.000687833</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-1</td>
+<td align="left">item:model</td>
+<td align="left">converged finite estimates</td>
+<td align="left">991</td>
+<td align="left">0.0021756</td>
+<td align="left">0.0009794</td>
+<td align="left">0.0241734</td>
+<td align="left">0.0108822</td>
+<td align="left">0.0308317</td>
+<td align="left">0.00069289</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-1</td>
+<td align="left">model</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">-0.0181983</td>
+<td align="left">0.00227219</td>
+<td align="left">-0.202203</td>
+<td align="left">0.0252466</td>
+<td align="left">0.0718531</td>
+<td align="left">0.00160749</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-1</td>
+<td align="left">model</td>
+<td align="left">converged finite estimates</td>
+<td align="left">991</td>
+<td align="left">-0.0181243</td>
+<td align="left">0.0022806</td>
+<td align="left">-0.201382</td>
+<td align="left">0.0253399</td>
+<td align="left">0.0717935</td>
+<td align="left">0.00161344</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-1</td>
+<td align="left">prompt</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">-0.00952569</td>
+<td align="left">0.00165618</td>
+<td align="left">-0.152411</td>
+<td align="left">0.0264989</td>
+<td align="left">0.052373</td>
+<td align="left">0.00117168</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-1</td>
+<td align="left">prompt</td>
+<td align="left">converged finite estimates</td>
+<td align="left">991</td>
+<td align="left">-0.00926904</td>
+<td align="left">0.00166774</td>
+<td align="left">-0.148305</td>
+<td align="left">0.0266839</td>
+<td align="left">0.0525008</td>
+<td align="left">0.00117987</td>
+<td align="left">available</td>
+</tr>
+</tbody>
+</table>
+<p>S-ord-2</p>
+<table class="table">
+<colgroup>
+<col width="6%">
+<col width="12%">
+<col width="19%">
+<col width="3%">
+<col width="8%">
+<col width="8%">
+<col width="8%">
+<col width="9%">
+<col width="7%">
+<col width="8%">
+<col width="7%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">scenario</th>
+<th align="left">estimand</th>
+<th align="left">selection</th>
+<th align="left">n</th>
+<th align="left">bias</th>
+<th align="left">bias_mcse</th>
+<th align="left">rel_bias</th>
+<th align="left">rel_bias_mcse</th>
+<th align="left">empse</th>
+<th align="left">empse_mcse</th>
+<th align="left">status</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S-ord-2</td>
+<td align="left">grr_pct_study_var</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">0.0347232</td>
+<td align="left">0.113032</td>
+<td align="left">0.000466485</td>
+<td align="left">0.00151851</td>
+<td align="left">3.57438</td>
+<td align="left">0.0799656</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-2</td>
+<td align="left">grr_pct_study_var</td>
+<td align="left">converged finite estimates</td>
+<td align="left">982</td>
+<td align="left">0.0355778</td>
+<td align="left">0.114488</td>
+<td align="left">0.000477966</td>
+<td align="left">0.00153808</td>
+<td align="left">3.5877</td>
+<td align="left">0.0809965</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-2</td>
+<td align="left">icc_items</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">-0.00179339</td>
+<td align="left">0.00168449</td>
+<td align="left">-0.00402168</td>
+<td align="left">0.00377748</td>
+<td align="left">0.0532684</td>
+<td align="left">0.00119171</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-2</td>
+<td align="left">icc_items</td>
+<td align="left">converged finite estimates</td>
+<td align="left">982</td>
+<td align="left">-0.00181562</td>
+<td align="left">0.00170576</td>
+<td align="left">-0.00407154</td>
+<td align="left">0.00382517</td>
+<td align="left">0.0534532</td>
+<td align="left">0.00120677</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-2</td>
+<td align="left">item</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">-0.0016251</td>
+<td align="left">0.0064879</td>
+<td align="left">-0.0016251</td>
+<td align="left">0.0064879</td>
+<td align="left">0.205165</td>
+<td align="left">0.00458993</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-2</td>
+<td align="left">item</td>
+<td align="left">converged finite estimates</td>
+<td align="left">982</td>
+<td align="left">-0.00151254</td>
+<td align="left">0.00657985</td>
+<td align="left">-0.00151254</td>
+<td align="left">0.00657985</td>
+<td align="left">0.206192</td>
+<td align="left">0.00465503</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-2</td>
+<td align="left">item:model</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">0.00160385</td>
+<td align="left">0.000717591</td>
+<td align="left">0.0178205</td>
+<td align="left">0.00797323</td>
+<td align="left">0.0226922</td>
+<td align="left">0.000507667</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-2</td>
+<td align="left">item:model</td>
+<td align="left">converged finite estimates</td>
+<td align="left">982</td>
+<td align="left">0.00150289</td>
+<td align="left">0.000727319</td>
+<td align="left">0.0166987</td>
+<td align="left">0.00808132</td>
+<td align="left">0.0227919</td>
+<td align="left">0.000514554</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-2</td>
+<td align="left">model</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">-0.0168554</td>
+<td align="left">0.00230711</td>
+<td align="left">-0.187283</td>
+<td align="left">0.0256346</td>
+<td align="left">0.0729573</td>
+<td align="left">0.00163219</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-2</td>
+<td align="left">model</td>
+<td align="left">converged finite estimates</td>
+<td align="left">982</td>
+<td align="left">-0.0167918</td>
+<td align="left">0.00233361</td>
+<td align="left">-0.186575</td>
+<td align="left">0.025929</td>
+<td align="left">0.0731281</td>
+<td align="left">0.00165095</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-2</td>
+<td align="left">prompt</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">-0.00435936</td>
+<td align="left">0.0012259</td>
+<td align="left">-0.0697498</td>
+<td align="left">0.0196144</td>
+<td align="left">0.0387663</td>
+<td align="left">0.000867275</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-2</td>
+<td align="left">prompt</td>
+<td align="left">converged finite estimates</td>
+<td align="left">982</td>
+<td align="left">-0.00439241</td>
+<td align="left">0.00123293</td>
+<td align="left">-0.0702786</td>
+<td align="left">0.0197269</td>
+<td align="left">0.0386362</td>
+<td align="left">0.000872258</td>
+<td align="left">available</td>
+</tr>
+</tbody>
+</table>
+<p>S-ord-3</p>
+<table class="table">
+<colgroup>
+<col width="6%">
+<col width="12%">
+<col width="19%">
+<col width="3%">
+<col width="9%">
+<col width="7%">
+<col width="9%">
+<col width="9%">
+<col width="7%">
+<col width="8%">
+<col width="7%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">scenario</th>
+<th align="left">estimand</th>
+<th align="left">selection</th>
+<th align="left">n</th>
+<th align="left">bias</th>
+<th align="left">bias_mcse</th>
+<th align="left">rel_bias</th>
+<th align="left">rel_bias_mcse</th>
+<th align="left">empse</th>
+<th align="left">empse_mcse</th>
+<th align="left">status</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S-ord-3</td>
+<td align="left">grr_pct_study_var</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">0.168115</td>
+<td align="left">0.129819</td>
+<td align="left">0.00294099</td>
+<td align="left">0.00227104</td>
+<td align="left">4.10523</td>
+<td align="left">0.0918417</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-3</td>
+<td align="left">grr_pct_study_var</td>
+<td align="left">converged finite estimates</td>
+<td align="left">980</td>
+<td align="left">0.163064</td>
+<td align="left">0.130847</td>
+<td align="left">0.00285263</td>
+<td align="left">0.00228901</td>
+<td align="left">4.09614</td>
+<td align="left">0.0925697</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-3</td>
+<td align="left">icc_items</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">-0.00360842</td>
+<td align="left">0.00150216</td>
+<td align="left">-0.00535977</td>
+<td align="left">0.00223124</td>
+<td align="left">0.0475026</td>
+<td align="left">0.00106272</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-3</td>
+<td align="left">icc_items</td>
+<td align="left">converged finite estimates</td>
+<td align="left">980</td>
+<td align="left">-0.00354303</td>
+<td align="left">0.00151343</td>
+<td align="left">-0.00526264</td>
+<td align="left">0.00224798</td>
+<td align="left">0.0473779</td>
+<td align="left">0.0010707</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-3</td>
+<td align="left">item</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">-0.000680181</td>
+<td align="left">0.0161926</td>
+<td align="left">-0.000265696</td>
+<td align="left">0.00632523</td>
+<td align="left">0.512054</td>
+<td align="left">0.0114556</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-3</td>
+<td align="left">item</td>
+<td align="left">converged finite estimates</td>
+<td align="left">980</td>
+<td align="left">-0.000357753</td>
+<td align="left">0.016346</td>
+<td align="left">-0.000139747</td>
+<td align="left">0.00638515</td>
+<td align="left">0.51171</td>
+<td align="left">0.0115643</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-3</td>
+<td align="left">item:model</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">0.00179274</td>
+<td align="left">0.00103592</td>
+<td align="left">0.0199194</td>
+<td align="left">0.0115102</td>
+<td align="left">0.0327587</td>
+<td align="left">0.000732873</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-3</td>
+<td align="left">item:model</td>
+<td align="left">converged finite estimates</td>
+<td align="left">980</td>
+<td align="left">0.0017884</td>
+<td align="left">0.00105051</td>
+<td align="left">0.0198711</td>
+<td align="left">0.0116724</td>
+<td align="left">0.0328863</td>
+<td align="left">0.000743205</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-3</td>
+<td align="left">model</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">-0.0153654</td>
+<td align="left">0.00224351</td>
+<td align="left">-0.170727</td>
+<td align="left">0.0249279</td>
+<td align="left">0.0709461</td>
+<td align="left">0.0015872</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-3</td>
+<td align="left">model</td>
+<td align="left">converged finite estimates</td>
+<td align="left">980</td>
+<td align="left">-0.0156277</td>
+<td align="left">0.00226048</td>
+<td align="left">-0.173641</td>
+<td align="left">0.0251165</td>
+<td align="left">0.0707643</td>
+<td align="left">0.00159922</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-3</td>
+<td align="left">prompt</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">-0.0068387</td>
+<td align="left">0.00179576</td>
+<td align="left">-0.109419</td>
+<td align="left">0.0287322</td>
+<td align="left">0.056787</td>
+<td align="left">0.00127043</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-3</td>
+<td align="left">prompt</td>
+<td align="left">converged finite estimates</td>
+<td align="left">980</td>
+<td align="left">-0.00682311</td>
+<td align="left">0.00181755</td>
+<td align="left">-0.10917</td>
+<td align="left">0.0290809</td>
+<td align="left">0.0568984</td>
+<td align="left">0.00128586</td>
+<td align="left">available</td>
+</tr>
+</tbody>
+</table>
+<p>S-ord-4</p>
+<table class="table">
+<colgroup>
+<col width="6%">
+<col width="12%">
+<col width="18%">
+<col width="3%">
+<col width="9%">
+<col width="8%">
+<col width="9%">
+<col width="9%">
+<col width="6%">
+<col width="8%">
+<col width="6%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">scenario</th>
+<th align="left">estimand</th>
+<th align="left">selection</th>
+<th align="left">n</th>
+<th align="left">bias</th>
+<th align="left">bias_mcse</th>
+<th align="left">rel_bias</th>
+<th align="left">rel_bias_mcse</th>
+<th align="left">empse</th>
+<th align="left">empse_mcse</th>
+<th align="left">status</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S-ord-4</td>
+<td align="left">block</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">0.000995367</td>
+<td align="left">0.000451907</td>
+<td align="left">0.0995367</td>
+<td align="left">0.0451907</td>
+<td align="left">0.0142906</td>
+<td align="left">0.000319707</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-4</td>
+<td align="left">block</td>
+<td align="left">converged finite estimates</td>
+<td align="left">984</td>
+<td align="left">0.000979918</td>
+<td align="left">0.000455505</td>
+<td align="left">0.0979918</td>
+<td align="left">0.0455505</td>
+<td align="left">0.0142886</td>
+<td align="left">0.000322254</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-4</td>
+<td align="left">grr_pct_study_var</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">-0.286697</td>
+<td align="left">0.0879519</td>
+<td align="left">-0.00384474</td>
+<td align="left">0.00117947</td>
+<td align="left">2.78128</td>
+<td align="left">0.0622225</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-4</td>
+<td align="left">grr_pct_study_var</td>
+<td align="left">converged finite estimates</td>
+<td align="left">984</td>
+<td align="left">-0.298257</td>
+<td align="left">0.0888445</td>
+<td align="left">-0.00399976</td>
+<td align="left">0.00119144</td>
+<td align="left">2.78694</td>
+<td align="left">0.0628545</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-4</td>
+<td align="left">icc_items</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">0.00349472</td>
+<td align="left">0.00130511</td>
+<td align="left">0.00787186</td>
+<td align="left">0.00293977</td>
+<td align="left">0.0412713</td>
+<td align="left">0.000923317</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-4</td>
+<td align="left">icc_items</td>
+<td align="left">converged finite estimates</td>
+<td align="left">984</td>
+<td align="left">0.00366331</td>
+<td align="left">0.00131824</td>
+<td align="left">0.00825161</td>
+<td align="left">0.00296933</td>
+<td align="left">0.0413515</td>
+<td align="left">0.000932608</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-4</td>
+<td align="left">item</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">-0.00139942</td>
+<td align="left">0.00487517</td>
+<td align="left">-0.00139942</td>
+<td align="left">0.00487517</td>
+<td align="left">0.154166</td>
+<td align="left">0.00344899</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-4</td>
+<td align="left">item</td>
+<td align="left">converged finite estimates</td>
+<td align="left">984</td>
+<td align="left">-0.000412487</td>
+<td align="left">0.00492568</td>
+<td align="left">-0.000412487</td>
+<td align="left">0.00492568</td>
+<td align="left">0.154512</td>
+<td align="left">0.00348475</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-4</td>
+<td align="left">item:model</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">6.53399e-05</td>
+<td align="left">0.0005059</td>
+<td align="left">0.000725999</td>
+<td align="left">0.00562112</td>
+<td align="left">0.015998</td>
+<td align="left">0.000357905</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-4</td>
+<td align="left">item:model</td>
+<td align="left">converged finite estimates</td>
+<td align="left">984</td>
+<td align="left">0.000112316</td>
+<td align="left">0.000512275</td>
+<td align="left">0.00124796</td>
+<td align="left">0.00569195</td>
+<td align="left">0.0160695</td>
+<td align="left">0.000362418</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-4</td>
+<td align="left">model</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">-0.0210329</td>
+<td align="left">0.00217048</td>
+<td align="left">-0.233699</td>
+<td align="left">0.0241164</td>
+<td align="left">0.0686366</td>
+<td align="left">0.00153553</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-4</td>
+<td align="left">model</td>
+<td align="left">converged finite estimates</td>
+<td align="left">984</td>
+<td align="left">-0.0208426</td>
+<td align="left">0.00218585</td>
+<td align="left">-0.231585</td>
+<td align="left">0.0242872</td>
+<td align="left">0.0685675</td>
+<td align="left">0.00154642</td>
+<td align="left">available</td>
+</tr>
+<tr class="odd">
+<td align="left">S-ord-4</td>
+<td align="left">prompt</td>
+<td align="left">all finite estimates</td>
+<td align="left">1000</td>
+<td align="left">-0.0124167</td>
+<td align="left">0.00150468</td>
+<td align="left">-0.198667</td>
+<td align="left">0.0240749</td>
+<td align="left">0.0475823</td>
+<td align="left">0.0010645</td>
+<td align="left">available</td>
+</tr>
+<tr class="even">
+<td align="left">S-ord-4</td>
+<td align="left">prompt</td>
+<td align="left">converged finite estimates</td>
+<td align="left">984</td>
+<td align="left">-0.0123292</td>
+<td align="left">0.00152227</td>
+<td align="left">-0.197267</td>
+<td align="left">0.0243563</td>
+<td align="left">0.0477516</td>
+<td align="left">0.00107695</td>
+<td align="left">available</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <div class="section level2">
@@ -9271,7 +10124,7 @@ stop the table from rendering.</p>
 </tr>
 </tbody>
 </table>
-<p>Elapsed time: 12.066 seconds, with R 4.6.2 and llmsa 0.2.0.9000. The
+<p>Elapsed time: 9.245 seconds, with R 4.6.2 and llmsa 0.2.0.9000. The
 independent class A acceptance study checks the same scenarios and each
 interval against the t formula. These results assess the bias interval
 with independent residuals; they do not establish linearity-band
@@ -9325,9 +10178,9 @@ boundary series and an independent rule evaluator in
 <code>test-m3c-2-r4s-reading.R</code>. The warning rule does not reject
 a run. Both R_4s readings use consecutive controls; the Westgard reading
 requires that the compared controls belong to the same run. The
-interface has no run identifiers, so the caller supplies that grouping.
-Printed and rendered reports identify the reading and the actual
-positions that fired.</p>
+interface has no run identifiers, so the caller must ensure that
+grouping. Printed and rendered reports identify the reading and the
+actual positions that fired.</p>
 <p>The class A study
 <code>tests/simulation/test-westgard-false-alarm.R</code> compares each
 rule’s firing rate at each position with the analytic probability in
@@ -9335,9 +10188,28 @@ ANK-86, with Monte Carlo standard errors and the allowance from
 ANK-TOL.mc_factor. It separately reproduces Parvin’s ongoing procedure
 from ANK-87, including the in-control history before a shift, and
 compares inverse average run length with the published values using that
-anchor’s tolerance. The inverse run-length MCSE is reported using a
-delta approximation. These are harness studies; building this document
-does not rerun them.</p>
+anchor’s tolerance. The inverse run-length MCSE uses the delta method
+(van der Vaart, 1998, <em>Asymptotic Statistics</em>, chapter 3, <a href="https://doi.org/10.1017/CBO9780511802256" class="external-link">doi:10.1017/CBO9780511802256</a>).
+Koehler, Brown and Haneuse (2009), <em>The American Statistician</em>
+63(2), 155–162, section 4.1, <a href="https://doi.org/10.1198/tast.2009.0030" class="external-link">doi:10.1198/tast.2009.0030</a>,
+discuss this method for Monte Carlo error. For simulated run lengths
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>L</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">L_1,\ldots,L_n</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>L</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar L</annotation></semantics></math>
+be their mean and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>L</mi></msub><annotation encoding="application/x-tex">s_L</annotation></semantics></math>
+their sample SD. The estimator of inverse ARL and its approximate MCSE
+are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mn>1</mn><mi>/</mi><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">L</mi></mrow></mrow><mo accent="true">̂</mo></mover><mo>=</mo><mfrac><mn>1</mn><mover><mi>L</mi><mo accent="true">‾</mo></mover></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">MCSE</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mrow><mn>1</mn><mi>/</mi><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">L</mi></mrow></mrow><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><msub><mi>s</mi><mi>L</mi></msub><mrow><msqrt><mi>n</mi></msqrt><mspace width="0.167em"></mspace><msup><mover><mi>L</mi><mo accent="true">‾</mo></mover><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\widehat{1/\mathrm{ARL}} = \frac{1}{\bar L}, \qquad
+\operatorname{MCSE}(\widehat{1/\mathrm{ARL}})
+  = \frac{s_L}{\sqrt{n}\,\bar L^2}.
+</annotation></semantics></math></p>
+<p>These expressions require
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n&gt;1</annotation></semantics></math>,
+a positive mean and finite moments. Undefined MCSE values are labelled
+explicitly. These are harness studies; building this document does not
+rerun them.</p>
 <p><code>tests/acceptance/test-m3c-4-qcc-limits.R</code> observes the
 horizontal lines actually drawn by the chart and compares them with the
 closed formulas and live <code>qcc::qcc(type = "xbar.one")</code>
@@ -9442,11 +10314,38 @@ distribution well.</p>
 S-plan-3, S-plan-4.</p>
 <p>The supplementary CV MCSE below uses the <strong>delta method over
 the first two empirical raw moments</strong>, including the sample-SD
-correction and their estimated covariance. It is an approximation
-requiring positive mean and variance and finite moments; an undefined
-value is labelled explicitly. This named method is allowed by ADR-054
-pending the operator’s ACC-9 decision about the formula collection. It
-adds no acceptance threshold.</p>
+correction and their estimated covariance (van der Vaart, 1998, chapter
+3; Koehler, Brown and Haneuse, 2009, section 4.1, cited above). For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+prompt-variance estimates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">y_i</annotation></semantics></math>,
+including zeros, write</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>y</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>m</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>y</mi><mi>i</mi><mn>2</mn></msubsup><mo>,</mo><mspace width="2.0em"></mspace><mi>v</mi><mo>=</mo><msub><mi>m</mi><mn>2</mn></msub><mo>−</mo><msubsup><mi>m</mi><mn>1</mn><mn>2</mn></msubsup><mo>,</mo><mspace width="2.0em"></mspace><mi>c</mi><mo>=</mo><msqrt><mfrac><mi>n</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+m_1 = \frac{1}{n}\sum_i y_i, \qquad
+m_2 = \frac{1}{n}\sum_i y_i^2, \qquad
+v = m_2-m_1^2, \qquad c = \sqrt{\frac{n}{n-1}}.
+</annotation></semantics></math></p>
+<p>The sample coefficient of variation is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">V</mi></mrow><mo accent="true">̂</mo></mover><mo>=</mo><mi>c</mi><msqrt><mi>v</mi></msqrt><mi>/</mi><msub><mi>m</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\widehat{\mathrm{CV}}=c\sqrt{v}/m_1</annotation></semantics></math>.
+With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+the sample covariance matrix of the pairs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>,</mo><msubsup><mi>y</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(y_i,y_i^2)</annotation></semantics></math>
+and gradient</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><msub><mi>m</mi><mn>2</mn></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>m</mi><mn>1</mn><mn>2</mn></msubsup><msqrt><mi>v</mi></msqrt><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msub><mi>m</mi><mn>1</mn></msub><msqrt><mi>v</mi></msqrt><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">MCSE</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">V</mi></mrow><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mrow><msup><mi>g</mi><mi>𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>g</mi></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+g = c\begin{pmatrix}
+-m_2/(m_1^2\sqrt{v}) \\
+1/(2m_1\sqrt{v})
+\end{pmatrix}, \qquad
+\operatorname{MCSE}(\widehat{\mathrm{CV}})
+  = \sqrt{g^{\mathsf T}(S/n)g}.
+</annotation></semantics></math></p>
+<p>This approximation requires
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n&gt;1</annotation></semantics></math>,
+a positive mean and variance, and finite moments needed for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.
+An undefined value is labelled explicitly. The comparison remains
+descriptive and adds no acceptance threshold.</p>
 <table class="table">
 <colgroup>
 <col width="6%">

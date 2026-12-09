@@ -141,8 +141,12 @@ with <code>text = "reference"</code>, <code>{{text}}</code> becomes <code>{refer
 not replaced again. Prompt bytes remain unchanged from version 0.2.0
 when field values and column names contain no braces (<code>{</code> or <code>}</code>) and
 no substitution site is inside extra braces. A missing template or a
-missing value of a field used in a template yields <code>NA_character_</code>;
-unused missing fields have no effect.</p>
+missing value of a field used in a template stops with an error before
+substitution or unknown-placeholder diagnostics. The error names the
+affected prompt ids, fields and item ids (the first ten and the total
+count when more than ten items are affected). Missing values include
+<code>NA</code>, <code>NaN</code> and missing factor levels; empty strings and the text <code>"NA"</code>
+are valid. Unused missing fields have no effect.</p>
     </div>
 
     <div class="section level2">

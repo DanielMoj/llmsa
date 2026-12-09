@@ -160,6 +160,6 @@ if (requireNamespace("rmarkdown", quietly = TRUE) && rmarkdown::pandoc_available
                     output_file = tempfile(fileext = ".html"))
   out
 }
-#> [1] "/tmp/RtmpAujRlH/file1c8363a3e533.html"
+#> [1] "/tmp/Rtmp5t4A9s/file1c62608f299f.html"
 # }
 ```

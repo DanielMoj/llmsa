@@ -92,8 +92,12 @@ Single substitution also applies to sites inside extra braces: with
 replaced again. Prompt bytes remain unchanged from version 0.2.0 when
 field values and column names contain no braces (`{` or `}`) and no
 substitution site is inside extra braces. A missing template or a
-missing value of a field used in a template yields `NA_character_`;
-unused missing fields have no effect.
+missing value of a field used in a template stops with an error before
+substitution or unknown-placeholder diagnostics. The error names the
+affected prompt ids, fields and item ids (the first ten and the total
+count when more than ten items are affected). Missing values include
+`NA`, `NaN` and missing factor levels; empty strings and the text `"NA"`
+are valid. Unused missing fields have no effect.
 
 ## Examples
 

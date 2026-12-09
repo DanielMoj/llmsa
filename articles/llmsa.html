@@ -143,6 +143,9 @@ prompt effect, a model effect and replicate noise, and writes a sentence
 containing the tier, so that the parser is exercised too.
 <code>store</code> keeps every raw response; an interrupted study
 resumes from the store.</p>
+<p>Known CSV limitation: after <code>resume = TRUE</code>, a stored
+response consisting of exactly the text <code>"NA"</code> is read as
+missing. SQLite stores are not affected.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">backend</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/backends.html">backend_mock</a></span><span class="op">(</span><span class="va">truth</span>, levels <span class="op">=</span> <span class="va">tiers</span>, thresholds <span class="op">=</span> <span class="va">cuts</span>,</span>
 <span>                        sd_prompt <span class="op">=</span> <span class="fl">0.25</span>, sd_model <span class="op">=</span> <span class="fl">0.3</span>, sd_rep <span class="op">=</span> <span class="fl">0.45</span>,</span>

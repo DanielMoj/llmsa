@@ -691,8 +691,89 @@ comparison is a descriptive sensitivity analysis, not a replacement
 estimator or a reason to discard inconvenient estimates from the main
 study.
 
-not available: ordinal_recovery_replicates.csv is missing. The full-run
-acceptance still requires the replicate file.
+Source: ordinal_recovery_convergence.csv and
+ordinal_recovery_convergence_diagnostics.csv (packaged convergence
+results derived from the recorded replicates).
+
+| scenario | n | nonconverged | convergence_unknown | nonconverged_share | nonconverged_mcse | singular | singular_unknown | singular_share | singular_mcse |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| S-ord-1 | 1000 | 9 | 0 | 0.009 | 0.00298647 | 812 | 0 | 0.812 | 0.0123554 |
+| S-ord-2 | 1000 | 18 | 0 | 0.018 | 0.00420428 | 797 | 0 | 0.797 | 0.0127197 |
+| S-ord-3 | 1000 | 20 | 0 | 0.02 | 0.00442719 | 812 | 0 | 0.812 | 0.0123554 |
+| S-ord-4 | 1000 | 16 | 0 | 0.016 | 0.00396787 | 789 | 0 | 0.789 | 0.0129027 |
+
+Diagnostics over actual outer repetitions; unknown flags are shown
+separately. {.table}
+
+S-ord-1
+
+| scenario | estimand | selection | n | bias | bias_mcse | rel_bias | rel_bias_mcse | empse | empse_mcse | status |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| S-ord-1 | grr_pct_study_var | all finite estimates | 1000 | -0.125273 | 0.110754 | -0.00168297 | 0.00148791 | 3.50234 | 0.0783538 | available |
+| S-ord-1 | grr_pct_study_var | converged finite estimates | 991 | -0.117658 | 0.111316 | -0.00158067 | 0.00149546 | 3.50425 | 0.0787521 | available |
+| S-ord-1 | icc_items | all finite estimates | 1000 | 0.000637983 | 0.00165117 | 0.00143068 | 0.00370276 | 0.0522147 | 0.00116814 | available |
+| S-ord-1 | icc_items | converged finite estimates | 991 | 0.000523478 | 0.00165959 | 0.0011739 | 0.00372162 | 0.052244 | 0.0011741 | available |
+| S-ord-1 | item | all finite estimates | 1000 | 0.00395243 | 0.00635032 | 0.00395243 | 0.00635032 | 0.200815 | 0.0044926 | available |
+| S-ord-1 | item | converged finite estimates | 991 | 0.00390423 | 0.00638922 | 0.00390423 | 0.00638922 | 0.201134 | 0.00452014 | available |
+| S-ord-1 | item:model | all finite estimates | 1000 | 0.00211939 | 0.000972256 | 0.0235487 | 0.0108028 | 0.0307454 | 0.000687833 | available |
+| S-ord-1 | item:model | converged finite estimates | 991 | 0.0021756 | 0.0009794 | 0.0241734 | 0.0108822 | 0.0308317 | 0.00069289 | available |
+| S-ord-1 | model | all finite estimates | 1000 | -0.0181983 | 0.00227219 | -0.202203 | 0.0252466 | 0.0718531 | 0.00160749 | available |
+| S-ord-1 | model | converged finite estimates | 991 | -0.0181243 | 0.0022806 | -0.201382 | 0.0253399 | 0.0717935 | 0.00161344 | available |
+| S-ord-1 | prompt | all finite estimates | 1000 | -0.00952569 | 0.00165618 | -0.152411 | 0.0264989 | 0.052373 | 0.00117168 | available |
+| S-ord-1 | prompt | converged finite estimates | 991 | -0.00926904 | 0.00166774 | -0.148305 | 0.0266839 | 0.0525008 | 0.00117987 | available |
+
+S-ord-2
+
+| scenario | estimand | selection | n | bias | bias_mcse | rel_bias | rel_bias_mcse | empse | empse_mcse | status |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| S-ord-2 | grr_pct_study_var | all finite estimates | 1000 | 0.0347232 | 0.113032 | 0.000466485 | 0.00151851 | 3.57438 | 0.0799656 | available |
+| S-ord-2 | grr_pct_study_var | converged finite estimates | 982 | 0.0355778 | 0.114488 | 0.000477966 | 0.00153808 | 3.5877 | 0.0809965 | available |
+| S-ord-2 | icc_items | all finite estimates | 1000 | -0.00179339 | 0.00168449 | -0.00402168 | 0.00377748 | 0.0532684 | 0.00119171 | available |
+| S-ord-2 | icc_items | converged finite estimates | 982 | -0.00181562 | 0.00170576 | -0.00407154 | 0.00382517 | 0.0534532 | 0.00120677 | available |
+| S-ord-2 | item | all finite estimates | 1000 | -0.0016251 | 0.0064879 | -0.0016251 | 0.0064879 | 0.205165 | 0.00458993 | available |
+| S-ord-2 | item | converged finite estimates | 982 | -0.00151254 | 0.00657985 | -0.00151254 | 0.00657985 | 0.206192 | 0.00465503 | available |
+| S-ord-2 | item:model | all finite estimates | 1000 | 0.00160385 | 0.000717591 | 0.0178205 | 0.00797323 | 0.0226922 | 0.000507667 | available |
+| S-ord-2 | item:model | converged finite estimates | 982 | 0.00150289 | 0.000727319 | 0.0166987 | 0.00808132 | 0.0227919 | 0.000514554 | available |
+| S-ord-2 | model | all finite estimates | 1000 | -0.0168554 | 0.00230711 | -0.187283 | 0.0256346 | 0.0729573 | 0.00163219 | available |
+| S-ord-2 | model | converged finite estimates | 982 | -0.0167918 | 0.00233361 | -0.186575 | 0.025929 | 0.0731281 | 0.00165095 | available |
+| S-ord-2 | prompt | all finite estimates | 1000 | -0.00435936 | 0.0012259 | -0.0697498 | 0.0196144 | 0.0387663 | 0.000867275 | available |
+| S-ord-2 | prompt | converged finite estimates | 982 | -0.00439241 | 0.00123293 | -0.0702786 | 0.0197269 | 0.0386362 | 0.000872258 | available |
+
+S-ord-3
+
+| scenario | estimand | selection | n | bias | bias_mcse | rel_bias | rel_bias_mcse | empse | empse_mcse | status |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| S-ord-3 | grr_pct_study_var | all finite estimates | 1000 | 0.168115 | 0.129819 | 0.00294099 | 0.00227104 | 4.10523 | 0.0918417 | available |
+| S-ord-3 | grr_pct_study_var | converged finite estimates | 980 | 0.163064 | 0.130847 | 0.00285263 | 0.00228901 | 4.09614 | 0.0925697 | available |
+| S-ord-3 | icc_items | all finite estimates | 1000 | -0.00360842 | 0.00150216 | -0.00535977 | 0.00223124 | 0.0475026 | 0.00106272 | available |
+| S-ord-3 | icc_items | converged finite estimates | 980 | -0.00354303 | 0.00151343 | -0.00526264 | 0.00224798 | 0.0473779 | 0.0010707 | available |
+| S-ord-3 | item | all finite estimates | 1000 | -0.000680181 | 0.0161926 | -0.000265696 | 0.00632523 | 0.512054 | 0.0114556 | available |
+| S-ord-3 | item | converged finite estimates | 980 | -0.000357753 | 0.016346 | -0.000139747 | 0.00638515 | 0.51171 | 0.0115643 | available |
+| S-ord-3 | item:model | all finite estimates | 1000 | 0.00179274 | 0.00103592 | 0.0199194 | 0.0115102 | 0.0327587 | 0.000732873 | available |
+| S-ord-3 | item:model | converged finite estimates | 980 | 0.0017884 | 0.00105051 | 0.0198711 | 0.0116724 | 0.0328863 | 0.000743205 | available |
+| S-ord-3 | model | all finite estimates | 1000 | -0.0153654 | 0.00224351 | -0.170727 | 0.0249279 | 0.0709461 | 0.0015872 | available |
+| S-ord-3 | model | converged finite estimates | 980 | -0.0156277 | 0.00226048 | -0.173641 | 0.0251165 | 0.0707643 | 0.00159922 | available |
+| S-ord-3 | prompt | all finite estimates | 1000 | -0.0068387 | 0.00179576 | -0.109419 | 0.0287322 | 0.056787 | 0.00127043 | available |
+| S-ord-3 | prompt | converged finite estimates | 980 | -0.00682311 | 0.00181755 | -0.10917 | 0.0290809 | 0.0568984 | 0.00128586 | available |
+
+S-ord-4
+
+| scenario | estimand | selection | n | bias | bias_mcse | rel_bias | rel_bias_mcse | empse | empse_mcse | status |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| S-ord-4 | block | all finite estimates | 1000 | 0.000995367 | 0.000451907 | 0.0995367 | 0.0451907 | 0.0142906 | 0.000319707 | available |
+| S-ord-4 | block | converged finite estimates | 984 | 0.000979918 | 0.000455505 | 0.0979918 | 0.0455505 | 0.0142886 | 0.000322254 | available |
+| S-ord-4 | grr_pct_study_var | all finite estimates | 1000 | -0.286697 | 0.0879519 | -0.00384474 | 0.00117947 | 2.78128 | 0.0622225 | available |
+| S-ord-4 | grr_pct_study_var | converged finite estimates | 984 | -0.298257 | 0.0888445 | -0.00399976 | 0.00119144 | 2.78694 | 0.0628545 | available |
+| S-ord-4 | icc_items | all finite estimates | 1000 | 0.00349472 | 0.00130511 | 0.00787186 | 0.00293977 | 0.0412713 | 0.000923317 | available |
+| S-ord-4 | icc_items | converged finite estimates | 984 | 0.00366331 | 0.00131824 | 0.00825161 | 0.00296933 | 0.0413515 | 0.000932608 | available |
+| S-ord-4 | item | all finite estimates | 1000 | -0.00139942 | 0.00487517 | -0.00139942 | 0.00487517 | 0.154166 | 0.00344899 | available |
+| S-ord-4 | item | converged finite estimates | 984 | -0.000412487 | 0.00492568 | -0.000412487 | 0.00492568 | 0.154512 | 0.00348475 | available |
+| S-ord-4 | item:model | all finite estimates | 1000 | 6.53399e-05 | 0.0005059 | 0.000725999 | 0.00562112 | 0.015998 | 0.000357905 | available |
+| S-ord-4 | item:model | converged finite estimates | 984 | 0.000112316 | 0.000512275 | 0.00124796 | 0.00569195 | 0.0160695 | 0.000362418 | available |
+| S-ord-4 | model | all finite estimates | 1000 | -0.0210329 | 0.00217048 | -0.233699 | 0.0241164 | 0.0686366 | 0.00153553 | available |
+| S-ord-4 | model | converged finite estimates | 984 | -0.0208426 | 0.00218585 | -0.231585 | 0.0242872 | 0.0685675 | 0.00154642 | available |
+| S-ord-4 | prompt | all finite estimates | 1000 | -0.0124167 | 0.00150468 | -0.198667 | 0.0240749 | 0.0475823 | 0.0010645 | available |
+| S-ord-4 | prompt | converged finite estimates | 984 | -0.0123292 | 0.00152227 | -0.197267 | 0.0243563 | 0.0477516 | 0.00107695 | available |
 
 ## Bootstrap intervals: coverage by scenario
 
@@ -1235,7 +1316,7 @@ rendering.
 | S-bias-1 | 0.959000 | 0.006270 | 1000 | 1.435295 | within report threshold |
 | S-bias-2 | 0.952000 | 0.006760 | 1000 | 0.295863 | within report threshold |
 
-Elapsed time: 12.066 seconds, with R 4.6.2 and llmsa 0.2.0.9000. The
+Elapsed time: 9.245 seconds, with R 4.6.2 and llmsa 0.2.0.9000. The
 independent class A acceptance study checks the same scenarios and each
 interval against the t formula. These results assess the bias interval
 with independent residuals; they do not establish linearity-band
@@ -1290,7 +1371,7 @@ boundary series and an independent rule evaluator in
 `test-m3c-2-r4s-reading.R`. The warning rule does not reject a run. Both
 R_4s readings use consecutive controls; the Westgard reading requires
 that the compared controls belong to the same run. The interface has no
-run identifiers, so the caller supplies that grouping. Printed and
+run identifiers, so the caller must ensure that grouping. Printed and
 rendered reports identify the reading and the actual positions that
 fired.
 
@@ -1300,9 +1381,25 @@ probability in ANK-86, with Monte Carlo standard errors and the
 allowance from ANK-TOL.mc_factor. It separately reproduces Parvin’s
 ongoing procedure from ANK-87, including the in-control history before a
 shift, and compares inverse average run length with the published values
-using that anchor’s tolerance. The inverse run-length MCSE is reported
-using a delta approximation. These are harness studies; building this
-document does not rerun them.
+using that anchor’s tolerance. The inverse run-length MCSE uses the
+delta method (van der Vaart, 1998, *Asymptotic Statistics*, chapter 3,
+[doi:10.1017/CBO9780511802256](https://doi.org/10.1017/CBO9780511802256)).
+Koehler, Brown and Haneuse (2009), *The American Statistician* 63(2),
+155–162, section 4.1,
+[doi:10.1198/tast.2009.0030](https://doi.org/10.1198/tast.2009.0030),
+discuss this method for Monte Carlo error. For simulated run lengths
+$`L_1,\ldots,L_n`$, let $`\bar L`$ be their mean and $`s_L`$ their
+sample SD. The estimator of inverse ARL and its approximate MCSE are
+
+``` math
+\widehat{1/\mathrm{ARL}} = \frac{1}{\bar L}, \qquad
+\operatorname{MCSE}(\widehat{1/\mathrm{ARL}})
+  = \frac{s_L}{\sqrt{n}\,\bar L^2}.
+```
+
+These expressions require $`n>1`$, a positive mean and finite moments.
+Undefined MCSE values are labelled explicitly. These are harness
+studies; building this document does not rerun them.
 
 `tests/acceptance/test-m3c-4-qcc-limits.R` observes the horizontal lines
 actually drawn by the chart and compares them with the closed formulas
@@ -1346,11 +1443,33 @@ S-plan-3, S-plan-4.
 
 The supplementary CV MCSE below uses the **delta method over the first
 two empirical raw moments**, including the sample-SD correction and
-their estimated covariance. It is an approximation requiring positive
-mean and variance and finite moments; an undefined value is labelled
-explicitly. This named method is allowed by ADR-054 pending the
-operator’s ACC-9 decision about the formula collection. It adds no
-acceptance threshold.
+their estimated covariance (van der Vaart, 1998, chapter 3; Koehler,
+Brown and Haneuse, 2009, section 4.1, cited above). For $`n`$
+prompt-variance estimates $`y_i`$, including zeros, write
+
+``` math
+m_1 = \frac{1}{n}\sum_i y_i, \qquad
+m_2 = \frac{1}{n}\sum_i y_i^2, \qquad
+v = m_2-m_1^2, \qquad c = \sqrt{\frac{n}{n-1}}.
+```
+
+The sample coefficient of variation is
+$`\widehat{\mathrm{CV}}=c\sqrt{v}/m_1`$. With $`S`$ the sample
+covariance matrix of the pairs $`(y_i,y_i^2)`$ and gradient
+
+``` math
+g = c\begin{pmatrix}
+-m_2/(m_1^2\sqrt{v}) \\
+1/(2m_1\sqrt{v})
+\end{pmatrix}, \qquad
+\operatorname{MCSE}(\widehat{\mathrm{CV}})
+  = \sqrt{g^{\mathsf T}(S/n)g}.
+```
+
+This approximation requires $`n>1`$, a positive mean and variance, and
+finite moments needed for $`S`$. An undefined value is labelled
+explicitly. The comparison remains descriptive and adds no acceptance
+threshold.
 
 | plan | cv_empirical | mcse_cv | mcse_cv_method | mcse_cv_note |
 |:---|:---|:---|:---|:---|
