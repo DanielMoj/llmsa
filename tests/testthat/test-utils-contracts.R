@@ -55,12 +55,46 @@ test_that("required-column checks preserve order and return invisible TRUE", {
   expect_identical(out, list(value = TRUE, visible = FALSE))
 })
 
-test_that("text hashes cover the exact native line bytes", {
+test_that("text hashes cover UTF-8 bytes and one extra LF on every platform", {
   skip_if_not_installed("digest")
-  # writeLines() uses native text line endings. These bytes are formed
-  # independently of hash_text(); no reference digest is stored.
-  bytes <- charToRaw(if (.Platform$OS.type == "windows") "a\r\nb\r\n" else "a\nb\n")
-  expected <- digest::digest(bytes, algo = "md5", serialize = FALSE)
-  expect_identical(llmsa:::hash_text(c("a", "b")), expected)
-  expect_false(identical(llmsa:::hash_text("ab"), expected))
+  latin <- iconv("caf\u00e9", from = "UTF-8", to = "latin1")
+  cases <- list("ASCII", "Gr\u00f6\u00dfe \u4e2d\U0001f600", latin, "", "\n", "a\nb", "a\r\nb",
+                "a\rb", "a\nb\n", "\ta\v\f", c("a", "b"), character(), NA_character_)
+  file <- tempfile()
+  on.exit(unlink(file), add = TRUE)
+  for (value in cases) {
+    # Independent digest and binary-file routes; no reference hash is stored.
+    bytes <- charToRaw(paste0(enc2utf8(paste(value, collapse = "\n")), "\n"))
+    writeBin(bytes, file)
+    expected <- digest::digest(bytes, algo = "md5", serialize = FALSE)
+    expect_identical(unname(tools::md5sum(file)), expected)
+    expect_identical(llmsa:::hash_text(value), expected)
+  }
+  variants <- c("a\nb", "a\r\nb", "a\rb", "ab", "a\nb\n")
+  expect_identical(anyDuplicated(vapply(variants, llmsa:::hash_text, "")), 0L)
+  expect_identical(llmsa:::hash_text(c("a", "b")), llmsa:::hash_text("a\nb"))
+})
+
+test_that("prompt helpers retain their own missing-value guards", {
+  expect_identical(llmsa:::unknown_placeholders(NA_character_, "text"), character())
+  expect_identical(llmsa:::render_prompt(NA_character_, list(text = "x")), NA_character_)
+  expect_identical(llmsa:::render_prompt("{text}", list(text = NA_character_)), NA_character_)
+  expect_identical(llmsa:::render_prompt("literal", list(text = NA_character_)), "literal")
+})
+
+test_that("run hashes correspond to the prompts actually sent to the backend", {
+  skip_if_not_installed("digest")
+  prompts <- c(empty = "", unicode = "\u00fc\U0001f600 {text}", lines = "{text}\r\nsecond\rthird\n")
+  design <- msa_design(c(a = "x", b = "y"), prompts, "m", reps = 1, blocks = 2, seed = 20261209L)
+  seen <- list()
+  backend <- function(prompt, model, row) {
+    seen[[paste(row$block, row$position)]] <<- prompt
+    "ok"
+  }
+  runs <- msa_run(design, backend, verbose = FALSE)
+  sent <- unlist(seen[paste(runs$block, runs$position)], use.names = FALSE)
+  expected <- vapply(sent, function(prompt) digest::digest(charToRaw(paste0(enc2utf8(prompt), "\n")),
+                                                           algo = "md5", serialize = FALSE), "", USE.NAMES = FALSE)
+  expect_identical(runs$prompt_hash, expected)
+  expect_identical(sent, design$prompt[match(paste(runs$block, runs$position), paste(design$block, design$position))])
 })

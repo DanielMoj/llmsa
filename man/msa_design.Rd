@@ -73,8 +73,12 @@ with \code{text = "reference"}, \code{{{text}}} becomes \code{{reference}}, whic
 not replaced again. Prompt bytes remain unchanged from version 0.2.0
 when field values and column names contain no braces (\verb{\{} or \verb{\}}) and
 no substitution site is inside extra braces. A missing template or a
-missing value of a field used in a template yields \code{NA_character_};
-unused missing fields have no effect.
+missing value of a field used in a template stops with an error before
+substitution or unknown-placeholder diagnostics. The error names the
+affected prompt ids, fields and item ids (the first ten and the total
+count when more than ten items are affected). Missing values include
+\code{NA}, \code{NaN} and missing factor levels; empty strings and the text \code{"NA"}
+are valid. Unused missing fields have no effect.
 }
 \examples{
 items <- c(v1 = "NM_000059.4:c.1813dupA", v2 = "NM_000059.4:c.7397T>C")

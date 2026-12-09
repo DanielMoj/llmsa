@@ -6,7 +6,8 @@
 hash_text <- function(x) {
   f <- tempfile()
   on.exit(unlink(f), add = TRUE)
-  writeLines(enc2utf8(paste(x, collapse = "\n")), f, useBytes = TRUE)
+  bytes <- c(charToRaw(enc2utf8(paste(x, collapse = "\n"))), as.raw(0x0aL))
+  writeBin(bytes, f)
   unname(tools::md5sum(f))
 }
 

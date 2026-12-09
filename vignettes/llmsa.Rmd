@@ -76,6 +76,9 @@ prompt effect, a model effect and replicate noise, and writes a sentence
 containing the tier, so that the parser is exercised too. `store` keeps
 every raw response; an interrupted study resumes from the store.
 
+Known CSV limitation: after `resume = TRUE`, a stored response consisting
+of exactly the text `"NA"` is read as missing. SQLite stores are not affected.
+
 ```{r run}
 backend <- backend_mock(truth, levels = tiers, thresholds = cuts,
                         sd_prompt = 0.25, sd_model = 0.3, sd_rep = 0.45,

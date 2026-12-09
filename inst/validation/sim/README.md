@@ -81,6 +81,24 @@ The committed short-run triplets have `_check_` in their names and use
 ANK-TOL.n_check. They demonstrate execution and reproduction, not statistical
 precision at the full-run minimum. The vignette only reads their tables.
 
+## Repository, archive and installed package
+
+The full-run `*_replicates.csv` and `*_session.txt` files for
+`binary_recovery`, `boot_coverage`, `ordinal_recovery` and `two_level` remain
+in the repository and the package's [Zenodo archive](https://doi.org/10.5281/zenodo.24143758)
+(Concept DOI 10.5281/zenodo.24143758). These eight files are excluded from the
+source tarball and installed package. The package retains the full-run
+`*_results.csv` tables, short-run artifacts, scripts and the two derived files
+`ordinal_recovery_convergence.csv` and
+`ordinal_recovery_convergence_diagnostics.csv`.
+
+The convergence files let the validation vignette show the sensitivity
+analysis without carrying the full ordinal replicate file. Each row records
+its source's SHA-256. `validation/m1d/findings.R` reproduces these tables by
+re-evaluating the recorded replicates, without simulations, fits or changes
+to the original full runs. See `validation/m1d/README.md` for the command,
+schemas, numeric formatting and the reader's source priority.
+
 ## Full runs after code acceptance
 
 The operator runs and commits the full triplets before M1d. The following

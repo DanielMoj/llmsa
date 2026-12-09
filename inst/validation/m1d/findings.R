@@ -114,9 +114,12 @@ m1d_performance <- function(x, truth) {
 m1d_convergence_sensitivity <- function(path = system.file("validation", "sim", "ordinal_recovery_replicates.csv",
                                                           package = "llmsa")) {
   if (!nzchar(path) || !file.exists(path)) {
-    return(list(available = FALSE, reason = "not available: ordinal_recovery_replicates.csv is missing"))
+    directory <- if (nzchar(path)) dirname(path) else system.file("validation", "sim", package = "llmsa")
+    return(m1d_read_convergence_results(directory))
   }
-  d <- utils::read.csv(path, stringsAsFactors = FALSE, check.names = FALSE)
+  d <- tryCatch(utils::read.csv(path, stringsAsFactors = FALSE, check.names = FALSE),
+    error = function(e) stop("Cannot read ordinal convergence-sensitivity replicates: ", path, ": ",
+                             conditionMessage(e), call. = FALSE))
   required <- c("scenario", "rep", "estimand", "estimate", "true", "converged", "singular")
   if (!all(required %in% names(d)) || !nrow(d) || anyNA(d[c("scenario", "rep", "estimand", "true")]) ||
       !is.numeric(d$estimate) || !is.numeric(d$true) || !is.logical(d$converged) || !is.logical(d$singular) ||
@@ -145,5 +148,104 @@ m1d_convergence_sensitivity <- function(path = system.file("validation", "sim", 
       singular = sum(g$singular %in% TRUE), singular_unknown = sum(is.na(g$singular)),
       singular_share = singular, singular_mcse = sqrt(singular * (1 - singular) / n))
   })
-  list(available = TRUE, tables = do.call(rbind, tables), diagnostics = do.call(rbind, diagnostics))
+  list(available = TRUE, tables = do.call(rbind, tables), diagnostics = do.call(rbind, diagnostics),
+       source = "replicates", source_files = path)
+}
+
+# The result files retain the table schema, with provenance kept out of the
+# displayed tables. Integer counts must not depend on CSV type inference.
+m1d_convergence_files <- c(tables = "ordinal_recovery_convergence.csv",
+                          diagnostics = "ordinal_recovery_convergence_diagnostics.csv")
+m1d_convergence_schema <- list(
+  tables = c(scenario = "character", estimand = "character", selection = "character", n = "integer",
+             bias = "numeric", bias_mcse = "numeric", rel_bias = "numeric", rel_bias_mcse = "numeric",
+             empse = "numeric", empse_mcse = "numeric", status = "character"),
+  diagnostics = c(scenario = "character", n = "integer", nonconverged = "integer",
+                  convergence_unknown = "integer", nonconverged_share = "numeric", nonconverged_mcse = "numeric",
+                  singular = "integer", singular_unknown = "integer", singular_share = "numeric",
+                  singular_mcse = "numeric"))
+
+m1d_read_convergence_results <- function(directory) {
+  paths <- file.path(directory, m1d_convergence_files)
+  names(paths) <- names(m1d_convergence_files)
+  present <- nzchar(directory) & file.exists(paths)
+  if (!all(present)) {
+    return(list(available = FALSE, reason = paste0(
+      "not available: ordinal_recovery_replicates.csv is missing. ",
+      "Full-run files are in the repository and the package's Zenodo archive ",
+      "(Concept DOI 10.5281/zenodo.24143758), not in the installed package. ",
+      "Missing convergence result file(s): ", paste(m1d_convergence_files[!present], collapse = ", "))))
+  }
+  read_part <- function(part) {
+    path <- paths[[part]]
+    schema <- c(m1d_convergence_schema[[part]], replicates_sha256 = "character")
+    read <- function(...) tryCatch(
+      utils::read.csv(path, check.names = FALSE, stringsAsFactors = FALSE, ...),
+      error = function(e) stop("Cannot read ordinal convergence-sensitivity results: ", basename(path), ": ",
+                               conditionMessage(e), call. = FALSE),
+      warning = function(w) stop("Cannot read ordinal convergence-sensitivity results: ", basename(path), ": ",
+                                 conditionMessage(w), call. = FALSE))
+    header <- names(read(nrows = 0L))
+    if (anyDuplicated(header) || !setequal(header, names(schema))) {
+      stop("Invalid ordinal convergence-sensitivity result columns: ", basename(path), call. = FALSE)
+    }
+    d <- read(colClasses = schema)[, names(schema), drop = FALSE]
+    keys <- if (part == "tables") c("scenario", "estimand", "selection") else "scenario"
+    counts <- names(schema)[schema == "integer"]
+    if (!nrow(d) || anyNA(d[keys]) || any(!nzchar(as.matrix(d[keys]))) || anyDuplicated(d[keys]) ||
+        anyNA(d[counts]) || any(as.matrix(d[counts]) < 0L)) {
+      stop("Invalid ordinal convergence-sensitivity result rows: ", basename(path), call. = FALSE)
+    }
+    d
+  }
+  parts <- lapply(names(paths), read_part)
+  names(parts) <- names(paths)
+  hashes <- unlist(lapply(parts, `[[`, "replicates_sha256"), use.names = FALSE)
+  if (anyNA(hashes) || any(!grepl("^[0-9a-f]{64}$", hashes)) || length(unique(hashes)) != 1L) {
+    stop("Invalid or conflicting replicates_sha256 in ", paste(m1d_convergence_files, collapse = " and "),
+         ".", call. = FALSE)
+  }
+  list(available = TRUE,
+       tables = parts$tables[, names(m1d_convergence_schema$tables), drop = FALSE],
+       diagnostics = parts$diagnostics[, names(m1d_convergence_schema$diagnostics), drop = FALSE],
+       source = "results", source_files = paths, replicates_sha256 = hashes[[1L]])
+}
+
+# Re-evaluate recorded replicates only: no random draws, fitting or full runs.
+m1d_write_convergence_sensitivity <- function(path, out_dir) {
+  if (!is.character(path) || length(path) != 1L || is.na(path) || !nzchar(path) || !file.exists(path)) {
+    stop("Ordinal convergence-sensitivity replicate file is missing: ", path, call. = FALSE)
+  }
+  if (!is.character(out_dir) || length(out_dir) != 1L || is.na(out_dir) || !dir.exists(out_dir)) {
+    stop("Convergence-sensitivity output directory does not exist: ", out_dir, call. = FALSE)
+  }
+  if (!requireNamespace("digest", quietly = TRUE)) {
+    stop("Writing convergence-sensitivity results requires package `digest`.", call. = FALSE)
+  }
+  sensitivity <- m1d_convergence_sensitivity(path)
+  hash <- digest::digest(file = path, algo = "sha256", serialize = FALSE)
+  tables <- sensitivity$tables
+  diagnostics <- sensitivity$diagnostics
+  parts <- list(
+    tables = tables[order(tables$scenario, tables$estimand, tables$selection, method = "radix"), , drop = FALSE],
+    diagnostics = diagnostics[order(diagnostics$scenario, method = "radix"), , drop = FALSE])
+  paths <- stats::setNames(file.path(out_dir, m1d_convergence_files), names(parts))
+  old <- options(scipen = 0)
+  on.exit(options(old), add = TRUE)
+  for (part in names(parts)) {
+    d <- parts[[part]]
+    d$replicates_sha256 <- hash
+    utils::write.csv(d, paths[[part]], row.names = FALSE, fileEncoding = "UTF-8")
+  }
+  written <- m1d_read_convergence_results(out_dir)
+  format_cells <- function(x) if (is.numeric(x)) vapply(x, format, character(1), digits = 15L) else as.character(x)
+  for (part in names(parts)) {
+    for (column in names(parts[[part]])) {
+      if (!identical(format_cells(written[[part]][[column]]), format_cells(parts[[part]][[column]]))) {
+        stop("Writing convergence-sensitivity results changed a cell: ", basename(paths[[part]]), ": ",
+             column, call. = FALSE)
+      }
+    }
+  }
+  invisible(paths)
 }

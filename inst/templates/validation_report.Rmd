@@ -111,12 +111,12 @@ for (source in grr$derived) cat("The ", source, " component is derived from two 
 cat("The fitted model excludes block interactions and three-way interactions.\n\n")
 ```
 
-```{r boot}
+```{r boot, results='asis'}
 if (!is.null(params$boot)) {
   b <- as.data.frame(params$boot)
   b$estimate <- fmt(b$estimate, 2); b$lower <- fmt(b$lower, 2); b$upper <- fmt(b$upper, 2)
-  knitr::kable(b, caption = sprintf("Parametric bootstrap, %d replicates, %.0f %% percentile intervals.",
-                                    nrow(attr(params$boot, "boot")), 100 * attr(params$boot, "level")))
+  print(knitr::kable(b, caption = sprintf("Parametric bootstrap, %d replicates, %.0f %% percentile intervals.",
+                                    nrow(attr(params$boot, "boot")), 100 * attr(params$boot, "level"))))
 } else cat(na_text)
 ```
 
@@ -218,10 +218,12 @@ if (is.null(params$control_chart)) {
   cat(na_text)
 } else {
   print(knitr::kable(params$control_chart, row.names = FALSE))
-  if (params$control_chart_reading == "range") {
-    cat("\n\nR_4s uses the range of two consecutive standardized values.\n")
-  } else {
-    cat("\n\nR_4s uses the Westgard reading: one of two consecutive standardized values is above 2 and the other below -2.\n")
+  if ("R_4s" %in% params$control_chart$Rule) {
+    if (params$control_chart_reading == "range") {
+      cat("\n\nR_4s uses the range of two consecutive standardized values.\n")
+    } else {
+      cat("\n\nR_4s uses the Westgard reading: one of two consecutive standardized values is above 2 and the other below -2.\n")
+    }
   }
 }
 ```
@@ -272,7 +274,7 @@ if (nrow(params$model_metadata)) {
   models <- params$model_metadata
   models[] <- lapply(models, esc)
   print(knitr::kable(models, row.names = FALSE))
-  cat("\n\nModel and Provider list all observed response metadata. Quantization lists requested routing settings recorded in meta; it is not a provider attestation. Missing values are not reported.\n\n")
+  cat("\n\nModel and Provider list all observed response metadata. Quantization lists requested routing settings recorded in meta; it is not a provider attestation. The label 'not reported' denotes calls without a value and can appear alongside observed values.\n\n")
   if (length(params$metadata_notes)) cat(paste(esc(params$metadata_notes), collapse = "\n\n"), "\n\n")
 } else cat("Model metadata: not reported (no run rows supplied).\n\n")
 ```

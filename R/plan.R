@@ -87,7 +87,7 @@ msa_simulate <- function(n_items, n_prompts, n_models, n_reps, n_blocks = 1,
 #' @export
 msa_plan <- function(scenarios, vc = list(item = 1, prompt = 0.05, model = 0.05, residual = 0.1),
                      nsim = 100, seed = NULL, verbose = TRUE) {
-  if (!is.numeric(nsim) || is.complex(nsim) || length(nsim) != 1L || !is.finite(nsim) ||
+  if (!is.numeric(nsim) || length(nsim) != 1L || !is.finite(nsim) ||
       nsim < 1 || nsim != floor(nsim)) {
     stop("`nsim` must be a positive integer.", call. = FALSE)
   }

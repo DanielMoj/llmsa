@@ -104,7 +104,8 @@ test_that("nsim validation and missing design columns fail before simulation wit
   calls <- 0L
   local_mocked_bindings(msa_simulate = function(...) { calls <<- calls + 1L; stop("must not simulate") })
   scenario <- plan_test_scenarios()[1L, ]
-  for (bad in list(NULL, numeric(), c(1, 2), NA_real_, NaN, Inf, -Inf, 0, -1, 2.5, "3", TRUE, 1 + 1i)) {
+  for (bad in list(NULL, numeric(), c(1, 2), NA_real_, NaN, Inf, -Inf, 0, -1, 2.5, "3", TRUE,
+                   1 + 1i, 2 + 0i, 1i, c(1 + 0i, 2 + 0i), complex(real = NA_real_))) {
     plan_expect_error(msa_plan(scenario, nsim = bad), "`nsim` must be a positive integer.")
   }
   for (column in c("n_items", "n_prompts", "n_models", "n_reps")) {
@@ -144,11 +145,72 @@ test_that("planning rejects invalid GRR estimates without dropping repetitions",
   local_mocked_bindings(msa_fit = function(...) list(vc = data.frame(source = "prompt", variance = 0.1), singular = FALSE),
                        grr_stats = function(...) list(summary = list(grr_pct_study_var = estimate)))
   scenario <- plan_test_scenarios()[1L, ]
-  for (bad in list(NULL, numeric(), c(10, 20), "20", TRUE, NA_real_, NaN, Inf, -1, 101)) {
+  for (bad in list(NULL, numeric(), c(10, 20), "20", TRUE, NA_real_, NaN, Inf, -Inf,
+                   -1, 101, -.Machine$double.xmin, 100 * (1 + .Machine$double.eps))) {
     estimate <- bad
     plan_expect_error(msa_plan(scenario, nsim = 2L, seed = 146L, verbose = FALSE),
                       "Planning scenario 1, simulation 1: invalid %GRR estimate.")
   }
+})
+
+test_that("planning retains both GRR endpoints and gives finite two-repetition standard errors", {
+  values <- c(0, 100, 1e-300, 100 - 1e-12)
+  calls <- 0L
+  real <- llmsa:::grr_stats
+  local_mocked_bindings(grr_stats = function(vc) {
+    calls <<- calls + 1L
+    out <- real(vc)
+    out$summary[["grr_pct_study_var"]] <- values[[calls]]
+    out
+  })
+  p <- msa_plan(plan_test_scenarios(), nsim = 2L, seed = 20261209L, verbose = FALSE)
+  expect_identical(calls, 4L)
+  expect_identical(attr(p, "replicates")$estimate, values)
+  tol <- numeric_tolerance("arithmetic", "abs_tol")
+  for (i in seq_len(nrow(p))) {
+    x <- values[c(2L * i - 1L, 2L * i)]
+    empse <- abs(diff(x)) / sqrt(2)
+    expected <- c(empse = empse, mcse_bias = empse / sqrt(2), mcse_empse = empse / sqrt(2))
+    got <- unlist(p[i, names(expected)])
+    expect_true(all(is.finite(got)))
+    expect_equal(got, expected, tolerance = tol)
+  }
+})
+
+test_that("planning diagnoses the actual later scenario and repetition with an invalid estimate", {
+  real <- llmsa:::grr_stats
+  for (invalid in c(-1e-9, 100 + 1e-9, NA_real_)) {
+    calls <- 0L
+    local_mocked_bindings(grr_stats = function(vc) {
+      calls <<- calls + 1L
+      out <- real(vc)
+      out$summary[["grr_pct_study_var"]] <- if (calls == 4L) invalid else 20
+      out
+    })
+    plan_expect_error(msa_plan(plan_test_scenarios(), nsim = 2L, seed = 20261209L, verbose = FALSE),
+                      "Planning scenario 2, simulation 2: invalid %GRR estimate.")
+    expect_identical(calls, 4L)
+  }
+})
+
+test_that("a real zero-item-variance plan accepts a GRR estimate of one hundred and prints its truth once", {
+  # Synthetic design and seed; 100 follows from zero item variance, not a fitted oracle snapshot.
+  scenario <- data.frame(n_items = 6L, n_prompts = 2L, n_models = 2L, n_reps = 2L)
+  p <- msa_plan(scenario, vc = list(item = 0, prompt = 0.05, model = 0.05, residual = 0.1),
+                nsim = 2L, seed = 2L, verbose = FALSE)
+  expect_identical(p$grr_true, 100)
+  expect_true(any(attr(p, "replicates")$estimate == 100))
+  expect_identical(nrow(p), 1L)
+  output <- utils::capture.output(print(p))
+  shown <- output[grepl("true %GRR (study variation)", output, fixed = TRUE)]
+  expect_length(shown, 1L)
+  expect_match(shown, sprintf(": %.1f %%", p$grr_true), fixed = TRUE)
+  x <- attr(p, "replicates")$estimate
+  expected <- stats::sd(x)
+  tol <- numeric_tolerance("arithmetic", "abs_tol")
+  expect_equal(p$empse, expected, tolerance = tol)
+  expect_equal(p$mcse_bias, expected / sqrt(2), tolerance = tol)
+  expect_equal(p$mcse_empse, expected / sqrt(2), tolerance = tol)
 })
 
 test_that("planning classification keeps exact anchored thresholds marginal", {

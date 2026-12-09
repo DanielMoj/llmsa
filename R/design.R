@@ -41,8 +41,12 @@
 #'   not replaced again. Prompt bytes remain unchanged from version 0.2.0
 #'   when field values and column names contain no braces (`{` or `}`) and
 #'   no substitution site is inside extra braces. A missing template or a
-#'   missing value of a field used in a template yields `NA_character_`;
-#'   unused missing fields have no effect.
+#'   missing value of a field used in a template stops with an error before
+#'   substitution or unknown-placeholder diagnostics. The error names the
+#'   affected prompt ids, fields and item ids (the first ten and the total
+#'   count when more than ten items are affected). Missing values include
+#'   `NA`, `NaN` and missing factor levels; empty strings and the text `"NA"`
+#'   are valid. Unused missing fields have no effect.
 #'
 #' @return A data.frame of class `msa_design` with one row per planned call:
 #'   `block`, `position` (run order within block), `item_id`, `prompt_id`,
@@ -70,6 +74,8 @@ msa_design <- function(items, prompts, models, reps = 3, blocks = 1,
   if (!is.numeric(reps) || reps < 1) stop("`reps` must be >= 1.", call. = FALSE)
   if (!is.numeric(blocks) || blocks < 1) stop("`blocks` must be >= 1.", call. = FALSE)
   reps <- as.integer(reps); blocks <- as.integer(blocks)
+
+  check_design_fields(items, prompts)
 
   if (placeholders != "keep") {
     unknown <- lapply(prompts, unknown_placeholders, columns = names(items))
@@ -118,6 +124,39 @@ msa_design <- function(items, prompts, models, reps = 3, blocks = 1,
             class = c("msa_design", "data.frame"),
             items = items, prompts = prompts, models = models,
             reps = reps, blocks = blocks, order = order, seed = seed)
+}
+
+# Validate original substitution sites using the same literal matching rule
+# as render_prompt(); the narrower diagnostic grammar does not apply here.
+check_design_fields <- function(items, prompts) {
+  absent <- is.na(prompts)
+  problems <- character()
+  if (any(absent)) {
+    problems <- paste0("Missing templates: ", paste(names(prompts)[absent], collapse = ", "))
+  }
+  for (id in names(prompts)[!absent]) {
+    template <- enc2utf8(prompts[[id]])
+    matches <- gregexpr("\\{([^{}]*)\\}", template, perl = TRUE)
+    tokens <- regmatches(template, matches)[[1L]]
+    columns <- match(substr(tokens, 2L, nchar(tokens) - 1L), enc2utf8(names(items)))
+    columns <- unique(columns[!is.na(columns)])
+    missing <- lapply(columns, function(i) {
+      field <- items[[i]]
+      if (is.factor(field)) is.na(field) | is.na(as.character(field)) else is.na(field)
+    })
+    affected_columns <- vapply(missing, any, logical(1))
+    if (!any(affected_columns)) next
+    affected <- Reduce(`|`, missing[affected_columns])
+    ids <- items$item_id[affected]
+    problems <- c(problems, paste0(
+      id, ": missing values in ", paste(names(items)[columns[affected_columns]], collapse = ", "),
+      "; items: ", paste(utils::head(ids, 10L), collapse = ", "),
+      if (length(ids) > 10L) sprintf(" (%d affected items in total)", length(ids)) else ""))
+  }
+  if (length(problems)) {
+    stop("Cannot create design. ", paste(problems, collapse = ". "), ".", call. = FALSE)
+  }
+  invisible(TRUE)
 }
 
 #' @export

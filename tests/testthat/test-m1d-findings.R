@@ -128,3 +128,174 @@ test_that("installed anchors retain provenance and display keeps small MCSE valu
   expect_equal(table$value, c(7, 5, 1 / 2, 60))
   expect_identical(table$unit, c("count", "count", "dimensionless alpha", "percent, minimum rule"))
 })
+
+m1d_convergence_helpers <- function() {
+  e <- new.env(parent = globalenv())
+  sys.source(system.file("validation", "m1d", "findings.R", package = "llmsa", mustWork = TRUE), envir = e)
+  e
+}
+
+# Small synthetic replicates include zero, one and several finite selections,
+# unknown flags, singular fits, whole-number results and values below 1e-4.
+m1d_convergence_fixture <- function(directory) {
+  d <- data.frame(scenario = rep(c("z", "A", "a"), each = 3L), rep = rep(1:3, 3L),
+    estimand = "item", estimate = c(1e-8, 2e-8, 4e-8, NA, 1, Inf, 2, 3, 4),
+    true = rep(c(1e-8, 2, 2), each = 3L),
+    converged = c(TRUE, FALSE, NA, TRUE, FALSE, TRUE, TRUE, TRUE, FALSE),
+    singular = c(TRUE, FALSE, NA, TRUE, FALSE, TRUE, FALSE, TRUE, FALSE))
+  path <- file.path(directory, "ordinal_recovery_replicates.csv")
+  utils::write.csv(d, path, row.names = FALSE)
+  path
+}
+
+m1d_sorted_tables <- function(result) {
+  out <- result[c("tables", "diagnostics")]
+  out$tables <- out$tables[order(out$tables$scenario, out$tables$estimand, out$tables$selection, method = "radix"), ]
+  out$diagnostics <- out$diagnostics[order(out$diagnostics$scenario, method = "radix"), ]
+  lapply(out, function(d) { rownames(d) <- NULL; d })
+}
+
+test_that("convergence files reproduce numeric cells and bytes independently of display and collation options", {
+  skip_if_not_installed("digest")
+  e <- m1d_convergence_helpers()
+  work <- tempfile("synthetic-convergence-"); dir.create(work)
+  on.exit(unlink(work, recursive = TRUE), add = TRUE)
+  path <- m1d_convergence_fixture(work)
+  hash <- digest::digest(file = path, algo = "sha256", serialize = FALSE)
+  expected <- m1d_sorted_tables(e$m1d_convergence_sensitivity(path))
+  dirs <- file.path(work, c("first", "second"))
+  for (d in dirs) dir.create(d)
+  old <- options(scipen = 100L, OutDec = ",", digits = 3)
+  on.exit(options(old), add = TRUE)
+  locale <- Sys.getlocale("LC_COLLATE")
+  on.exit(Sys.setlocale("LC_COLLATE", locale), add = TRUE)
+  first <- withVisible(e$m1d_write_convergence_sensitivity(path, dirs[1]))
+  expect_false(first$visible)
+  expect_identical(getOption("scipen"), 100L)
+  options(scipen = -5L, OutDec = ".", digits = 7)
+  Sys.setlocale("LC_COLLATE", "C")
+  second <- e$m1d_write_convergence_sensitivity(path, dirs[2])
+  expect_identical(getOption("scipen"), -5L)
+  bytes <- function(p) readBin(p, "raw", file.info(p)$size)
+  for (part in names(first$value)) {
+    expect_identical(bytes(first$value[[part]]), bytes(second[[part]]))
+    d <- utils::read.csv(first$value[[part]], check.names = FALSE)
+    expect_identical(names(d), c(names(expected[[part]]), "replicates_sha256"))
+    expect_identical(unique(d$replicates_sha256), hash)
+  }
+  text <- paste(readLines(first$value[["tables"]]), collapse = "\n")
+  expect_match(text, ",NA,", fixed = TRUE)
+  expect_false(grepl('"NA"', text, fixed = TRUE))
+  expect_match(text, ",[0-9.e+-]+,NA,")
+  read <- e$m1d_convergence_sensitivity(file.path(dirs[1], "absent.csv"))
+  expect_identical(read$source, "results")
+  expect_identical(read$source_files, first$value)
+  expect_identical(read$replicates_sha256, hash)
+  for (part in names(expected)) {
+    expect_identical(names(read[[part]]), names(expected[[part]]))
+    expect_identical(lapply(read[[part]], class), lapply(expected[[part]], class))
+    expect_equal(read[[part]], expected[[part]], tolerance = numeric_tolerance("arithmetic", "abs_tol"))
+  }
+  expect_identical(read$diagnostics$scenario, c("A", "a", "z"))
+  expect_identical(digest::digest(file = path, algo = "sha256", serialize = FALSE), hash)
+})
+
+test_that("convergence reading prioritizes existing replicates and falls back only to a complete local pair", {
+  skip_if_not_installed("digest")
+  e <- m1d_convergence_helpers()
+  work <- tempfile("synthetic-convergence-"); dir.create(work)
+  on.exit(unlink(work, recursive = TRUE), add = TRUE)
+  path <- m1d_convergence_fixture(work)
+  files <- e$m1d_write_convergence_sensitivity(path, work)
+  original <- e$m1d_convergence_sensitivity(path)
+  expect_identical(original$source, "replicates")
+  expect_identical(original$source_files, path)
+  d <- utils::read.csv(path)
+  d$estimate <- d$estimate * 2
+  utils::write.csv(d, path, row.names = FALSE)
+  changed <- e$m1d_convergence_sensitivity(path)
+  expect_identical(changed$source, "replicates")
+  expect_false(identical(changed$tables, original$tables))
+  utils::write.csv(d[, setdiff(names(d), "estimate")], path, row.names = FALSE)
+  expect_error(e$m1d_convergence_sensitivity(path), "Invalid ordinal convergence-sensitivity replicates", fixed = TRUE)
+  unlink(path)
+  fallback <- e$m1d_convergence_sensitivity(path)
+  expect_identical(fallback$source, "results")
+  expect_equal(m1d_sorted_tables(fallback), m1d_sorted_tables(original), tolerance = numeric_tolerance("arithmetic", "abs_tol"))
+  for (part in c("diagnostics", "tables")) {
+    bytes <- readBin(files[[part]], "raw", file.info(files[[part]])$size)
+    unlink(files[[part]])
+    missing <- e$m1d_convergence_sensitivity(path)
+    expect_false(missing$available)
+    expect_true(startsWith(missing$reason, "not available: ordinal_recovery_replicates.csv is missing"))
+    expect_match(missing$reason, basename(files[[part]]), fixed = TRUE)
+    expect_match(missing$reason, "repository", fixed = TRUE)
+    expect_match(missing$reason, "Zenodo", fixed = TRUE)
+    expect_match(missing$reason, "10.5281/zenodo.24143758", fixed = TRUE)
+    writeBin(bytes, files[[part]])
+  }
+})
+
+test_that("convergence result errors name malformed schemas, duplicate keys, bad numbers and mismatched provenance", {
+  skip_if_not_installed("digest")
+  e <- m1d_convergence_helpers()
+  work <- tempfile("synthetic-convergence-"); dir.create(work)
+  on.exit(unlink(work, recursive = TRUE), add = TRUE)
+  path <- m1d_convergence_fixture(work)
+  files <- e$m1d_write_convergence_sensitivity(path, work)
+  missing_path <- file.path(work, "no-replicates.csv")
+  for (part in names(files)) {
+    d <- utils::read.csv(files[[part]], check.names = FALSE)
+    variants <- list(d[, setdiff(names(d), "n")], rbind(d, d[1L, ]))
+    bad <- d; bad$n[1] <- "not a count"; variants <- c(variants, list(bad))
+    bad <- d; bad$scenario[1] <- NA_character_; variants <- c(variants, list(bad))
+    for (bad in variants) {
+      utils::write.csv(bad, files[[part]], row.names = FALSE)
+      expect_error(e$m1d_convergence_sensitivity(missing_path), basename(files[[part]]), fixed = TRUE)
+    }
+    utils::write.csv(d, files[[part]], row.names = FALSE)
+  }
+  d <- utils::read.csv(files[["diagnostics"]], check.names = FALSE)
+  # A digest of another synthetic input makes a well-formed but wrong pairing.
+  d$replicates_sha256 <- digest::digest("different synthetic source", algo = "sha256", serialize = FALSE)
+  utils::write.csv(d, files[["diagnostics"]], row.names = FALSE)
+  error <- tryCatch(e$m1d_convergence_sensitivity(missing_path), error = identity)
+  expect_s3_class(error, "error")
+  for (file in files) expect_match(conditionMessage(error), basename(file), fixed = TRUE)
+  expect_match(conditionMessage(error), "replicates_sha256", fixed = TRUE)
+  expect_null(conditionCall(error))
+  unlink(files[["tables"]])
+  dir.create(files[["tables"]])
+  expect_error(e$m1d_convergence_sensitivity(missing_path), "Cannot read ordinal convergence-sensitivity results", fixed = TRUE)
+})
+
+test_that("convergence writer requires its source and output directory and restores options on error", {
+  skip_if_not_installed("digest")
+  e <- m1d_convergence_helpers()
+  work <- tempfile("synthetic-convergence-"); dir.create(work)
+  on.exit(unlink(work, recursive = TRUE), add = TRUE)
+  path <- m1d_convergence_fixture(work)
+  expect_error(e$m1d_write_convergence_sensitivity(file.path(work, "missing.csv"), work), "replicate file is missing")
+  expect_error(e$m1d_write_convergence_sensitivity(path, file.path(work, "missing-dir")), "output directory does not exist")
+  old <- options(scipen = 99L)
+  on.exit(options(old), add = TRUE)
+  dir.create(file.path(work, "ordinal_recovery_convergence.csv"))
+  expect_error(suppressWarnings(e$m1d_write_convergence_sensitivity(path, work)))
+  expect_identical(getOption("scipen"), 99L)
+  e$requireNamespace <- function(...) FALSE
+  expect_error(e$m1d_write_convergence_sensitivity(path, work), "requires package `digest`", fixed = TRUE)
+})
+
+test_that("packaged convergence files reproduce from the recorded full-run source when available", {
+  skip_if_not_installed("digest")
+  path <- system.file("validation", "sim", "ordinal_recovery_replicates.csv", package = "llmsa")
+  if (!nzchar(path)) skip("Full-run replicates are not included in the installed package (ADR-064 Nr. 13).")
+  e <- m1d_convergence_helpers()
+  work <- tempfile("convergence-reproduction-"); dir.create(work)
+  on.exit(unlink(work, recursive = TRUE), add = TRUE)
+  files <- e$m1d_write_convergence_sensitivity(path, work)
+  for (file in files) {
+    committed <- system.file("validation", "sim", basename(file), package = "llmsa", mustWork = TRUE)
+    expect_identical(readBin(file, "raw", file.info(file)$size), readBin(committed, "raw", file.info(committed)$size))
+  }
+})

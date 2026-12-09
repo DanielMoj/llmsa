@@ -1,5 +1,316 @@
 # PROGRESS — Langzeitgedächtnis des Builders
 
+## M4q — BUILD, Runde 1 (09.12.2026)
+
+Der freigegebene PLAN (Runde 1) ist mit den Auslegungen aus ADR-064
+einschließlich der Hinweise E1–E6 aus PLAN-REVIEW umgesetzt. Grundlage
+sind AGENTS, IMPLEMENTATION-RULES, PROTOCOLS, Handoff-Schema, LESSONS,
+PROGRESS, PLAN, PLAN-REVIEW, CRITERIA, die sieben M4q-Abnahmetests mit
+ihrem Setup, die einschlägigen Stellen aus docs/01 und docs/05 sowie
+ADR-063 und ADR-064. Für M4q liegen weder PLAN-UPDATE noch ARBITER vor.
+Es entstand keine zusätzliche Vertragslücke oder Planabweichung; ein
+weiterer Builder-ADR war nicht erforderlich. Die folgenden Ergebnisse
+sind lokale Builder-Belege, kein Gate-Verdict und keine Abnahme.
+
+### Umsetzung und Antworten auf PLAN-REVIEW
+
+- **K-M4q-1:** `msa_design()` prüft nach der Kanonisierung und vor
+  Platzhalterdiagnose, Grid, Ersetzung und Zufallsstrom die ursprünglichen
+  Vorlagen und ihre tatsächlich verwendeten Felder. Fehler nennen
+  Prompt-Kennungen, betroffene Spalten und die ersten zehn betroffenen
+  Item-Kennungen je Prompt, bei mehr Items zusätzlich deren Gesamtzahl.
+  Die Auswahl folgt der literalen Ersetzungsregel einschließlich
+  nichtsyntaktischer Namen und Stellen in zusätzlichen Klammern.
+  Typisiertes `NA`, `NaN` und fehlende Faktorstufen werden erkannt;
+  unbenutzte fehlende Felder, leere Zeichenketten und der Text `"NA"`
+  bleiben gültig. Roxygen-Hilfe, Rd und NEWS beschreiben die sofortige
+  Eingabeprüfung. Die ausdrücklich überholten NA-Erwartungen der
+  Unit-Tests sind auf diesen Vertrag umgestellt; eigene Meldungstexte
+  sind als solche kommentiert, `conditionCall()` wird geprüft.
+- **K-M4q-2:** Nur der Schreibschritt von `hash_text()` ist auf
+  `writeBin()` umgestellt: UTF-8-Promptbytes mit genau einem angehängten
+  LF. Eingebettete Zeilenenden und der Vektorvertrag bleiben erhalten.
+  Unit-Tests prüfen Rohbytes, Unicode/Latin-1, leere Werte, Vektoren und
+  die Zuordnung beim aufgezeichneten Backend-Aufruf. NEWS erklärt den
+  Wechsel unter Windows und den Erhalt bereits gespeicherter Hashes.
+- **K-M4q-3:** In `R/plan.R` ist ausschließlich das unerreichbare
+  `is.complex(nsim)` entfernt. Neue Tests prüfen die Endpunkte 0/100,
+  Werte unmittelbar außerhalb, nichtendliche Werte, spätere Szenarien
+  und Wiederholungen, `nsim = 1/2`, komplexes `nsim`, die Berechnung der
+  beiden Standardfehler und einzeiligen Druck. Rechenweg, Grenzwerte
+  und bestehende Fehlermeldungen sind unverändert.
+- **K-M4q-4/5:** Der Bootstrap-Chunk verwendet `results = 'asis'` und
+  druckt `knitr::kable()` ausdrücklich. Die fehlende Untersuchung wird
+  als kursiver Absatz ausgegeben; Zahlenformat und Tabellenbeschriftung
+  bleiben erhalten. Beide unveränderten R_4s-Sätze werden nur bei
+  tatsächlicher Auswahl der Regel ausgegeben. Sieben echte HTML-Berichte
+  prüfen Bootstrap mit/ohne Ergebnis sowie beide Lesarten mit/ohne R_4s,
+  leere Regelauswahl und fehlende Regelkarte. Der Metadatenhinweis
+  erklärt, dass „not reported“ neben beobachteten Werten stehen kann.
+- **K-M4q-6:** Die vorhandene Auswertung der aufgezeichneten Replikate
+  bleibt erhalten. Der neue Schreiber erzeugt daraus die zwei
+  Konvergenz-CSV-Dateien mit SHA-256 der tatsächlichen Eingabedatei;
+  es wurde keine Simulation neu gerechnet. Ohne Replikate liest der
+  Helfer das vollständige Dateipaar aus demselben Verzeichnis bzw.
+  standardmäßig aus dem installierten Paket. Er prüft Schema, Typen,
+  Schlüssel und gemeinsame Provenienz und liefert Quelle und Dateinamen
+  getrennt von den Tabellen. Vignette und beide READMEs dokumentieren
+  Auswahl, Reproduktion, Paketinhalt und Repository/Zenodo als Ablage
+  der Vollläufe. Die acht Replikat-/Sessiondateien bleiben unverändert.
+- **K-M4q-7 und Dokumentationsanteile:** Die Vignette nennt die
+  Delta-Methode mit den vorgegebenen Quellen und schreibt MCSE-Formeln
+  für inversen ARL und CV einschließlich Voraussetzungen aus. Die
+  Zuordnung der Westgard-Kontrollen zum selben Lauf ist als Pflicht
+  des Aufrufers beschrieben. Einstieg und NEWS dokumentieren die
+  bekannte CSV-Resume-Grenze für eine Antwort genau `"NA"`; die
+  Codebehebung bleibt gemäß ADR-063 bei M4c. Die Paket-Hilfeseite wurde
+  aus dem vorhandenen `_PACKAGE`-Block und DESCRIPTION regeneriert.
+
+Die sechs Hinweise aus PLAN-REVIEW sind einzeln berücksichtigt:
+
+- **E1:** Der Rückfallsatz beginnt weiterhin mit
+  `not available: ordinal_recovery_replicates.csv is missing` und nennt
+  fehlende Ergebnisdateien sowie das Archiv. Neue Tests schreiben
+  Dateipaare ausschließlich in eigens erzeugte Unterverzeichnisse.
+  Unit-, bestehende Fuzz- und E2E-Tests bestehen auch im selben R-Prozess.
+- **E2:** Nur der neue Test mit echten Vollreplikaten überspringt bei
+  deren Fehlen mit dem benannten Grund aus ADR-064 Nr. 13. Im
+  Repositorylauf wird dieser Test ausgeführt; der installierte
+  Paketlauf bestätigt den beabsichtigten Skip.
+- **E3:** Zahlspalten gehen unverändert an `write.csv()`, mit temporärem
+  `scipen = 0` und Wiederherstellung auch nach Fehlern. Nach dem Schreiben
+  wird jede Zelle nach `format(..., digits = 15)` verglichen. Tests
+  enthalten kleine Zahlen, NA und Gruppen mit null/einem/zwei endlichen
+  Schätzwerten; keine Formatierung vollständiger Spalten vor dem Schreiben.
+- **E4:** Beide Tabellen werden mit `method = "radix"` sortiert.
+  Byte-Reproduktion ist bei unterschiedlichen Einstellungen für
+  Zahlenausgabe und verfügbare Sortierlokalisierung geprüft.
+- **E5:** Der Leser erhält Namen, Reihenfolge und Klassen der bisherigen
+  Tabellenspalten; `replicates_sha256` steht außerhalb der Tabellen.
+  Alle Zeilen beider Dateien müssen denselben gültigen Hash tragen.
+  Unvollständige Paare, fehlerhafte Typen/Schlüssel und abweichende
+  Prüfsummen sind gezielt geprüft.
+- **E6:** Für Faktoren gilt zusätzlich `is.na(as.character(x))`.
+  Ein eigener Test deckt die durch `addNA()` erzeugte fehlende Stufe ab.
+  Der Vergleich mit `render_prompt()` über zufällig erzeugte Vorlagen
+  und direkte Tests der internen NA-Wächter ergänzen die Randfälle
+  nach ADR-064 Nr. 15.1/15.2.
+
+### Ausgeführte Befehle und echte Ergebnisse
+
+Temporäre Paketkopien, Diagnosetreiber und vollständige Logs liegen unter
+`/tmp/llmsa-m4q-build-r1-jnc018hy/` (unten `M4Q_BUILD_DIR`). Die Kopien
+wurden mit einer Positivliste angelegt; Schlüssel und Git-Verzeichnis
+sind nicht enthalten. `run-suite.R` verwendet unverändert
+`testthat::test_dir(..., load_package = "source")`, setzt `REPO_ROOT`,
+`NOT_CRAN=true` und `TZ=Europe/Berlin` sowie den Pfad der vorhandenen
+API-Aufzeichnungen. Es sammelt alle Fehler und liefert bei fehlgeschlagenen
+Erwartungen oder Fehlerblöcken Exit 1. R ist 4.6.1; Abhängigkeiten wurden
+weder heruntergeladen noch installiert oder aktualisiert.
+
+```sh
+M4Q_BUILD_DIR=/tmp/llmsa-m4q-build-r1-jnc018hy
+Rscript --vanilla orchestrator/lib/r-deps.R --check-only
+Rscript --vanilla "$M4Q_BUILD_DIR/run-suite.R" "$M4Q_BUILD_DIR/package" tests/testthat '^(design-|utils-contracts|plan$|seed-provenance)' "$M4Q_BUILD_DIR/logs/initial-core"
+Rscript --vanilla "$M4Q_BUILD_DIR/run-suite.R" "$M4Q_BUILD_DIR/package" tests/testthat '^(m1d-findings|report-m4q)$' "$M4Q_BUILD_DIR/logs/results-report"
+Rscript --vanilla "$M4Q_BUILD_DIR/run-suite.R" "$M4Q_BUILD_DIR/package" tests/testthat '.' "$M4Q_BUILD_DIR/logs/unit-all"
+Rscript --vanilla "$M4Q_BUILD_DIR/run-suite.R" "$M4Q_BUILD_DIR/package" tests/acceptance '^m3d-4-' "$M4Q_BUILD_DIR/logs/acceptance-report"
+Rscript --vanilla "$M4Q_BUILD_DIR/qa-convergence.R"
+```
+
+Alle oben genannten Prozesse endeten mit Exit 0. Die Zusammenfassungen:
+
+```text
+r-deps: pass — 32 Anforderungen erfüllt (R 4.6.1)
+initial-core: 43 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 984 passed expectations; elapsed 9.096 s
+results-report: 12 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 179 passed expectations; elapsed 6.019 s
+unit-all: 457 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 1 skips; 10002 passed expectations; elapsed 133.151 s
+acceptance-report: 9 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 513 passed expectations; elapsed 6.749 s
+Convergence units and unchanged QA in one R process: 17 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 386 passed expectations; elapsed 19.321 s
+```
+
+Der einzige Skip der vollständigen Unit-Suite ist der bestehende Test
+für die Abwesenheit des hier installierten Pakets `ellmer`.
+`acceptance-report` führt die unveränderte Datei
+`tests/acceptance/test-m3d-4-report-numbers.R` aus. Der letzte Treiber
+führt `test-m1d-findings.R`, `tests/fuzz/test-m1d-qa-fuzz.R` und
+`tests/e2e/test-m1d-qa-e2e.R` hintereinander aus; dies ist eine
+Regressionsprüfung bestehender QA-Dateien, keine neue QA-Abnahme.
+
+Ein vorheriger gezielter Lauf mit derselben Filterung wie `results-report`
+und Präfix `initial-results-report` hatte Exit 1:
+
+```text
+initial-results-report: 12 blocks; 3 failed expectations; 0 error blocks; 0 warnings; 0 skips; 176 passed expectations; elapsed 6.599 s
+```
+
+Alle drei Fehler lagen in neuen Erwartungen an den Typ von `scipen`:
+R liefert die Option als Integer, die Tests erwarteten Double-Literale
+`100`, `-5` und `99`. Die Literale sind auf `100L`, `-5L` und `99L`
+berichtigt; der exakte Vergleich und die Prüfung der Wiederherstellung
+bleiben erhalten. Dafür wurde kein Produktcode geändert.
+
+Die zwei Ergebnisdateien wurden im Repository tatsächlich so erzeugt:
+
+```sh
+Rscript --vanilla - <<'RS'
+e <- new.env(parent = globalenv())
+sys.source('inst/validation/m1d/findings.R', e)
+path <- 'inst/validation/sim/ordinal_recovery_replicates.csv'
+files <- e$m1d_write_convergence_sensitivity(path, 'inst/validation/sim')
+for (p in files) cat(basename(p), ': ', nrow(read.csv(p)), ' rows; ', file.size(p), ' bytes\n', sep = '')
+cat('Replicates SHA-256: ', digest::digest(file = path, algo = 'sha256', serialize = FALSE), '\n', sep = '')
+RS
+```
+
+Exit 0, Ausgabe:
+
+```text
+ordinal_recovery_convergence.csv: 50 rows; 12564 bytes
+ordinal_recovery_convergence_diagnostics.csv: 4 rows; 750 bytes
+Replicates SHA-256: 03e64d7f6188fb81f85e94cc3c8548753cd1bd5748e3bbf69dfd97ad7541b5f4
+```
+
+`Rscript --vanilla "$M4Q_BUILD_DIR/diagnostics.R"` prüft den gesicherten
+Ausgangsstand anhand ANK-36 und verwendet ihn als lokale Mini-Referenz.
+Die bestehenden Abnahmehelfer wurden dafür weder umgeschrieben noch
+ersetzt. Fallzahl und Seed kommen aus ANK-TOL.parser_cases. Die
+Tabellen-Nachrechnung verwendet die echten Replikate und unabhängige
+Formelausdrücke. Exit 0, Ausgabe:
+
+```text
+Design baseline: 10000 templates x 4 stages = 40000 comparisons; values, conditions and RNG match ANK-36; 100 broken groups rejected.
+Hash baseline: 10000 prompts match the raw-byte oracle and the ANK-36 Linux helper.
+Convergence: baseline tables unchanged; 50 performance and 4 diagnostic rows independently recomputed; maximum absolute difference 1.41761602456825e-14 <= ANK-TOL.arithmetic 1e-10; provenance matches.
+```
+
+Die isolierte Dokumentationserzeugung in `"$M4Q_BUILD_DIR/docs-src"`
+verwendete `roxygen2::roxygenise(".", roclets = "rd")`, danach je Datei
+`tools::checkRd()` und `tools::Rd2txt()`. Übernommen wurden ausschließlich
+die beiden geplanten Rd-Dateien, nicht die von roxygen in der Kopie
+angebotene DESCRIPTION-Migration. Exit 0; `logs/roxygen.log` enthält:
+
+```text
+Writing 'msa_design.Rd'
+Writing 'llmsa-package.Rd'
+man/msa_design.Rd: checkRd and Rd2txt passed
+man/llmsa-package.Rd: checkRd and Rd2txt passed
+```
+
+### Gebautes und installiertes Paket
+
+Eine neue Positivlistenkopie unter `"$M4Q_BUILD_DIR/public/src"` enthält
+die Unit-Tests und die unveränderten Paket-Ausschlussregeln, jedoch keine
+Harness-Abnahmetests, QA-Verzeichnisse oder Repository-Anker. Im
+Arbeitsverzeichnis `"$M4Q_BUILD_DIR/public"` liefen:
+
+```sh
+env -u REPO_ROOT TZ=Europe/Berlin R CMD build --no-manual src
+env -u REPO_ROOT TZ=Europe/Berlin R CMD INSTALL --library=lib llmsa_0.2.0.9000.tar.gz
+```
+
+Beide Exit 0: `* creating vignettes ... OK`,
+`* building ‘llmsa_0.2.0.9000.tar.gz’` und `* DONE (llmsa)`.
+Die vollständigen Ausgaben liegen in `public/build.log` und
+`public/install.log`. Anschließend liefen in `public/check-full` bzw.
+`public/check-depends` die folgenden Befehle, ebenfalls jeweils Exit 0:
+
+```sh
+env -u REPO_ROOT TZ=Europe/Berlin _R_CHECK_CRAN_INCOMING_REMOTE_=false R CMD check --as-cran --no-manual ../llmsa_0.2.0.9000.tar.gz
+env -u REPO_ROOT TZ=Europe/Berlin _R_CHECK_CRAN_INCOMING_REMOTE_=false _R_CHECK_DEPENDS_ONLY_=true _R_CHECK_FORCE_SUGGESTS_=false R CMD check --as-cran --no-manual ../llmsa_0.2.0.9000.tar.gz
+```
+
+Mit Suggests meldet `tests/testthat.Rout`:
+`[ FAIL 0 | WARN 0 | SKIP 11 | PASS 9709 ]`.
+Ohne Suggests meldet es:
+`[ FAIL 0 | WARN 0 | SKIP 180 | PASS 6717 ]`.
+Die benannten Skips betreffen die nicht mitgelieferten API-Aufzeichnungen,
+Repository-Anker und Vollreplikate, den bestehenden CRAN-Skip und
+optional verfügbare Pakete. Beide Prüfungen bauen die Vignetten erneut
+erfolgreich und enden mit `Status: 2 NOTEs`; keine ERRORs oder WARNINGs.
+Die NOTES lauten in beiden Läufen:
+
+```text
+Version contains large components (0.2.0.9000)
+Unable to verify current time.  To disable remote verification,
+set environment variable _R_CHECK_SYSTEM_CLOCK_ to a false value.
+```
+
+Der Systemzeitcheck blieb eingeschaltet. Die ausgeschaltete entfernte
+CRAN-Eingangsprüfung entspricht dem vorhandenen Offline-Prüfweg in
+`orchestrator/lib/r-check.sh`; es wurde keine Gate-Regel geändert.
+
+Die beiden folgenden Treiber verwenden ausschließlich das aus dem
+Tarball installierte Paket; `installed-check.R` entfernt `REPO_ROOT`
+und knittet die Vignette aus dem entpackten Tarball:
+
+```sh
+Rscript --vanilla "$M4Q_BUILD_DIR/installed-check.R"
+Rscript --vanilla "$M4Q_BUILD_DIR/api-check.R"
+```
+
+Beide Exit 0; tatsächliche Ausgaben:
+
+```text
+Package sizes: tarball 1069568 / 10000000 bytes; installed 2536574 / 5000000 bytes (136 files); all eight full-run files absent.
+Installed reader: default path uses both byte-identical result files, with original column classes and independent reference values.
+[1] "validation.md"
+Installed vignette: 50 performance and 4 diagnostic rows shown once with correct numbers and labels; both result filenames named as source; no checksum column displayed.
+ANK-02 API: 22 exports and 108 positional argument/default contracts preserved.
+```
+
+Die Größenlimits stammen aus ANK-96. Der installierte Rückfall-Leser
+benötigt kein Suggests-Paket; die Prüfung lässt in seiner isolierten
+Umgebung jeden Versuch eines `requireNamespace()` scheitern. Die
+Tabellenprüfung vergleicht die gerenderten Werte mit der unabhängigen
+Nachrechnung innerhalb ihrer Ausgaberundung und ANK-TOL.arithmetic.
+
+### Grenzen und Übergabe
+
+- **P-M4q-10:** Die offiziellen M4q-Abnahmewege verwenden intern Git
+  für Historie und Dateiliste. Sie wurden gemäß PLAN nicht gestartet
+  und bleiben unverändert dem Orchestrator nach dem Phasen-Commit
+  vorbehalten. Lokale Diagnosen ersetzen diese Abnahme nicht.
+- **P-M4q-01 / ACC-1 — nonblocking, OUT-OF-TERRITORY:** Die bereits
+  in PLAN-REVIEW benannte Originalprüfung der CRAN Repository Policy
+  bleibt beim Betreiber/Reviewer. ANK-36, ANK-96 und ADR-064 sind
+  vorhanden; der Builder ergänzt keine Quellenbehauptung oder Anker.
+- Der bekannte benachbarte `counts`-Chunk bleibt entsprechend ADR-064
+  Nr. 15.3 außerhalb dieser Änderung. Die weiter vertagten Befunde
+  behalten die Zuordnung aus PLAN/ADR-063; BACKLOG wurde nicht geändert.
+- Nur Linux wurde ausgeführt. Windows/macOS (BL-138), die Handbuchprüfung
+  vor 0.3.0 (BL-157), die neue QA-Phase, vollständige Gates und Mutation
+  nach QA sowie das Reviewer-Verdict stehen aus. Die beiden lokalen
+  R-Check-NOTES sind dokumentiert;
+  es gibt daraus keinen Produkt-Scheinfix und keine gelockerte Prüfung.
+- Keine Git-Kommandos, Schlüsselzugriffe oder Netzdownloads; keine
+  Änderung an Abnahmetests, QA-Dateien, Ankern, Golden-Daten,
+  Spezifikationen, Verträgen, DESCRIPTION/NAMESPACE oder Orchestrator.
+  Der Phasen-Commit bleibt beim Orchestrator.
+
+Die abschließende Inventur
+`python3 "$M4Q_BUILD_DIR/integrity.py"` endet mit Exit 0:
+
+```text
+Inventory: 503 baseline files; 17 changed; 3 new; 0 removed
+Other baseline files unchanged: 486/486
+Protected test/fixture files unchanged: 133/133
+Before-change source snapshots match ANK-36: 5/5
+Full-run replicate/session files unchanged: 8/8
+Tested source copy and package-build inputs match the repository: 229/229
+Earlier PROGRESS entries: byte-identical UTF-8 text
+Integrity exit: 0
+```
+
+Der erste Lauf dieses lokalen Inventurtreibers hatte Exit 1, weil seine
+Dateiauswahl zusätzlich die acht Kurzlaufdateien `*_check_*` als Vollläufe
+zählte (`assert len(full_runs) == 8`). Der Treiber verwendet jetzt die
+acht ausdrücklich in `.Rbuildignore` genannten Dateien; deren Hashprüfung
+und die allgemeine Prüfung aller Bestandsdateien bleiben exakt. Der
+erste Output steht in `logs/integrity-initial.log`, der vollständige
+Abschluss in `logs/integrity.log`. Diese lokale Inventur ersetzt das
+Territoriums-Gate des Orchestrators nicht.
+
 ## M4p — REWORK, Runde 2 (07.12.2026)
 
 REVIEW Runde 1 verlangt REWORK wegen E6/E7; alle acht Gates aus Runde 1

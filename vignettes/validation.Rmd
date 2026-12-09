@@ -280,6 +280,9 @@ to discard inconvenient estimates from the main study.
 ```{r convergence-sensitivity, echo=FALSE, results='asis'}
 sensitivity <- m1d_validation$m1d_convergence_sensitivity()
 if (sensitivity$available) {
+  cat("Source: ", paste(basename(sensitivity$source_files), collapse = " and "),
+      if (sensitivity$source == "replicates") " (recomputed from recorded replicates).\n\n" else
+        " (packaged convergence results derived from the recorded replicates).\n\n", sep = "")
   print(knitr::kable(m1d_validation$m1d_display(sensitivity$diagnostics, digits = 6L), row.names = FALSE,
                      caption = "Diagnostics over actual outer repetitions; unknown flags are shown separately."))
   for (scenario in sort(unique(sensitivity$tables$scenario))) {
@@ -444,7 +447,7 @@ and an independent rule evaluator in
 `test-m3c-2-r4s-reading.R`. The warning rule does not reject a run. Both R_4s
 readings use consecutive controls; the Westgard reading requires that the
 compared controls belong to the same run. The interface has no run identifiers,
-so the caller supplies that grouping. Printed and rendered reports identify
+so the caller must ensure that grouping. Printed and rendered reports identify
 the reading and the actual positions that fired.
 
 The class A study `tests/simulation/test-westgard-false-alarm.R` compares each
@@ -453,8 +456,25 @@ with Monte Carlo standard errors and the allowance from ANK-TOL.mc_factor.
 It separately reproduces Parvin's ongoing procedure from ANK-87, including
 the in-control history before a shift, and compares inverse average run
 length with the published values using that anchor's tolerance. The inverse
-run-length MCSE is reported using a delta approximation. These are harness
-studies; building this document does not rerun them.
+run-length MCSE uses the delta method (van der Vaart, 1998,
+*Asymptotic Statistics*, chapter 3,
+[doi:10.1017/CBO9780511802256](https://doi.org/10.1017/CBO9780511802256)).
+Koehler, Brown and Haneuse (2009), *The American Statistician* 63(2),
+155–162, section 4.1,
+[doi:10.1198/tast.2009.0030](https://doi.org/10.1198/tast.2009.0030),
+discuss this method for Monte Carlo error. For simulated run lengths
+$L_1,\ldots,L_n$, let $\bar L$ be their mean and $s_L$ their sample SD.
+The estimator of inverse ARL and its approximate MCSE are
+
+$$
+\widehat{1/\mathrm{ARL}} = \frac{1}{\bar L}, \qquad
+\operatorname{MCSE}(\widehat{1/\mathrm{ARL}})
+  = \frac{s_L}{\sqrt{n}\,\bar L^2}.
+$$
+
+These expressions require $n>1$, a positive mean and finite moments.
+Undefined MCSE values are labelled explicitly. These are harness studies;
+building this document does not rerun them.
 
 `tests/acceptance/test-m3c-4-qcc-limits.R` observes the horizontal lines
 actually drawn by the chart and compares them with the closed formulas and
@@ -503,10 +523,31 @@ if (length(above)) cat("The empirical CV exceeds the rule value for ",
 
 The supplementary CV MCSE below uses the **delta method over the first two
 empirical raw moments**, including the sample-SD correction and their estimated
-covariance. It is an approximation requiring positive mean and variance and
-finite moments; an undefined value is labelled explicitly. This named method
-is allowed by ADR-054 pending the operator's ACC-9 decision about the formula
-collection. It adds no acceptance threshold.
+covariance (van der Vaart, 1998, chapter 3; Koehler, Brown and Haneuse, 2009,
+section 4.1, cited above). For $n$ prompt-variance estimates $y_i$, including
+zeros, write
+
+$$
+m_1 = \frac{1}{n}\sum_i y_i, \qquad
+m_2 = \frac{1}{n}\sum_i y_i^2, \qquad
+v = m_2-m_1^2, \qquad c = \sqrt{\frac{n}{n-1}}.
+$$
+
+The sample coefficient of variation is $\widehat{\mathrm{CV}}=c\sqrt{v}/m_1$.
+With $S$ the sample covariance matrix of the pairs $(y_i,y_i^2)$ and gradient
+
+$$
+g = c\begin{pmatrix}
+-m_2/(m_1^2\sqrt{v}) \\
+1/(2m_1\sqrt{v})
+\end{pmatrix}, \qquad
+\operatorname{MCSE}(\widehat{\mathrm{CV}})
+  = \sqrt{g^{\mathsf T}(S/n)g}.
+$$
+
+This approximation requires $n>1$, a positive mean and variance, and finite
+moments needed for $S$. An undefined value is labelled explicitly. The
+comparison remains descriptive and adds no acceptance threshold.
 
 ```{r planning-cv-mcse, echo=FALSE, results='asis'}
 print(knitr::kable(planning_validation$planning_display(planning$cv_mcse), row.names = FALSE))
