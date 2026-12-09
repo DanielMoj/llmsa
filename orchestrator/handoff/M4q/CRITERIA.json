@@ -39,7 +39,7 @@
   "open": [
     {
       "id": "ACC-1",
-      "status": "Anker erhoben in ACCEPTANCE M4q (09.12.2026); das ADR zu ANK-96, ANK-36 und den Auslegungen ACC-2 bis ACC-9 schreibt der Reviewer in PLAN-REVIEW M4q, weil ACCEPTANCE docs/decisions/ nicht schreiben darf (Vorbild ADR-062 Nr. 10); offen bleibt die Lesung der CRAN Repository Policy am Original",
+      "status": "Anker erhoben in ACCEPTANCE M4q (09.12.2026); ADR-064 (PLAN-REVIEW M4q, Runde 1, 09.12.2026) hält ANK-36, ANK-96 und die Auslegungen ACC-2 bis ACC-9 fest; offen bleibt die Lesung der CRAN Repository Policy am Original (Betreiber, ADR-064 Nr. 9.2)",
       "ref": "ANKER-TODO.md, Abschnitt „M4q — CRAN-Vorbereitung, Teil 2“, Zeilen ANK-96 („offen; der Reviewer erhebt Werte, Wortlaut und Revision am Original (ADR-063 Nr. 5)“) und ANK-TOL.arithmetic; ADR-063 Nr. 5: „Ein Abnahmetest baut das Paket und prüft die Größe gegen ANK-96: 5 MB für das installierte Paket in der strengeren Lesart von 10^6 Byte, 10 MB für den Quelltarball.“; ADR-063, Konsequenzen: „Der Reviewer erhebt ANK-96 in der ACCEPTANCE-Phase; das Gate golden-adr verlangt dazu ein ADR im Diff des Meilensteins.“; docs/05 §M4q Z. 115: „Vergleichsstand in diesem Abschnitt ist das Tag `done/M4p` (`b7d4bdf`).“",
       "kind": "Anker",
       "owner": "Reviewer, Betreiber",
@@ -102,7 +102,7 @@
     },
     {
       "id": "ACC-8",
-      "status": "Auslegung des Reviewers (Spec schweigt zu Prozess und Umgebung der Prüfung, zu Schlüsseln, Spaltenfolge und Bezeichnungen, zur Form der Quellnennung und zur Prüfung von Sortierung und Zahlformat)",
+      "status": "Auslegung des Reviewers (Spec schweigt zu Prozess und Umgebung der Prüfung, zu Schlüsseln, Spaltenfolge und Bezeichnungen, zur Form der Quellnennung und zur Prüfung von Sortierung und Zahlformat); Sortierung und Zahlformat der Ergebnisdateien legt ADR-064 Nr. 11 für BUILD und Code-Review fest",
       "ref": "K-M4q-6; §M4q Nr. 6.1: „je mit den Spalten der heutigen Rückgabe von `m1d_convergence_sensitivity()` (`tables`, `diagnostics`) und einer Spalte `replicates_sha256` mit der SHA-256 der Replikatdatei, aus der sie stammen. Geschrieben wie die übrigen Ergebnisdateien: `write.csv(row.names = FALSE)`, deterministisch sortiert, Zahlen mit `format(x, digits = 15)`.“; Nr. 6.3 bis 6.5; Nr. 7.1",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -135,6 +135,15 @@
       "owner": "Reviewer",
       "blocking_builder": false,
       "note": "Lauf der M4q-Abnahmetests in Paketkopien unter /tmp: versionierte Dateien des Arbeitsbaums bei ea96359 mit den Ankern und Tests dieser Phase; git cat-file und git ls-files aus den Git-Objekten nachgebildet, ohne Git-Kommando. Heutiger Stand: 26 Tests, 13 rot, 81 fehlgeschlagene Erwartungen, 0 Fehler, 0 übersprungen; die fünf schnellen Dateien 14 s, die zwei -build-Dateien 97 s. Rot: K-M4q-1 (7 von 8 Tests; kein Fehler bei fehlender Vorlage oder fehlendem genutztem Wert), K-M4q-4 ohne Ergebnis (Markdown-Quelle des Satzes in einem Codeblock), K-M4q-5 (Satz zu R_4s auch ohne R_4s in den Regeln), K-M4q-6 (4 von 4; keine Ergebnisdateien, Rückfallsatz). Grün, weil sich dort heute nichts ändert: K-M4q-1 mit fehlenden Werten nur in nicht genutzten Spalten; K-M4q-2 unter Linux (dort gilt der Wert schon); K-M4q-3 (die Ränder gelten schon, is.complex(nsim) ist unerreichbar); K-M4q-4 mit Ergebnis; K-M4q-5 ohne Regelkarte; K-M4q-7 (Größen in ANK-96, observations). Attrappe (Overlay: Prüfung in msa_design(), hash_text() über writeBin(), R/plan.R ohne is.complex(nsim), Vorlage mit results = 'asis' und Bedingung auf die Spalte Rule, findings.R mit Rückfall auf die Ergebnisdateien und einer Schreibfunktion, daraus erzeugte Ergebnisdateien, Vignette mit Quellsatz): 26 Tests, alle grün. Vier verfälschte Varianten der Attrappe sind am vorgesehenen Test rot: (1) Meldung ohne Item-Kennungen, Hash mit CRLF nach LF, Schätzwert 0 ungültig, Satz ohne Kursivsetzung; (2) Prüfung nach der Diagnose unbekannter Platzhalter, NaN nicht fehlend, alle Items statt der ersten zehn; (3) ein Wert der Ergebnisdatei um 1e-6 verschoben, Vignette ohne Dateinamen; (4) geänderte Beschriftung der Bootstrap-Tabelle, Satz zu R_4s nie, .Rbuildignore ohne die Zeile zu BL-114 (installiert 23.438.074 Byte, über ANK-96; Tarball unter der Grenze). Die Mini-Referenz der genutzten Spalten und die Attrappe (regulärer Ausdruck) stimmen auf allen 10.000 Zufallsvorlagen überein. Zwei Schwächen der Tests selbst fielen auf und sind behoben: Der Spaltenvergleich der Mini-Referenz lässt die Bezeichnungsspalte status aus (Probe), und die Prompt-Kennung eines Falls von K-M4q-1 heißt pc_cls statt pc_text, weil der verlangte Spaltenname text sonst schon in der Kennung stünde (Gegenlesen; Nachprüfung über alle 51 Aufrufe der festen Fälle). Alle Proben liegen unter tests/acceptance/.probe-m4q/ und /tmp und sind nach der Phase gelöscht."
+    },
+    {
+      "id": "ACC-12",
+      "status": "Hinweis des Reviewers aus PLAN-REVIEW M4q, Runde 1 (09.12.2026), nonblocking",
+      "ref": "orchestrator/handoff/M4q/PLAN-REVIEW.md, Einwände E1 bis E6; ADR-064 Nr. 2.4 und Nr. 11 bis 13; tests/fuzz/test-m1d-qa-fuzz.R:163–165 (QA-M1d-FUZZ-2); docs/05 §M4q Nr. 1.2, 6.1 und 6.3",
+      "kind": "Hinweis",
+      "owner": "Builder, QA",
+      "blocking_builder": false,
+      "note": "Festlegungen aus ADR-064 für BUILD und die Tests des Builders; kein Abnahme- oder QA-Test ändert sich. (1) Der Rückfallsatz von m1d_convergence_sensitivity() beginnt unverändert mit „not available: ordinal_recovery_replicates.csv is missing“ (QA-M1d-FUZZ-2) und nennt danach Repository und Zenodo-Archiv mit Concept-DOI (Nr. 12.3). (2) Tests schreiben Ergebnisdateien nur in neue Verzeichnisse (tempfile() plus dir.create()), nie unmittelbar nach tempdir(); das Gate tests ruft alle Testverzeichnisse in einem R-Prozess auf (Nr. 12.4). (3) Unit-Tests, die die echte Replikatdatei brauchen, überspringen mit benanntem Grund, wenn system.file() sie nicht findet; in R CMD check (Gate lint) fehlt sie (Nr. 13). (4) Ergebnisdateien: Sortierung mit order(..., method = \"radix\"); Zahlspalten schreibt write.csv() selbst, ohne vorheriges format() auf ganze Spalten, mit options(scipen = 0) während des Schreibens; danach Rücklesen und Zellprüfung nach format(x, digits = 15) (Nr. 11). (5) Rückgabe aus den Ergebnisdateien mit Spalten, Folge und Klassen wie aus der Replikatdatei, replicates_sha256 als eigenes Feld; benannter Fehler bei verschiedenen Prüfsummen der zwei Dateien; bei nur einer Datei nennt der Rückfallsatz die fehlende (Nr. 12.1, 12.2). (6) Ein Faktor mit fehlender Stufe (addNA()) ist ein fehlender Feldwert; eine genutzte Spalte damit gibt den benannten Fehler (Nr. 2.4)."
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "milestone": "M4q",
+  "phase": "plan",
+  "round": 1,
+  "verdict": "PASS",
+  "blocking": [],
+  "nonblocking": [
+    {
+      "id": "E1",
+      "ref": "tests/fuzz/test-m1d-qa-fuzz.R:163–165 (QA-M1d-FUZZ-2); docs/05 §M4q Nr. 6.3; orchestrator/lib/r-tests.R:29–42; PLAN.md Z. 244–253 und 531–532; ADR-064 Nr. 12.3 und 12.4",
+      "note": "Der neue Rückfallsatz muss mit „not available: ordinal_recovery_replicates.csv is missing“ beginnen wie in done/M4p; QA-M1d-FUZZ-2 verlangt das mit fixed = TRUE, sonst sind das Gate tests und der Vorlauf des Mutationsgates rot. Danach folgt der Satz aus Nr. 6.3 mit Repository, Zenodo-Archiv und Concept-DOI. Weil der Leser bei einem ausdrücklichen Pfad dessen Verzeichnis durchsucht und das Gate tests alle Testverzeichnisse in einem R-Prozess aufruft, schreiben Tests Ergebnisdateien nur in neue Verzeichnisse, nie unmittelbar nach tempdir()."
+    },
+    {
+      "id": "E2",
+      "ref": "Gate lint (K-M0-3); orchestrator/lib/r-check.sh; .Rbuildignore:41; PLAN.md Z. 527–529; ADR-064 Nr. 13",
+      "note": "R CMD check führt tests/testthat gegen das installierte Paket ohne Replikatdatei aus. Der geplante Unit-Test „Vergleich mit der einmal für das Paket erzeugten Fassung“ und jeder Test, der mit der Vorgabe des Pfads den Replikatmodus erwartet, überspringen dort mit benanntem Grund, wenn system.file() die Replikatdatei nicht findet; im Gate tests und im Mutationslauf laufen sie."
+    },
+    {
+      "id": "E3",
+      "ref": "docs/05 §M4q Nr. 6.1; inst/validation/sim/README.md:76–79; inst/validation/sim/simulation_helpers.R:402–416; ACC-8; PLAN.md Z. 231–234; ADR-064 Nr. 11.2",
+      "note": "format(x, digits = 15) auf ganze Spalten vor write.csv() ergibt gemeinsame Breite, Exponentenform, Anführungszeichen und ein eingerücktes „NA“, das beim Lesen Text bleibt (Prüflauf D); der Abnahmetest erkennt das nicht. Wie bei den übrigen Ergebnisdateien schreibt write.csv() die Zahlspalten selbst, mit options(scipen = 0) für die Dauer des Schreibens; danach Rücklesen und Zellprüfung nach format(x, digits = 15)."
+    },
+    {
+      "id": "E4",
+      "ref": "docs/05 §M4q Nr. 6.1 („deterministisch sortiert“); PLAN.md Z. 230; ADR-064 Nr. 11.1",
+      "note": "order() sortiert Zeichenschlüssel nach dem Sortier-Locale; die Bytes der Ergebnisdateien hingen vom Ort der Erzeugung ab. Sortierung mit order(..., method = \"radix\")."
+    },
+    {
+      "id": "E5",
+      "ref": "docs/05 §M4q Nr. 6.1 und 6.3; K-M4q-6; vignettes/validation.Rmd:283–288; PLAN.md Z. 255–261 und 531–532; ADR-064 Nr. 12.1 und 12.2",
+      "note": "Aus den Ergebnisdateien gibt der Leser tables und diagnostics mit Spalten, Folge und Klassen wie aus der Replikatdatei zurück, ohne Spalte replicates_sha256; die Prüfsumme ist ein eigenes Feld, sonst stünde sie in jeder Tabelle der Vignette. Tragen die zwei Dateien verschiedene Prüfsummen, endet er mit einem benannten Fehler; fehlt nur eine Datei, nennt der Rückfallsatz die fehlende."
+    },
+    {
+      "id": "E6",
+      "ref": "docs/05 §M4q Nr. 1.2; K-M4q-1; docs/05 §M4q, Ergebnis in einem Satz; ADR-063 Nr. 3; PLAN.md Z. 118–122; ADR-064 Nr. 2.4",
+      "note": "Bei einem Faktor mit fehlender Stufe (addNA()) ist is.na() FALSE, der eingesetzte Text aber NA; done/M4p gibt dafür den Prompt NA ohne Meldung (Prüflauf E). ADR-064 Nr. 2.4: Bei Faktoren fehlt der Feldwert auch, wenn seine Stufe fehlt; eine genutzte Spalte damit gibt den benannten Fehler. Unit-Test des Builders; kein Abnahmetest enthält den Fall. Wortlaut von Nr. 1.2 an den Betreiber."
+    }
+  ]
+}
