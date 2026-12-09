@@ -4,8 +4,8 @@
   "base": "f772a3636b326a548931e9ba66a104eaecf3c3f6",
   "baseRef": "plan/M4q",
   "env": {
-    "ts": "2026-12-09T09:11:57+01:00",
-    "sha": "973fca399295302a240a51f6287b521de22862a6",
+    "ts": "2026-12-09T18:52:40+01:00",
+    "sha": "fc77063151c8f5641eef141923d15213021d4749",
     "bash": "5.3.9(1)-release",
     "git": "2.53.0",
     "toolchain": {
@@ -28,11 +28,10 @@
     "lint": "lint: Kommando erfolgreich",
     "tests": "tests: Kommando erfolgreich",
     "trace": "trace: alle Kriterien sind wörtlich und beidseitig verknüpft",
-    "territory": "territory: letzter Diff sauber (builder/40-build, Runde 1, Basis f772a3636b326a548931e9ba66a104eaecf3c3f6, 2026-12-09T08:02:12+01:00)",
-    "mutgate": "mutgate: zurückgestellt bis zum Gate-Lauf nach QA (MUT_ONLY_BEFORE_REVIEW; unmutierter Vorlauf grün)",
+    "territory": "territory: letzter Diff sauber (qa/45-qa, Runde 1, Basis 5b16597b36766da1d9ef48df995ec4fc16f36eac, 2026-12-09T09:27:45+01:00)",
+    "mutgate": "mutgate: pass (score=94.94 required=80 baseline=94.94 floor=80)",
     "golden-adr": "golden-adr: keine Golden-/Ankeränderung",
     "mutfull": "mutfull: pass (nicht fällig in M4q)"
   },
-  "result": "pass",
-  "mutation_deferred": true
+  "result": "pass"
 }

@@ -1,8 +1,630 @@
 # stdout
 r-mutation: 528 Mutanten in R/design.R, R/plan.R, R/utils.R; Tests: tests/testthat, tests/acceptance, tests/e2e, tests/fuzz; ausgelassen nach MUT_TEST_EXCLUDE='^(m2-[0-9]|m0-testthat-count$|m1b-[23]-|m1b-7-vignette-full|m1c-[34]-|m1c-5-vignette-full|m1c-8-check-runs|m1d-|m4q-[0-9]+-[a-z0-9-]+-build$)': tests/testthat/test-m1d-data.R, tests/testthat/test-m1d-findings.R, tests/acceptance/test-m0-testthat-count.R, tests/acceptance/test-m1b-2-recovery-scripts.R, tests/acceptance/test-m1b-3-two-level-script.R, tests/acceptance/test-m1b-7-vignette-full-results.R, tests/acceptance/test-m1c-3-coverage-script.R, tests/acceptance/test-m1c-4-coverage-rerun.R, tests/acceptance/test-m1c-5-vignette-full-results.R, tests/acceptance/test-m1c-8-check-runs.R, tests/acceptance/test-m1d-1-llm-stability-data.R, tests/acceptance/test-m1d-2-llm-stability-vignette.R, tests/acceptance/test-m1d-3-clinvar-data.R, tests/acceptance/test-m1d-4-clinvar-vignette.R, tests/acceptance/test-m1d-5-size-licence-network.R, tests/acceptance/test-m1d-6-full-runs.R, tests/acceptance/test-m1d-7-findings.R, tests/acceptance/test-m1d-8-robustness-wording.R, tests/acceptance/test-m2-1-items.R, tests/acceptance/test-m2-2-memorisation.R, tests/acceptance/test-m2-3-prompts-parser.R, tests/acceptance/test-m2-4-backends.R, tests/acceptance/test-m2-5-plan.R, tests/acceptance/test-m2-6-evaluate.R, tests/acceptance/test-m2-7-robustness-pilot.R, tests/acceptance/test-m4q-6-convergence-sensitivity-build.R, tests/acceptance/test-m4q-7-package-size-build.R, tests/e2e/test-m1d-qa-e2e.R, tests/fuzz/test-m1d-qa-fuzz.R
-r-mutation: unmutierter Testlauf: 370.5 s; 811 Tests, davon 0 fehlgeschlagen, 0 abgebrochen
-r-mutation: nur Vorlauf (MUT_PRERUN_ONLY=1): grün, keine Mutanten gelaufen, kein Bericht
-mutgate: zurückgestellt bis zum Gate-Lauf nach QA (MUT_ONLY_BEFORE_REVIEW; unmutierter Vorlauf grün)
+r-mutation: unmutierter Testlauf: 388.3 s; 817 Tests, davon 0 fehlgeschlagen, 0 abgebrochen
+r-mutation: Zeitlimit je Mutant: 1942 s (MUT_TEST_TIMEOUT=353 s, 5 × unmutierter Lauf = 1942 s)
+mut-watch: aktiv: Fenster 1200s, ab 90 % CPU ohne Kindprozess, höchstens 5 Maßnahmen (Steuerprozess 646249)
+ℹ Mutation Testing
+  |   K |   S |   N |   E |   T |   % | Mutator  | File 
+✔ |   1 |   0 |   0 |   0 |   1 | 100 | - → +    | design.R 
+✔ |   2 |   0 |   0 |   0 |   2 | 100 | !<condit | design.R 
+✔ |   3 |   0 |   0 |   0 |   3 | 100 | !<condit | design.R 
+✔ |   4 |   0 |   0 |   0 |   4 | 100 | !<condit | design.R 
+✔ |   5 |   0 |   0 |   0 |   5 | 100 | !<condit | design.R 
+✔ |   6 |   0 |   0 |   0 |   6 | 100 | != → ==  | design.R 
+x |   6 |   1 |   0 |   0 |   7 |  85 | "" → "mu | design.R 
+✔ |   7 |   1 |   0 |   0 |   8 |  87 | "" → "mu | design.R 
+✔ |   8 |   1 |   0 |   0 |   9 |  88 | < → >    | design.R 
+✔ |   9 |   1 |   0 |   0 |  10 |  90 | < → >    | design.R 
+✔ |  10 |   1 |   0 |   0 |  11 |  90 | < → <=   | design.R 
+✔ |  11 |   1 |   0 |   0 |  12 |  91 | < → <=   | design.R 
+✔ |  12 |   1 |   0 |   0 |  13 |  92 | <conditi | design.R 
+✔ |  13 |   1 |   0 |   0 |  14 |  92 | <conditi | design.R 
+✔ |  14 |   1 |   0 |   0 |  15 |  93 | <conditi | design.R 
+✔ |  15 |   1 |   0 |   0 |  16 |  93 | <conditi | design.R 
+✔ |  16 |   1 |   0 |   0 |  17 |  94 | <conditi | design.R 
+✔ |  17 |   1 |   0 |   0 |  18 |  94 | <conditi | design.R 
+✔ |  18 |   1 |   0 |   0 |  19 |  94 | <conditi | design.R 
+✔ |  19 |   1 |   0 |   0 |  20 |  95 | <conditi | design.R 
+✔ |  20 |   1 |   0 |   0 |  21 |  95 | <conditi | design.R 
+✔ |  21 |   1 |   0 |   0 |  22 |  95 | <conditi | design.R 
+✔ |  22 |   1 |   0 |   0 |  23 |  95 | <conditi | design.R 
+✔ |  23 |   1 |   0 |   0 |  24 |  95 | <conditi | design.R 
+✔ |  24 |   1 |   0 |   0 |  25 |  96 | <n> - 1  | design.R 
+✔ |  25 |   1 |   0 |   0 |  26 |  96 | <n> - 1  | design.R 
+✔ |  26 |   1 |   0 |   0 |  27 |  96 | <n> - 1  | design.R 
+✔ |  27 |   1 |   0 |   0 |  28 |  96 | <n> - 1  | design.R 
+✔ |  28 |   1 |   0 |   0 |  29 |  96 | <n> - 1  | design.R 
+✔ |  29 |   1 |   0 |   0 |  30 |  96 | <n> - 1  | design.R 
+✔ |  30 |   1 |   0 |   0 |  31 |  96 | <n> - 1  | design.R 
+✔ |  31 |   1 |   0 |   0 |  32 |  96 | <n> - 1  | design.R 
+x |  31 |   2 |   0 |   0 |  33 |  93 | <n> - 1  | design.R 
+✔ |  32 |   2 |   0 |   0 |  34 |  94 | <n> - 1  | design.R 
+✔ |  33 |   2 |   0 |   0 |  35 |  94 | <n> - 1  | design.R 
+✔ |  34 |   2 |   0 |   0 |  36 |  94 | <n> + 1  | design.R 
+✔ |  35 |   2 |   0 |   0 |  37 |  94 | <n> + 1  | design.R 
+✔ |  36 |   2 |   0 |   0 |  38 |  94 | <n> + 1  | design.R 
+✔ |  37 |   2 |   0 |   0 |  39 |  94 | <n> + 1  | design.R 
+✔ |  38 |   2 |   0 |   0 |  40 |  95 | <n> + 1  | design.R 
+✔ |  39 |   2 |   0 |   0 |  41 |  95 | <n> + 1  | design.R 
+✔ |  40 |   2 |   0 |   0 |  42 |  95 | <n> + 1  | design.R 
+✔ |  41 |   2 |   0 |   0 |  43 |  95 | <n> + 1  | design.R 
+✔ |  42 |   2 |   0 |   0 |  44 |  95 | <n> + 1  | design.R 
+✔ |  43 |   2 |   0 |   0 |  45 |  95 | <n> + 1  | design.R 
+✔ |  44 |   2 |   0 |   0 |  46 |  95 | <n> + 1  | design.R 
+✔ |  45 |   2 |   0 |   0 |  47 |  95 | <non-emp | design.R 
+✔ |  46 |   2 |   0 |   0 |  48 |  95 | <non-emp | design.R 
+✔ |  47 |   2 |   0 |   0 |  49 |  95 | <non-emp | design.R 
+✔ |  48 |   2 |   0 |   0 |  50 |  96 | <non-emp | design.R 
+✔ |  49 |   2 |   0 |   0 |  51 |  96 | <non-emp | design.R 
+✔ |  50 |   2 |   0 |   0 |  52 |  96 | <non-emp | design.R 
+✔ |  51 |   2 |   0 |   0 |  53 |  96 | <non-emp | design.R 
+✔ |  52 |   2 |   0 |   0 |  54 |  96 | <non-emp | design.R 
+✔ |  53 |   2 |   0 |   0 |  55 |  96 | <non-emp | design.R 
+✔ |  54 |   2 |   0 |   0 |  56 |  96 | <non-emp | design.R 
+✔ |  55 |   2 |   0 |   0 |  57 |  96 | <non-emp | design.R 
+✔ |  56 |   2 |   0 |   0 |  58 |  96 | <non-emp | design.R 
+✔ |  57 |   2 |   0 |   0 |  59 |  96 | <non-emp | design.R 
+✔ |  58 |   2 |   0 |   0 |  60 |  96 | <non-emp | design.R 
+✔ |  59 |   2 |   0 |   0 |  61 |  96 | <non-emp | design.R 
+✔ |  60 |   2 |   0 |   0 |  62 |  96 | <non-emp | design.R 
+✔ |  61 |   2 |   0 |   0 |  63 |  96 | <non-emp | design.R 
+✔ |  62 |   2 |   0 |   0 |  64 |  96 | <non-emp | design.R 
+✔ |  63 |   2 |   0 |   0 |  65 |  96 | <non-emp | design.R 
+✔ |  64 |   2 |   0 |   0 |  66 |  96 | <non-emp | design.R 
+✔ |  65 |   2 |   0 |   0 |  67 |  97 | <non-emp | design.R 
+✔ |  66 |   2 |   0 |   0 |  68 |  97 | <non-emp | design.R 
+✔ |  67 |   2 |   0 |   0 |  69 |  97 | <non-emp | design.R 
+✔ |  68 |   2 |   0 |   0 |  70 |  97 | <non-emp | design.R 
+✔ |  69 |   2 |   0 |   0 |  71 |  97 | <non-emp | design.R 
+✔ |  70 |   2 |   0 |   0 |  72 |  97 | <non-emp | design.R 
+✔ |  71 |   2 |   0 |   0 |  73 |  97 | <non-emp | design.R 
+✔ |  72 |   2 |   0 |   0 |  74 |  97 | <non-emp | design.R 
+✔ |  73 |   2 |   0 |   0 |  75 |  97 | <non-emp | design.R 
+✔ |  74 |   2 |   0 |   0 |  76 |  97 | <non-emp | design.R 
+✔ |  75 |   2 |   0 |   0 |  77 |  97 | <non-emp | design.R 
+✔ |  76 |   2 |   0 |   0 |  78 |  97 | <non-emp | design.R 
+✔ |  77 |   2 |   0 |   0 |  79 |  97 | <non-emp | design.R 
+✔ |  78 |   2 |   0 |   0 |  80 |  97 | <non-emp | design.R 
+x |  78 |   3 |   0 |   0 |  81 |  96 | <non-emp | design.R 
+x |  78 |   4 |   0 |   0 |  82 |  95 | <non-emp | design.R 
+✔ |  79 |   4 |   0 |   0 |  83 |  95 | <non-emp | design.R 
+✔ |  80 |   4 |   0 |   0 |  84 |  95 | <non-emp | design.R 
+x |  80 |   5 |   0 |   0 |  85 |  94 | <non-emp | design.R 
+✔ |  81 |   5 |   0 |   0 |  86 |  94 | <non-emp | design.R 
+✔ |  82 |   5 |   0 |   0 |  87 |  94 | <non-emp | design.R 
+✔ |  83 |   5 |   0 |   0 |  88 |  94 | <non-emp | design.R 
+x |  83 |   6 |   0 |   0 |  89 |  93 | <non-emp | design.R 
+x |  83 |   7 |   0 |   0 |  90 |  92 | <non-emp | design.R 
+x |  83 |   8 |   0 |   0 |  91 |  91 | <non-emp | design.R 
+✔ |  84 |   8 |   0 |   0 |  92 |  91 | <non-emp | design.R 
+✔ |  85 |   8 |   0 |   0 |  93 |  91 | <non-emp | design.R 
+✔ |  86 |   8 |   0 |   0 |  94 |  91 | <non-emp | design.R 
+✔ |  87 |   8 |   0 |   0 |  95 |  91 | <non-emp | design.R 
+✔ |  88 |   8 |   0 |   0 |  96 |  91 | <non-emp | design.R 
+✔ |  89 |   8 |   0 |   0 |  97 |  91 | <non-emp | design.R 
+✔ |  90 |   8 |   0 |   0 |  98 |  91 | <non-emp | design.R 
+✔ |  91 |   8 |   0 |   0 |  99 |  91 | <non-emp | design.R 
+✔ |  92 |   8 |   0 |   0 | 100 |  92 | <non-emp | design.R 
+✔ |  93 |   8 |   0 |   0 | 101 |  92 | <non-emp | design.R 
+✔ |  94 |   8 |   0 |   0 | 102 |  92 | <non-emp | design.R 
+✔ |  95 |   8 |   0 |   0 | 103 |  92 | <non-emp | design.R 
+✔ |  96 |   8 |   0 |   0 | 104 |  92 | <non-emp | design.R 
+✔ |  97 |   8 |   0 |   0 | 105 |  92 | <non-emp | design.R 
+✔ |  98 |   8 |   0 |   0 | 106 |  92 | <non-emp | design.R 
+✔ |  99 |   8 |   0 |   0 | 107 |  92 | <non-emp | design.R 
+✔ | 100 |   8 |   0 |   0 | 108 |  92 | <non-emp | design.R 
+✔ | 101 |   8 |   0 |   0 | 109 |  92 | == → !=  | design.R 
+✔ | 102 |   8 |   0 |   0 | 110 |  92 | == → !=  | design.R 
+✔ | 103 |   8 |   0 |   0 | 111 |  92 | > → <    | design.R 
+✔ | 104 |   8 |   0 |   0 | 112 |  92 | > → <    | design.R 
+✔ | 105 |   8 |   0 |   0 | 113 |  92 | > → <    | design.R 
+✔ | 106 |   8 |   0 |   0 | 114 |  92 | > → >=   | design.R 
+✔ | 107 |   8 |   0 |   0 | 115 |  93 | > → >=   | design.R 
+✔ | 108 |   8 |   0 |   0 | 116 |  93 | > → >=   | design.R 
+✔ | 109 |   8 |   0 |   0 | 117 |  93 | | → &    | design.R 
+✔ | 110 |   8 |   0 |   0 | 118 |  93 | || → &&  | design.R 
+✔ | 111 |   8 |   0 |   0 | 119 |  93 | || → &&  | design.R 
+✔ | 112 |   8 |   0 |   0 | 120 |  93 | FALSE →  | design.R 
+✔ | 113 |   8 |   0 |   0 | 121 |  93 | FALSE →  | design.R 
+✔ | 114 |   8 |   0 |   0 | 122 |  93 | FALSE →  | design.R 
+✔ | 115 |   8 |   0 |   0 | 123 |  93 | FALSE →  | design.R 
+✔ | 116 |   8 |   0 |   0 | 124 |  93 | FALSE →  | design.R 
+x | 116 |   8 |   0 |   1 | 125 |  93 | FALSE →  | design.R 
+x | 116 |   9 |   0 |   1 | 126 |  92 | FALSE →  | design.R 
+✔ | 117 |   9 |   0 |   1 | 127 |  92 | FALSE →  | design.R 
+✔ | 118 |   9 |   0 |   1 | 128 |  92 | FALSE →  | design.R 
+✔ | 119 |   9 |   0 |   1 | 129 |  93 | NULL → N | design.R 
+✔ | 120 |   9 |   0 |   1 | 130 |  93 | NULL → N | design.R 
+x | 120 |  10 |   0 |   1 | 131 |  92 | TRUE → F | design.R 
+x | 120 |  11 |   0 |   1 | 132 |  91 | TRUE → F | design.R 
+x | 120 |  12 |   0 |   1 | 133 |  90 | TRUE → F | design.R 
+✔ | 121 |  12 |   0 |   1 | 134 |  91 | x[<i>] → | design.R 
+✔ | 122 |  12 |   0 |   1 | 135 |  91 | x[<i>] → | design.R 
+✔ | 123 |  12 |   0 |   1 | 136 |  91 | x[<i>] → | design.R 
+✔ | 124 |  12 |   0 |   1 | 137 |  91 | x[<i>] → | design.R 
+✔ | 125 |  12 |   0 |   1 | 138 |  91 | x[<i>] → | design.R 
+✔ | 126 |  12 |   0 |   1 | 139 |  91 | x[<i>] → | design.R 
+✔ | 127 |  12 |   0 |   1 | 140 |  91 | x[<i>] → | design.R 
+✔ | 128 |  12 |   0 |   1 | 141 |  91 | x[<i>] → | design.R 
+✔ | 129 |  12 |   0 |   1 | 142 |  91 | x[<i>] → | design.R 
+✔ | 130 |  12 |   0 |   1 | 143 |  91 | x[<i>] → | design.R 
+✔ | 131 |  12 |   0 |   1 | 144 |  91 | x[<i>] → | design.R 
+✔ | 132 |  12 |   0 |   1 | 145 |  91 | x[<i>] → | design.R 
+✔ | 133 |  12 |   0 |   1 | 146 |  91 | x[<i>] → | design.R 
+✔ | 134 |  12 |   0 |   1 | 147 |  91 | x[<i>] → | design.R 
+✔ | 135 |  12 |   0 |   1 | 148 |  91 | x[<i>] → | design.R 
+✔ | 136 |  12 |   0 |   1 | 149 |  91 | x[<i>] → | design.R 
+✔ | 137 |  12 |   0 |   1 | 150 |  92 | x[<i>] → | design.R 
+✔ | 138 |  12 |   0 |   1 | 151 |  92 | x[<i>] → | design.R 
+✔ | 139 |  12 |   0 |   1 | 152 |  92 | x[<i>] → | design.R 
+✔ | 140 |  12 |   0 |   1 | 153 |  92 | x[<i>] → | design.R 
+✔ |   1 |   0 |   0 |   0 |   1 |  92 | - → +    | plan.R 
+✔ |   2 |   0 |   0 |   0 |   2 |  92 | - → +    | plan.R 
+✔ |   3 |   0 |   0 |   0 |   3 |  92 | - → +    | plan.R 
+✔ |   4 |   0 |   0 |   0 |   4 |  92 | !<condit | plan.R 
+x |   4 |   0 |   0 |   1 |   5 |  92 | !<condit | plan.R 
+✔ |   5 |   0 |   0 |   1 |   6 |  92 | !<condit | plan.R 
+✔ |   6 |   0 |   0 |   1 |   7 |  92 | !<condit | plan.R 
+x |   6 |   0 |   0 |   2 |   8 |  92 | !<condit | plan.R 
+✔ |   7 |   0 |   0 |   2 |   9 |  92 | !<condit | plan.R 
+✔ |   8 |   0 |   0 |   2 |  10 |  92 | != → ==  | plan.R 
+✔ |   9 |   0 |   0 |   2 |  11 |  92 | != → ==  | plan.R 
+✔ |  10 |   0 |   0 |   2 |  12 |  92 | != → ==  | plan.R 
+✔ |  11 |   0 |   0 |   2 |  13 |  92 | != → ==  | plan.R 
+✔ |  12 |   0 |   0 |   2 |  14 |  92 | != → ==  | plan.R 
+✔ |  13 |   0 |   0 |   2 |  15 |  92 | * → /    | plan.R 
+✔ |  14 |   0 |   0 |   2 |  16 |  92 | * → /    | plan.R 
+✔ |  15 |   0 |   0 |   2 |  17 |  92 | * → /    | plan.R 
+✔ |  16 |   0 |   0 |   2 |  18 |  92 | * → /    | plan.R 
+✔ |  17 |   0 |   0 |   2 |  19 |  93 | / → *    | plan.R 
+✔ |  18 |   0 |   0 |   2 |  20 |  93 | / → *    | plan.R 
+✔ |  19 |   0 |   0 |   2 |  21 |  93 | / → *    | plan.R 
+✔ |  20 |   0 |   0 |   2 |  22 |  93 | ^ → *    | plan.R 
+✔ |  21 |   0 |   0 |   2 |  23 |  93 | + → -    | plan.R 
+✔ |  22 |   0 |   0 |   2 |  24 |  93 | + → -    | plan.R 
+✔ |  23 |   0 |   0 |   2 |  25 |  93 | + → -    | plan.R 
+✔ |  24 |   0 |   0 |   2 |  26 |  93 | + → -    | plan.R 
+✔ |  25 |   0 |   0 |   2 |  27 |  93 | + → -    | plan.R 
+✔ |  26 |   0 |   0 |   2 |  28 |  93 | + → -    | plan.R 
+✔ |  27 |   0 |   0 |   2 |  29 |  93 | + → -    | plan.R 
+✔ |  28 |   0 |   0 |   2 |  30 |  93 | + → -    | plan.R 
+✔ |  29 |   0 |   0 |   2 |  31 |  93 | + → -    | plan.R 
+✔ |  30 |   0 |   0 |   2 |  32 |  93 | + → -    | plan.R 
+✔ |  31 |   0 |   0 |   2 |  33 |  93 | + → -    | plan.R 
+✔ |  32 |   0 |   0 |   2 |  34 |  93 | + → -    | plan.R 
+✔ |  33 |   0 |   0 |   2 |  35 |  93 | + → -    | plan.R 
+✔ |  34 |   0 |   0 |   2 |  36 |  93 | + → -    | plan.R 
+✔ |  35 |   0 |   0 |   2 |  37 |  93 | + → -    | plan.R 
+✔ |  36 |   0 |   0 |   2 |  38 |  93 | < → >    | plan.R 
+✔ |  37 |   0 |   0 |   2 |  39 |  93 | < → >    | plan.R 
+✔ |  38 |   0 |   0 |   2 |  40 |  93 | < → >    | plan.R 
+✔ |  39 |   0 |   0 |   2 |  41 |  93 | < → >    | plan.R 
+✔ |  40 |   0 |   0 |   2 |  42 |  93 | < → <=   | plan.R 
+✔ |  41 |   0 |   0 |   2 |  43 |  93 | < → <=   | plan.R 
+✔ |  42 |   0 |   0 |   2 |  44 |  93 | < → <=   | plan.R 
+✔ |  43 |   0 |   0 |   2 |  45 |  93 | < → <=   | plan.R 
+✔ |  44 |   0 |   0 |   2 |  46 |  93 | <= → >=  | plan.R 
+✔ |  45 |   0 |   0 |   2 |  47 |  94 | <= → <   | plan.R 
+✔ |  46 |   0 |   0 |   2 |  48 |  94 | <conditi | plan.R 
+x |  46 |   0 |   0 |   3 |  49 |  94 | <conditi | plan.R 
+✔ |  47 |   0 |   0 |   3 |  50 |  94 | <conditi | plan.R 
+✔ |  48 |   0 |   0 |   3 |  51 |  94 | <conditi | plan.R 
+✔ |  49 |   0 |   0 |   3 |  52 |  94 | <conditi | plan.R 
+x |  49 |   0 |   0 |   4 |  53 |  94 | <conditi | plan.R 
+✔ |  50 |   0 |   0 |   4 |  54 |  94 | <conditi | plan.R 
+✔ |  51 |   0 |   0 |   4 |  55 |  94 | <conditi | plan.R 
+✔ |  52 |   0 |   0 |   4 |  56 |  94 | <conditi | plan.R 
+✔ |  53 |   0 |   0 |   4 |  57 |  94 | <conditi | plan.R 
+✔ |  54 |   0 |   0 |   4 |  58 |  94 | <n> - 1  | plan.R 
+✔ |  55 |   0 |   0 |   4 |  59 |  94 | <n> - 1  | plan.R 
+✔ |  56 |   0 |   0 |   4 |  60 |  94 | <n> - 1  | plan.R 
+✔ |  57 |   0 |   0 |   4 |  61 |  94 | <n> - 1  | plan.R 
+✔ |  58 |   0 |   0 |   4 |  62 |  94 | <n> - 1  | plan.R 
+✔ |  59 |   0 |   0 |   4 |  63 |  94 | <n> - 1  | plan.R 
+✔ |  60 |   0 |   0 |   4 |  64 |  94 | <n> - 1  | plan.R 
+✔ |  61 |   0 |   0 |   4 |  65 |  94 | <n> - 1  | plan.R 
+✔ |  62 |   0 |   0 |   4 |  66 |  94 | <n> - 1  | plan.R 
+✔ |  63 |   0 |   0 |   4 |  67 |  94 | <n> - 1  | plan.R 
+✔ |  64 |   0 |   0 |   4 |  68 |  94 | <n> - 1  | plan.R 
+✔ |  65 |   0 |   0 |   4 |  69 |  94 | <n> - 1  | plan.R 
+✔ |  66 |   0 |   0 |   4 |  70 |  94 | <n> - 1  | plan.R 
+✔ |  67 |   0 |   0 |   4 |  71 |  94 | <n> - 1  | plan.R 
+✔ |  68 |   0 |   0 |   4 |  72 |  94 | <n> - 1  | plan.R 
+✔ |  69 |   0 |   0 |   4 |  73 |  94 | <n> - 1  | plan.R 
+✔ |  70 |   0 |   0 |   4 |  74 |  94 | <n> - 1  | plan.R 
+✔ |  71 |   0 |   0 |   4 |  75 |  94 | <n> - 1  | plan.R 
+✔ |  72 |   0 |   0 |   4 |  76 |  94 | <n> - 1  | plan.R 
+✔ |  73 |   0 |   0 |   4 |  77 |  94 | <n> - 1  | plan.R 
+✔ |  74 |   0 |   0 |   4 |  78 |  94 | <n> - 1  | plan.R 
+✔ |  75 |   0 |   0 |   4 |  79 |  94 | <n> - 1  | plan.R 
+x |  75 |   0 |   0 |   5 |  80 |  94 | <n> - 1  | plan.R 
+✔ |  76 |   0 |   0 |   5 |  81 |  94 | <n> - 1  | plan.R 
+x |  76 |   1 |   0 |   5 |  82 |  94 | <n> - 1  | plan.R 
+✔ |  77 |   1 |   0 |   5 |  83 |  94 | <n> - 1  | plan.R 
+✔ |  78 |   1 |   0 |   5 |  84 |  94 | <n> - 1  | plan.R 
+✔ |  79 |   1 |   0 |   5 |  85 |  94 | <n> - 1  | plan.R 
+✔ |  80 |   1 |   0 |   5 |  86 |  94 | <n> - 1  | plan.R 
+✔ |  81 |   1 |   0 |   5 |  87 |  94 | <n> - 1  | plan.R 
+✔ |  82 |   1 |   0 |   5 |  88 |  94 | <n> - 1  | plan.R 
+✔ |  83 |   1 |   0 |   5 |  89 |  94 | <n> - 1  | plan.R 
+✔ |  84 |   1 |   0 |   5 |  90 |  94 | <n> - 1  | plan.R 
+✔ |  85 |   1 |   0 |   5 |  91 |  94 | <n> - 1  | plan.R 
+✔ |  86 |   1 |   0 |   5 |  92 |  94 | <n> - 1  | plan.R 
+x |  86 |   2 |   0 |   5 |  93 |  94 | <n> - 1  | plan.R 
+✔ |  87 |   2 |   0 |   5 |  94 |  94 | <n> - 1  | plan.R 
+✔ |  88 |   2 |   0 |   5 |  95 |  94 | <n> - 1  | plan.R 
+✔ |  89 |   2 |   0 |   5 |  96 |  94 | <n> - 1  | plan.R 
+✔ |  90 |   2 |   0 |   5 |  97 |  94 | <n> - 1  | plan.R 
+✔ |  91 |   2 |   0 |   5 |  98 |  94 | <n> + 1  | plan.R 
+✔ |  92 |   2 |   0 |   5 |  99 |  94 | <n> + 1  | plan.R 
+✔ |  93 |   2 |   0 |   5 | 100 |  94 | <n> + 1  | plan.R 
+✔ |  94 |   2 |   0 |   5 | 101 |  94 | <n> + 1  | plan.R 
+✔ |  95 |   2 |   0 |   5 | 102 |  94 | <n> + 1  | plan.R 
+✔ |  96 |   2 |   0 |   5 | 103 |  94 | <n> + 1  | plan.R 
+✔ |  97 |   2 |   0 |   5 | 104 |  94 | <n> + 1  | plan.R 
+✔ |  98 |   2 |   0 |   5 | 105 |  94 | <n> + 1  | plan.R 
+✔ |  99 |   2 |   0 |   5 | 106 |  94 | <n> + 1  | plan.R 
+✔ | 100 |   2 |   0 |   5 | 107 |  94 | <n> + 1  | plan.R 
+✔ | 101 |   2 |   0 |   5 | 108 |  94 | <n> + 1  | plan.R 
+✔ | 102 |   2 |   0 |   5 | 109 |  94 | <n> + 1  | plan.R 
+✔ | 103 |   2 |   0 |   5 | 110 |  94 | <n> + 1  | plan.R 
+✔ | 104 |   2 |   0 |   5 | 111 |  94 | <n> + 1  | plan.R 
+✔ | 105 |   2 |   0 |   5 | 112 |  94 | <n> + 1  | plan.R 
+✔ | 106 |   2 |   0 |   5 | 113 |  94 | <n> + 1  | plan.R 
+✔ | 107 |   2 |   0 |   5 | 114 |  94 | <n> + 1  | plan.R 
+✔ | 108 |   2 |   0 |   5 | 115 |  94 | <n> + 1  | plan.R 
+✔ | 109 |   2 |   0 |   5 | 116 |  94 | <n> + 1  | plan.R 
+✔ | 110 |   2 |   0 |   5 | 117 |  94 | <n> + 1  | plan.R 
+✔ | 111 |   2 |   0 |   5 | 118 |  94 | <n> + 1  | plan.R 
+✔ | 112 |   2 |   0 |   5 | 119 |  94 | <n> + 1  | plan.R 
+✔ | 113 |   2 |   0 |   5 | 120 |  94 | <n> + 1  | plan.R 
+✔ | 114 |   2 |   0 |   5 | 121 |  94 | <n> + 1  | plan.R 
+✔ | 115 |   2 |   0 |   5 | 122 |  94 | <n> + 1  | plan.R 
+✔ | 116 |   2 |   0 |   5 | 123 |  94 | <n> + 1  | plan.R 
+✔ | 117 |   2 |   0 |   5 | 124 |  94 | <n> + 1  | plan.R 
+✔ | 118 |   2 |   0 |   5 | 125 |  94 | <n> + 1  | plan.R 
+✔ | 119 |   2 |   0 |   5 | 126 |  94 | <n> + 1  | plan.R 
+✔ | 120 |   2 |   0 |   5 | 127 |  95 | <n> + 1  | plan.R 
+✔ | 121 |   2 |   0 |   5 | 128 |  95 | <n> + 1  | plan.R 
+✔ | 122 |   2 |   0 |   5 | 129 |  95 | <n> + 1  | plan.R 
+✔ | 123 |   2 |   0 |   5 | 130 |  95 | <n> + 1  | plan.R 
+✔ | 124 |   2 |   0 |   5 | 131 |  95 | <n> + 1  | plan.R 
+✔ | 125 |   2 |   0 |   5 | 132 |  95 | <n> + 1  | plan.R 
+✔ | 126 |   2 |   0 |   5 | 133 |  95 | <n> + 1  | plan.R 
+✔ | 127 |   2 |   0 |   5 | 134 |  95 | <n> + 1  | plan.R 
+✔ | 128 |   2 |   0 |   5 | 135 |  95 | <n> + 1  | plan.R 
+✔ | 129 |   2 |   0 |   5 | 136 |  95 | <n> + 1  | plan.R 
+✔ | 130 |   2 |   0 |   5 | 137 |  95 | <n> + 1  | plan.R 
+✔ | 131 |   2 |   0 |   5 | 138 |  95 | <non-emp | plan.R 
+✔ | 132 |   2 |   0 |   5 | 139 |  95 | <non-emp | plan.R 
+✔ | 133 |   2 |   0 |   5 | 140 |  95 | <non-emp | plan.R 
+✔ | 134 |   2 |   0 |   5 | 141 |  95 | <non-emp | plan.R 
+✔ | 135 |   2 |   0 |   5 | 142 |  95 | <non-emp | plan.R 
+✔ | 136 |   2 |   0 |   5 | 143 |  95 | <non-emp | plan.R 
+✔ | 137 |   2 |   0 |   5 | 144 |  95 | <non-emp | plan.R 
+✔ | 138 |   2 |   0 |   5 | 145 |  95 | <non-emp | plan.R 
+✔ | 139 |   2 |   0 |   5 | 146 |  95 | <non-emp | plan.R 
+✔ | 140 |   2 |   0 |   5 | 147 |  95 | <non-emp | plan.R 
+✔ | 141 |   2 |   0 |   5 | 148 |  95 | <non-emp | plan.R 
+✔ | 142 |   2 |   0 |   5 | 149 |  95 | <non-emp | plan.R 
+✔ | 143 |   2 |   0 |   5 | 150 |  95 | <non-emp | plan.R 
+✔ | 144 |   2 |   0 |   5 | 151 |  95 | <non-emp | plan.R 
+✔ | 145 |   2 |   0 |   5 | 152 |  95 | <non-emp | plan.R 
+✔ | 146 |   2 |   0 |   5 | 153 |  95 | <non-emp | plan.R 
+✔ | 147 |   2 |   0 |   5 | 154 |  95 | <non-emp | plan.R 
+✔ | 148 |   2 |   0 |   5 | 155 |  95 | <non-emp | plan.R 
+✔ | 149 |   2 |   0 |   5 | 156 |  95 | <non-emp | plan.R 
+✔ | 150 |   2 |   0 |   5 | 157 |  95 | <non-emp | plan.R 
+✔ | 151 |   2 |   0 |   5 | 158 |  95 | <non-emp | plan.R 
+✔ | 152 |   2 |   0 |   5 | 159 |  95 | <non-emp | plan.R 
+✔ | 153 |   2 |   0 |   5 | 160 |  95 | <non-emp | plan.R 
+✔ | 154 |   2 |   0 |   5 | 161 |  95 | <non-emp | plan.R 
+✔ | 155 |   2 |   0 |   5 | 162 |  95 | <non-emp | plan.R 
+✔ | 156 |   2 |   0 |   5 | 163 |  95 | <non-emp | plan.R 
+✔ | 157 |   2 |   0 |   5 | 164 |  95 | <non-emp | plan.R 
+✔ | 158 |   2 |   0 |   5 | 165 |  95 | <non-emp | plan.R 
+✔ | 159 |   2 |   0 |   5 | 166 |  95 | <non-emp | plan.R 
+✔ | 160 |   2 |   0 |   5 | 167 |  95 | <non-emp | plan.R 
+✔ | 161 |   2 |   0 |   5 | 168 |  95 | <non-emp | plan.R 
+✔ | 162 |   2 |   0 |   5 | 169 |  95 | <non-emp | plan.R 
+✔ | 163 |   2 |   0 |   5 | 170 |  95 | <non-emp | plan.R 
+x | 163 |   3 |   0 |   5 | 171 |  95 | <non-emp | plan.R 
+x | 163 |   4 |   0 |   5 | 172 |  95 | <non-emp | plan.R 
+x | 163 |   5 |   0 |   5 | 173 |  94 | <non-emp | plan.R 
+✔ | 164 |   5 |   0 |   5 | 174 |  94 | <non-emp | plan.R 
+✔ | 165 |   5 |   0 |   5 | 175 |  94 | <non-emp | plan.R 
+✔ | 166 |   5 |   0 |   5 | 176 |  94 | <non-emp | plan.R 
+✔ | 167 |   5 |   0 |   5 | 177 |  94 | <non-emp | plan.R 
+✔ | 168 |   5 |   0 |   5 | 178 |  94 | <non-emp | plan.R 
+✔ | 169 |   5 |   0 |   5 | 179 |  94 | <non-emp | plan.R 
+✔ | 170 |   5 |   0 |   5 | 180 |  94 | <non-emp | plan.R 
+✔ | 171 |   5 |   0 |   5 | 181 |  94 | <non-emp | plan.R 
+✔ | 172 |   5 |   0 |   5 | 182 |  94 | <non-emp | plan.R 
+✔ | 173 |   5 |   0 |   5 | 183 |  94 | <non-emp | plan.R 
+✔ | 174 |   5 |   0 |   5 | 184 |  94 | <non-emp | plan.R 
+✔ | 175 |   5 |   0 |   5 | 185 |  94 | <non-emp | plan.R 
+✔ | 176 |   5 |   0 |   5 | 186 |  94 | <non-emp | plan.R 
+✔ | 177 |   5 |   0 |   5 | 187 |  95 | <non-emp | plan.R 
+✔ | 178 |   5 |   0 |   5 | 188 |  95 | <non-emp | plan.R 
+✔ | 179 |   5 |   0 |   5 | 189 |  95 | <non-emp | plan.R 
+✔ | 180 |   5 |   0 |   5 | 190 |  95 | <non-emp | plan.R 
+✔ | 181 |   5 |   0 |   5 | 191 |  95 | <non-emp | plan.R 
+✔ | 182 |   5 |   0 |   5 | 192 |  95 | <non-emp | plan.R 
+✔ | 183 |   5 |   0 |   5 | 193 |  95 | <non-emp | plan.R 
+✔ | 184 |   5 |   0 |   5 | 194 |  95 | <non-emp | plan.R 
+✔ | 185 |   5 |   0 |   5 | 195 |  95 | <non-emp | plan.R 
+✔ | 186 |   5 |   0 |   5 | 196 |  95 | == → !=  | plan.R 
+✔ | 187 |   5 |   0 |   5 | 197 |  95 | > → <    | plan.R 
+✔ | 188 |   5 |   0 |   5 | 198 |  95 | > → <    | plan.R 
+✔ | 189 |   5 |   0 |   5 | 199 |  95 | > → <    | plan.R 
+✔ | 190 |   5 |   0 |   5 | 200 |  95 | > → <    | plan.R 
+✔ | 191 |   5 |   0 |   5 | 201 |  95 | > → >=   | plan.R 
+x | 191 |   5 |   0 |   6 | 202 |  95 | > → >=   | plan.R 
+x | 191 |   6 |   0 |   6 | 203 |  94 | > → >=   | plan.R 
+x | 191 |   7 |   0 |   6 | 204 |  94 | > → >=   | plan.R 
+✔ | 192 |   7 |   0 |   6 | 205 |  94 | || → &&  | plan.R 
+✔ | 193 |   7 |   0 |   6 | 206 |  94 | || → &&  | plan.R 
+✔ | 194 |   7 |   0 |   6 | 207 |  94 | || → &&  | plan.R 
+✔ | 195 |   7 |   0 |   6 | 208 |  94 | || → &&  | plan.R 
+✔ | 196 |   7 |   0 |   6 | 209 |  94 | || → &&  | plan.R 
+✔ | 197 |   7 |   0 |   6 | 210 |  94 | || → &&  | plan.R 
+✔ | 198 |   7 |   0 |   6 | 211 |  94 | || → &&  | plan.R 
+✔ | 199 |   7 |   0 |   6 | 212 |  94 | || → &&  | plan.R 
+✔ | 200 |   7 |   0 |   6 | 213 |  94 | || → &&  | plan.R 
+✔ | 201 |   7 |   0 |   6 | 214 |  94 | || → &&  | plan.R 
+✔ | 202 |   7 |   0 |   6 | 215 |  94 | || → &&  | plan.R 
+x | 202 |   8 |   0 |   6 | 216 |  94 | FALSE →  | plan.R 
+✔ | 203 |   8 |   0 |   6 | 217 |  94 | FALSE →  | plan.R 
+✔ | 204 |   8 |   0 |   6 | 218 |  94 | FALSE →  | plan.R 
+✔ | 205 |   8 |   0 |   6 | 219 |  94 | FALSE →  | plan.R 
+✔ | 206 |   8 |   0 |   6 | 220 |  94 | FALSE →  | plan.R 
+✔ | 207 |   8 |   0 |   6 | 221 |  94 | NA_real_ | plan.R 
+✔ | 208 |   8 |   0 |   6 | 222 |  94 | NA_real_ | plan.R 
+✔ | 209 |   8 |   0 |   6 | 223 |  94 | NA_real_ | plan.R 
+✔ | 210 |   8 |   0 |   6 | 224 |  94 | NULL → N | plan.R 
+✔ | 211 |   8 |   0 |   6 | 225 |  94 | NULL → N | plan.R 
+✔ | 212 |   8 |   0 |   6 | 226 |  94 | NULL → N | plan.R 
+✔ | 213 |   8 |   0 |   6 | 227 |  94 | NULL → N | plan.R 
+x | 213 |   9 |   0 |   6 | 228 |  94 | TRUE → F | plan.R 
+✔ | 214 |   9 |   0 |   6 | 229 |  94 | TRUE → F | plan.R 
+x | 214 |  10 |   0 |   6 | 230 |  94 | TRUE → F | plan.R 
+✔ | 215 |  10 |   0 |   6 | 231 |  94 | x[<i>] → | plan.R 
+✔ | 216 |  10 |   0 |   6 | 232 |  94 | x[<i>] → | plan.R 
+✔ | 217 |  10 |   0 |   6 | 233 |  94 | x[<i>] → | plan.R 
+✔ | 218 |  10 |   0 |   6 | 234 |  94 | x[<i>] → | plan.R 
+✔ | 219 |  10 |   0 |   6 | 235 |  94 | x[<i>] → | plan.R 
+✔ | 220 |  10 |   0 |   6 | 236 |  94 | x[<i>] → | plan.R 
+✔ | 221 |  10 |   0 |   6 | 237 |  94 | x[<i>] → | plan.R 
+✔ | 222 |  10 |   0 |   6 | 238 |  94 | x[<i>] → | plan.R 
+✔ | 223 |  10 |   0 |   6 | 239 |  94 | x[<i>] → | plan.R 
+✔ | 224 |  10 |   0 |   6 | 240 |  94 | x[<i>] → | plan.R 
+✔ | 225 |  10 |   0 |   6 | 241 |  94 | x[<i>] → | plan.R 
+✔ | 226 |  10 |   0 |   6 | 242 |  94 | x[<i>] → | plan.R 
+x | 226 |  10 |   0 |   7 | 243 |  94 | x[<i>] → | plan.R 
+x | 226 |  10 |   0 |   8 | 244 |  94 | x[<i>] → | plan.R 
+✔ | 227 |  10 |   0 |   8 | 245 |  94 | x[<i>] → | plan.R 
+✔ | 228 |  10 |   0 |   8 | 246 |  94 | x[<i>] → | plan.R 
+✔ | 229 |  10 |   0 |   8 | 247 |  94 | x[<i>] → | plan.R 
+✔ | 230 |  10 |   0 |   8 | 248 |  94 | x[<i>] → | plan.R 
+✔ | 231 |  10 |   0 |   8 | 249 |  94 | x[<i>] → | plan.R 
+✔ | 232 |  10 |   0 |   8 | 250 |  94 | x[<i>] → | plan.R 
+✔ | 233 |  10 |   0 |   8 | 251 |  94 | x[<i>] → | plan.R 
+✔ | 234 |  10 |   0 |   8 | 252 |  94 | x[<i>] → | plan.R 
+✔ | 235 |  10 |   0 |   8 | 253 |  94 | x[<i>] → | plan.R 
+✔ | 236 |  10 |   0 |   8 | 254 |  94 | x[<i>] → | plan.R 
+✔ | 237 |  10 |   0 |   8 | 255 |  94 | x[<i>] → | plan.R 
+✔ | 238 |  10 |   0 |   8 | 256 |  94 | x[<i>] → | plan.R 
+x | 238 |  10 |   0 |   9 | 257 |  94 | x[<i>] → | plan.R 
+x | 238 |  10 |   0 |  10 | 258 |  94 | x[<i>] → | plan.R 
+✔ |   1 |   0 |   0 |   0 |   1 |  94 | - → +    | utils.R 
+✔ |   2 |   0 |   0 |   0 |   2 |  94 | - → +    | utils.R 
+✔ |   3 |   0 |   0 |   0 |   3 |  94 | - → +    | utils.R 
+✔ |   4 |   0 |   0 |   0 |   4 |  94 | - → +    | utils.R 
+✔ |   5 |   0 |   0 |   0 |   5 |  94 | - → +    | utils.R 
+✔ |   6 |   0 |   0 |   0 |   6 |  94 | !<condit | utils.R 
+✔ |   7 |   0 |   0 |   0 |   7 |  94 | !<condit | utils.R 
+✔ |   8 |   0 |   0 |   0 |   8 |  94 | !<condit | utils.R 
+✔ |   9 |   0 |   0 |   0 |   9 |  94 | !<condit | utils.R 
+✔ |  10 |   0 |   0 |   0 |  10 |  94 | !<condit | utils.R 
+✔ |  11 |   0 |   0 |   0 |  11 |  94 | "" → "mu | utils.R 
+✔ |  12 |   0 |   0 |   0 |  12 |  94 | "" → "mu | utils.R 
+x |  12 |   0 |   0 |   1 |  13 |  94 | "" → "mu | utils.R 
+✔ |  13 |   0 |   0 |   1 |  14 |  94 | "" → "mu | utils.R 
+✔ |  14 |   0 |   0 |   1 |  15 |  94 | "" → "mu | utils.R 
+✔ |  15 |   0 |   0 |   1 |  16 |  94 | "" → "mu | utils.R 
+✔ |  16 |   0 |   0 |   1 |  17 |  94 | * → /    | utils.R 
+✔ |  17 |   0 |   0 |   1 |  18 |  94 | * → /    | utils.R 
+✔ |  18 |   0 |   0 |   1 |  19 |  94 | * → /    | utils.R 
+✔ |  19 |   0 |   0 |   1 |  20 |  94 | + → -    | utils.R 
+✔ |  20 |   0 |   0 |   1 |  21 |  94 | + → -    | utils.R 
+✔ |  21 |   0 |   0 |   1 |  22 |  94 | + → -    | utils.R 
+✔ |  22 |   0 |   0 |   1 |  23 |  94 | <conditi | utils.R 
+✔ |  23 |   0 |   0 |   1 |  24 |  94 | <conditi | utils.R 
+✔ |  24 |   0 |   0 |   1 |  25 |  94 | <conditi | utils.R 
+✔ |  25 |   0 |   0 |   1 |  26 |  94 | <conditi | utils.R 
+✔ |  26 |   0 |   0 |   1 |  27 |  94 | <conditi | utils.R 
+✔ |  27 |   0 |   0 |   1 |  28 |  94 | <conditi | utils.R 
+✔ |  28 |   0 |   0 |   1 |  29 |  95 | <conditi | utils.R 
+✔ |  29 |   0 |   0 |   1 |  30 |  95 | <conditi | utils.R 
+✔ |  30 |   0 |   0 |   1 |  31 |  95 | <conditi | utils.R 
+✔ |  31 |   0 |   0 |   1 |  32 |  95 | <conditi | utils.R 
+✔ |  32 |   0 |   0 |   1 |  33 |  95 | <conditi | utils.R 
+✔ |  33 |   0 |   0 |   1 |  34 |  95 | <conditi | utils.R 
+✔ |  34 |   0 |   0 |   1 |  35 |  95 | <conditi | utils.R 
+✔ |  35 |   0 |   0 |   1 |  36 |  95 | <conditi | utils.R 
+✔ |  36 |   0 |   0 |   1 |  37 |  95 | <conditi | utils.R 
+✔ |  37 |   0 |   0 |   1 |  38 |  95 | <conditi | utils.R 
+✔ |  38 |   0 |   0 |   1 |  39 |  95 | <n> - 1  | utils.R 
+✔ |  39 |   0 |   0 |   1 |  40 |  95 | <n> - 1  | utils.R 
+✔ |  40 |   0 |   0 |   1 |  41 |  95 | <n> - 1  | utils.R 
+x |  40 |   1 |   0 |   1 |  42 |  94 | <n> - 1  | utils.R 
+✔ |  41 |   1 |   0 |   1 |  43 |  94 | <n> - 1  | utils.R 
+✔ |  42 |   1 |   0 |   1 |  44 |  94 | <n> + 1  | utils.R 
+✔ |  43 |   1 |   0 |   1 |  45 |  94 | <n> + 1  | utils.R 
+✔ |  44 |   1 |   0 |   1 |  46 |  94 | <n> + 1  | utils.R 
+✔ |  45 |   1 |   0 |   1 |  47 |  94 | <n> + 1  | utils.R 
+✔ |  46 |   1 |   0 |   1 |  48 |  94 | <n> + 1  | utils.R 
+x |  46 |   2 |   0 |   1 |  49 |  94 | <non-emp | utils.R 
+✔ |  47 |   2 |   0 |   1 |  50 |  94 | <non-emp | utils.R 
+✔ |  48 |   2 |   0 |   1 |  51 |  94 | <non-emp | utils.R 
+✔ |  49 |   2 |   0 |   1 |  52 |  94 | <non-emp | utils.R 
+✔ |  50 |   2 |   0 |   1 |  53 |  94 | <non-emp | utils.R 
+✔ |  51 |   2 |   0 |   1 |  54 |  94 | <non-emp | utils.R 
+x |  51 |   2 |   0 |   2 |  55 |  94 | <non-emp | utils.R 
+✔ |  52 |   2 |   0 |   2 |  56 |  94 | <non-emp | utils.R 
+x |  52 |   2 |   0 |   3 |  57 |  94 | <non-emp | utils.R 
+✔ |  53 |   2 |   0 |   3 |  58 |  94 | <non-emp | utils.R 
+✔ |  54 |   2 |   0 |   3 |  59 |  94 | <non-emp | utils.R 
+✔ |  55 |   2 |   0 |   3 |  60 |  94 | <non-emp | utils.R 
+✔ |  56 |   2 |   0 |   3 |  61 |  94 | <non-emp | utils.R 
+✔ |  57 |   2 |   0 |   3 |  62 |  94 | <non-emp | utils.R 
+✔ |  58 |   2 |   0 |   3 |  63 |  94 | <non-emp | utils.R 
+✔ |  59 |   2 |   0 |   3 |  64 |  94 | <non-emp | utils.R 
+✔ |  60 |   2 |   0 |   3 |  65 |  94 | <non-emp | utils.R 
+✔ |  61 |   2 |   0 |   3 |  66 |  94 | <non-emp | utils.R 
+✔ |  62 |   2 |   0 |   3 |  67 |  94 | <non-emp | utils.R 
+✔ |  63 |   2 |   0 |   3 |  68 |  94 | <non-emp | utils.R 
+✔ |  64 |   2 |   0 |   3 |  69 |  95 | <non-emp | utils.R 
+✔ |  65 |   2 |   0 |   3 |  70 |  95 | <non-emp | utils.R 
+✔ |  66 |   2 |   0 |   3 |  71 |  95 | <non-emp | utils.R 
+✔ |  67 |   2 |   0 |   3 |  72 |  95 | <non-emp | utils.R 
+✔ |  68 |   2 |   0 |   3 |  73 |  95 | <non-emp | utils.R 
+✔ |  69 |   2 |   0 |   3 |  74 |  95 | <non-emp | utils.R 
+✔ |  70 |   2 |   0 |   3 |  75 |  95 | <non-emp | utils.R 
+✔ |  71 |   2 |   0 |   3 |  76 |  95 | == → !=  | utils.R 
+✔ |  72 |   2 |   0 |   3 |  77 |  95 | == → !=  | utils.R 
+✔ |  73 |   2 |   0 |   3 |  78 |  95 | == → !=  | utils.R 
+✔ |  74 |   2 |   0 |   3 |  79 |  95 | == → !=  | utils.R 
+✔ |  75 |   2 |   0 |   3 |  80 |  95 | == → !=  | utils.R 
+✔ |  76 |   2 |   0 |   3 |  81 |  95 | == → !=  | utils.R 
+✔ |  77 |   2 |   0 |   3 |  82 |  95 | || → &&  | utils.R 
+✔ |  78 |   2 |   0 |   3 |  83 |  95 | FALSE →  | utils.R 
+✔ |  79 |   2 |   0 |   3 |  84 |  95 | FALSE →  | utils.R 
+✔ |  80 |   2 |   0 |   3 |  85 |  95 | FALSE →  | utils.R 
+✔ |  81 |   2 |   0 |   3 |  86 |  95 | FALSE →  | utils.R 
+✔ |  82 |   2 |   0 |   3 |  87 |  95 | FALSE →  | utils.R 
+✔ |  83 |   2 |   0 |   3 |  88 |  95 | FALSE →  | utils.R 
+✔ |  84 |   2 |   0 |   3 |  89 |  95 | FALSE →  | utils.R 
+✔ |  85 |   2 |   0 |   3 |  90 |  95 | NA_chara | utils.R 
+✔ |  86 |   2 |   0 |   3 |  91 |  95 | NA_chara | utils.R 
+x |  86 |   3 |   0 |   3 |  92 |  95 | TRUE → F | utils.R 
+✔ |  87 |   3 |   0 |   3 |  93 |  95 | TRUE → F | utils.R 
+✔ |  88 |   3 |   0 |   3 |  94 |  95 | TRUE → F | utils.R 
+x |  88 |   4 |   0 |   3 |  95 |  94 | TRUE → F | utils.R 
+✔ |  89 |   4 |   0 |   3 |  96 |  94 | x[<i>] → | utils.R 
+✔ |  90 |   4 |   0 |   3 |  97 |  94 | x[<i>] → | utils.R 
+✔ |  91 |   4 |   0 |   3 |  98 |  94 | x[<i>] → | utils.R 
+✔ |  92 |   4 |   0 |   3 |  99 |  94 | x[<i>] → | utils.R 
+✔ |  93 |   4 |   0 |   3 | 100 |  94 | x[<i>] → | utils.R 
+✔ |  94 |   4 |   0 |   3 | 101 |  94 | x[<i>] → | utils.R 
+✔ |  95 |   4 |   0 |   3 | 102 |  94 | x[<i>] → | utils.R 
+✔ |  96 |   4 |   0 |   3 | 103 |  94 | x[<i>] → | utils.R 
+✔ |  97 |   4 |   0 |   3 | 104 |  94 | x[<i>] → | utils.R 
+✔ |  98 |   4 |   0 |   3 | 105 |  94 | x[<i>] → | utils.R 
+✔ |  99 |   4 |   0 |   3 | 106 |  94 | x[<i>] → | utils.R 
+✔ | 100 |   4 |   0 |   3 | 107 |  94 | x[<i>] → | utils.R 
+✔ | 101 |   4 |   0 |   3 | 108 |  94 | x[<i>] → | utils.R 
+✔ | 102 |   4 |   0 |   3 | 109 |  95 | x[<i>] → | utils.R 
+✔ | 103 |   4 |   0 |   3 | 110 |  95 | x[<i>] → | utils.R 
+✔ | 104 |   4 |   0 |   3 | 111 |  95 | x[<i>] → | utils.R 
+✔ | 105 |   4 |   0 |   3 | 112 |  95 | x[<i>] → | utils.R 
+✔ | 106 |   4 |   0 |   3 | 113 |  95 | x[<i>] → | utils.R 
+✔ | 107 |   4 |   0 |   3 | 114 |  95 | x[<i>] → | utils.R 
+✔ | 108 |   4 |   0 |   3 | 115 |  95 | x[<i>] → | utils.R 
+✔ | 109 |   4 |   0 |   3 | 116 |  95 | x[<i>] → | utils.R 
+✔ | 110 |   4 |   0 |   3 | 117 |  95 | x[<i>] → | utils.R 
+
+Duration: 29743.12 s
+
+── Survived Mutants ────────────────────────────────────────────────────────────
+design.R  "" → "mutant"
+  154-       if (length(ids) > 10L) sprintf(" (%d affected items in total)", length(ids)) else ""))
+  154+       if (length(ids) > 10L) sprintf(" (%d affected items in total)", length(ids)) else "mutant"))
+design.R  <n> - 1 → <n> - 1
+  181-   show$prompt <- paste0(substr(show$prompt, 1, 40), ifelse(nchar(show$prompt) > 40, "...", ""))
+  181+   show$prompt <- paste0(substr(show$prompt, 0, 40), ifelse(nchar(show$prompt) > 40, "...", ""))
+design.R  <non-empty string> → ""
+  135-     problems <- paste0("Missing templates: ", paste(names(prompts)[absent], collapse = ", "))
+  135+     problems <- paste0("", paste(names(prompts)[absent], collapse = ", "))
+design.R  <non-empty string> → ""
+  135-     problems <- paste0("Missing templates: ", paste(names(prompts)[absent], collapse = ", "))
+  135+     problems <- paste0("Missing templates: ", paste(names(prompts)[absent], collapse = ""))
+design.R  <non-empty string> → ""
+  152-       id, ": missing values in ", paste(names(items)[columns[affected_columns]], collapse = ", "),
+  152+       id, ": missing values in ", paste(names(items)[columns[affected_columns]], collapse = ""),
+design.R  <non-empty string> → ""
+  157-     stop("Cannot create design. ", paste(problems, collapse = ". "), ".", call. = FALSE)
+  157+     stop("", paste(problems, collapse = ". "), ".", call. = FALSE)
+design.R  <non-empty string> → ""
+  157-     stop("Cannot create design. ", paste(problems, collapse = ". "), ".", call. = FALSE)
+  157+     stop("Cannot create design. ", paste(problems, collapse = ""), ".", call. = FALSE)
+design.R  <non-empty string> → ""
+  157-     stop("Cannot create design. ", paste(problems, collapse = ". "), ".", call. = FALSE)
+  157+     stop("Cannot create design. ", paste(problems, collapse = ". "), "", call. = FALSE)
+design.R  FALSE → TRUE
+  116-     fields <- as.list(items[idx[i], , drop = FALSE])
+  116+     fields <- as.list(items[idx[i], , drop = TRUE])
+design.R  TRUE → FALSE
+  103-     on.exit(.Random.seed_set(old), add = TRUE)
+  103+     on.exit(.Random.seed_set(old), add = FALSE)
+design.R  TRUE → FALSE
+  139-     matches <- gregexpr("\\{([^{}]*)\\}", template, perl = TRUE)
+  139+     matches <- gregexpr("\\{([^{}]*)\\}", template, perl = FALSE)
+design.R  TRUE → FALSE
+  159-   invisible(TRUE)
+  159+   invisible(FALSE)
+plan.R  <n> - 1 → <n> - 1
+  131-     empse <- if (nsim > 1) stats::sd(est) else NA_real_
+  131+     empse <- if (nsim > 0) stats::sd(est) else NA_real_
+plan.R  <n> - 1 → <n> - 1
+  140-                mcse_empse = if (nsim > 1) empse / sqrt(2 * (nsim - 1)) else NA_real_)
+  140+                mcse_empse = if (nsim > 0) empse / sqrt(2 * (nsim - 1)) else NA_real_)
+plan.R  <non-empty string> → ""
+  102-   classify <- function(p) ifelse(p < 10, "acceptable", ifelse(p <= 30, "marginal", "unacceptable"))
+  102+   classify <- function(p) ifelse(p < 10, "", ifelse(p <= 30, "marginal", "unacceptable"))
+plan.R  <non-empty string> → ""
+  102-   classify <- function(p) ifelse(p < 10, "acceptable", ifelse(p <= 30, "marginal", "unacceptable"))
+  102+   classify <- function(p) ifelse(p < 10, "acceptable", ifelse(p <= 30, "", "unacceptable"))
+plan.R  <non-empty string> → ""
+  102-   classify <- function(p) ifelse(p < 10, "acceptable", ifelse(p <= 30, "marginal", "unacceptable"))
+  102+   classify <- function(p) ifelse(p < 10, "acceptable", ifelse(p <= 30, "marginal", ""))
+plan.R  > → >=
+  131-     empse <- if (nsim > 1) stats::sd(est) else NA_real_
+  131+     empse <- if (nsim >= 1) stats::sd(est) else NA_real_
+plan.R  > → >=
+  140-                mcse_empse = if (nsim > 1) empse / sqrt(2 * (nsim - 1)) else NA_real_)
+  140+                mcse_empse = if (nsim >= 1) empse / sqrt(2 * (nsim - 1)) else NA_real_)
+plan.R  FALSE → TRUE
+  26-                    item_id = items, block = blocks, stringsAsFactors = FALSE)
+  26+                    item_id = items, block = blocks, stringsAsFactors = TRUE)
+plan.R  TRUE → FALSE
+  21-   if (!is.null(seed)) { old <- .Random.seed_get(); on.exit(.Random.seed_set(old), add = TRUE); set.seed(seed) }
+  21+   if (!is.null(seed)) { old <- .Random.seed_get(); on.exit(.Random.seed_set(old), add = FALSE); set.seed(seed) }
+plan.R  TRUE → FALSE
+  96-   if (!is.null(seed)) { old <- .Random.seed_get(); on.exit(.Random.seed_set(old), add = TRUE); set.seed(seed) }
+  96+   if (!is.null(seed)) { old <- .Random.seed_get(); on.exit(.Random.seed_set(old), add = FALSE); set.seed(seed) }
+utils.R  <n> - 1 → <n> - 1
+  99-   fill <- if (default == "index") paste0(toupper(substr(prefix, 1, 1)), seq_along(x)) else unname(x)
+  99+   fill <- if (default == "index") paste0(toupper(substr(prefix, 0, 1)), seq_along(x)) else unname(x)
+utils.R  <non-empty string> → ""
+  2- "_PACKAGE"
+  2+ ""
+utils.R  TRUE → FALSE
+  8-   on.exit(unlink(f), add = TRUE)
+  8+   on.exit(unlink(f), add = FALSE)
+utils.R  TRUE → FALSE
+  47-   m <- gregexpr("\\{([^{}]*)\\}", template, perl = TRUE)[[1L]]
+  47+   m <- gregexpr("\\{([^{}]*)\\}", template, perl = FALSE)[[1L]]
+
+── Results ─────────────────────────────────────────────────────────────────────
+[ KILLED 488 | SURVIVED 26 | NO COVERAGE 0 | ERRORS 14 | TOTAL 528 | SCORE 95.1% ]
+
+mut-watch: beendet: 0 Maßnahmen
+r-mutation: Bericht: /mnt/c/Users/Danie/dev/Llmsa/llmsa/reports/mutation/mutation.json
+mutgate: pass (score=94.94 required=80 baseline=94.94 floor=80)
+
+# stderr
+JSON report: /mnt/c/Users/Danie/dev/Llmsa/llmsa/reports/mutation/mutation.json
 
 # runner
 exit=0 status=pass script=86-mutgate.sh
