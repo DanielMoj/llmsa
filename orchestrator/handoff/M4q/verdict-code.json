@@ -1,0 +1,39 @@
+{
+  "milestone": "M4q",
+  "phase": "code",
+  "round": 1,
+  "verdict": "PASS",
+  "blocking": [],
+  "nonblocking": [
+    {
+      "id": "E1",
+      "ref": "Gate mutgate (pass, gate-mutgate.log M4q r1 Z. 540-542, 546-563, 570-575); ADR-064 Nr. 1.1; ADR-035 Nr. 1",
+      "note": "Neun Überlebende im neuen check_design_fields() (R/design.R:129-160), ohne Approval. Nicht äquivalent, Wortlaut der Meldung: :135 zweimal <non-empty string> → \"\" (Präfix \"Missing templates: \", Trenner \", \"), :152 <non-empty string> → \"\" (Trenner der Spalten), :154 \"\" → \"mutant\" (Zusatz bei höchstens zehn Items), :157 dreimal <non-empty string> → \"\" (Präfix \"Cannot create design. \", Trenner \". \", Schlusspunkt). Die Tests prüfen Namen mit fixed = TRUE, wie ADR-064 Nr. 1.1 es zulässt; Produkt richtig. Ohne Wirkung: :139 TRUE → FALSE (perl, Muster wie R/utils.R:47), :159 TRUE → FALSE (invisible(TRUE), Rückgabe in R/design.R:78 verworfen). Beim nächsten Eingriff: Test der ganzen Meldung als gekennzeichneter eigener Formatvertrag; invisible(TRUE) entfernen oder :139 und :159 einzeln über MUT-EQUIV.json beantragen (BL-165)."
+    },
+    {
+      "id": "E2",
+      "ref": "tests/testthat/test-report-m4q.R:64; docs/05 §M4q Dokumentation Z. 181 (BL-140 Nr. 2)",
+      "note": "expect_match(html, \"not reported\", fixed = TRUE) ist immer erfüllt, wenn Z. 62 erfüllt ist: Der neue Satz der Vorlage (inst/templates/validation_report.Rmd:277) und die Vorgaben der Seeds (Z. 25-27) enthalten die Zeichenfolge selbst. Die Zelle der Metadatentabelle prüft die Zeile nicht; das Produkt zeigt sie richtig (\"not reported; synthetic-snapshot\", REVIEW r1 Prüflauf E). Beim nächsten Eingriff die Tabellenzelle prüfen (BL-165)."
+    },
+    {
+      "id": "E3",
+      "ref": "vignettes/validation.Rmd:459-461; docs/05 §M4q Dokumentation Z. 180; BL-147",
+      "note": "Die Quelle zur Delta-Methode nennt Autor, Jahr, Titel, Kapitel und DOI, aber nicht den Verlag Cambridge University Press aus docs/05 Z. 180. Die DOI bestimmt das Buch eindeutig. Beim nächsten Eingriff in die Vignette ergänzen (BL-165)."
+    },
+    {
+      "id": "E4",
+      "ref": "inst/validation/m1d/findings.R:238; tests/testthat/test-m1d-findings.R:299; ADR-064 Nr. 11, 13",
+      "note": "m1d_write_convergence_sensitivity() schreibt mit write.csv(fileEncoding = \"UTF-8\") über eine Textverbindung, unter Windows also mit CRLF (gelesen, nicht ausgeführt). Der Reproduktionstest vergleicht Bytes mit den LF-Dateien des Arbeitsbaums (.gitattributes eol=lf) und wäre unter Windows in einem Quell-Checkout mit Replikatdatei rot. In R CMD check und in der CI überspringt er (ADR-064 Nr. 13.1); die Dateien im Repo sind richtig. Beim nächsten Eingriff Zeilen statt Bytes vergleichen oder binär mit LF schreiben wie hash_text() (BL-165)."
+    },
+    {
+      "id": "E5",
+      "ref": "ADR-064 Nr. 15.3; inst/templates/validation_report.Rmd:70-75",
+      "note": "Vorbestehend, nicht Teil von M4q: Der Chunk counts (Abschnitt 2) hat kein results='asis'; ohne params$runs steht \"Not assessed in this validation.\" in einem Ausgabeblock statt kursiv, wie boot vor M4q. Abhilfe wie K-M4q-4; Zuordnung durch den Betreiber (neu BL-164)."
+    },
+    {
+      "id": "E6",
+      "ref": "ADR-064 Nr. 2.4, 9.2, 15.4; docs/05 §M4q Nr. 1.2; ANKER-TODO.md Z. 150",
+      "note": "Betreiber: Wortlaut von docs/05 §M4q Nr. 1.2 um Faktoren mit fehlender Stufe ergänzen (Produkt, Hilfe und Unit-Test folgen ADR-064 Nr. 2.4); CRAN Repository Policy gegenlesen und Wortlaut und Revision in ANK-96 nachtragen; falls nicht schon geschehen, die Quellenangaben zu BL-147 (van der Vaart 1998, Kapitel 3; Koehler, Brown und Haneuse 2009, §4.1) am Original gegenlesen (neu BL-166)."
+    }
+  ]
+}
