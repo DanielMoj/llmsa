@@ -1,8 +1,8 @@
 # STATUS — llmsa
 
-Stand: 2026-12-09T19:24:02+01:00 · Fortschritt: **11/12 fertig**
+Stand: 2026-12-09T19:24:04+01:00 · Fortschritt: **12/12 fertig**
 
-`▓▓▓▓▓▓▓▓▓▓▓▒`  (▓ fertig · ▒ in Arbeit · ░ offen · ✖ geparkt)
+`▓▓▓▓▓▓▓▓▓▓▓▓`  (▓ fertig · ▒ in Arbeit · ░ offen · ✖ geparkt)
 
 | Paket | Inhalt | Status | Detail |
 |---|---|---|---|
@@ -17,6 +17,6 @@ Stand: 2026-12-09T19:24:02+01:00 · Fortschritt: **11/12 fertig**
 | M3c | Systemeignung: Westgard-Regelkarte, Simulator und Fallzahlplanung | ✅ | fertig |
 | M3d | Ausführung mit Fortsetzen, Parser, Backends gegen Aufzeichnungen, zahlentreuer Bericht mit SHA-256 | ✅ | fertig |
 | M4p | Stille Fehlwerte und Vorgabepfad: Parser mit Übergangsfrist, Platzhalter und Einmal-Ersetzung in msa_design(), Zufallsstrom in msa_boot(), Eingabeprüfung in msa_control_chart(), Ablageort von msa_report() | ✅ | fertig |
-| M4q | CRAN-Vorbereitung, Teil 2: benannter Fehler bei fehlenden Feldwerten in msa_design(), plattformunabhängiger prompt_hash, Ränder von msa_plan(), Bericht und Vignette ohne Volllauf-Dateien, Paketgröße | 🔨 | Phase 50-code-review · Runde 1 |
+| M4q | CRAN-Vorbereitung, Teil 2: benannter Fehler bei fehlenden Feldwerten in msa_design(), plattformunabhängiger prompt_hash, Ränder von msa_plan(), Bericht und Vignette ohne Volllauf-Dateien, Paketgröße | ✅ | fertig |
 
 _Automatisch aus `orchestrator/state/` erzeugt; Maschinenvertrag: `orchestrator/state/summary.json`._
