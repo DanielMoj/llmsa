@@ -357,6 +357,7 @@ test_that("numeric regression grids cover scales, near constants and unequal rep
 })
 
 test_that("numeric reference resolution preserves factors and rejects every conflict form", {
+  # Own-output contract for the full conflict text; quoting and a NULL call are specified.
   d <- m3a_bias_runs(x = c(2, 4), reps = 3)
   d$reference <- factor(c(NA, "2", "2.0", "4", NA, "4.0"))
   for (ref in list("reference", d[c("item_id", "reference")], stats::setNames(d$reference, d$item_id))) {
@@ -379,6 +380,7 @@ test_that("numeric reference resolution preserves factors and rejects every conf
 })
 
 test_that("bias input and numeric range errors are explicit and have no call", {
+  # Own-output contracts for full messages; named fields and NULL calls are specified.
   check <- function(expr, text) {
     err <- tryCatch(expr, error = identity)
     expect_s3_class(err, "error")

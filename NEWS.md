@@ -1,5 +1,20 @@
 # llmsa (development version)
 
+* `msa_agreement()` rejects explicit scales with missing or duplicated entries,
+  comparing labels as text and naming each duplicated label in the error.
+  This input check takes effect immediately, without a transition warning.
+* `msa_bias()` preserves the intercept and its t value when a slope underflows
+  in the original units. A slope that rounds to zero from a nonzero scaled
+  coefficient produces a message naming the regression, also in `linearity_note`.
+* `msa_bias()$by_condition` is ordered by `model_id` and then `prompt_id`, with
+  missing identifiers last in each column. Version 0.2.0 used the order in
+  which conditions first appeared in the input.
+* With two numerically constant targets, `msa_bias()` explains the undefined
+  R-squared in the same message as the missing residual degrees of freedom.
+* Section 2 of the validation report displays its missing-results sentence
+  as an italic paragraph and retains the labelled counts table when runs
+  are supplied.
+
 * `parse_number()` adds `ambiguous = c("warn", "na", "first")`. The default
   returns the previous first-number result and warns when a strict reading
   would reject it. `"na"` requires one freestanding valid number without a

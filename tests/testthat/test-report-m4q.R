@@ -61,6 +61,22 @@ test_that("HTML reports show bootstrap paragraphs and tables and explain only se
     if (is.null(cs$chart)) expect_match(control, "<p><em>Not assessed in this validation.</em></p>", fixed = TRUE)
     expect_match(html, "denotes calls without a value and can appear alongside observed values", fixed = TRUE)
     expect_match(html, "SyntheticHost", fixed = TRUE)
-    expect_match(html, "not reported", fixed = TRUE)
+    # BL-165: inspect the actual metadata row and cells, not the explanatory prose.
+    trace <- report_m4q_section(html, 9L)
+    elements <- function(text, tag) {
+      regmatches(text, gregexpr(paste0("<", tag, "\\b[^>]*>.*?</", tag, ">"), text, perl = TRUE))[[1L]]
+    }
+    cell_text <- function(text, tag) trimws(gsub("<[^>]+>", "", elements(text, tag)))
+    tables <- elements(trace, "table")
+    tables <- Filter(function(tab) identical(cell_text(tab, "th"),
+      c("Model ID", "Model", "Provider", "Quantization")), tables)
+    expect_length(tables, 1L)
+    rows <- lapply(elements(tables[[1L]], "tr"), cell_text, tag = "td")
+    rows <- Filter(function(row) length(row) == 4L && identical(row[1L], runs$model_id[1L]), rows)
+    expect_length(rows, 1L)
+    expect_setequal(trimws(strsplit(rows[[1L]][2L], ";", fixed = TRUE)[[1L]]),
+                    c("not reported", "synthetic-snapshot"))
+    expect_setequal(trimws(strsplit(rows[[1L]][3L], ";", fixed = TRUE)[[1L]]),
+                    c("not reported", "SyntheticHost"))
   }
 })

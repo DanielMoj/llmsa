@@ -1,5 +1,358 @@
 # PROGRESS — Langzeitgedächtnis des Builders
 
+## M4r — BUILD, Runde 1 (10./11.12.2026)
+
+Der freigegebene PLAN (Runde 1) ist mit den verbindlichen Präzisierungen
+aus ADR-066 umgesetzt. E1 folgt ADR-066 Nr. 9, E2 folgt Nr. 2.4. Es gibt
+weder PLAN-UPDATE noch ARBITER für M4r. Grundlage sind AGENTS,
+IMPLEMENTATION-RULES, PROTOCOLS, Handoff-Schema, PLAN, PLAN-REVIEW,
+CRITERIA, die fünf M4r-Abnahmetests samt Setup, PROGRESS, LESSONS,
+docs/01 §2/§4, docs/05 §M4r sowie ADR-065 und ADR-066. Keine zusätzliche
+Vertragslücke oder Planabweichung; kein neuer Builder-ADR. Die folgenden
+Belege sind lokale Ausführungen, kein Gate-Verdict und keine Abnahme.
+
+### Umsetzung und Antworten auf PLAN-REVIEW
+
+- **K-M4r-1 / E2:** Nach `weights`, `fleiss` und den Pflichtspalten,
+  vor dem Lesen der Referenz, wird ausschließlich eine lokale
+  `as.character(levels)`-Darstellung geprüft. Fehlende oder mehrfache
+  Einträge führen ohne vorherige Warnung/Meldung zum Fehler mit
+  `conditionCall() == NULL`; jeder mehrfach vorhandene nicht fehlende
+  Text steht einmal mit `encodeString(quote = '"')` darin. Originaltyp
+  und Skalenfolge bleiben erhalten. Die Regel gilt auch für `NA`,
+  `NA_character_` und `factor(NA, exclude = NULL)` als ganze Skala;
+  die neuen Unit-Tests prüfen sämtliche Referenzformen, alle drei
+  Gewichte und beide `fleiss`-Werte. Eine unbenutzte fehlende Faktorstufe
+  und ein numerisches `NaN`, dessen Text `"NaN"` ist, bleiben zulässig.
+- **K-M4r-2 / E1:** Der Achsenabschnitt entsteht für jedes `b` aus
+  `yc$mean - yc$scale * (b * (xc$mean / xc$scale))`. Der bisherige
+  Rückfall gegen Zwischenüberlauf, die Prüfung auf endliche Koeffizienten
+  und die Zeile für `t_intercept` bleiben erhalten. Es gibt keinen
+  Sonderzweig für `b == 0`. Genau bei ausgegebener Steigung null und
+  skaliertem Koeffizienten ungleich null entsteht je Regression eine
+  englische Meldung; derselbe Satz bleibt in `linearity_note`, auch
+  neben den späteren Hinweisen zu Reststreuung oder Freiheitsgraden.
+- **K-M4r-3:** Nur die lokale Liste der Bedingungsgruppen in `msa_bias()`
+  wird vor deren Rechnung nach den typisierten Kennungen geordnet:
+  Modell, darin Prompt, fehlende Kennungen jeweils zuletzt. `order()`
+  verwendet keinen Radix-Modus für Zeichenkennungen. Der gemeinsame
+  Gruppenhelfer und die Reihenfolge innerhalb jeder Gruppe bleiben
+  erhalten. Unit-Tests prüfen Zeichen, Zahlen, Faktoren, gemischte
+  Groß-/Kleinschreibung nach Sitzungs-Locale, fehlende Kennungen,
+  Gruppen ohne gültiges Paar und Permutationen mit Seed 20261214.
+- **K-M4r-4:** Bei zwei numerisch konstanten Zielwerten steht der
+  vorgeschriebene R²-Satz direkt hinter dem bisherigen Satz zu fehlenden
+  Restfreiheitsgraden, in derselben Meldung und im Hinweis. Jede
+  Regression prüft ihre eigenen Zielwerte. Die Konstanzdefinition ist
+  unverändert; die Hinweise bei nicht konstanten Zielen und bei drei
+  oder mehr konstanten Zielen bleiben erhalten.
+- **K-M4r-5:** Nur der Chunk `counts` erhält `results='asis'` und
+  `print(knitr::kable(...))`. Echte HTML-Berichte prüfen den einmaligen
+  kursiven Absatz ohne `runs`, den Ausschluss von Code-/Ausgabeblöcken
+  sowie sämtliche Tabellenzellen, Beschriftung und `counts-note` mit
+  `runs`.
+- **BL-134:** Die eigenen vollständigen Fehlertexte sind als
+  `Own-output contract` gekennzeichnet; vorhandene Erwartungen sind
+  unverändert. Neue Tests behandeln beobachtete Alpha-Einheiten eines
+  nicht gekreuzten Plans, den positiven Scheitel außerhalb des
+  Bandbereichs, die inklusive Restgrenze bei 9/10/11 ε und eine
+  Einzelbeobachtung unter einem zweiten Modell. Hinzu kommen genau
+  zwei paarbare Bewertungen, Spaltentypen, lange Konfliktwerte und
+  die Klasse von `level`. Fünf lokale Mutantenproben belegen die vier
+  Pflichtfälle, siehe unten. Kein Äquivalenzantrag und kein eigener
+  Mutationsscore.
+- **BL-152, BL-165 Nr. 2/3, BL-166 Nr. 3:** Die Bias-Hilfe nennt die
+  Unabhängigkeitsvoraussetzung und zu schmale Intervalle bei
+  korrelierten Wiederholungen. Der vorhandene M4q-Berichtstest prüft
+  jetzt die konkreten Modell-/Provider-Zellen der Metadatentabelle.
+  Die Vignette erhält ausschließlich `Cambridge University Press`
+  und `point to this method`. Die zwei Rd-Dateien wurden aus roxygen
+  erzeugt; fünf NEWS-Einträge beschreiben die fünf Änderungen.
+  `acmg_modal()` bleibt in Hilfe und Bericht erhalten.
+
+### Umgebung und ausgeführte Regressionen
+
+Temporäre Paketkopien, Diagnosetreiber und vollständige Ausgaben liegen
+unter `/tmp/llmsa-m4r-build-r1-g0j4v0ax/` (unten `M4R_BUILD_DIR`). Die
+Positivliste umfasst `DESCRIPTION`, `NAMESPACE`, `LICENSE`, `LICENSE.md`,
+`NEWS.md`, `README.md`, `.Rbuildignore`, `R/`, `man/`, `inst/`, `data/`,
+`vignettes/`, `tests/testthat.R` und `tests/testthat/`; für die lokalen
+Quellregressionen zusätzlich die unveränderten Acceptance-, E2E-, Fuzz-
+und Simulationsverzeichnisse. Kein Git-Verzeichnis, keine Schlüsseldatei
+und kein Harness-Zustand wird kopiert. Die öffentliche Baukopie enthält
+nur die erstgenannten Paketpfade.
+
+`run-suite.R` verwendet `testthat::test_dir(..., load_package = "source")`,
+setzt `REPO_ROOT`, `NOT_CRAN=true`, `TZ=Europe/Berlin` sowie den Pfad zu
+den vorhandenen API-Aufzeichnungen und liefert bei fehlgeschlagenen
+Erwartungen oder Fehlerblöcken Exit 1. Der Treiber ergänzt keine
+Skip-Regel; Acceptance- und QA-Dateien werden unverändert ausgeführt.
+R ist 4.6.1; keine Abhängigkeit wurde heruntergeladen, installiert oder
+aktualisiert. Die lokale Installation unten betrifft nur das gebaute
+llmsa-Paket in einer temporären Bibliothek.
+
+Vor jeder Produktänderung wurden beide Vergleichsdateien nach ANK-37
+geprüft und gesichert; der Python-Lauf endete mit Exit 0:
+
+```text
+ANK-37 R/agreement.R: 30924 bytes; SHA-256 8087442ef28f1aa60b5da37dad79e00da5a2dc816c010e871d3b57b264b7e490; match=True
+ANK-37 inst/templates/validation_report.Rmd: 14422 bytes; SHA-256 0a88853a3d9a808ea4f17150fa4d5c3855cf952b6487fd41872dcad6774878ea; match=True
+Inventory: 528 files
+```
+
+Ausgeführte Befehle (der temporäre Pfad ist hier mit der Variablen
+abgekürzt):
+
+```sh
+M4R_BUILD_DIR=/tmp/llmsa-m4r-build-r1-g0j4v0ax
+Rscript --vanilla orchestrator/lib/r-deps.R --check-only
+Rscript --vanilla "$M4R_BUILD_DIR/run-suite.R" "$M4R_BUILD_DIR/package" tests/testthat '^(agreement|bias|report|validation-bias)' "$M4R_BUILD_DIR/logs/targeted"
+Rscript --vanilla "$M4R_BUILD_DIR/run-suite.R" "$M4R_BUILD_DIR/package" tests/testthat '.' "$M4R_BUILD_DIR/logs/unit-all"
+Rscript --vanilla "$M4R_BUILD_DIR/run-suite.R" "$M4R_BUILD_DIR/package" tests/acceptance '^(m3a-[1-6]-|m3d-4-)' "$M4R_BUILD_DIR/logs/acceptance-regression"
+Rscript --vanilla "$M4R_BUILD_DIR/run-suite.R" "$M4R_BUILD_DIR/package" tests/e2e '^(m3a-|m3d-)' "$M4R_BUILD_DIR/logs/e2e-regression"
+Rscript --vanilla "$M4R_BUILD_DIR/run-suite.R" "$M4R_BUILD_DIR/package" tests/fuzz '^(m3a-|m3d-)' "$M4R_BUILD_DIR/logs/fuzz-regression"
+```
+
+Echte Zusammenfassungen; alle Exit 0 außer `e2e-regression` (Exit 1):
+
+```text
+r-deps: pass — 32 Anforderungen erfüllt (R 4.6.1)
+targeted: 74 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 3584 passed expectations; elapsed 20.940 s
+unit-all: 470 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 1 skips; 12495 passed expectations; elapsed 128.261 s
+acceptance-regression: 41 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 1367 passed expectations; elapsed 17.666 s
+e2e-regression: 6 blocks; 0 failed expectations; 1 error blocks; 0 warnings; 0 skips; 195 passed expectations; elapsed 5.179 s
+fuzz-regression: 4 blocks; 0 failed expectations; 0 error blocks; 1 warnings; 0 skips; 1087 passed expectations; elapsed 3.610 s
+```
+
+Der Unit-Skip ist der bestehende Fehlerfall ohne `ellmer`, da das Paket
+hier installiert ist (`test-backends.R:32`). Die Fuzz-Warnung stammt
+aus `QA-M3d-FUZZ-1`, `test-m3d-qa-fuzz.R:22`, und ist die bestehende
+Übergangswarnung für `parse_number(ambiguous)`; kein M4r-Produktpfad
+wurde dafür geändert. Die unveränderten M3a-E2E-/Fuzz-Tests umfassen
+die `acmg_modal()`-Nennung und den bisherigen Meldungsablauf für zwei
+nicht konstante Beobachtungen.
+
+**M4r-BUILD-INFRA-01 — OUT-OF-TERRITORY [INFRA], nonblocking für den
+Builder.** `ref`: `tests/e2e/test-m3d-qa-e2e.R:180`,
+`QA-M3d-E2E-2`; wiederaufgetretener Socketbefund aus
+M3d-BUILD-INFRA-01 / BL-86. Der lokale HTTP-Echoserver ist in dieser
+Sandbox nicht erlaubt. Vorschlag an Betreiber/Reviewer: unveränderten
+Test im vorgesehenen Gate-Kontext mit Socketunterstützung ausführen
+und den Befund gegebenenfalls in BACKLOG nachführen. Kein Scheinfix
+und keine Änderung am QA-Test. Tatsächlicher Output:
+
+```text
+Error ('test-m3d-qa-e2e.R:180:5'): QA-M3d-E2E-2: backend_openai_compatible
+Error: System failure for: socket() (Operation not permitted)
+1. oai_bks[[id]](...) at test-m3d-qa-e2e.R:231:5
+2. httr2::req_perform(req) at package/R/backends.R:205:5
+3. mock(req)
+4. httr2::req_dry_run(req, quiet = TRUE) at test-m3d-qa-e2e.R:180:5
+5. curl::curl_echo(handle, progress = FALSE)
+6. httpuv::startServer("0.0.0.0", port, list(call = echo_handler))
+```
+
+Die neuen Tests wurden vor der Produktkorrektur mit dem Filter
+`'^(agreement-m4r|bias-m4r|report-m4r)$'` gegen den gesicherten
+Ausgangsstand ausgeführt, Präfix `logs/before-product`, Exit 1:
+
+```text
+before-product: 13 blocks; 115 failed expectations; 1 error blocks; 0 warnings; 0 skips; 327 passed expectations; elapsed 4.601 s
+```
+
+Die roten Blöcke betreffen die fünf vorgesehenen Änderungen und die
+Fehlerpriorität. Der zusätzliche Fehlerblock entsteht, weil ohne den
+neuen Guard ein `msa_agreement`-Ergebnis statt einer Fehlerbedingung
+an `conditionCall()` gelangt. Die neuen Tests selbst wurden für den
+anschließenden grünen Lauf nicht gelockert.
+
+### Differenz-, API- und Mutantenproben
+
+`Rscript --vanilla "$M4R_BUILD_DIR/diagnostics.R"` lädt die vor der
+Änderung gesicherte `agreement.R` nach erneuter Hashprüfung in eine
+Umgebung über dem Paketnamensraum. Keine Änderung eines Abnahmehelfers
+und kein Git-Shim. Der Lauf nutzt eigene Vergleichslogik, Toleranzen
+aus ANK-TOL und den unveränderten API-Anker ANK-02. Exit 0:
+
+```text
+Agreement: 312 invalid calls rejected; 104 valid/default calls match ANK-37 values and conditions.
+Bias: 25 ordinary/large/constant/two-observation/typed-condition cases match ANK-37, except allowed rounding and condition order; seed 20261215.
+Zero scaled coefficient: 22 regressions match ANK-37 bit for bit, including signs of zero.
+ANK-02 API: 22 exports and 108 positional argument/default contracts preserved.
+Baseline diagnostics completed without Git or changes to acceptance helpers.
+```
+
+Der erste Lauf (`logs/diagnostics-initial.log`, Exit 1) scheiterte in
+der eigenen Zuordnung der Tabellenzeilen: Der Treiber setzte
+Zeilennamen als Zeichenketten, der Produktwert verwendet automatische
+Integer-Zeilennamen. Eine isolierte Probe ergab `Unmatched table
+identical: TRUE` und `Matched table identical: FALSE`. Nur der Treiber
+wurde auf `rownames(matched) <- NULL` korrigiert; alle Spalten und
+Werte werden weiterhin exakt verglichen.
+
+`Rscript --vanilla "$M4R_BUILD_DIR/source-scope.R"`, Exit 0, vergleicht
+die ausführbaren Ausdrücke ohne die unterschiedlichen Quellattribute
+von `pkgload` und `sys.source`. Die erste Inlineprobe mit rohem
+`identical(body(...))` hatte wegen dieser Attribute Exit 1; der
+isolierte Gruppenhelfervergleich mit `all.equal()` war bereits TRUE.
+Der normalisierte Vergleich meldet:
+
+```text
+Changed executable function bodies: msa_agreement, msa_bias, msa_bias_regression
+Grouping, centering, noLD, thresholds, intervals and print helpers unchanged.
+```
+
+`python3 "$M4R_BUILD_DIR/mutation-probes.py"`, Exit 0, verändert
+ausschließlich temporäre Kopien. Die neuen Unit-Tests bleiben dabei
+bytegleich. Die unmutierte Kontrolle besteht; jeder der fünf gezielten
+Mutanten liefert wie erwartet Exit 1:
+
+```text
+mutation-control: 12 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 2455 passed expectations; elapsed 3.551 s
+mutation-unobserved-groups: 12 blocks; 29 failed expectations; 0 error blocks; 0 warnings; 0 skips; 2426 passed expectations; elapsed 3.940 s
+mutation-outside-vertex: 12 blocks; 2 failed expectations; 0 error blocks; 0 warnings; 0 skips; 2453 passed expectations; elapsed 3.427 s
+mutation-residual-equality: 12 blocks; 5 failed expectations; 0 error blocks; 0 warnings; 0 skips; 2450 passed expectations; elapsed 3.482 s
+mutation-singleton-model: 12 blocks; 18 failed expectations; 1 error blocks; 0 warnings; 0 skips; 2436 passed expectations; elapsed 3.595 s
+mutation-singleton-prompt: 12 blocks; 10 failed expectations; 0 error blocks; 0 warnings; 0 skips; 2445 passed expectations; elapsed 3.695 s
+BL-134 probes: unmutated control passes; all five targeted mutants detected; no gate score.
+```
+
+Die Mutationen sind `drop = TRUE` zu `FALSE`, der Bereichstest des
+Scheitels von `&&` zu `||`, die Restgrenze von `<=` zu `<` sowie
+getrennt `g$model_id[1]` bzw. `g$prompt_id[1]` zu `[2]` in der
+Bedingungszeile. Die vier benannten Pflichtfälle werden jeweils rot;
+die Singleton-Tests erkennen beide Kennungsfehler. Das ist kein
+vollständiger Mutationslauf und ersetzt das Gate nach QA nicht.
+
+### Dokumentation und gebautes Paket
+
+Die isolierte Rd-Erzeugung in `"$M4R_BUILD_DIR/docs-src"` verwendet
+`roxygen2::roxygenise(".", roclets = "rd")`, anschließend
+`tools::checkRd()` und `tools::Rd2txt()`. Exit 0, relevante Ausgabe
+aus `logs/roxygen.log`:
+
+```text
+Writing 'msa_agreement.Rd'
+Writing 'msa_bias.Rd'
+man/msa_agreement.Rd: checkRd and Rd2txt passed
+man/msa_bias.Rd: checkRd and Rd2txt passed
+```
+
+Nur diese zwei Rd-Dateien wurden übernommen; die von roxygen in der
+Kopie vorgeschlagene DESCRIPTION-Migration wurde nicht übernommen.
+`DESCRIPTION`, `RoxygenNote` und `NAMESPACE` bleiben unverändert.
+
+In `"$M4R_BUILD_DIR/public"` liefen mit Exit 0:
+
+```sh
+env -u REPO_ROOT TZ=Europe/Berlin R CMD build --no-manual src
+env -u REPO_ROOT TZ=Europe/Berlin R CMD INSTALL --library=lib llmsa_0.2.0.9000.tar.gz
+```
+
+Die vollständigen Ausgaben stehen in `public/build.log` und
+`public/install.log`; sie enthalten `* creating vignettes ... OK`,
+`* building ‘llmsa_0.2.0.9000.tar.gz’` und `* DONE (llmsa)`.
+
+Die Checks in `public/check-full` bzw. `public/check-depends` liefen
+mit den folgenden Befehlen, beide mit Exit 0:
+
+```sh
+env -u REPO_ROOT TZ=Europe/Berlin _R_CHECK_CRAN_INCOMING_REMOTE_=false R CMD check --as-cran --no-manual ../llmsa_0.2.0.9000.tar.gz
+env -u REPO_ROOT TZ=Europe/Berlin _R_CHECK_CRAN_INCOMING_REMOTE_=false _R_CHECK_DEPENDS_ONLY_=true _R_CHECK_FORCE_SUGGESTS_=false R CMD check --as-cran --no-manual ../llmsa_0.2.0.9000.tar.gz
+```
+
+Beide Prüfungen bauen die Vignetten erfolgreich erneut und enden mit
+`Status: 2 NOTEs`, ohne ERROR oder WARNING im Endstatus. Die beiden
+NOTEs lauten:
+
+```text
+Version contains large components (0.2.0.9000)
+Unable to verify current time.  To disable remote verification,
+set environment variable _R_CHECK_SYSTEM_CLOCK_ to a false value.
+```
+
+Der Systemzeitcheck blieb eingeschaltet. Die entfernte
+CRAN-Eingangsprüfung ist nach dem vorhandenen Offline-Prüfweg aus
+`orchestrator/lib/r-check.sh` ausgeschaltet. Die Abhängigkeitsprüfung
+meldet außerdem in beiden Logs den nicht erreichbaren CRAN-Index,
+bevor sie mit `OK` endet; keine Installation oder Ersatzdaten:
+
+```text
+Warning: unable to access index for repository https://cloud.r-project.org/src/contrib:
+  cannot open URL 'https://cloud.r-project.org/src/contrib/PACKAGES'
+```
+
+Die tatsächlichen Testzusammenfassungen in `tests/testthat.Rout` sind
+mit Suggests bzw. ohne Suggests:
+
+```text
+[ FAIL 0 | WARN 0 | SKIP 11 | PASS 12202 ]
+[ FAIL 0 | WARN 0 | SKIP 181 | PASS 9172 ]
+```
+
+Mit Suggests betreffen die elf Skips die sechs nicht mitgelieferten
+API-Aufzeichnungen, einen Vollreplikatvergleich, zwei Vergleiche mit
+Repository-Ankern, den bestehenden CRAN-Skip und den Fehlerfall ohne
+`ellmer`. Ohne Suggests greifen die vorhandenen Schutzprüfungen für
+optionale Pakete, einschließlich des neuen HTML-Berichtstests.
+Die numerischen M4r-Unit-Tests laufen auch in diesem Check.
+
+`env -u REPO_ROOT TZ=Europe/Berlin Rscript --vanilla
+"$M4R_BUILD_DIR/installed-smoke.R"` verwendet ausschließlich das aus
+dem Tarball installierte Paket. Exit 0; der Referenzfall zeigt:
+
+```text
+Installed package: /tmp/llmsa-m4r-build-r1-g0j4v0ax/public/lib/llmsa
+           regression    intercept_scaled slope        t_intercept
+            linearity 0.69999999999999984     0 2.1602468994692865
+ linearity_item_means 0.69999999999999984     0 2.1602468994692865
+Handbook regression slope rounds to zero in the original units; its scaled coefficient is nonzero.
+Regression on item means slope rounds to zero in the original units; its scaled coefficient is nonzero.
+Installed underflow result agrees with stats::lm() in scaled units; both notes retained.
+```
+
+Die Sollwerte werden aus `stats::lm()` auf den skalierten Eingaben
+berechnet, die Toleranz aus dem installierten ANK-TOL gelesen.
+`logs/installed-smoke.log` enthält außerdem `sessionInfo()`.
+
+Die lokale Inventur `python3 "$M4R_BUILD_DIR/integrity.py"` endet mit
+Exit 0. Sie prüft den Dateischnitt, die geschützten Dateien und die
+Übereinstimmung der Test-/Baukopien mit dem Repository:
+
+```text
+Inventory: 528 baseline files; 10 changed; 3 new; 0 removed
+Protected files unchanged: 212/212
+Before-change snapshots match ANK-37: 2/2
+Only R/agreement.R changed under R/; all anchors and full-run results unchanged.
+Generated Rd files match isolated roxygen output: 2/2
+Tested source and public package-build copies match repository inputs: 232/232 each
+Earlier PROGRESS entries: byte-identical UTF-8 text
+Integrity exit: 0
+```
+
+Das ist eine lokale Hashprüfung, kein Ersatz für das Territoriums-Gate.
+
+### Übergabe und Grenzen
+
+- **P-M4r-08:** Die offiziellen M4r-Abnahmetests sowie die M4q-Berichts-
+  Abnahme lesen historische Dateien intern mit Git. Sie wurden gemäß
+  PLAN nicht gestartet und bleiben unverändert dem Orchestrator
+  vorbehalten. Die eigenen Differenzproben ersetzen diese Abnahme nicht.
+- **M4r-BUILD-INFRA-01:** Der oben belegte E2E-Socketfehler bleibt offen
+  für Betreiber/Reviewer; BACKLOG wurde nicht geändert. Die Fuzz-
+  Übergangswarnung bleibt sichtbar.
+- Die Vollmutation folgt einmal nach QA. Die eigenständige QA-Phase,
+  offizielle Gates und Reviewer-Abnahme sowie die Prüfung auf drei
+  Betriebssystemen nach DONE (BL-138) bleiben bei den zuständigen Rollen.
+  Vor 0.3.0 bleiben der Live-Lauf (BL-17) und der Check mit Handbuch
+  (BL-157) Betreiberaufgaben. Lokale `--no-manual`-Läufe ersetzen sie nicht.
+- Die übrigen Backlog-Zuordnungen und Vertagungen des PLAN/ADR-065
+  bleiben bestehen, insbesondere BL-168. Keine Änderung an Ankern,
+  Golden-Daten, Vollsimulationen, Abnahme-/QA-Tests, Spezifikationen,
+  Verträgen, Betreiberzustand, Abhängigkeiten oder Paketversion.
+  Keine Git-Kommandos, Schlüsselzugriffe, Downloads oder Bypass-Flags.
+  Der Phasen-Commit bleibt beim Orchestrator.
+
 ## M4q — BUILD, Runde 1 (09.12.2026)
 
 Der freigegebene PLAN (Runde 1) ist mit den Auslegungen aus ADR-064

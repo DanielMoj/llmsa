@@ -5,6 +5,7 @@ m3a_attribute_runs <- function(value, item = rep(c("i1", "i2", "i3"), each = 2L)
 }
 
 test_that("reference conflicts are rejected in every input form and row order", {
+  # Own-output contract for the full error text; quoting and a NULL call are specified.
   d <- m3a_attribute_runs(c("a", "a", "b", "b", "a", "b"))
   d$reference <- c("a", "b", "b", "b", "a", "a")
   for (idx in list(seq_len(nrow(d)), rev(seq_len(nrow(d))))) {
@@ -215,6 +216,7 @@ test_that("agreement degeneracies return NA with informative messages", {
 })
 
 test_that("agreement input errors name the invalid field without a call", {
+  # Own-output contracts for full messages; named fields, quoting and NULL calls are specified.
   check <- function(expr, text) {
     err <- tryCatch(expr, error = identity)
     expect_s3_class(err, "error")

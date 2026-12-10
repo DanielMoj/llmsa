@@ -67,10 +67,10 @@ cat(sprintf("%d items x %d prompt variants x %d models x %d block(s); %d valid o
             n$items, n$prompts, n$models, n$blocks, n$observations, n$reps_per_cell[1], n$reps_per_cell[2]))
 ```
 
-```{r counts}
+```{r counts, results='asis'}
 if (!is.null(params$runs)) {
   cnt <- llmsa::msa_counts(params$runs)
-  knitr::kable(cnt, caption = "Planned and valid responses per prompt variant and model.")
+  print(knitr::kable(cnt, caption = "Planned and valid responses per prompt variant and model."))
 } else cat(na_text)
 ```
 

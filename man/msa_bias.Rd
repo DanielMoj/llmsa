@@ -23,7 +23,10 @@ An object of class \code{msa_bias}, with:
 \item{overall}{Named numeric vector \code{n}, \code{bias}, \code{sd}, \code{lower}, \code{upper},
 \code{p_value}, \code{n_excluded}.}
 \item{by_condition}{The same quantities per observed prompt-model
-combination. With no valid pair all estimates are \code{NA}.}
+combination, ascending by \code{model_id} and then by \code{prompt_id}.
+Character identifiers follow the session locale, numbers their numeric
+order and factors their level order; missing identifiers come last
+in each column. With no valid pair all estimates are \code{NA}.}
 \item{linearity}{Handbook \code{intercept}, \code{slope}, \code{slope_p_value},
 \code{r_squared} (proportion), \code{t_intercept}, \code{t_slope}, \code{df}, \code{t_quantile}.}
 \item{linearity_item_means}{Unweighted item-mean \code{intercept}, \code{slope},
@@ -58,6 +61,8 @@ inference. Numerically constant deviations give a point interval and
 an undefined p-value, with a message; the measured SD is retained.
 Constancy means a zero standard error, or a standard error smaller than
 ten times machine precision times the absolute mean.
+Coverage of the bias interval is established only for independent
+deviations; correlated repeats of the same item make the interval too narrow.
 
 The handbook regression uses all valid single deviations (\code{N - 2}
 degrees of freedom, or \code{gm - 2} in a balanced design). The additional
@@ -74,10 +79,16 @@ the boundary counts as inclusion. This is not a prediction interval.
 A single reference value leaves linearity undefined without preventing
 bias estimation. Without residual degrees of freedom, coefficients are
 retained but inference and the band are undefined. Numerically constant
-targets have undefined R-squared. A residual norm no larger than ten
+targets have undefined R-squared, also with exactly two observations;
+the same message explains both the missing residual degrees of freedom
+and the undefined R-squared in that case. A residual norm no larger than ten
 times machine precision times the centered target norm is treated as
 zero: t and p are undefined and the band collapses onto the fitted line.
 These cases produce messages and \code{NA}, never \code{NaN}.
+The intercept and its t value are computed from scaled data, preserving
+them even when the slope in the original units is subnormal or rounds to
+zero. If the returned slope is zero but the scaled coefficient is not,
+a message names the affected regression and is retained in \code{linearity_note}.
 }
 \examples{
 msa_bias(ic50_demo, reference = "reference")

@@ -16,7 +16,10 @@ msa_agreement(
 \item{runs}{An \code{msa_runs} object with categorical values.}
 
 \item{levels}{The labels in scale order (needed for ordinal weights and
-for a clean category list). Default: sorted unique values.}
+for a clean category list). Default: sorted unique values. An explicit
+scale must have no missing or duplicated entries when compared as text;
+otherwise the call fails with an error. This input check takes effect
+immediately, without a transition warning.}
 
 \item{reference}{Optional reference classification: a named vector keyed
 by \code{item_id}, a data.frame with columns \code{item_id} and \code{reference}, or

@@ -11,7 +11,10 @@
 #'
 #' @param runs An `msa_runs` object with categorical values.
 #' @param levels The labels in scale order (needed for ordinal weights and
-#'   for a clean category list). Default: sorted unique values.
+#'   for a clean category list). Default: sorted unique values. An explicit
+#'   scale must have no missing or duplicated entries when compared as text;
+#'   otherwise the call fails with an error. This input check takes effect
+#'   immediately, without a transition warning.
 #' @param reference Optional reference classification: a named vector keyed
 #'   by `item_id`, a data.frame with columns `item_id` and `reference`, or
 #'   the name of a column in `runs`.
@@ -70,6 +73,16 @@ msa_agreement <- function(runs, levels = NULL, reference = NULL,
   }
   d <- as.data.frame(runs, stringsAsFactors = FALSE)
   stop_if_missing_cols(d, c("item_id", "prompt_id", "model_id", "rep", "value"), "runs")
+  if (!is.null(levels)) {
+    labels <- as.character(levels)
+    duplicates <- unique(labels[duplicated(labels) & !is.na(labels)])
+    if (anyNA(labels) || length(duplicates)) {
+      stop("`levels` must not contain missing or duplicated entries.",
+           if (length(duplicates)) paste0(" Duplicated entries: ",
+             paste(encodeString(duplicates, quote = '"'), collapse = ", "), "."),
+           call. = FALSE)
+    }
+  }
   d$value <- as.character(d$value)
   if (is.null(levels)) levels <- sort(unique(d$value[!is.na(d$value)]))
   if (!is.null(reference)) {
@@ -331,6 +344,8 @@ msa_fleiss_kappa <- function(values, items, levels) {
 #'   an undefined p-value, with a message; the measured SD is retained.
 #'   Constancy means a zero standard error, or a standard error smaller than
 #'   ten times machine precision times the absolute mean.
+#'   Coverage of the bias interval is established only for independent
+#'   deviations; correlated repeats of the same item make the interval too narrow.
 #'
 #'   The handbook regression uses all valid single deviations (`N - 2`
 #'   degrees of freedom, or `gm - 2` in a balanced design). The additional
@@ -347,17 +362,26 @@ msa_fleiss_kappa <- function(values, items, levels) {
 #'   A single reference value leaves linearity undefined without preventing
 #'   bias estimation. Without residual degrees of freedom, coefficients are
 #'   retained but inference and the band are undefined. Numerically constant
-#'   targets have undefined R-squared. A residual norm no larger than ten
+#'   targets have undefined R-squared, also with exactly two observations;
+#'   the same message explains both the missing residual degrees of freedom
+#'   and the undefined R-squared in that case. A residual norm no larger than ten
 #'   times machine precision times the centered target norm is treated as
 #'   zero: t and p are undefined and the band collapses onto the fitted line.
 #'   These cases produce messages and `NA`, never `NaN`.
+#'   The intercept and its t value are computed from scaled data, preserving
+#'   them even when the slope in the original units is subnormal or rounds to
+#'   zero. If the returned slope is zero but the scaled coefficient is not,
+#'   a message names the affected regression and is retained in `linearity_note`.
 #'
 #' @return An object of class `msa_bias`, with:
 #'   \describe{
 #'     \item{overall}{Named numeric vector `n`, `bias`, `sd`, `lower`, `upper`,
 #'       `p_value`, `n_excluded`.}
 #'     \item{by_condition}{The same quantities per observed prompt-model
-#'       combination. With no valid pair all estimates are `NA`.}
+#'       combination, ascending by `model_id` and then by `prompt_id`.
+#'       Character identifiers follow the session locale, numbers their numeric
+#'       order and factors their level order; missing identifiers come last
+#'       in each column. With no valid pair all estimates are `NA`.}
 #'     \item{linearity}{Handbook `intercept`, `slope`, `slope_p_value`,
 #'       `r_squared` (proportion), `t_intercept`, `t_slope`, `df`, `t_quantile`.}
 #'     \item{linearity_item_means}{Unweighted item-mean `intercept`, `slope`,
@@ -395,7 +419,10 @@ msa_bias <- function(runs, reference, level = 0.95) {
          " row(s) excluded because a response or reference is missing or unparseable.", call. = FALSE)
   }
   overall <- msa_bias_interval(d$diff, level, "overall")
-  by_cond <- do.call(rbind, lapply(msa_agreement_groups(d, c("prompt_id", "model_id")), function(i) {
+  condition_groups <- msa_agreement_groups(d, c("prompt_id", "model_id"))
+  first <- vapply(condition_groups, function(i) i[1L], integer(1))
+  condition_groups <- condition_groups[order(d$model_id[first], d$prompt_id[first], na.last = TRUE)]
+  by_cond <- do.call(rbind, lapply(condition_groups, function(i) {
     g <- d[i, , drop = FALSE]
     label <- paste0("prompt ", encodeString(as.character(g$prompt_id[1]), quote = '"'),
                     ", model ", encodeString(as.character(g$model_id[1]), quote = '"'))
@@ -516,10 +543,14 @@ msa_bias_regression <- function(x, y, level, label) {
   b <- sum(xc$z * yc$z) / xx
   slope <- b * (yc$scale / xc$scale)
   if (!is.finite(slope) || slope == 0) slope <- (b * yc$scale) / xc$scale
-  intercept <- yc$mean - slope * xc$mean
+  intercept <- yc$mean - yc$scale * (b * (xc$mean / xc$scale))
   if (!is.finite(intercept)) intercept <- yc$scale * (yc$mean / yc$scale - b * (xc$mean / xc$scale))
   if (!all(is.finite(c(slope, intercept)))) {
     stop(label, " coefficients exceed the finite numeric range.", call. = FALSE)
+  }
+  if (slope == 0 && b != 0) {
+    out$note <- paste0(label, " slope rounds to zero in the original units; its scaled coefficient is nonzero.")
+    message(out$note)
   }
   residual_norm <- sqrt(sum((yc$z - b * xc$z)^2))
   se_mean <- yc$scale * (yy / sqrt(n - 1)) / sqrt(n)
@@ -529,8 +560,10 @@ msa_bias_regression <- function(x, y, level, label) {
   if (!constant) coefficients[["r_squared"]] <- 1 - (residual_norm / yy)^2
   if (n == 2L) {
     out$coefficients <- coefficients
-    out$note <- paste0(label, " has no residual degrees of freedom; inference and the confidence band are undefined.")
-    message(out$note)
+    note <- paste0(label, " has no residual degrees of freedom; inference and the confidence band are undefined.")
+    if (constant) note <- paste(note, "R-squared is undefined for numerically constant targets.")
+    out$note <- c(out$note, note)
+    message(note)
     return(out)
   }
   sigma <- residual_norm / sqrt(n - 2)
@@ -538,8 +571,9 @@ msa_bias_regression <- function(x, y, level, label) {
     sigma <- 0
     reason <- if (constant) "numerically constant targets; R-squared, t and p are undefined" else
       "numerically zero residual spread; t and p are undefined"
-    out$note <- paste0(label, " has ", reason, "; the confidence band collapses onto the fitted line.")
-    message(out$note)
+    note <- paste0(label, " has ", reason, "; the confidence band collapses onto the fitted line.")
+    out$note <- c(out$note, note)
+    message(note)
   } else {
     coefficients[["t_slope"]] <- b / (sigma / sqrt(xx))
     coefficients[["t_intercept"]] <- (intercept / yc$scale) /
