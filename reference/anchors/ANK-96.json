@@ -12,14 +12,41 @@
   "unit": "Byte; installed_max_bytes gilt für die Summe der Dateigrößen des installierten Pakets („Daten und Dokumentation“), tarball_max_bytes für den Quelltarball; Grenze eingeschlossen („nicht größer als“)",
   "tolerance": 0,
   "tolerance_note": "Obergrenzen, exakt; eine Messung gleich der Grenze besteht.",
-  "source_url": "docs/decisions/ADR-063-betreiberentscheidungen-vor-m4q.md, Nr. 5 und Kontext; CRAN Repository Policy, Revision 6985 (Lesung des Betreibers am Spiegel https://stat.ethz.ch/CRAN/web/packages/policies.html, ANKER-TODO.md Zeile 150); R 4.6.1: /usr/share/R/doc/manual/R-ints.html, Abschnitt „Tools“, und tools:::.check_package_CRAN_incoming",
-  "source": "Betreiberentscheidung ADR-063 Nr. 5 nach der CRAN Repository Policy (Revision 6985); zwei Belege des Reviewers aus R 4.6.1 selbst",
+  "source_url": "docs/decisions/ADR-063-betreiberentscheidungen-vor-m4q.md, Nr. 5 und Kontext; CRAN Repository Policy, Version $Revision: 6985 $, https://cran.r-project.org/web/packages/policies.html, Abschnitt „Source packages“ (am Original gelesen am 09.12.2026, ADR-065 Kontext und Nr. 9; lokale Kopie reference/quellen/text/cran_2026-12-09/cran_policies.html, siehe source_copy); R 4.6.1: /usr/share/R/doc/manual/R-ints.html, Abschnitt „Tools“, und tools:::.check_package_CRAN_incoming",
+  "source": "Betreiberentscheidung ADR-063 Nr. 5 nach der CRAN Repository Policy (Revision 6985), Wortlaut und Revision am Original bestätigt (ADR-065 Nr. 9); zwei Belege des Reviewers aus R 4.6.1 selbst",
+  "source_copy": {
+    "url": "https://cran.r-project.org/web/packages/policies.html",
+    "revision": "Version $Revision: 6985 $",
+    "section": "Source packages",
+    "last_modified": "Sun, 25 Oct 2026 09:50:27 GMT",
+    "fetched": "Wed, 09 Dec 2026 21:16:15 GMT (Abruf des Betreibers; Kopf date der Antwort)",
+    "bytes": 30933,
+    "sha256": "724da8323aec9c1b70283dde5756e03ff4863b243236825452dc253470527c38",
+    "local_copy": "reference/quellen/text/cran_2026-12-09/cran_policies.html (nicht versioniert); Antwortkopf in cran_policies.html.headers.txt (HTTP/2 200, content-length 30933)",
+    "mirror": "https://stat.ethz.ch/CRAN/web/packages/policies.html liefert dieselbe Datei (ADR-065, Kontext)"
+  },
   "quote": "Ein Abnahmetest baut das Paket und prüft die Größe gegen ANK-96: 5 MB für das installierte Paket in der strengeren Lesart von 10^6 Byte, 10 MB für den Quelltarball.",
   "quote_location": "docs/decisions/ADR-063-betreiberentscheidungen-vor-m4q.md, Entscheidung Nr. 5",
   "further_quotes": [
     {
       "quote": "Die CRAN Repository Policy (Revision 6985) begrenzt Daten und Dokumentation je auf 5 MB und Quelltarballs nach Möglichkeit auf 10 MB.",
       "location": "docs/decisions/ADR-063-betreiberentscheidungen-vor-m4q.md, Kontext"
+    },
+    {
+      "quote": "As a general rule, neither data nor documentation should exceed 5MB (which covers several books).",
+      "location": "CRAN Repository Policy, Version $Revision: 6985 $, Abschnitt „Source packages“; lokale Kopie reference/quellen/text/cran_2026-12-09/cran_policies.html, Zeilen 255–256 (Zeilenumbruch und doppelte Leerzeichen der HTML-Quelle zu einem Leerzeichen zusammengefasst)"
+    },
+    {
+      "quote": "Source package tarballs should if possible not exceed 10MB.",
+      "location": "CRAN Repository Policy, Version $Revision: 6985 $, Abschnitt „Source packages“; lokale Kopie reference/quellen/text/cran_2026-12-09/cran_policies.html, Zeile 268"
+    },
+    {
+      "quote": "Version $Revision: 6985 $",
+      "location": "CRAN Repository Policy; lokale Kopie reference/quellen/text/cran_2026-12-09/cran_policies.html, Zeilen 62 und 69"
+    },
+    {
+      "quote": "ANK-96 wendet die Grenze auf das installierte Paket als Ganzes an, als feste Obergrenze und in der Lesart 10^6 Byte, und ist damit in allen drei Punkten strenger.",
+      "location": "docs/decisions/ADR-065-betreiberentscheidungen-vor-m4r.md, Entscheidung Nr. 9"
     },
     {
       "quote": "Threshold used for _R_CHECK_PKG_SIZES_ (in Mb). Default: 5",
@@ -36,6 +63,6 @@
   ],
   "observations": "Messung des Betreibers am 08.12.2026 auf b7d4bdf: Quelltarball 1.052.858 Byte, installiertes Paket 2.503.379 Byte; das ist kein Anker (docs/05 §M4q Nr. 7.3). Probe des Reviewers am 08.12.2026 auf demselben Stand (versionierte Dateien in ein temporäres Verzeichnis außerhalb des Repos, R CMD build --no-manual, R CMD INSTALL in eine temporäre Bibliothek, R 4.6.1): Quelltarball 1.052.868 Byte, installiertes Paket 2.502.579 Byte in 134 Dateien, keine der acht Volllauf-Dateien im Tarball. Die Abweichung zur Messung des Betreibers liegt bei unter 0,1 %; Zeitstempel und Pfade im Bau ändern die Größe geringfügig. Beide Messungen liegen weit unter den Grenzen.",
   "retrieved": "2026-12-09",
-  "method": "Werte aus ADR-063 Nr. 5 (5 MB und 10 MB, MB als 10^6 Byte) in Byte umgerechnet: 5 × 10^6 = 5.000.000 und 10 × 10^6 = 10.000.000. Zweitbeleg am installierten R 4.6.1 gelesen: R-ints.html mit readLines() (Eintrag _R_CHECK_PKG_SIZES_THRESHOLD_, Vorgabe 5 in Mb), Quelltext der Funktionen tools:::.check_package_CRAN_incoming (Vorgabe 1e7 Byte für die Tarballgröße) und tools:::.check_packages (1024 × 5 KB) mit deparse().",
-  "verification": "Die Grenze des Quelltarballs (10.000.000 Byte) gleicht der Vorgabe 1e7, mit der R CMD check --as-cran die Tarballgröße meldet. Die Grenze des installierten Pakets (5.000.000 Byte) ist strenger als die Vorgabe von R (5 × 1024 KB = 5.242.880 Byte, gemessen mit du -k). Lücke: Wortlaut und Revision der CRAN Repository Policy hat der Reviewer in dieser Phase nicht am Original gelesen (der Abruf der Seite war in der Sitzung nicht freigegeben); belegt sind sie durch die Lesung des Betreibers vom 03.12. und 07.12.2026 (ADR-063, Kontext; ANKER-TODO.md Zeile 150). Eintrag ACC-1 in orchestrator/handoff/M4q/CRITERIA.json unter open."
+  "method": "Werte aus ADR-063 Nr. 5 (5 MB und 10 MB, MB als 10^6 Byte) in Byte umgerechnet: 5 × 10^6 = 5.000.000 und 10 × 10^6 = 10.000.000. Zweitbeleg am installierten R 4.6.1 gelesen: R-ints.html mit readLines() (Eintrag _R_CHECK_PKG_SIZES_THRESHOLD_, Vorgabe 5 in Mb), Quelltext der Funktionen tools:::.check_package_CRAN_incoming (Vorgabe 1e7 Byte für die Tarballgröße) und tools:::.check_packages (1024 × 5 KB) mit deparse(). Nachtrag 10.12.2026 (ACCEPTANCE M4r, ADR-065 Nr. 9): die lokale Kopie der Policy-Seite mit readLines() gelesen (572 Zeilen), Größe mit file.size() und SHA-256 mit tools::sha256sum() nachgerechnet, beide Sätze nach Zusammenfassen des Leerraums wörtlich gefunden, die Revision in den Zeilen 62 und 69, die Überschrift „Source packages“ in Zeile 121 vor beiden Sätzen; der gespeicherte Antwortkopf nennt Status 200, Last-Modified und Content-Length.",
+  "verification": "Die Grenze des Quelltarballs (10.000.000 Byte) gleicht der Vorgabe 1e7, mit der R CMD check --as-cran die Tarballgröße meldet. Die Grenze des installierten Pakets (5.000.000 Byte) ist strenger als die Vorgabe von R (5 × 1024 KB = 5.242.880 Byte, gemessen mit du -k). Lücke: Wortlaut und Revision der CRAN Repository Policy hat der Reviewer in dieser Phase nicht am Original gelesen (der Abruf der Seite war in der Sitzung nicht freigegeben); belegt sind sie durch die Lesung des Betreibers vom 03.12. und 07.12.2026 (ADR-063, Kontext; ANKER-TODO.md Zeile 150). Eintrag ACC-1 in orchestrator/handoff/M4q/CRITERIA.json unter open. Nachtrag 10.12.2026 (ACCEPTANCE M4r, ADR-065 Nr. 9): Die Lücke ist geschlossen. Der Betreiber las die Seite am 09.12.2026 am Original; der Reviewer hat die lokale Kopie geprüft: 30.933 Byte, SHA-256 724da832…7c38 wie in ADR-065 (Kontext) und ANKER-TODO.md (Zeile ANK-96), beide Sätze wörtlich im Abschnitt „Source packages“ der Revision 6985. installed_max_bytes, tarball_max_bytes, unit und tolerance bleiben unverändert; die Policy nennt 5 MB für Daten und für Dokumentation je für sich, als Regel, ohne „MB“ festzulegen, und ANK-96 ist in allen drei Punkten strenger (ADR-065 Nr. 9). Eintrag ACC-1 in orchestrator/handoff/M4r/CRITERIA.json unter open."
 }

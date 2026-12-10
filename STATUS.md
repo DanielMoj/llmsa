@@ -1,8 +1,8 @@
 # STATUS — llmsa
 
-Stand: 2026-12-09T19:24:04+01:00 · Fortschritt: **12/12 fertig**
+Stand: 2026-12-10T22:31:18+01:00 · Fortschritt: **12/13 fertig**
 
-`▓▓▓▓▓▓▓▓▓▓▓▓`  (▓ fertig · ▒ in Arbeit · ░ offen · ✖ geparkt)
+`▓▓▓▓▓▓▓▓▓▓▓▓▒`  (▓ fertig · ▒ in Arbeit · ░ offen · ✖ geparkt)
 
 | Paket | Inhalt | Status | Detail |
 |---|---|---|---|
@@ -18,5 +18,6 @@ Stand: 2026-12-09T19:24:04+01:00 · Fortschritt: **12/12 fertig**
 | M3d | Ausführung mit Fortsetzen, Parser, Backends gegen Aufzeichnungen, zahlentreuer Bericht mit SHA-256 | ✅ | fertig |
 | M4p | Stille Fehlwerte und Vorgabepfad: Parser mit Übergangsfrist, Platzhalter und Einmal-Ersetzung in msa_design(), Zufallsstrom in msa_boot(), Eingabeprüfung in msa_control_chart(), Ablageort von msa_report() | ✅ | fertig |
 | M4q | CRAN-Vorbereitung, Teil 2: benannter Fehler bei fehlenden Feldwerten in msa_design(), plattformunabhängiger prompt_hash, Ränder von msa_plan(), Bericht und Vignette ohne Volllauf-Dateien, Paketgröße | ✅ | fertig |
+| M4r | CRAN-Vorbereitung, Teil 3: benannter Fehler bei fehlenden oder mehrfachen Einträgen in levels von msa_agreement(), Achsenabschnitt beim Unterlauf der Steigung, Folge der Bedingungen und Hinweis zu R² in msa_bias(), Abschnitt 2 des Berichts | 🔨 | Phase 10-acceptance · Runde 1 |
 
 _Automatisch aus `orchestrator/state/` erzeugt; Maschinenvertrag: `orchestrator/state/summary.json`._

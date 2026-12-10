@@ -1,0 +1,71 @@
+{
+  "id": "ANK-37",
+  "title": "Vergleichsstand done/M4q für M4r: R/agreement.R und inst/templates/validation_report.Rmd im Tag done/M4q",
+  "criteria": ["K-M4r-1", "K-M4r-2", "K-M4r-3", "K-M4r-4", "K-M4r-5"],
+  "value": {
+    "ref": "done/M4q",
+    "tag_object": "073aedd0a20064eec1c54079132857435dbc91e2",
+    "commit": "c6cdb54aad866d0e7764dcb76a450b23c4ef96ae",
+    "files": {
+      "R/agreement.R": {
+        "sha256": "8087442ef28f1aa60b5da37dad79e00da5a2dc816c010e871d3b57b264b7e490",
+        "bytes": 30924,
+        "git_blob": "fcee53d857c40df0944ff9dd280cb5998e6e735f"
+      },
+      "inst/templates/validation_report.Rmd": {
+        "sha256": "0a88853a3d9a808ea4f17150fa4d5c3855cf952b6487fd41872dcad6774878ea",
+        "bytes": 14422,
+        "git_blob": "862d865f8855fa91c9cdb12df2b18058c1079b4b"
+      }
+    }
+  },
+  "unit": "ref: Tag des abgenommenen Meilensteins M4q; tag_object: Objekt-ID des annotierten Tags; commit: Objekt-ID des getaggten Commits; je Datei sha256 = SHA-256 des Inhalts (hexadezimal), bytes = Größe in Byte, git_blob = Git-Objekt-ID (SHA-1) des Blobs",
+  "tolerance": 0,
+  "tolerance_note": "Datenstand, exakt.",
+  "source_url": "Tag done/M4q (.git/refs/tags/done/M4q); docs/05-ausbau-stufe1-2.md, §M4r (Zeile 221)",
+  "source": "Tag done/M4q des abgenommenen Meilensteins M4q; eigene Nachrechnung aus den Git-Objekten ohne Git-Kommando",
+  "quote": "Vergleichsstand in diesem Abschnitt ist das Tag `done/M4q` (`c6cdb54`). „Wie nach M4q“ heißt: derselbe Rückgabewert, verglichen mit `identical()`, und dieselben Warnungen und Meldungen, wo dieser Abschnitt nichts anderes sagt (Nr. 2.7, Nr. 3.4).",
+  "quote_location": "docs/05-ausbau-stufe1-2.md, §M4r, Zeile 221",
+  "further_quotes": [
+    {
+      "quote": "Endet der Aufruf nach M4q mit einem Fehler, genügt ein Fehler; die Meldung wird nicht verglichen (wie ADR-062 Nr. 1.3).",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4r, Zeile 221"
+    },
+    {
+      "quote": "Für jedes andere `levels` und ohne übergebenes `levels` ist die Rückgabe wie nach M4q.",
+      "location": "docs/05-ausbau-stufe1-2.md, K-M4r-1"
+    },
+    {
+      "quote": "Gegenüber M4q dürfen sich `intercept` und `t_intercept` dort nur in den letzten Stellen ändern, weil der Plan den Achsenabschnitt immer auf den skalierten Daten rechnen kann: Geprüft wird an Daten in der Größenordnung von 1 innerhalb von `ankerRef: ANK-TOL.arithmetic`. Die übrigen Felder sind wie nach M4q.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4r Nr. 2.7"
+    },
+    {
+      "quote": "Ist er exakt 0, entsteht keine Meldung, und die Koeffizienten sind wie nach M4q (`tests/testthat/test-bias-linearity.R:224–230`).",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4r Nr. 2.8"
+    },
+    {
+      "quote": "Gegenüber M4q ändert sich nur die Folge: Jede Zeile ist nach Abgleich über `prompt_id` und `model_id` wie nach M4q.",
+      "location": "docs/05-ausbau-stufe1-2.md, K-M4r-3"
+    },
+    {
+      "quote": "Die Meldungen je Bedingung entstehen in der Folge von `by_condition`; gegenüber M4q sind es dieselben Meldungen in dieser Folge.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4r Nr. 3.4"
+    },
+    {
+      "quote": "Sind die Zielwerte nicht konstant, sind Hinweis und Meldungen wie nach M4q.",
+      "location": "docs/05-ausbau-stufe1-2.md, K-M4r-4"
+    },
+    {
+      "quote": "`results = 'asis'`, die Tabelle über `print(knitr::kable(…))` mit derselben Beschriftung wie nach M4q („Planned and valid responses per prompt variant and model.“). Der Chunk `counts-note` und seine Sätze bleiben.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4r Nr. 5.1"
+    },
+    {
+      "quote": "Unter `R/` ändert sich nur `agreement.R` (ADR-065 Nr. 1).",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4r, Abschnitt „Dateien“"
+    }
+  ],
+  "observations": "Die Abnahmetests von M4r vergleichen das Paket unter Test mit dem Stand done/M4q: msa_agreement() für jedes levels ohne fehlenden oder mehrfachen Eintrag und ohne übergebenes levels (K-M4r-1), msa_bias() für die Fälle, in denen intercept und t_intercept in den letzten Stellen und die übrigen Felder gleich bleiben (K-M4r-2, Nr. 2.7 und 2.8), jede Zeile von by_condition nach Abgleich über prompt_id und model_id und die Meldungen je Bedingung (K-M4r-3, Nr. 3.4), Hinweis und Meldungen bei zwei Beobachtungen mit nicht konstanten Zielwerten und den bisherigen Satz zu den fehlenden Restfreiheitsgraden (K-M4r-4) sowie aus der Berichtsvorlage den Satz für ein fehlendes Ergebnis, die Beschriftung der Tabelle in Abschnitt 2 und die Sätze des Chunks counts-note (K-M4r-5). Der Test liest die Dateien mit git cat-file aus dem Tag (wie ANK-33 bis ANK-36), prüft sie gegen sha256 und lädt R/agreement.R in eine Umgebung, deren Eltern der Namensraum des Pakets unter Test ist; die Vorlage liest er als Text. Andere Dateien unter R/ ändern sich in M4r nicht (Abschnitt „Dateien“); ihre Helfer sind daher die von done/M4q. Zu Beginn von ACCEPTANCE M4r gleichen beide Dateien im Arbeitsbaum den Blobs des Tags byte für byte; der Tag plan/M4r entsteht erst nach der Planfreigabe.",
+  "retrieved": "2026-12-10",
+  "method": "Ohne Git-Kommando: .git/refs/tags/done/M4q gelesen (Tag-Objekt 073aedd0…, Nachricht „milestone M4q done“), Git-Objekte mit memDecompress() entpackt und je Objekt gegen seine SHA-1 geprüft (Tag, Commit, Bäume und beide Blobs liegen lose vor; der Leser löst auch Pack-Dateien mit Deltas auf); Tag → Commit c6cdb54a… (Nachricht „orch(M4q): complete milestone“, Baum f701ff41…) → Bäume → Blobs; Größe und SHA-256 (tools::sha256sum) je Blob berechnet und mit dem Arbeitsbaum verglichen.",
+  "verification": "SHA-256 und Inhalt beider Blobs gleich den Dateien im Arbeitsbaum zu Beginn von ACCEPTANCE M4r (Stand 6b940b1); der Commit 6b940b1 (HEAD, refs/heads/main) trägt für beide Pfade dieselben Blob-IDs, und der Git-Status der Sitzung zeigte unter R/ und inst/ keine Änderung. R/agreement.R lässt sich mit sys.source() in eine Umgebung laden, deren Eltern der Namensraum des Pakets ist (Probe des Reviewers, R 4.6.1)."
+}
