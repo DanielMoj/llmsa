@@ -82,5 +82,12 @@
     "criteriaRef": ["K-M4q-1", "K-M4q-2", "K-M4q-3", "K-M4q-4", "K-M4q-5", "K-M4q-6", "K-M4q-7"],
     "deps": ["M1d", "M3c", "M3d", "M4p"],
     "effort": "high"
+  },
+  {
+    "id": "M4r",
+    "title": "CRAN-Vorbereitung, Teil 3: benannter Fehler bei fehlenden oder mehrfachen Einträgen in levels von msa_agreement(), Achsenabschnitt beim Unterlauf der Steigung, Folge der Bedingungen und Hinweis zu R² in msa_bias(), Abschnitt 2 des Berichts",
+    "criteriaRef": ["K-M4r-1", "K-M4r-2", "K-M4r-3", "K-M4r-4", "K-M4r-5"],
+    "deps": ["M3a", "M3d", "M4q"],
+    "effort": "high"
   }
 ]

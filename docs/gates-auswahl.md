@@ -121,7 +121,7 @@ Wechsel je Phase (Betreiber-Commits zwischen Meilensteinen):
 | --- | --- |
 | Gate deps | K-M0-1 |
 | Gate lint | K-M0-3; Bauanteil von K-M1a-7, K-M1b-7, K-M1c-5, K-M1d-2, K-M1d-4, K-M1d-5; Bauanteil von K-M4p-1 (Beispiele in `?parsers`) und K-M4p-7 (Vignette `llmsa.Rmd`); ab M4q zwei Läufe, der zweite ohne Suggests (ADR-063 Nr. 6) |
-| Gate tests (Abnahmetests, Klasse-A-Simulationen, Kurzläufe der Klasse B) | K-M0-2, K-M0-4, K-M0-5, K-M0-7; K-M1a-1 bis K-M1a-7; K-M1b-1 bis K-M1b-7; K-M1c-1 bis K-M1c-5, K-M1c-7, K-M1c-8; K-M1d-1 bis K-M1d-8; K-M2-1 bis K-M2-7; K-M3a-1 bis K-M3a-7; K-M3b-1 bis K-M3b-6; K-M3c-1 bis K-M3c-6; K-M3d-1 bis K-M3d-6; K-M4p-1 bis K-M4p-7; K-M4q-1 bis K-M4q-7 |
+| Gate tests (Abnahmetests, Klasse-A-Simulationen, Kurzläufe der Klasse B) | K-M0-2, K-M0-4, K-M0-5, K-M0-7; K-M1a-1 bis K-M1a-7; K-M1b-1 bis K-M1b-7; K-M1c-1 bis K-M1c-5, K-M1c-7, K-M1c-8; K-M1d-1 bis K-M1d-8; K-M2-1 bis K-M2-7; K-M3a-1 bis K-M3a-7; K-M3b-1 bis K-M3b-6; K-M3c-1 bis K-M3c-6; K-M3d-1 bis K-M3d-6; K-M4p-1 bis K-M4p-7; K-M4q-1 bis K-M4q-7; K-M4r-1 bis K-M4r-5 |
 | Gate trace, territory, golden-adr, mutgate | K-M0-6 (Aggregat); Querschnitt aller Meilensteine |
 | Gate mutfull | K-M1c-6 |
 | Judge | keines; alle Kriterien sind maschinell entscheidbar |
@@ -315,3 +315,28 @@ Neue Abnahmetests ohne Bau laufen im Mutationslauf mit und müssen kurz bleiben;
 - Unverändert: `MUT_REUSE_PATHS`, `MUT_SCOPE_REGEX`, `MUT_SCORE_MIN`, `QA_REQUIRED_FROM`, `PUSH_REMOTE=0`.
 
 Die Datei ist nicht versioniert; die Änderungen sind lokal und kein Commit. Der Stand, mit dem M4p lief, ist außerhalb des Repos gesichert.
+
+## 8. Nachtrag M4r (10.12.2026)
+
+Kein neues Gate und keine geänderte Gate-Konfiguration. `mutfull` ist nicht fällig (`MUTFULL_MILESTONES='M1c'`).
+
+### 8.1 Gates in M4r
+
+| Gate | Was es in M4r entscheidet | Trägt |
+| --- | --- | --- |
+| deps | keine neue Abhängigkeit; `DESCRIPTION` bleibt unverändert | K-M0-1 (Querschnitt) |
+| lint | zwei Läufe wie seit M4q; baut die Vignette `validation.Rmd` mit dem geänderten Absatz zur Delta-Methode und die neu erzeugten Hilfeseiten `msa_agreement.Rd` und `msa_bias.Rd`. Im Gate von M4q am 09.12.2026 brauchte der erste Lauf 33 s für die Beispiele, 112 s für die Tests und 51 s für die Vignetten, Status 1 NOTE (Versionsnummer) | K-M0-3 (Querschnitt) |
+| tests | Abnahmetests `tests/acceptance/test-m4r-*.R`, alle ohne Bau des Pakets und ohne Vignette; Unit-Tests, QA-Tests; keine Simulation | K-M4r-1 bis K-M4r-5 |
+| trace | wie in M4p: Zitat aus `CRITERIA.json` in `docs/05-ausbau-stufe1-2.md`, ID in einem Abnahmetest, jede ID aus dem Manifest in `CRITERIA.json` | Querschnitt |
+| territory | Pfadregeln wie bisher. Dass sich unter `R/` nur `agreement.R` ändert und in `vignettes/validation.Rmd` nur der Absatz zur Delta-Methode, prüft das Code-Review | Querschnitt |
+| mutgate | Dateimenge `R/agreement.R`; für diese Menge gibt es keine Baseline, es gilt `MUT_SCORE_MIN`. Im Gate von M3a hatte die Datei 875 Mutanten bei einem Score von 91,9. Geschätzte Dauer eines Laufs: rund 14 Stunden | Querschnitt |
+| golden-adr | ANK-37 (neu) und der Nachtrag zu ANK-96 ändern `reference/anchors/` in der ACCEPTANCE-Phase, also vor `plan/M4r`; das Gate vergleicht ab diesem Tag und ist davon nicht berührt (ADR-064 Nr. 9.4). Der Reviewer legt sein ADR mit den Ankern an. Ändert ein späterer Commit des Meilensteins einen Anker, verlangt das Gate ein ADR im selben Diff | K-M0-7 (Querschnitt) |
+
+Jeder Abnahmetest von M4r läuft im Mutationslauf je Mutant mit und muss kurz bleiben. Der Test zu K-M4r-5 rendert den Bericht; den Bericht ohne `runs` rendern die Abnahmetests von M4q schon (`acc_m4q_report("none")`).
+
+### 8.2 Konfiguration (`orchestrator/config.env`), Betreiber vor dem Start
+
+- `AUTONOMY_LEVEL` (letzte Zuweisung): 0, für den Halt nach der ACCEPTANCE-Phase.
+- Unverändert: `LINT_CMD`, `MUT_TEST_EXCLUDE`, `MUT_REUSE_PATHS`, `MUT_SCOPE_REGEX`, `MUT_SCORE_MIN`, `QA_REQUIRED_FROM`, `PUSH_REMOTE=0`.
+
+Die Datei ist nicht versioniert; die Änderung ist lokal und kein Commit.

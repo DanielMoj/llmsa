@@ -1,7 +1,7 @@
-<!-- projektierung_llmsa/ausbau/m4q/repo/docs/05-ausbau-stufe1-2.md -->
+<!-- projektierung_llmsa/ausbau/m4r/repo/docs/05-ausbau-stufe1-2.md -->
 # 05 — Fachspezifikation Ausbau, Stufe 1 und 2 (M4)
 
-Gilt zusammen mit `01-fachspezifikation.md` (Prüfstandard §2, Schnittstellenregel §4, Konventionen §5) und ADR-061, für M4q zusätzlich ADR-063. Die Meilensteine dieser Datei folgen M3d in der Reihenfolge des Manifests. In dieser Fassung sind M4p und M4q beschrieben; weitere Abschnitte kommen mit ihrer Projektierung dazu. Der Stand nach M4p und M4q wird als Version 0.3.0 veröffentlicht; die in M4p angekündigten Vorgabenwechsel folgen in 0.4.0 (ADR-061 Nr. 1).
+Gilt zusammen mit `01-fachspezifikation.md` (Prüfstandard §2, Schnittstellenregel §4, Konventionen §5) und ADR-061, für M4q zusätzlich ADR-063, für M4r ADR-065. Die Meilensteine dieser Datei folgen M3d in der Reihenfolge des Manifests. In dieser Fassung sind M4p, M4q und M4r beschrieben; weitere Abschnitte kommen mit ihrer Projektierung dazu. Der Stand nach M4p, M4q und M4r wird als Version 0.3.0 veröffentlicht; die in M4p angekündigten Vorgabenwechsel folgen in 0.4.0 (ADR-061 Nr. 1).
 
 Vergleichsstand in dieser Datei ist das Tag `v0.2.0`. „Wie v0.2.0“ heißt: derselbe Rückgabewert, verglichen mit `identical()`, wo nichts anderes steht.
 
@@ -127,7 +127,7 @@ Vergleichsstand in diesem Abschnitt ist das Tag `done/M4p` (`b7d4bdf`). „Wie n
 **Nr. 1, fehlende Werte in `msa_design()` (K-M4q-1).**
 
 1. Geprüft wird vor jeder Ersetzung und vor der Diagnose unbekannter Platzhalter. Endet der Aufruf mit diesem Fehler, entsteht vorher keine Warnung, auch nicht mit `placeholders = "warn"`.
-2. Fehlend heißt `is.na()` des Feldwerts, für Zeichen-, Zahl-, Logik- und Faktorspalten. Eine leere Zeichenkette fehlt nicht.
+2. Fehlend heißt `is.na()` des Feldwerts, für Zeichen-, Zahl-, Logik- und Faktorspalten; in einer Faktorspalte fehlt ein Feldwert auch dann, wenn seine Stufe fehlt (`is.na(as.character(x))`, etwa nach `addNA()`; ADR-064 Nr. 2.4, Wortlaut nach BL-166, ADR-065 Nr. 8). Eine leere Zeichenkette fehlt nicht.
 3. Ob eine Vorlage eine Spalte nutzt, entscheidet dieselbe Regel, nach der `msa_design()` ersetzt (Ersetzungsstellen nach ADR-062 Nr. 13).
 4. Bei mehr als zehn betroffenen Items nennt die Meldung die ersten zehn Item-Kennungen und die Anzahl.
 5. Eingabeprüfung nach dem Muster von ADR-054 Nr. 18, ohne Übergangsfrist (ADR-063 Nr. 3). Sie ersetzt die Übergangsregel aus ADR-062 Nr. 12.2 und 12.3.
@@ -211,3 +211,95 @@ Das Gate lint prüft ab M4q zweimal: wie bisher und mit `_R_CHECK_DEPENDS_ONLY_=
 - Vor dem Start: Der Einbau nach ADR-063 ist gepusht und die Prüfung auf drei Betriebssystemen für diesen Stand grün. In `orchestrator/config.env` stehen `LINT_CMD` mit dem zweiten Prüflauf, `MUT_TEST_EXCLUDE` mit den `-build`-Tests und `AUTONOMY_LEVEL=0`.
 - Nach DONE: Die Prüfung auf drei Betriebssystemen ist grün; unter Windows prüft sie auch den Hash (Nr. 2.4).
 - Vor dem Tag der Version 0.3.0: Live-Lauf von `backend_ellmer()` nach ADR-063 Nr. 11 (BL-17) und Prüfung mit Handbuch, `R CMD check --as-cran` ohne `--no-manual` (BL-157).
+
+---
+
+## M4r — CRAN-Vorbereitung, Teil 3: Skala in `msa_agreement()`, Rand und Folge in `msa_bias()`, Abschnitt 2 des Berichts
+
+Ergebnis in einem Satz: `msa_agreement()` rechnet nicht mehr mit einer Skala, in der ein Eintrag fehlt oder mehrfach steht, `msa_bias()` gibt den Achsenabschnitt und seinen t-Wert auch dann richtig aus, wenn die Steigung unter die darstellbare Größe fällt, nennt die Bedingungen in fester Folge und sagt bei zwei Beobachtungen mit konstanten Zielwerten, warum R² fehlt, und der Bericht zeigt in Abschnitt 2 ohne Laufdaten seinen Hinweis als Fließtext.
+
+Vergleichsstand in diesem Abschnitt ist das Tag `done/M4q` (`c6cdb54`). „Wie nach M4q“ heißt: derselbe Rückgabewert, verglichen mit `identical()`, und dieselben Warnungen und Meldungen, wo dieser Abschnitt nichts anderes sagt (Nr. 2.7, Nr. 3.4). Endet der Aufruf nach M4q mit einem Fehler, genügt ein Fehler; die Meldung wird nicht verglichen (wie ADR-062 Nr. 1.3). Betreiberentscheidungen dazu: ADR-065.
+
+- **K-M4r-1:** `msa_agreement()` endet mit einem benannten Fehler, der `levels` nennt, und gibt kein Ergebnis zurück, wenn ein übergebenes `levels` einen fehlenden Eintrag enthält oder einen Eintrag mehrfach; verglichen werden die Einträge als Text (§M4r Nr. 1). Bei mehrfachen Einträgen nennt die Meldung jeden davon. Das gilt mit und ohne `reference`, für jede Stufe von `weights` und für beide Werte von `fleiss`. Für jedes andere `levels` und ohne übergebenes `levels` ist die Rückgabe wie nach M4q. (Prüfweg: Test)
+- **K-M4r-2:** Ist die Steigung einer Regression von `msa_bias()` in den Einheiten der Daten dem Betrag nach kleiner als die kleinste normalisierte Gleitkommazahl, auch wenn sie dabei 0 wird, dann stimmt `intercept` dieser Regression mit der Rechnung auf den skalierten Daten nach §M4r Nr. 2 überein und, wo er bestimmt ist, auch `t_intercept`, beide innerhalb von `ankerRef: ANK-TOL.package_compare`; das gilt für die Handbuchregression und für die Regression auf Item-Mittelwerten. Ist die ausgegebene Steigung 0, der Koeffizient der Regression auf den skalierten Daten aber nicht, gibt der Aufruf eine Meldung aus, die die Regression nennt, und derselbe Satz steht in `linearity_note`; in jedem anderen Fall entsteht diese Meldung nicht. (Prüfweg: Test)
+- **K-M4r-3:** `msa_bias()$by_condition` nennt die beobachteten Bedingungen aufsteigend nach `model_id` und innerhalb eines Modells aufsteigend nach `prompt_id` (§M4r Nr. 3.1). Die Folge hängt nicht von der Reihenfolge der Zeilen in `runs` ab: Nach jeder Permutation der Zeilen stehen dieselben Bedingungen in derselben Folge, und jede Zeile stimmt mit der Zeile vor der Permutation überein, mit `identical()` oder innerhalb von `ankerRef: ANK-TOL.arithmetic` nach §M4r Nr. 3.2. Gegenüber M4q ändert sich nur die Folge: Jede Zeile ist nach Abgleich über `prompt_id` und `model_id` wie nach M4q. `print()` zeigt die Bedingungen in dieser Folge. (Prüfweg: Test)
+- **K-M4r-4:** Hat eine Regression von `msa_bias()` genau zwei Beobachtungen und sind deren Zielwerte numerisch konstant, dann steht in `linearity_note` unmittelbar nach dem bisherigen Satz dieser Regression zu den fehlenden Restfreiheitsgraden der Satz „R-squared is undefined for numerically constant targets.“, und die Meldungen des Aufrufs enthalten ihn; `r_squared` dieser Regression ist `NA`. Sind die Zielwerte nicht konstant, sind Hinweis und Meldungen wie nach M4q. (Prüfweg: Test)
+- **K-M4r-5:** Im HTML-Bericht von `msa_report()` steht in Abschnitt 2 ohne übergebenes `runs` der Satz „Not assessed in this validation.“ kursiv als Fließtext wie in den übrigen Abschnitten und in keinem Code- oder Ausgabeblock; mit `runs` steht dort die Tabelle der geplanten und gültigen Antworten mit ihrer Beschriftung. (Prüfweg: Test)
+
+### Festlegungen zu den Kriterien
+
+**Nr. 1, `levels` in `msa_agreement()` (K-M4r-1).**
+
+1. Geprüft wird ein übergebenes `levels` nach der Umwandlung mit `as.character()`: Kein Eintrag ist `NA`, kein Eintrag steht mehrfach. Der Typ von `levels` bleibt frei wie bisher (Zeichen-, Zahl- und Faktorvektoren). Bei einem Faktor zählen die Beschriftungen; eine fehlende Stufe (`addNA()`) ist ein fehlender Eintrag (wie ADR-064 Nr. 2.4). Eine leere Zeichenkette ist ein gültiger Eintrag.
+2. Die Prüfung steht nach den bestehenden Prüfungen von `weights`, `fleiss` und der Spalten von `runs` und vor dem Lesen der Referenz. Endet der Aufruf mit diesem Fehler, entsteht vorher keine Warnung und keine Meldung.
+3. Die Meldung ist englisch und nennt `levels`. Bei mehrfachen Einträgen nennt sie jeden mehrfachen Eintrag einmal, in doppelten Anführungszeichen wie die übrigen Meldungen der Funktion (`encodeString(quote = '"')`). `conditionCall()` ist `NULL` (ADR-052 Nr. 17.1.6). Benannter Fehler nach ADR-062 Nr. 1.1.
+4. Eine leere und eine einelementige Skala sind keine Fälle dieses Fehlers; ihr Verhalten bleibt wie nach M4q.
+5. Eingabeprüfung nach dem Muster von ADR-054 Nr. 18, ohne Übergangsfrist (ADR-065 Nr. 2). Die Signatur und ANK-02 ändern sich nicht.
+6. Hintergrund (kein Kriterium): Mit `levels = c("A", "B", "A", "C")` rückte die Kategorie C bisher auf Position 4; für drei Items mit den Antwortpaaren (A, B), (A, C) und (A, A) ergab die Intervallmetrik ein Alpha von −3/22 statt −4/21, ohne Meldung (QA-M3a-001).
+
+**Nr. 2, Unterlauf der Steigung (K-M4r-2).**
+
+1. *Rechnung auf skalierten Daten:* Für die Referenzen x und die Zielwerte y einer Regression (Abweichungen oder Item-Mittelwerte der Abweichungen) und zwei positive Einheiten u und v sind x′ = x / u und y′ = y / v. Die einfache lineare Regression von y′ auf x′ hat den Achsenabschnitt a′ und, bei mindestens einem Restfreiheitsgrad und Reststreuung über null, dessen t-Wert t′. Sollwerte sind `intercept` = v · a′ und `t_intercept` = t′; verglichen werden `intercept / v` mit a′ und `t_intercept` mit t′. Der Test wählt u und v als Zweierpotenzen oder als Werte der Daten so, dass x′ und y′ in der Größenordnung von 1 liegen.
+2. *Referenzfall* (QA-M3a-001): vier Items mit je einem Wert, Referenzen 0, 1e200, 2e200 und 3e200, Abweichungen 1e-200, 0, 0 und 0. Mit u = 1e200 und v = 1e-200 sind x′ = (0, 1, 2, 3) und y′ = (1, 0, 0, 0): Sxx = 5, Sxy = −1,5, Steigung −0,3, Achsenabschnitt a′ = 0,7, Restquadratsumme 0,3 bei zwei Freiheitsgraden, t′ = √(14/3). Die Steigung in den Einheiten der Daten wäre −3 · 10⁻⁴⁰¹ und ist nicht darstellbar. Erwartet für beide Regressionen: `intercept / 1e-200` gleich 0,7, `t_intercept` gleich √(14/3), `slope` gleich 0 und die Meldung. Bisher gab `msa_bias()` den Achsenabschnitt 2,5e-201 aus.
+3. Zwei Belege je Fall: die geschlossene Rechnung nach den Formeln der einfachen linearen Regression, vom Reviewer unabhängig vom Produkt gerechnet, und `stats::lm()` auf den skalierten Daten.
+4. `intercept` ist der Wert der Geraden an der Referenz 0. Liegt die Referenz 0 unter den Referenzwerten, stimmt `intercept` innerhalb derselben Toleranz, in skalierten Einheiten, mit `linearity_band$fit` an dieser Stelle überein.
+5. Die Regel für `intercept` gilt in jedem Zweig, der Koeffizienten ausgibt, also auch ohne Restfreiheitsgrade und bei numerisch verschwindender Reststreuung; `t_intercept` ist dort wie bisher `NA`. Erreichbar ist das etwa mit zwei Referenzwerten 0 und R und je zwei gleichen Werten je Item: Die Abweichungen sind an der Referenz 0 gleich a und an der Referenz R gleich 0, der Achsenabschnitt ist a.
+6. Weitere Fälle: Neben einer großen Referenz ist eine sehr kleine Abweichung ungleich 0 nicht darstellbar; solche Abweichungen liegen deshalb an Items mit der Referenz 0. Mindestens ein Fall hat mehrere verschiedene Werte am Item mit der Referenz 0, sodass sich beide Regressionen unterscheiden. Mindestens ein Fall hat eine Steigung, die subnormal ist und nicht 0 wird, mit so wenigen gültigen Bits, dass der bisherige Fehler über der Toleranz läge (Verhältnis v / u von 2⁻¹⁰⁶⁴); dort entsteht die Meldung nicht.
+7. Für alle übrigen Daten gilt K-M3a-6 unverändert. Gegenüber M4q dürfen sich `intercept` und `t_intercept` dort nur in den letzten Stellen ändern, weil der Plan den Achsenabschnitt immer auf den skalierten Daten rechnen kann: Geprüft wird an Daten in der Größenordnung von 1 innerhalb von `ankerRef: ANK-TOL.arithmetic`. Die übrigen Felder sind wie nach M4q. Die bestehenden Tests zu Regressionen am Rand des Zahlbereichs (`tests/testthat/test-bias-linearity.R:224–265`) bleiben grün.
+8. *Meldung:* `message()`, englisch. Sie nennt die Regression mit ihrem Etikett („Handbook regression“ oder „Regression on item means“) und enthält das Wort `slope`. Derselbe Satz steht wie die übrigen Hinweise der Regression in `linearity_note`. Maßgeblich ist der Koeffizient, den `msa_bias()` auf den zentrierten und skalierten Daten rechnet: Ist er exakt 0, entsteht keine Meldung, und die Koeffizienten sind wie nach M4q (`tests/testthat/test-bias-linearity.R:224–230`). Testfälle wählen Daten, bei denen er exakt 0 oder deutlich von 0 verschieden ist.
+
+**Nr. 3, Folge der Bedingungen (K-M4r-3).**
+
+1. Die Folge ist die von v0.1.0 (`split()` über `prompt_id` und `model_id`) und die der Tabellen `repeatability` und `accuracy` von `msa_agreement()` (`stats::aggregate()` nach `prompt_id + model_id`): je Spalte die Werte in der Folge von `sort()`, bei einer Faktorspalte in der Folge der Stufen; `prompt_id` läuft am schnellsten. v0.2.0 gab die Bedingungen in der Folge ihres ersten Auftretens aus.
+2. „Stimmt überein“ nach einer Permutation der Zeilen: `identical()` für `prompt_id`, `model_id`, `n` und `n_excluded`. Für die übrigen Spalten `identical()`, wenn die Permutation die Reihenfolge der Zeilen innerhalb jeder Bedingung erhält, sonst Übereinstimmung innerhalb von `ankerRef: ANK-TOL.arithmetic` an Daten in der Größenordnung von 1, weil sich die Summationsfolge ändert. Ein Vergleich aller Spalten mit `identical()` nach beliebiger Permutation hinge vom letzten Bit der Summen ab; ohne long double (macOS auf arm64, BL-137) trifft das schon `mean()`. Die Unit-Tests des Builders folgen derselben Regel.
+3. Es bleiben genau die beobachteten Bedingungen, auch solche ohne gültiges Paar; nicht beobachtete Kombinationen werden nicht ergänzt (ADR-052 Nr. 17.2.4 und 17.2.5). Eine fehlende Kennung bildet wie nach M4q eine eigene Bedingung; sie steht in ihrer Spalte hinter allen Werten. Es gilt weiter `n + n_excluded` gleich der Zahl der Eingabezeilen, gesamt und je Bedingung (ADR-052 Nr. 17.2.3).
+4. Geordnet werden nur die Bedingungen. Die Rechnung je Bedingung, die Einheiten der Alpha-Rechnung in `msa_agreement()` und die Item-Gruppen der Regression auf Item-Mittelwerten behalten ihre Summationsfolge; deshalb sind `msa_agreement()` und die übrigen Felder von `msa_bias()` wie nach M4q, ausgenommen die Fälle nach Nr. 2 und Nr. 4. Die Meldungen je Bedingung entstehen in der Folge von `by_condition`; gegenüber M4q sind es dieselben Meldungen in dieser Folge.
+5. Die Tests nutzen Kennungen, deren Folge nicht von der Locale abhängt (Kleinbuchstaben und Ziffern gleicher Länge). `sort()` ordnet nach der Locale der Sitzung; Kennungen mit gemischter Groß- und Kleinschreibung stünden unter Windows oder in der C-Locale in anderer Folge.
+6. Abschnitt 5 des Berichts gibt `by_condition` in der gespeicherten Folge aus (Chunk `bias` der Vorlage); die Vorlage ändert sich dafür nicht.
+
+**Nr. 4, Hinweis bei zwei Beobachtungen (K-M4r-4).**
+
+1. Numerisch konstant heißt wie bisher: Standardfehler 0 oder kleiner als das Zehnfache der Maschinengenauigkeit mal dem Betrag des Mittelwerts (ADR-052 Nr. 17.3.2). Der Grund für das fehlende R² gehört nach ADR-052 Nr. 17.3.6 in den Hinweis; im Zweig ohne Restfreiheitsgrade fehlt er bisher.
+2. Der bisherige Satz „… has no residual degrees of freedom; inference and the confidence band are undefined.“ bleibt wortgleich. `tests/fuzz/test-m3a-qa-fuzz.R:296–301` schreibt die Folge der zwei bisherigen Sätze bei nicht konstanten Zielwerten fest und bleibt grün.
+3. Der neue Satz entsteht in derselben Meldung wie der bisherige Satz, der die Regression nennt, und steht dort unmittelbar dahinter (ADR-052 Nr. 17.3.7: Ein Hinweis nennt die betroffene Rechnung).
+4. Jede der zwei Regressionen kann für sich betroffen sein: Bei zwei Items mit mehreren Werten hat nur die Regression auf Item-Mittelwerten zwei Beobachtungen.
+
+**Nr. 5, Abschnitt 2 des Berichts (K-M4r-5).**
+
+1. Der Chunk `counts` der Vorlage `inst/templates/validation_report.Rmd` gibt Text und Tabelle wie die übrigen Abschnitte aus: `results = 'asis'`, die Tabelle über `print(knitr::kable(…))` mit derselben Beschriftung wie nach M4q („Planned and valid responses per prompt variant and model.“). Der Chunk `counts-note` und seine Sätze bleiben.
+2. Geprüft wird im HTML wie bei K-M4q-4 (ADR-064 Nr. 5).
+3. Der Abnahmetest baut das Paket nicht und rendert keine Vignette; sein Dateiname endet nicht auf `-build`, und er läuft im Mutationslauf mit. Den Bericht ohne `runs` kann er aus `tests/acceptance/setup-m4q.R` übernehmen.
+
+### Dokumentation in diesem Meilenstein (Code-Review, kein eigenes Kriterium)
+
+- `?msa_agreement`: `levels` ohne fehlende und ohne mehrfache Einträge, sonst ein Fehler.
+- `?msa_bias`: unter Details der Satz, dass die Überdeckung des Biasintervalls nur für unabhängige Abweichungen belegt ist und das Intervall bei korrelierten Wiederholungen eines Items zu schmal ausfällt (BL-152; ADR-052 Nr. 12.1; die Vignette nennt die Einschränkung in `vignettes/validation.Rmd:404–405`). Dazu die Folge von `by_condition`, die Meldung beim Unterlauf der Steigung und der Satz zu R² bei zwei Beobachtungen.
+- `NEWS.md`: je Änderung ein Eintrag: der Fehler zu `levels` als Eingabeprüfung, die sofort wirkt; Achsenabschnitt, t-Wert und Meldung beim Unterlauf der Steigung; die Folge von `by_condition` mit dem Hinweis, dass v0.2.0 die Folge des ersten Auftretens ausgab; der Hinweis zu R²; Abschnitt 2 des Berichts.
+- `vignettes/validation.Rmd`, Absatz zur Delta-Methode (Z. 458–465): „Cambridge University Press“ hinter dem Buchtitel ergänzen (BL-165 Nr. 3) und „point to this method“ statt „discuss this method“ schreiben. Abschnitt 4.1 von Koehler, Brown und Haneuse (2009) nennt die Delta-Methode in einem Satz und verweist auf van der Vaart (1998, Kapitel 3); er behandelt sie nicht (BL-166 Nr. 3, ADR-065 Nr. 10). Sonst ändert sich die Vignette nicht.
+
+### Dateien
+
+Unter `R/` ändert sich nur `agreement.R` (ADR-065 Nr. 1). Jede weitere geänderte Datei unter `R/` wird vom Mutationsgate vollständig mutiert und ist deshalb ein Befund im Code-Review. Dazu `inst/templates/validation_report.Rmd`, `vignettes/validation.Rmd`, `man/msa_agreement.Rd` und `man/msa_bias.Rd` (aus roxygen), `tests/testthat/` und `NEWS.md`. Unit-Tests, die das Verhalten nach M4q an den geänderten Stellen festschreiben, ändert der Builder mit; bekannt ist keiner: Die bestehenden Tests lesen `by_condition` über die Kennungen. Der Name `acmg_modal()` bleibt in der Hilfe zu `msa_agreement()` und im Bericht stehen (ADR-052 Nr. 16.4; `tests/e2e/test-m3a-qa-e2e.R:323` und `:352`).
+
+### Backlog in diesem Meilenstein
+
+- BL-132 (Nr. 1 und Nr. 2), BL-133 (Nr. 3 und Nr. 4), BL-164 (Nr. 5), BL-152 (Dokumentation), BL-165 Nr. 3 und BL-166 Nr. 3 (Vignette).
+- BL-134 Nr. 1: die Momentaufnahmen eigener Fehlertexte in `tests/testthat/test-agreement-m3a.R` (Z. 7–20, Z. 217–238) und `tests/testthat/test-bias-linearity.R` (Z. 359–417) als eigene Ausgabe kennzeichnen.
+- BL-134 Nr. 2: Unit-Tests nach der Maßnahme des Eintrags: ein nicht gekreuzter Plan (Einheiten der Alpha-Rechnung und `by_condition`), ein Scheitel außerhalb des Bereichs bei q > 0, die Restgrenze bei 9 ε, 10 ε und 11 ε, eine Bedingung mit einer Zeile unter einem zweiten Modell. Die übrigen in Nr. 2 genannten Stellen (genau zwei paarbare Werte, Spaltentypen, Breite der Konfliktwerte, Klasse von `level`) schließt der Builder, soweit ein Test ohne Eingriff ins Produkt sie trifft. Im Code-Review zählt, ob die vier Tests vorhanden sind und die genannten Mutanten treffen; Überlebende an den übrigen Stellen sind nonblocking und bleiben im Eintrag (ADR-035 Nr. 1).
+- BL-134 Nr. 3: keine Maßnahme. Äquivalenzanträge nur einzeln über `MUT-EQUIV.json`, wenn das Gate sie braucht.
+- BL-165 Nr. 2: `tests/testthat/test-report-m4q.R:64` prüft die Zelle „not reported“ der Metadatentabelle.
+- BL-167: Das Code-Review liest den Diff des Betreiber-Commits `ffb138d` mit (`tests/testthat/test-m1d-findings.R`).
+
+### Nicht in M4r
+
+- `R/design.R` (BL-165 Nr. 1) und `inst/validation/m1d/findings.R` (BL-165 Nr. 4): beim nächsten Eingriff in die Datei (ADR-065 Nr. 7).
+- `R/run.R` (BL-139, BL-163) sowie BL-140 Nr. 1 und Nr. 3: M4c. BL-127 bis BL-130: M7a. BL-158 für `R/parse.R` und `R/report.R`: M4b und M4g.
+- Die Befunde der statischen Prüfung für CRAN in anderen Dateien (BL-168).
+- Ein Standardfehler für Fleiss' Kappa: nicht in 0.3.0 (ADR-052 Nr. 7.1 und Nr. 16.2).
+- Wechsel der Vorgaben von `ambiguous`, `whole_word` und `placeholders`: Version 0.4.0.
+
+### Release-Bedingungen (Betreiber)
+
+- Vor dem Start: Der Einbau nach ADR-065 ist gepusht und die Prüfung auf drei Betriebssystemen für diesen Stand grün. In `orchestrator/config.env` steht `AUTONOMY_LEVEL=0`.
+- Nach DONE: Die Prüfung auf drei Betriebssystemen ist grün (BL-138).
+- Vor dem Tag der Version 0.3.0: wie in §M4q der Live-Lauf von `backend_ellmer()` (BL-17) und die Prüfung mit Handbuch (BL-157).
