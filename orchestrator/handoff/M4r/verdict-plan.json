@@ -1,0 +1,19 @@
+{
+  "milestone": "M4r",
+  "phase": "plan",
+  "round": 1,
+  "verdict": "PASS",
+  "blocking": [],
+  "nonblocking": [
+    {
+      "id": "E1",
+      "ref": "docs/05 §M4r Nr. 2.7 („… weil der Plan den Achsenabschnitt immer auf den skalierten Daten rechnen kann“) und Nr. 2.8; BL-134 Nr. 3; orchestrator/lib/r-mutation.R:80–88; PLAN.md Z. 98–110; ADR-066 Nr. 9",
+      "note": "Der skalierte Ausdruck yc$mean - yc$scale * (b * (xc$mean / xc$scale)) gibt bei b == 0 schon bitgleich yc$mean wie der bisherige Weg (456 von 456 Regressionen, auch im Vorzeichen der Null); der geplante Zweig für b == 0 ändert kein Ergebnis, bringt im ganz mutierten R/agreement.R aber Mutanten, die sich nicht oder nur in Sonderfällen unterscheiden (4 von 10 auf der Zeile, mit einem Ausdruck 0 von 4). ADR-066 Nr. 9: ein Ausdruck für jedes b, Rückfall und Prüfung auf endliche Werte bleiben, t_intercept bleibt (intercept / yc$scale) / (…) wie in done/M4q; b entscheidet nur über die Meldung zur Steigung."
+    },
+    {
+      "id": "E2",
+      "ref": "K-M4r-1; docs/05 §M4r Nr. 1.1 und 1.4; ADR-065 Nr. 2; ACC-3; PLAN.md Z. 82–86, 334–353 und 384; ADR-066 Nr. 2",
+      "note": "Der Plan lässt Verhalten und Test für levels = NA offen; einen Abnahmetest kann der Reviewer in dieser Phase nicht schreiben (tests/acceptance/ erst im Code-Review Reviewer-Pfad). ADR-066 Nr. 2: Die einelementige Skala mit fehlendem Eintrag endet mit dem benannten Fehler, mit und ohne reference; Nr. 1.4 gilt als Aussage über die Länge. Unit-Test des Builders mit NA, NA_character_ und factor(NA, exclude = NULL), ohne und mit der Spalte reference, fleiss FALSE und TRUE: Fehler, levels in der Meldung, conditionCall() NULL, keine Bedingung davor. Den Wortlaut von Nr. 1.4 prüft der Betreiber (PLAN-REVIEW, An den Betreiber, Nr. 1)."
+    }
+  ]
+}
