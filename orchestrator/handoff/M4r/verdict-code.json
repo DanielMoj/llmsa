@@ -1,0 +1,44 @@
+{
+  "milestone": "M4r",
+  "phase": "code",
+  "round": 1,
+  "verdict": "PASS",
+  "blocking": [],
+  "nonblocking": [
+    {
+      "id": "E1",
+      "ref": "Gate mutgate (pass, gate-mutgate.log M4r r1 Z. 1015-1023); ADR-066 Nr. 1.1; ADR-035 Nr. 1",
+      "note": "Drei Überlebende in der neuen Prüfung von levels (R/agreement.R:76-85), ohne Approval, alle zum Wortlaut der Meldung: :81 <non-empty string> → \"\" (Präfix \" Duplicated entries: \"), :82 zweimal <non-empty string> → \"\" (Trenner \", \" und Schlusspunkt). Die Tests prüfen levels und jeden mehrfachen Eintrag einzeln mit fixed = TRUE (tests/testthat/test-agreement-m4r.R:45-51), wie ADR-066 Nr. 1.1 es zulässt; Produkt richtig. Beim nächsten Eingriff die ganze Meldung für zwei mehrfache Einträge als gekennzeichneten eigenen Formatvertrag testen (BL-169)."
+    },
+    {
+      "id": "E2",
+      "ref": "Gate mutgate (pass, gate-mutgate.log M4r r1 Z. 988-990, 1006-1008, 1024-1026); docs/05 §M4r Nr. 2.7; M3a REVIEW r1, Mutationstabelle (damals Z. 505)",
+      "note": "Drei nicht gleichwertige Überlebende am Rückfall der Steigung (R/agreement.R:545, seit M3a unverändert), ohne Approval. == → != ändert gewöhnliche Steigungen in den letzten Bits (304 von 1.000 Regressionen und 168 von 360 Aufrufen in den Proben des Reviews) und widerspräche Nr. 2.7; die fünf Abnahmefälle zu Nr. 2.7 und die Unit-Tests treffen keinen solchen Datensatz. <n> - 1 → <n> - 1 (slope == -1) und <n> + 1 → <n> + 1 (slope == 1) schalten den Rückfall bei Unterlauf ab: Mit den Referenzen 0, 0 und viermal 2^100 und den Abweichungen 1,192 · 2^-974 und fünfmal 0 gibt das Produkt die Steigung -2^-1074 ohne Meldung aus, die Mutanten 0 mit der Meldung für beide Regressionen. Produkt richtig: Gegen done/M4q weichen nur intercept und t_intercept ab, innerhalb von ANK-TOL.arithmetic. Abnahme oder QA: Nr. 2.7 an mehr Datensätzen gegen done/M4q vergleichen; Unit-Test mit dem Beispiel (BL-169)."
+    },
+    {
+      "id": "E3",
+      "ref": "Gate mutgate (pass, gate-mutgate.log M4r r1 Z. 952-954, 991-996, 1009-1014); BL-134 Nr. 2; docs/05 §M4r, Backlog (Z. 288)",
+      "note": "Fünf nicht gleichwertige Überlebende am inneren Scheitel in a <- slope^2 - width^2 / sxx (R/agreement.R:609, seit M3a unverändert), ohne Approval: ^ → * (width*2), <n> - 1 → <n> - 1 (slope^1, width^1), <n> + 1 → <n> + 1 (slope^3, width^3). In zwei Zufallsgittern mit je rund 20.000 Aufrufen von msa_bias_in_band() weichen sie in 70/45, 151/127, 3/0, 35/21 und 13/0 Aufrufen ab. Der verlangte Test mit einem Scheitel außerhalb des Bereichs trifft den benannten Mutanten && → || in Z. 613. Übrige Stelle nach docs/05 Z. 288; Produkt richtig. Beim nächsten Eingriff ein Scheitelzeuge mit innerem Scheitel und Sollwert aus der geschlossenen Quadratik; bleibt in BL-134 Nr. 2."
+    },
+    {
+      "id": "E4",
+      "ref": "Gate mutgate (pass, gate-mutgate.log M4r r1 Z. 1036-1038, 1072-1074, 1123-1125); BL-134 Nr. 2 und Nr. 3; docs/05 §M4r, Backlog (Z. 288)",
+      "note": "Drei weitere nicht gleichwertige Überlebende, Produkt richtig: :403 || → && (Klasse von level: difftime oder Faktor laufen an der Prüfung vorbei und enden später mit einem anderen Fehler; das Original endet mit dem Fehler zu level), :189 TRUE → FALSE (trim: Konfliktwerte 1 und 10 erscheinen als \" 1\"; der Test nutzt zwei Werte gleicher Breite), :151 NA_character_ → NA (ohne gültige Antwort und mit Referenz ist modal$value logical statt character; M3a hatte die Stelle als gleichwertig geführt, BL-134 Nr. 3, damals Z. 138). Beim nächsten Eingriff je ein Unit-Test; bleibt in BL-134 Nr. 2, Z. 138 fällt aus Nr. 3 heraus."
+    },
+    {
+      "id": "E5",
+      "ref": "ADR-066 Nr. 9.4; orchestrator/handoff/M4r/PLAN.md Z. 385; tests/testthat/test-bias-m4r.R:43-48, 69, 85-87",
+      "note": "In den drei Fällen mit einem Koeffizienten von exakt 0 prüft der Unit-Test slope und t_slope mit identical(), intercept nur innerhalb von ANK-TOL.package_compare. Den ganzen Koeffizientenvektor belegt nur die Abnahme (ADR-066 Nr. 3.4: identical() zu done/M4q, im Gate grün). Produkt richtig: Der Achsenabschnitt ist dort yc$mean wie im alten Weg (ADR-066 Nr. 9.2). Beim nächsten Eingriff intercept in diesen Fällen mit identical() gegen den Mittelwert der Zielwerte prüfen (BL-169)."
+    },
+    {
+      "id": "E6",
+      "ref": "NEWS.md:17; docs/05 §M4r, Dokumentation (Z. 277)",
+      "note": "Eine Leerzeile trennt die fünf neuen Einträge von den älteren derselben Liste. CommonMark und Pandoc machen die Liste dadurch locker: Jeder Eintrag der Entwicklungsversion erscheint als eigener Absatz. Die fünf verlangten Einträge sind inhaltlich vollständig. Die Leerzeile beim nächsten Eintrag in NEWS.md entfernen (BL-169)."
+    },
+    {
+      "id": "E7",
+      "ref": "[INFRA] PROGRESS.md Z. 135-153 (M4r-BUILD-INFRA-01); BL-86",
+      "note": "In der Builder-Sandbox endet tests/e2e/test-m3d-qa-e2e.R:180 (QA-M3d-E2E-2) mit \"System failure for: socket() (Operation not permitted)\", weil dort kein lokaler Server starten darf. Die Ursache liegt außerhalb des Builder-Territoriums; im tests-Gate ist tests/e2e ganz grün (3.190 Erwartungen). Nonblocking für den Builder; Stand bei BL-86 nachgetragen."
+    }
+  ]
+}
