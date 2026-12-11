@@ -1,4 +1,5 @@
 test_that("AP1 keeps genuine ordinal fits with range and response-exclusion warnings", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan()
   r <- latent_test_runs(models = 1L, blocks = 2L)
   r$value <- acmg_classes(p)[as.integer(r$value)]
@@ -18,6 +19,7 @@ test_that("AP1 keeps genuine ordinal fits with range and response-exclusion warn
 })
 
 test_that("AP1 falls back on a real clmm limit diagnosis and retains the numeric oracle", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan()
   r <- latent_test_runs(models = 1L, blocks = 2L)
   r$value <- acmg_classes(p)[as.integer(r$value)]

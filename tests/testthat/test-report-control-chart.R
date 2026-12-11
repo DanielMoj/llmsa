@@ -18,6 +18,7 @@ test_that("reporting validates the chart and its reading before rendering", {
 })
 
 test_that("assessment validation names each malformed field and preserves valid assessments", {
+  skip_in_cran_like_check()
   valid <- list(criteria = data.frame(criterion = "synthetic", band = "marginal"),
                 verdict = "marginal", sections = list(Note = list(text = "A synthetic note.")))
   message <- paste0("`assessment` requires criteria (criterion, band), a verdict string and named sections ",

@@ -34,6 +34,7 @@ test_that("assessment is validated before rendering and does not alter the gener
 })
 
 test_that("AP1 reports render provenance, overall criteria, warnings, policies and the PB plot", {
+  skip_in_cran_like_check()
   for (pkg in c("rmarkdown", "knitr")) skip_if_not_installed(pkg)
   skip_if_not(rmarkdown::pandoc_available(), "pandoc not available")
   p <- ap1_test_plan(); r <- ap1_test_runs(p)

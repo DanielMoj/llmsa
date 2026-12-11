@@ -1,4 +1,5 @@
 test_that("explicit local controls survive serialization, update, refit and bootstrap", {
+  skip_in_cran_like_check()
   r <- numeric_test_runs()
   f <- (function(r) {
     local_control <- lme4::lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 10000L))
@@ -83,6 +84,7 @@ test_that("index subsets retain order, duplicates and original numeric row mappi
 })
 
 test_that("NaN forms are missing and every numeric grouping column is validated on both paths", {
+  skip_in_cran_like_check()
   r <- numeric_test_runs()
   numeric <- r
   numeric$value[c(1, 3)] <- c(NaN, NA_real_)
@@ -131,6 +133,7 @@ test_that("input diagnostics report exact causes without exposing implementation
 })
 
 test_that("binary parsing preserves the declared event and rejects invalid values", {
+  skip_in_cran_like_check()
   r <- rework_categorical_runs()
   event <- r$value %in% c("C", "D")
   forms <- list(event, as.integer(event), as.character(as.integer(event)),
@@ -169,6 +172,7 @@ test_that("binary parsing preserves the declared event and rejects invalid value
 })
 
 test_that("ordinal levels, derived components and logit residual follow their formulas", {
+  skip_in_cran_like_check()
   r <- rework_categorical_runs()
   expect_warning(ordered <- msa_fit(r, type = "ordinal", link = "logit"), "range method", fixed = TRUE)
   expect_true(is.ordered(ordered$data$y))
@@ -200,6 +204,7 @@ test_that("ordinal levels, derived components and logit residual follow their fo
 })
 
 test_that("single-level factors exclude their interactions and unequal cells are counted independently", {
+  skip_in_cran_like_check()
   r <- msa_simulate(6, 3, 1, 3, 2,
     vc = list(item = 1, prompt = 0.2, block = 0.1, item_prompt = 0.1, residual = 0.3), seed = 13L)
   r <- r[-c(1, 3, 8, 12, 15, 29), ]

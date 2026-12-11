@@ -174,6 +174,7 @@ test_that("a specified or reachable repository never falls back after an input f
 })
 
 test_that("public NIST tables have verified hashes, schema, compression and sizes", {
+  skip_in_cran_like_check()
   e <- numeric_validation_helpers()
   context <- e$validation_context(repo_root = "")
   anchors <- e$validation_anchors(context)
@@ -209,6 +210,7 @@ test_that("public NIST tables have verified hashes, schema, compression and size
 })
 
 test_that("AIAG presentation exposes aggregate statistics and marks public rows as not rerun", {
+  skip_in_cran_like_check()
   e <- numeric_validation_helpers()
   anchors <- e$validation_anchors(e$validation_context(repo_root = ""))
   public <- e$validation_aiag_table(anchors)
@@ -232,6 +234,7 @@ test_that("AIAG presentation exposes aggregate statistics and marks public rows 
 })
 
 test_that("the vignette and every sourced helper read reference numbers from anchors", {
+  skip_in_cran_like_check()
   e <- numeric_validation_helpers()
   root <- e$validation_find_repo()
   rmd <- if (is.null(root)) system.file("doc", "validation.Rmd", package = "llmsa", mustWork = TRUE) else

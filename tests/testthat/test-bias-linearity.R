@@ -89,6 +89,7 @@ m3a_bias_lm <- function(x, y) {
 }
 
 test_that("both regressions and the band match independent OLS on unequal item counts", {
+  skip_in_cran_like_check()
   d <- m3a_bias_runs(x = c(1, 2, 2, 4, 7), deviations = c(-0.2, 0.3, 0.15, -0.1))
   d$value <- d$value + rep(c(-0.1, 0.2, -0.3, 0.4, 0.6), each = 4)
   d <- d[-c(1, 5, 6, 18), ]
@@ -172,6 +173,7 @@ test_that("the continuous band includes a touching zero and checks interior extr
 })
 
 test_that("bias and linearity preserve units, reference origin and row order", {
+  skip_in_cran_like_check()
   d <- m3a_bias_runs(deviations = c(-0.25, 0.5, 0.125, -0.125))
   d$value <- d$value + rep(c(-0.125, 0.25, -0.375, 0.5, 0.75), each = 4)
   a <- msa_bias(d, "reference")
@@ -307,6 +309,7 @@ test_that("relative constancy boundaries match t inference and algebraic linear 
 })
 
 test_that("numeric regression grids cover scales, near constants and unequal replication", {
+  skip_in_cran_like_check()
   # Seeds and ranges are synthetic test settings, not measured tolerances.
   scenarios <- expand.grid(items = c(3L, 5L), reps = c(2L, 4L),
                             scale = c(1e-180, 1, 1e180), offset = c(0, 32),
@@ -380,6 +383,7 @@ test_that("numeric reference resolution preserves factors and rejects every conf
 })
 
 test_that("bias input and numeric range errors are explicit and have no call", {
+  skip_in_cran_like_check()
   # Own-output contracts for full messages; named fields and NULL calls are specified.
   check <- function(expr, text) {
     err <- tryCatch(expr, error = identity)

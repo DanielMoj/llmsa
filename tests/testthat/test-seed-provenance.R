@@ -40,6 +40,7 @@ test_that("robustness copies the design seed without changing any other output",
 })
 
 test_that("bootstrap seed provenance survives serialization without changing replicates or RNG", {
+  skip_in_cran_like_check()
   fit <- msa_fit(ic50_demo, type = "numeric")
   old <- .Random.seed_get()
   on.exit(.Random.seed_set(old), add = TRUE)

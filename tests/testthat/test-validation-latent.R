@@ -68,6 +68,7 @@ test_that("latent resources reject altered files, malformed schemas and extra en
 })
 
 test_that("live latent reference checks separate ICC from published installation estimates", {
+  skip_in_cran_like_check()
   skip_if_not_installed("rptR")
   skip_if_not_installed("performance")
   e <- latent_test_helpers()
@@ -121,6 +122,7 @@ test_that("result readers prefer full files and reject invalid existing full fil
 })
 
 test_that("latent display retains significant digits and documentation traces every source", {
+  skip_in_cran_like_check()
   e <- latent_test_helpers()
   small <- data.frame(value = c(1 / 10^8, 1234567 / 10^14), mcse = c(1 / 10^9, 1 / 10^12))
   display <- e$latent_display(small)

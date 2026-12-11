@@ -14,6 +14,7 @@ test_that("constant fallback scores report the real numeric failure", {
 })
 
 test_that("fit fallback responds to each convergence family and preserves other diagnostics", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); r <- ap1_test_runs(p, 12)
   r <- r[r$model_id == "sol", ]
   for (message in c("Model failed to converge", "Hessian is not positive definite", "max|grad| is excessive",
@@ -52,6 +53,7 @@ test_that("fit fallback responds to each convergence family and preserves other 
 })
 
 test_that("numeric fallback equals a direct fit with default interactions and retains warnings", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); r <- ap1_test_runs(p, 30)
   r <- r[r$model_id == "sol", ]
   numeric <- r
@@ -88,6 +90,7 @@ test_that("numeric fallback equals a direct fit with default interactions and re
 })
 
 test_that("modal NA, ties, weighted kappa and bootstrap exclusions follow the item rules", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); classes <- acmg_classes(p)
   expect_identical(acmg_modal(c(NA, NA, classes[1])), list(modal = NA_character_, has_modal = TRUE))
   expect_identical(acmg_modal(c(NA, classes[1])), list(modal = NA_character_, has_modal = FALSE))
@@ -130,6 +133,7 @@ test_that("reference strata exclude unknown flags and keep NA modal responses as
 })
 
 test_that("evaluation preserves input order and item metadata and labels unverified runs", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); r <- ap1_test_runs(p)
   r$meta <- NULL
   insaid <- r$source == "insaid"
@@ -169,6 +173,7 @@ test_that("evaluation preserves input order and item metadata and labels unverif
 })
 
 test_that("mixed provenance fails before fitting and incomplete main designs have no assessment", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); r <- ap1_test_runs(p)
   calls <- 0L
   local_mocked_bindings(msa_fit = function(runs, ...) { calls <<- calls + 1L; ap1_test_fit_stub(runs, ...) },

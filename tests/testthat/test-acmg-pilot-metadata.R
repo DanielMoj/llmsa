@@ -44,6 +44,7 @@ ap1_pilot_metadata_replay <- function(replies, plan, sink, change = function(rep
 }
 
 test_that("E31: missing serving providers from the real backend produce failed pilot rules", {
+  skip_in_cran_like_check()
   skip_if_not_installed("httr2")
   p <- ap1_test_plan(); ap1_test_keys()
   on.exit(Sys.unsetenv(c("OPENAI_API_KEY", "OPENROUTER_API_KEY")), add = TRUE)
@@ -87,6 +88,7 @@ test_that("E31: missing serving providers from the real backend produce failed p
 })
 
 test_that("E31 and E32: API evidence requires exact field names and explains failed provider rules", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); r <- ap1_test_pilot(p)
   for (key in names(acmg_models(p))) for (field in c("id", "model_snapshot")) {
     at <- which(r$model_id == key)[1L]
@@ -127,6 +129,7 @@ test_that("E31 and E32: API evidence requires exact field names and explains fai
 })
 
 test_that("E31: similarly named usage fields cannot substitute for measured token counts", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); r <- ap1_test_pilot(p)
   for (field in c("usage", "completion_tokens", "completion_tokens_details", "reasoning_tokens")) {
     bad <- r
@@ -159,6 +162,7 @@ test_that("E31: similarly named usage fields cannot substitute for measured toke
 })
 
 test_that("E31: the API pilot and resume report all rules and block collection before further calls", {
+  skip_in_cran_like_check()
   for (pkg in c("httr2", "DBI", "RSQLite")) skip_if_not_installed(pkg)
   p <- ap1_test_plan(); ap1_test_keys()
   on.exit(Sys.unsetenv(c("OPENAI_API_KEY", "OPENROUTER_API_KEY")), add = TRUE)
@@ -207,6 +211,7 @@ test_that("E31: the API pilot and resume report all rules and block collection b
 })
 
 test_that("E31: direct and stored evaluations retain pilot rules when providers are absent", {
+  skip_in_cran_like_check()
   for (pkg in c("httr2", "DBI", "RSQLite")) skip_if_not_installed(pkg)
   p <- ap1_test_plan(); ap1_test_keys()
   on.exit(Sys.unsetenv(c("OPENAI_API_KEY", "OPENROUTER_API_KEY")), add = TRUE)
@@ -282,6 +287,7 @@ test_that("E33: unverified stores identify the missing evidence and remain uncha
 })
 
 test_that("E33: a pilot with missing API ids stops with an evidence error and preserves stored calls", {
+  skip_in_cran_like_check()
   for (pkg in c("httr2", "DBI", "RSQLite")) skip_if_not_installed(pkg)
   p <- ap1_test_plan(); ap1_test_keys()
   on.exit(Sys.unsetenv(c("OPENAI_API_KEY", "OPENROUTER_API_KEY")), add = TRUE)

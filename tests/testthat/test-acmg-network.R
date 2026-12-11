@@ -86,6 +86,7 @@ test_that("E2: HTTP status errors, unreadable bodies and other errors are backen
 })
 
 test_that("missing or invalid network fields fail plan validation", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan()
   bad <- p; bad$network <- NULL
   expect_error(acmg_validate_plan(bad), "^Invalid AP1 plan field: network$")
@@ -136,6 +137,7 @@ ap1_test_transfer_timeout <- function() {
 }
 
 test_that("two network failures, then success: one row with network_retries 2 and network_wait_s 90, two pause lines", {
+  skip_in_cran_like_check()
   for (pkg in c("httr2", "curl", "DBI", "RSQLite")) skip_if_not_installed(pkg)
   p <- ap1_test_plan(); ap1_test_keys()
   on.exit(Sys.unsetenv(c("OPENAI_API_KEY", "OPENROUTER_API_KEY")), add = TRUE)
@@ -168,6 +170,7 @@ test_that("two network failures, then success: one row with network_retries 2 an
 })
 
 test_that("network failures up to the limit stop the run without a row; resume starts with exactly that call", {
+  skip_in_cran_like_check()
   for (pkg in c("httr2", "curl", "DBI", "RSQLite")) skip_if_not_installed(pkg)
   p <- ap1_test_plan(); ap1_test_keys()
   on.exit(Sys.unsetenv(c("OPENAI_API_KEY", "OPENROUTER_API_KEY")), add = TRUE)
@@ -213,6 +216,7 @@ test_that("network failures up to the limit stop the run without a row; resume s
 })
 
 test_that("an E2 failure is stored at once without a pause, and its message is unchanged", {
+  skip_in_cran_like_check()
   for (pkg in c("httr2", "curl", "DBI", "RSQLite")) skip_if_not_installed(pkg)
   p <- ap1_test_plan(); ap1_test_keys()
   on.exit(Sys.unsetenv(c("OPENAI_API_KEY", "OPENROUTER_API_KEY")), add = TRUE)
@@ -236,6 +240,7 @@ test_that("an E2 failure is stored at once without a pause, and its message is u
 })
 
 test_that("a network failure followed by an E2 failure is stored with the retry note", {
+  skip_in_cran_like_check()
   for (pkg in c("httr2", "curl", "DBI", "RSQLite")) skip_if_not_installed(pkg)
   p <- ap1_test_plan(); ap1_test_keys()
   on.exit(Sys.unsetenv(c("OPENAI_API_KEY", "OPENROUTER_API_KEY")), add = TRUE)

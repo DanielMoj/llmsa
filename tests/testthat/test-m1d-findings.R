@@ -156,6 +156,7 @@ m1d_sorted_tables <- function(result) {
 }
 
 test_that("convergence files reproduce numeric cells and bytes independently of display and collation options", {
+  skip_in_cran_like_check()
   skip_if_not_installed("digest")
   e <- m1d_convergence_helpers()
   work <- tempfile("synthetic-convergence-"); dir.create(work)

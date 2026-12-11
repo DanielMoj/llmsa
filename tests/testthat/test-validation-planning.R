@@ -24,6 +24,7 @@ planning_test_rehash <- function(directory, file) {
 }
 
 test_that("planning resources reuse complete anchors and expose independently recomputable numbers", {
+  skip_in_cran_like_check()
   e <- planning_test_helpers()
   result <- e$planning_read_results(repo_root = "")
   expect_identical(result$mode, "public")
@@ -161,6 +162,7 @@ test_that("planning original-anchor comparisons require every requested original
 })
 
 test_that("planning readers detect incomplete keys and invalid estimates beyond file hashes", {
+  skip_in_cran_like_check()
   e <- planning_test_helpers()
   g <- planning_test_helpers(generator = TRUE)
   original <- e$planning_read_results(repo_root = "")$replicates
@@ -187,6 +189,7 @@ test_that("planning readers detect incomplete keys and invalid estimates beyond 
 })
 
 test_that("planning readers reject altered summaries and retain all rows after permutations", {
+  skip_in_cran_like_check()
   e <- planning_test_helpers()
   g <- planning_test_helpers(generator = TRUE)
   original <- e$planning_read_results(repo_root = "")

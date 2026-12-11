@@ -27,6 +27,7 @@ latent_precision_expect <- function(expr, message) {
 }
 
 test_that("large singleton relations and repeated controls survive row permutations (seeds 20261112-20261114)", {
+  skip_in_cran_like_check()
   reached <- 0L
   engine <- function(...) {
     reached <<- reached + 1L
@@ -59,6 +60,7 @@ test_that("large singleton relations and repeated controls survive row permutati
 })
 
 test_that("large interaction and nested aliases stop before both engines (seeds 20261115-20261117)", {
+  skip_in_cran_like_check()
   reached <- 0L
   engine <- function(...) {
     reached <<- reached + 1L
@@ -131,6 +133,7 @@ test_that("a smaller random partition spanned by fixed effects has exactly zero 
 })
 
 test_that("noninteger weights count positive rows once and retain the engine arguments (seed 20261118)", {
+  skip_in_cran_like_check()
   seen <- list()
   engine <- function(data, weights, ...) {
     seen[[length(seen) + 1L]] <<- list(data = data, weights = weights)
@@ -202,6 +205,7 @@ test_that("noninteger weights use observed support for the ordinal fixed rank (s
 })
 
 test_that("fractional-weight fits retain direct clmm and glmer components (seed 20261120)", {
+  skip_in_cran_like_check()
   for (type in c("ordinal", "binary")) {
     runs <- latent_test_runs(type, items = 12L, prompts = 3L, models = 2L, seed = 20261120L)
     dat <- data.frame(item = factor(runs$item_id), prompt = factor(runs$prompt_id),

@@ -1,4 +1,5 @@
 test_that("pilot parser success requires all keys and counts recognized classes, not correctness", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); r <- ap1_test_pilot(p)
   rule <- function(data, name, model = "sol") {
     x <- acmg_pilot(data, p)$rules
@@ -19,6 +20,7 @@ test_that("pilot parser success requires all keys and counts recognized classes,
 })
 
 test_that("pilot HTTP and provider rules distinguish observed facts from missing metadata", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); r <- ap1_test_pilot(p)
   rule <- function(data, name, model = "sol") {
     x <- acmg_pilot(data, p)$rules
@@ -49,6 +51,7 @@ test_that("pilot HTTP and provider rules distinguish observed facts from missing
 })
 
 test_that("pilot cost uses a global strict budget and never double-counts reasoning", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); r <- ap1_test_pilot(p)
   expect_true(acmg_pilot(r, p)$passed)
   n <- p$design$items * (p$design$prompts * p$design$replicates * p$design$blocks + p$robustness$runs)
@@ -84,6 +87,7 @@ test_that("pilot cost uses a global strict budget and never double-counts reason
 })
 
 test_that("stores retain provenance, including failures, and mismatches do not change bytes", {
+  skip_in_cran_like_check()
   skip_if_not_installed("DBI"); skip_if_not_installed("RSQLite")
   p <- ap1_test_plan()
   store <- tempfile(fileext = ".sqlite")
@@ -113,6 +117,7 @@ test_that("stores retain provenance, including failures, and mismatches do not c
 })
 
 test_that("API robustness still requires a passing pilot after a valid synthetic TSV preflight", {
+  skip_in_cran_like_check()
   for (pkg in c("httr2", "DBI", "RSQLite")) skip_if_not_installed(pkg)
   p <- ap1_test_plan(); items <- acmg_items(); insaid <- items[items$source == "insaid", ]
   synthetic <- data.frame(gene = insaid$gene, cdna = sub("^[^:]+:", "", insaid$hgvs),

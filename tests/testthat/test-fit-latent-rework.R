@@ -14,6 +14,7 @@ latent_rework_expect_components <- function(fit, reference) {
 }
 
 test_that("latent calls retain evaluated controls and binary refits match bootMer (seed 20261031)", {
+  skip_in_cran_like_check()
   runs <- latent_test_runs("binary", models = 1L, prompts = 1L)
   control <- lme4::glmerControl(optimizer = "bobyqa")
   direct_scope <- latent_test_capture(msa_fit(runs, type = "binary", link = "logit", control = control))$value
@@ -53,6 +54,7 @@ test_that("latent calls retain evaluated controls and binary refits match bootMe
 })
 
 test_that("latent row expressions align weights and offsets before choosing effects (seed 20261031)", {
+  skip_in_cran_like_check()
   for (type in c("ordinal", "binary")) {
     runs <- latent_test_runs(type, items = 12L)
     runs$value <- as.character(runs$value)
@@ -103,6 +105,7 @@ test_that("latent row expressions align weights and offsets before choosing effe
 })
 
 test_that("latent index subsets retain order and duplicates and reject empty designs (seed 20261031)", {
+  skip_in_cran_like_check()
   for (type in c("ordinal", "binary")) {
     runs <- latent_test_runs(type, items = 12L, models = 1L, prompts = 1L)
     selected <- c(rev(seq.int(4L, nrow(runs))), 4L, 5L, 6L)
@@ -163,6 +166,7 @@ test_that("ordinal identifiability checks cover all two-level pairs and observed
 })
 
 test_that("a zero fixed contrast does not make interior ordinal random effects singular (seed 20261031)", {
+  skip_in_cran_like_check()
   runs <- msa_simulate(20L, 4L, 1L, 3L, vc = list(item = 1, prompt = 1, residual = 1), seed = 20261031L)
   runs$value <- cut(runs$value, c(-Inf, -1.5, -0.5, 0.5, 1.5, Inf),
                     labels = paste0("c", 1:5), ordered_result = TRUE)
@@ -182,6 +186,7 @@ test_that("a zero fixed contrast does not make interior ordinal random effects s
 })
 
 test_that("levels are validated before data and explicit binary labels ignore storage mode (seed 20261031)", {
+  skip_in_cran_like_check()
   for (type in c("ordinal", "binary")) {
     for (bad in list(character(), "one", c("one", "one"), c("one", NA), c("", "two"))) {
       expect_error(msa_fit(data.frame(), type = type, levels = bad), "levels")

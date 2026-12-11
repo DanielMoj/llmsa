@@ -32,6 +32,7 @@ test_that("missing and removed replicates diagnose zero residual variance before
 })
 
 test_that("unbalanced replicated cell values retain the relative residual diagnostic across scales (seed 7)", {
+  skip_in_cran_like_check()
   set.seed(7L)
   d <- expand.grid(item_id = paste0("I", 1:5), prompt_id = paste0("P", 1:3),
                     model_id = "M1", rep = 1:3, stringsAsFactors = FALSE)
@@ -66,6 +67,7 @@ test_that("the residual diagnostic includes model and block effects with incompl
 })
 
 test_that("omitted interaction variation remains estimable in unbalanced replicated studies", {
+  skip_in_cran_like_check()
   complete <- residual_design_runs()
   missing <- complete
   missing$value[16L] <- NA_real_
@@ -111,6 +113,7 @@ test_that("thin observed crossings use analytic REML and agree with the lmer ora
 })
 
 test_that("a saturated fixed-effect span can still have positive REML residual variance (seed 1)", {
+  skip_in_cran_like_check()
   set.seed(1L)
   runs <- as_msa_runs(data.frame(item_id = c(1, 1, 2, 2, 3, 4),
     prompt_id = c(1, 2, 2, 3, 3, 3), model_id = "M", rep = 1L, value = stats::rnorm(6)))

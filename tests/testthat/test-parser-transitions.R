@@ -8,6 +8,7 @@ parser_transition_conditions <- function(expr) {
 }
 
 test_that("number stages distinguish complete expressions, signs and Unicode word boundaries", {
+  skip_in_cran_like_check()
   # Synthetic grammar examples, with expectations calculated from the text.
   valid <- c("IC50 = 4.25 mg/m3" = 4.25, "value .5" = 0.5,
              "\u2212.5e\u22122" = -0.005, "a-2.5" = 2.5,
@@ -37,6 +38,7 @@ test_that("number stages distinguish complete expressions, signs and Unicode wor
 })
 
 test_that("number warnings occur once on every differing call and never in the factory", {
+  skip_in_cran_like_check()
   message <- paste0('Ambiguous number response: the `ambiguous` default will change to "na" in version 0.4.0; ',
                     'use ambiguous = "first" to retain the first-number result.')
   for (decimal in c(".", ",")) {
@@ -78,6 +80,7 @@ test_that("number parsers preserve the old missing and vector input paths in eve
 })
 
 test_that("choice transition detection belongs to the factory and preserves both matching modes", {
+  skip_in_cran_like_check()
   labels <- c("Benign", "Likely benign", "Pathogenic")
   aliases <- list(LB = "Likely benign")
   warning <- paste0("Ambiguous category response: the `whole_word` default will change to TRUE in version 0.4.0; ",
@@ -110,6 +113,7 @@ test_that("choice transition detection belongs to the factory and preserves both
 })
 
 test_that("whole-word choices are invariant to case and separators and preserve missing paths", {
+  skip_in_cran_like_check()
   parser <- parse_choice(c("Amber", "Dark amber", "Blue"), whole_word = TRUE)
   for (separator in c(" ", "\n", "-", "_", ";")) {
     for (phrase in c("dark amber", "DARK AMBER", "Dark Amber")) {

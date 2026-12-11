@@ -1,4 +1,5 @@
 test_that("the CLI API constructor serializes the approved request and the right credential", {
+  skip_in_cran_like_check()
   skip_if_not_installed("httr2", "1.0.0")
   p <- ap1_test_plan(); ap1_test_keys()
   on.exit(Sys.unsetenv(c("OPENAI_API_KEY", "OPENROUTER_API_KEY")), add = TRUE)
@@ -61,6 +62,7 @@ test_that("API configuration fails before requests for missing keys, wrong hosts
 })
 
 test_that("HTTP metadata separates response identity from request routing and preserves system precedence", {
+  skip_in_cran_like_check()
   skip_if_not_installed("httr2")
   p <- ap1_test_plan(); settings <- acmg_models(p)$llama
   cases <- list(list(row = "From row", arg = "From argument", want = "From row"),
@@ -104,6 +106,7 @@ test_that("HTTP metadata separates response identity from request routing and pr
 })
 
 test_that("the API pilot runs through the same CLI driver with synthetic HTTP replies", {
+  skip_in_cran_like_check()
   for (pkg in c("httr2", "DBI", "RSQLite")) skip_if_not_installed(pkg)
   p <- ap1_test_plan(); ap1_test_keys()
   on.exit(Sys.unsetenv(c("OPENAI_API_KEY", "OPENROUTER_API_KEY")), add = TRUE)
@@ -134,6 +137,7 @@ test_that("the API pilot runs through the same CLI driver with synthetic HTTP re
 })
 
 test_that("an HTTP 400 becomes a stored error and the next call retains response metadata", {
+  skip_in_cran_like_check()
   for (pkg in c("httr2", "DBI", "RSQLite")) skip_if_not_installed(pkg)
   p <- ap1_test_plan(); calls <- 0L
   httr2::local_mocked_responses(function(req) {

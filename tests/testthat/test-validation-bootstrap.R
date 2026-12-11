@@ -7,6 +7,7 @@ bootstrap_test_helpers <- function() {
 }
 
 test_that("coverage tables load independently of simulation generators", {
+  skip_in_cran_like_check()
   e <- bootstrap_test_helpers()
   reader <- new.env(parent = globalenv())
   sys.source(system.file("validation", "sim", "boot_coverage_results.R", package = "llmsa", mustWork = TRUE), reader)
@@ -61,6 +62,7 @@ bootstrap_test_replicates <- function(e, scenarios, n = 4L) {
 }
 
 test_that("coverage seeds are disjoint, stable under selection, and restore the caller RNG", {
+  skip_in_cran_like_check()
   e <- bootstrap_test_helpers()
   sc <- e$boot_scenarios()
   expect_identical(names(sc), paste0("S-boot-", 1:7))
@@ -122,6 +124,7 @@ test_that("numeric coverage effects follow their grouping and variance scaling",
 })
 
 test_that("coverage failure records distinguish missing fits from missing bootstraps", {
+  skip_in_cran_like_check()
   e <- bootstrap_test_helpers()
   s <- e$boot_scenarios()[[1L]]
   fit_counts <- c("items", "prompts", "models", "blocks", "observations")
@@ -153,6 +156,7 @@ test_that("coverage failure records distinguish missing fits from missing bootst
 })
 
 test_that("coverage measures use closed intervals and MCSE across outer repetitions", {
+  skip_in_cran_like_check()
   e <- bootstrap_test_helpers()
   sc <- e$boot_scenarios()[1L]
   reps <- bootstrap_test_replicates(e, sc)
@@ -191,6 +195,7 @@ test_that("coverage measures use closed intervals and MCSE across outer repetiti
 })
 
 test_that("coverage output preserves failures before a named aggregation abort", {
+  skip_in_cran_like_check()
   e <- bootstrap_test_helpers()
   sc <- e$boot_scenarios()[1L]
   reps <- bootstrap_test_replicates(e, sc, 2L)
@@ -212,6 +217,7 @@ test_that("coverage output preserves failures before a named aggregation abort",
 })
 
 test_that("coverage CLI and workers reject invalid selections and overflow", {
+  skip_in_cran_like_check()
   e <- bootstrap_test_helpers()
   params <- e$boot_parameters()
   good <- c("--out", tempfile(), "--n-sim", "2")
@@ -249,6 +255,7 @@ test_that("coverage CLI and workers reject invalid selections and overflow", {
 })
 
 test_that("coverage readers choose full results and reject corrupt files without fallback", {
+  skip_in_cran_like_check()
   e <- bootstrap_test_helpers()
   params <- e$boot_parameters()
   sc <- e$boot_scenarios(params)
@@ -293,6 +300,7 @@ test_that("coverage readers choose full results and reject corrupt files without
 })
 
 test_that("coverage merges retain estimates and summaries and reject incompatible provenance", {
+  skip_in_cran_like_check()
   e <- bootstrap_test_helpers()
   sc <- e$boot_scenarios()
   directory <- tempfile("synthetic-coverage-parts-")

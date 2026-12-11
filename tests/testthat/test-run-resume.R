@@ -45,6 +45,7 @@ test_that("CSV resumes preserve all text columns and skip completed calls", {
 })
 
 test_that("non-error aborts preserve completed rows and resume a fresh mock", {
+  skip_in_cran_like_check()
   skip_if_not_installed("DBI")
   skip_if_not_installed("RSQLite")
   d <- resume_test_design()

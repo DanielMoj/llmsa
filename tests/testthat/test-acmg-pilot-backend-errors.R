@@ -58,6 +58,7 @@ test_that("one backend error in 30 passes, two fail, and unreadable answers do n
 })
 
 test_that("the backend error limit is inclusive and follows error_share_trigger and the stored rows", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); r <- ap1_test_pilot(p)
   qwen <- which(r$model_id == "qwen")
   failed <- ap1_test_backend_failure(r, qwen[1:2])
@@ -78,6 +79,7 @@ test_that("the backend error limit is inclusive and follows error_share_trigger 
 })
 
 test_that("the main plan and the robustness runs do not start when only backend_errors fails", {
+  skip_in_cran_like_check()
   for (pkg in c("httr2", "DBI", "RSQLite")) skip_if_not_installed(pkg)
   p <- ap1_test_plan(); ap1_test_keys()
   on.exit(Sys.unsetenv(c("OPENAI_API_KEY", "OPENROUTER_API_KEY")), add = TRUE)
@@ -111,6 +113,7 @@ test_that("the main plan and the robustness runs do not start when only backend_
 })
 
 test_that("the pilot summary reports the maximum latency per model, failed calls included", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); r <- ap1_test_pilot(p)
   for (key in names(acmg_models(p))) {
     at <- which(r$model_id == key)
@@ -134,6 +137,7 @@ test_that("the pilot summary reports the maximum latency per model, failed calls
 })
 
 test_that("the report lists the backend error rule from plan.yaml, its result and the maximum latency", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan()
   captured <- list()
   local_mocked_bindings(msa_fit = ap1_test_fit_stub, msa_report = function(grr, ..., output_file = "", assessment = NULL) {

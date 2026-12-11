@@ -15,6 +15,7 @@ test_that("whole-word matching consumes phrases and rejects ambiguous or embedde
 })
 
 test_that("whole-word parsing is invariant to case and punctuation between words", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); parse <- acmg_parser(p)
   # A generated property over all anchored aliases, with noise that is not a label.
   for (label in names(p$aliases)) for (alias in unlist(p$aliases[[label]])) {

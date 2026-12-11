@@ -33,6 +33,7 @@ m4r_bias_slr <- function(x, y) {
 }
 
 test_that("both bias regressions preserve intercepts and t values across slope underflow", {
+  skip_in_cran_like_check()
   # Units and data are test parameters from docs/05 M4r Nr. 2, not empirical constants.
   cases <- list(
     list(x = 0:3, dev = list(1, 0, 0, 0), u = 1e200, v = 1e-200, zero = character()),
@@ -138,6 +139,7 @@ m4r_condition_data <- function() {
 }
 
 test_that("bias conditions retain typed keys, counts and values under permutations", {
+  skip_in_cran_like_check()
   original <- m4r_condition_data()
   fac <- original
   fac$prompt_id <- factor(fac$prompt_id, levels = c("p3", "p1", "p2", "unused"))

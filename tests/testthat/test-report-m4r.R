@@ -13,6 +13,7 @@ m4r_report_elements <- function(html, tag) {
 }
 
 test_that("section two renders one italic missing-result paragraph or the complete counts table", {
+  skip_in_cran_like_check()
   for (package in c("rmarkdown", "knitr", "digest", "jsonlite")) skip_if_not_installed(package)
   skip_if_not(rmarkdown::pandoc_available(), "pandoc not available")
   grr <- msa_grr(msa_fit(ic50_demo, type = "numeric"))

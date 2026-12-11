@@ -69,6 +69,7 @@ test_that("transform requires a single exact nonmissing option", {
 })
 
 test_that("logit rejects invalid proportions before transforming any response", {
+  skip_in_cran_like_check()
   d <- pb_design(7, randomize = FALSE)
   p <- seq(0.1, 0.8, length.out = nrow(d))
   message <- paste0("`response` must be a real numeric vector of finite proportions ",

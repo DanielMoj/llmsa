@@ -12,6 +12,9 @@ rng_test_stream <- function(expr, present = TRUE, kind = "Mersenne-Twister") {
     } else assign(".Random.seed", old_seed, globalenv())
   }, add = TRUE)
   RNGkind(kind, "Inversion", "Rejection")
+  # The kinds as R reports them right after setting: RNGkind() returns one
+  # element per kind argument, and R can add an argument (binom.kind did).
+  kind_as_set <- RNGkind()
   # Synthetic caller stream: seed 4501 followed by three draws.
   if (present) {
     set.seed(4501)
@@ -19,10 +22,11 @@ rng_test_stream <- function(expr, present = TRUE, kind = "Mersenne-Twister") {
   } else if (exists(".Random.seed", globalenv(), inherits = FALSE)) rm(".Random.seed", envir = globalenv())
   before <- rng_test_state()
   value <- tryCatch(expr, error = identity)
-  list(value = value, before = before, after = rng_test_state(), kind = RNGkind())
+  list(value = value, before = before, after = rng_test_state(), kind = RNGkind(), kind_as_set = kind_as_set)
 }
 
 test_that("explicit bootstrap seeds preserve present and absent caller streams for both fit types", {
+  skip_in_cran_like_check()
   fits <- list(numeric = suppressMessages(msa_fit(numeric_test_runs())),
                binary = suppressMessages(msa_fit(latent_test_runs("binary"), type = "binary", interactions = FALSE)))
   for (fit in fits) {
@@ -33,7 +37,8 @@ test_that("explicit bootstrap seeds preserve present and absent caller streams f
       expect_identical(a$after, a$before)
       expect_null(b$after)
       expect_identical(b$value, a$value)
-      expect_identical(a$kind, c(kind, "Inversion", "Rejection"))
+      expect_identical(a$kind_as_set[1:3], c(kind, "Inversion", "Rejection"))
+      expect_identical(a$kind, a$kind_as_set)
       expect_identical(b$kind, a$kind)
     }
   }
@@ -58,6 +63,7 @@ test_that("bootstrap errors restore seeded streams and leave unseeded draws obse
 })
 
 test_that("seeded numeric bootstrap retains direct bootMer statistics and percentile intervals", {
+  skip_in_cran_like_check()
   constants <- numeric_anchor("ANK-16")$ndc
   tolerance <- numeric_tolerance("engine_boot", "tol")
   fit <- suppressMessages(msa_fit(numeric_test_runs()))

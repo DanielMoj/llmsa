@@ -116,6 +116,7 @@ test_that("GRR print exposes its basis, thresholds, precision and latent-scale s
 })
 
 test_that("bootstrap percentile endpoints match independent quantiles at both confidence levels", {
+  skip_in_cran_like_check()
   f <- suppressMessages(msa_fit(numeric_test_runs()))
   for (level in c(0.8, 0.6)) {
     b <- msa_boot(f, nsim = 7, level = level, seed = 20261029L)

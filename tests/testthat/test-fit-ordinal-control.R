@@ -7,6 +7,7 @@ ordinal_control_runs <- function() {
 }
 
 test_that("ordinal default limits apply with either link and other engine arguments", {
+  skip_in_cran_like_check()
   runs <- ordinal_control_runs()
   for (link in c("probit", "logit")) for (extra in list(list(), list(Hess = TRUE))) {
     fit <- do.call(msa_fit, c(list(runs, type = "ordinal", link = link), extra))
@@ -19,6 +20,7 @@ test_that("ordinal default limits apply with either link and other engine argume
 })
 
 test_that("explicit ordinal control replaces the limits even when empty", {
+  skip_in_cran_like_check()
   runs <- ordinal_control_runs()
   controls <- list(ordinal::clmm.control(iter.max = 7), list(eval.max = 50), list())
   for (control in controls) {
@@ -37,6 +39,7 @@ test_that("explicit ordinal control replaces the limits even when empty", {
 })
 
 test_that("direct optimizer options keep clmm precedence over the ordinal defaults", {
+  skip_in_cran_like_check()
   runs <- ordinal_control_runs()
   result <- latent_test_capture(msa_fit(runs, type = "ordinal", iter.max = 7))
   fit <- result$value

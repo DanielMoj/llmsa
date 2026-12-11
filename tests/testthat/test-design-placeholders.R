@@ -105,6 +105,7 @@ test_that("literal braces, JSON and placeholders only in item values cause no di
 })
 
 test_that("missing templates and typed used fields fail before placeholder diagnostics and RNG use", {
+  skip_in_cran_like_check()
   old <- llmsa:::.Random.seed_get()
   on.exit(llmsa:::.Random.seed_set(old), add = TRUE)
   set.seed(20261209L)
@@ -193,6 +194,7 @@ test_that("missing-field validation follows literal sites and does not rescan in
 })
 
 test_that("random original sites agree with the renderer about which missing columns matter", {
+  skip_in_cran_like_check()
   # Synthetic property cases; the seed is a test parameter.
   old <- llmsa:::.Random.seed_get()
   on.exit(llmsa:::.Random.seed_set(old), add = TRUE)

@@ -10,6 +10,7 @@ report_m4q_section <- function(html, number) {
 }
 
 test_that("HTML reports show bootstrap paragraphs and tables and explain only selected R4s rules", {
+  skip_in_cran_like_check()
   for (package in c("rmarkdown", "knitr", "digest", "jsonlite")) skip_if_not_installed(package)
   skip_if_not(rmarkdown::pandoc_available(), "pandoc not available")
   fit <- msa_fit(ic50_demo, type = "numeric")

@@ -24,6 +24,7 @@ m3a_restore_rng <- function(code) {
 }
 
 test_that("bias coverage uses every interval and agrees with independent t calculations", {
+  skip_in_cran_like_check()
   h <- m3a_coverage_helpers()
   anchors <- m3a_coverage_anchors()
   r <- h$agreement_bias_coverage(anchors, n_sim = 7L)
@@ -67,15 +68,20 @@ test_that("bias coverage uses every interval and agrees with independent t calcu
 })
 
 test_that("coverage is deterministic and preserves the caller RNG including absence", {
+  skip_in_cran_like_check()
   h <- m3a_coverage_helpers()
   anchors <- m3a_coverage_anchors()
   m3a_restore_rng({
     RNGkind("L'Ecuyer-CMRG", "Inversion", "Rejection")
+    # Compare with the kinds as set: RNGkind() returns one element per kind
+    # argument, and R can add an argument (binom.kind did).
+    kind_as_set <- RNGkind()
+    expect_identical(kind_as_set[1:3], c("L'Ecuyer-CMRG", "Inversion", "Rejection"))
     set.seed(17)
     original <- .Random.seed
     first <- h$agreement_bias_coverage(anchors, n_sim = 3L)
     expect_identical(.Random.seed, original)
-    expect_identical(RNGkind(), c("L'Ecuyer-CMRG", "Inversion", "Rejection"))
+    expect_identical(RNGkind(), kind_as_set)
     set.seed(81)
     second <- h$agreement_bias_coverage(anchors, n_sim = 3L)
     expect_identical(first$summary, second$summary)

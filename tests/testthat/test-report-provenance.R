@@ -119,6 +119,7 @@ test_that("control chart reporting counts TRUE flags and sorts actual index posi
 })
 
 test_that("rendered Markdown and HTML retain provenance, conventions and missing ndc", {
+  skip_in_cran_like_check()
   for (pkg in c("rmarkdown", "knitr", "digest", "jsonlite")) skip_if_not_installed(pkg)
   skip_if_not(rmarkdown::pandoc_available(), "pandoc not available")
   grr <- msa_grr(msa_fit(ic50_demo, type = "numeric"))
@@ -160,6 +161,7 @@ test_that("rendered Markdown and HTML retain provenance, conventions and missing
 })
 
 test_that("reports with old runs, missing metadata and omitted objects still render", {
+  skip_in_cran_like_check()
   for (pkg in c("rmarkdown", "knitr", "digest")) skip_if_not_installed(pkg)
   skip_if_not(rmarkdown::pandoc_available(), "pandoc not available")
   grr <- msa_grr(msa_fit(ic50_demo, type = "numeric"))

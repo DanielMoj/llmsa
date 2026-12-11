@@ -3,6 +3,7 @@
 # timeout; the request body stays unchanged. E2: meta$timeout_s records it.
 
 test_that("a plan without a positive, finite, numeric timeout_s fails validation", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan()
   for (i in seq_along(p$models)) {
     key <- p$models[[i]]$key

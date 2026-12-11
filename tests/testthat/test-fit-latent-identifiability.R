@@ -59,6 +59,7 @@ test_that("latent information equals an independent covariance-pair calculation"
 })
 
 test_that("latent fits reject equal partitions across all grouping pairs before engines (seed 20261031)", {
+  skip_in_cran_like_check()
   called <- 0L
   forbidden <- function(...) { called <<- called + 1L; stop("Engine reached an unidentified design.") }
   local_mocked_bindings(clmm = forbidden, .package = "ordinal")
@@ -82,6 +83,7 @@ test_that("latent fits reject equal partitions across all grouping pairs before 
 })
 
 test_that("nested items alias their model interaction after row selection (seed 20261031)", {
+  skip_in_cran_like_check()
   called <- 0L
   forbidden <- function(...) { called <<- called + 1L; stop("Engine reached an unidentified design.") }
   local_mocked_bindings(clmm = forbidden, .package = "ordinal")
@@ -107,6 +109,7 @@ test_that("two-level binary model and block variances cannot share a partition (
 })
 
 test_that("ordinal fixed effects can span a random term or the entire random design (seed 20261031)", {
+  skip_in_cran_like_check()
   runs <- latent_test_runs(items = 12L, prompts = 1L, models = 2L, blocks = 2L)
   runs <- runs[runs$model_id == "M1" | runs$block == 1L, ]
   runs$prompt_id <- paste(runs$model_id, runs$block, sep = "-")
@@ -170,6 +173,7 @@ test_that("covariance components can be confounded without identical partitions"
 })
 
 test_that("identifiable nested and crossed latent designs retain direct engine fits (seed 20261031)", {
+  skip_in_cran_like_check()
   for (type in c("ordinal", "binary")) {
     runs <- latent_test_runs(type, items = 12L, models = 1L)
     runs$model_id <- paste0("M", (as.integer(factor(runs$item_id)) - 1L) %/% 4L + 1L)

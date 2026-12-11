@@ -52,6 +52,7 @@ test_that("ADEMP statistics use finite observations and the stated MCSE denomina
 })
 
 test_that("scenario seeds and generated designs are independent of order and caller RNG", {
+  skip_in_cran_like_check()
   e <- latent_test_helpers(TRUE)
   all <- unlist(lapply(e$latent_studies, e$sim_scenarios), recursive = FALSE)
   expect_identical(unname(vapply(all, `[[`, integer(1), "index")), seq_along(all))
@@ -90,6 +91,7 @@ test_that("scenario seeds and generated designs are independent of order and cal
 })
 
 test_that("CLI options reject ambiguity, invalid counts, seeds and existing outputs", {
+  skip_in_cran_like_check()
   e <- latent_test_helpers(TRUE)
   good <- c("--n-sim", "3", "--out", tempfile())
   full <- e$sim_parse("ordinal_recovery", good)
@@ -171,6 +173,7 @@ test_that("failed fits retain every target and insufficient runs save diagnostic
 })
 
 test_that("scenario merges preserve cells and provenance and reject invalid triplets", {
+  skip_in_cran_like_check()
   e <- latent_test_helpers(TRUE)
   scenarios <- e$sim_scenarios("binary_recovery")
   directories <- vapply(seq_along(scenarios), function(i) simulation_test_part(e, scenarios[i]), character(1))

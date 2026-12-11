@@ -29,6 +29,7 @@ test_that("plan.yaml lists DeepInfra, CoreWeave and OpenRouter separately in the
 })
 
 test_that("the rendered report shows DeepInfra, CoreWeave and OpenRouter with snapshot date, quote and URL", {
+  skip_in_cran_like_check()
   for (pkg in c("rmarkdown", "knitr")) skip_if_not_installed(pkg)
   skip_if_not(rmarkdown::pandoc_available(), "pandoc not available")
   p <- ap1_test_plan()

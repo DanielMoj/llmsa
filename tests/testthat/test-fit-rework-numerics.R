@@ -24,6 +24,7 @@ test_that("conditioning has exact small-input values and a defined overflow scal
 })
 
 test_that("default balanced interaction and block estimates equal independent ANOVA equations", {
+  skip_in_cran_like_check()
   # Expected mean squares from Formelsammlung section 2: a row contains a
   # component iff its factor set is included in that component's factor set.
   for (block in c(1L, 2L)) for (interactions in c(FALSE, TRUE)) {
@@ -57,6 +58,7 @@ test_that("default balanced interaction and block estimates equal independent AN
 })
 
 test_that("balanced applicability distinguishes one observation, incomplete and unequal crossings", {
+  skip_in_cran_like_check()
   p <- lme4::Penicillin
   r <- as_msa_runs(data.frame(item_id = p$sample, prompt_id = p$plate, model_id = "M",
                               rep = 1L, value = p$diameter))
@@ -88,6 +90,7 @@ test_that("balanced applicability distinguishes one observation, incomplete and 
 })
 
 test_that("vanishing residual variance has a named diagnostic and omitted effects remain estimable", {
+  skip_in_cran_like_check()
   d <- expand.grid(item_id = letters[1:4], prompt_id = c("p", "q"), rep = 1:2,
                     model_id = "M", stringsAsFactors = FALSE)
   d$value <- rep(c(1.1, 2.3, 0.7, 4.5, 3.2, 1.8, 5.1, 0.9), 2)
@@ -134,6 +137,7 @@ test_that("the residual roundoff bound is relative and rejects equality", {
 })
 
 test_that("original-scale precision is checked against centered data and NIST certification", {
+  skip_in_cran_like_check()
   tolerance <- numeric_tolerance("invariance", "component_tol_fraction_of_total_variance")
   r <- numeric_test_runs()
   for (scale in c(1e-161, 1e-160, 1e155)) {
@@ -206,7 +210,17 @@ test_that("REML information equals the independent dense projected covariance fo
   expect_equal(evaluator(lambda)$information, expected, tolerance = numeric_tolerance("arithmetic", "abs_tol"))
   zero <- msa_numeric_reml(lf$reTrms$Zt, groups, rep(0, nrow(d)))
   rework_error(zero(lambda), "Degenerate numeric model: residual variance is zero at working precision.")
-  # A singular factorization is an observable failure, not a swallowed Matrix warning.
+})
+
+test_that("a singular factorization is an observable failure, not a swallowed Matrix warning", {
+  # The block replaces a binding in Matrix. CRAN does not allow a check to
+  # modify recommended packages, so it runs outside CRAN-like checks only.
+  skip_in_cran_like_check("Replaces a binding in the recommended package Matrix")
+  d <- numeric_test_frame(numeric_test_runs()[-c(1, 7, 18), ])
+  lf <- lme4::lFormula(y ~ 1 + (1 | item) + (1 | prompt) + (1 | item:prompt), data = d)
+  groups <- rep(seq_along(lf$reTrms$cnms), diff(lf$reTrms$Gp))
+  evaluator <- msa_numeric_reml(lf$reTrms$Zt, groups, d$y)
+  lambda <- c(0, 2, 1 / 2)
   local_mocked_bindings(Cholesky = function(...) warning("Synthetic factorization warning"), .package = "Matrix")
   out <- rework_error(evaluator(lambda), "Numeric model residual variance cannot be resolved at working precision.")
   expect_length(out$warnings, 0L)
@@ -313,6 +327,7 @@ test_that("information rank distinguishes identified and confounded directions a
 })
 
 test_that("start fits, final-model derivatives and update retain lme4 semantics", {
+  skip_in_cran_like_check()
   initial_lambda <- NULL
   optimize <- msa_numeric_optimize
   local_mocked_bindings(msa_numeric_optimize = function(evaluate, lambda, ...) {

@@ -14,6 +14,7 @@ report_output_wd <- function() {
 }
 
 test_that("automatic report targets are unique temporary files with the format's extension", {
+  skip_in_cran_like_check()
   for (package in c("rmarkdown", "knitr")) skip_if_not_installed(package)
   skip_if_not(rmarkdown::pandoc_available(), "pandoc not available")
   grr <- msa_grr(msa_fit(ic50_demo, type = "numeric"))
@@ -54,6 +55,7 @@ test_that("automatic report targets are unique temporary files with the format's
 })
 
 test_that("explicit absolute and relative report targets have no transition warning", {
+  skip_in_cran_like_check()
   for (package in c("rmarkdown", "knitr")) skip_if_not_installed(package)
   skip_if_not(rmarkdown::pandoc_available(), "pandoc not available")
   grr <- msa_grr(msa_fit(ic50_demo, type = "numeric"))

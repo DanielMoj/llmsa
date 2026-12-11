@@ -14,6 +14,7 @@ test_that("binary fractions and non-finite codes are rejected before fitting", {
 })
 
 test_that("binary event labels are explicit and invariant with bobyqa on both stages", {
+  skip_in_cran_like_check()
   r <- latent_test_runs("binary", models = 1L, prompts = 1L)
   event <- r$value
   r$value <- factor(ifelse(event == 1L, "yes", "no"), levels = c("yes", "no"))
@@ -38,6 +39,7 @@ test_that("binary event labels are explicit and invariant with bobyqa on both st
 })
 
 test_that("categorical exclusions have counted warnings, actual counts and independent clean fits", {
+  skip_in_cran_like_check()
   for (type in c("ordinal", "binary")) {
     r <- latent_test_runs(type, models = 1L, prompts = 1L)
     lv <- if (type == "ordinal") paste0("c", 1:5) else c("no", "yes")
@@ -75,6 +77,7 @@ test_that("categorical exclusions have counted warnings, actual counts and indep
 })
 
 test_that("two-level contrasts retain the range component under ucminf recoding and renaming", {
+  skip_in_cran_like_check()
   r <- latent_test_runs(prompts = 2L, models = 2L, blocks = 2L)
   # One random term permits ucminf. Its standard settings resolve this
   # parameterization comparison; overly small gradient settings need not do so.

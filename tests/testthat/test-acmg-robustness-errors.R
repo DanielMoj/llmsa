@@ -54,6 +54,7 @@ test_that("backend errors per model and PB run count error rows only and mark sh
 })
 
 test_that("run.R --part robustness prints the backend error table of the store and marks shares above the trigger", {
+  skip_in_cran_like_check()
   for (pkg in c("DBI", "RSQLite")) skip_if_not_installed(pkg)
   p <- ap1_test_plan()
   n_items <- 20L
@@ -92,6 +93,7 @@ test_that("run.R --part robustness prints the backend error table of the store a
 })
 
 test_that("acmg_evaluate() and the report carry the same backend error table in the robustness part", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan()
   n_items <- 20L
   pb <- ap1_test_pb_runs(p, n_items, ap1_test_injected(p, n_items))

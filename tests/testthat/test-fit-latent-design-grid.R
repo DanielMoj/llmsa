@@ -34,6 +34,7 @@ latent_grid_reference <- function(d, weights, type, interactions) {
 }
 
 test_that("384 latent decisions match independent covariance ranks (seeds 20261103 through 20261198)", {
+  skip_in_cran_like_check()
   engine <- function(...) stop("Identifiable design reached the engine.", call. = FALSE)
   local_mocked_bindings(clmm = engine, .package = "ordinal")
   local_mocked_bindings(glmer = engine, .package = "lme4")

@@ -1,4 +1,5 @@
 test_that("numeric fit recovers simulated variance components", {
+  skip_in_cran_like_check()
   # many prompt and model levels, so that the realised effects are close to
   # their nominal variances
   r <- msa_simulate(30, 8, 6, 2, vc = list(item = 1, prompt = 0.05, model = 0.05,
@@ -27,6 +28,7 @@ test_that("single-level factors are dropped and thresholds classify", {
 })
 
 test_that("ordinal and binary fits run on the demo data", {
+  skip_in_cran_like_check()
   lv <- c("B", "LB", "VUS", "LP", "P")
   missing_warning <- paste(sum(is.na(acmg_demo$value)), "missing response(s) were dropped.")
   expect_warning(fo <- msa_fit(acmg_demo, type = "ordinal", levels = lv), missing_warning, fixed = TRUE)
@@ -42,6 +44,7 @@ test_that("ordinal and binary fits run on the demo data", {
 })
 
 test_that("ordinal fits handle two-level factors by the range method", {
+  skip_in_cran_like_check()
   lv <- c("B", "LB", "VUS", "LP", "P")
   two <- acmg_demo[acmg_demo$model_id %in% c("model-a", "model-b"), ]
   expect_warning(expect_warning(f <- msa_fit(two, type = "ordinal", levels = lv), "range method", fixed = TRUE),
@@ -55,6 +58,7 @@ test_that("ordinal fits handle two-level factors by the range method", {
 })
 
 test_that("bootstrap returns intervals that contain the estimate", {
+  skip_in_cran_like_check()
   r <- msa_simulate(20, 3, 2, 2, seed = 5)
   f <- msa_fit(r, type = "numeric")
   b <- msa_boot(f, nsim = 8, seed = 1)

@@ -20,6 +20,7 @@ m4r_agreement_runs <- function() {
 }
 
 test_that("explicit scales reject missing and repeated text entries before any signal", {
+  skip_in_cran_like_check()
   d <- m4r_agreement_runs()
   # The second element lists the duplicated labels required by the contract.
   cases <- list(
@@ -78,6 +79,7 @@ test_that("scale validation follows argument and column checks but precedes refe
 })
 
 test_that("valid explicit scales retain their type, order and agreement calculations", {
+  skip_in_cran_like_check()
   d <- m4r_agreement_runs()
   scales <- list(c("a", "b"), c("b", "a"), c("a", "unused", "b"), c("", "a", "b"),
     factor(c("a", "b"), levels = c("b", "unused", "a")), addNA(factor(c("a", "b"))),

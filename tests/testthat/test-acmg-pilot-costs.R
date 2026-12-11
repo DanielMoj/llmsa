@@ -57,6 +57,7 @@ test_that("recordings: reasoning above completion tokens is counted, billed and 
 })
 
 test_that("the new pilot measurements use successful rows only and stay NA without complete fields", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); r <- ap1_test_pilot(p)
   tol <- ap1_test_tolerance(p, "arithmetic")
   meta <- function(key) {

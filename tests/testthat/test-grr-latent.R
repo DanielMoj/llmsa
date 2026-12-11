@@ -1,4 +1,5 @@
 test_that("latent GRR ratios use all components and preserve each derived source", {
+  skip_in_cran_like_check()
   for (link in c("probit", "logit")) {
     fit <- latent_test_capture(msa_fit(latent_test_runs(prompts = 2L, models = 2L, blocks = 2L),
       type = "ordinal", link = link))$value

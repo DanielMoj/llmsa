@@ -10,6 +10,7 @@ test_that("unknown control rules report every name without normalizing spelling"
 })
 
 test_that("baseline validation covers each type length finiteness and whole-number condition", {
+  skip_in_cran_like_check()
   invalid <- list(NULL, numeric(), c(3, 4), "3", TRUE, factor("3"), list(3), 3 + 0i,
                   NA, NA_real_, NA_integer_, NaN, Inf, -Inf, 0, -1, 0.5, 2.5)
   for (given in list(list(), list(center = 0), list(sd = 1))) {

@@ -47,6 +47,7 @@ test_that("Lenth's pseudo standard error is computed as defined", {
 })
 
 test_that("msa_plan returns one row per scenario with sensible quantities", {
+  skip_in_cran_like_check()
   sc <- data.frame(n_items = c(10, 20), n_prompts = 2, n_models = 2, n_reps = 2)
   p <- msa_plan(sc, nsim = 3, seed = 1, verbose = FALSE)
   expect_s3_class(p, "msa_plan")

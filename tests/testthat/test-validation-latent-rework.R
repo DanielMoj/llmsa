@@ -1,6 +1,7 @@
 # These temporary, deliberately altered CSVs are synthetic protocol fixtures;
 # they are never reported as simulation findings.
 test_that("latent result readers reject impossible metrics and invalid seeds", {
+  skip_in_cran_like_check()
   e <- latent_test_helpers()
   original <- e$latent_read_results("two_level")$data
   directory <- tempfile("synthetic-latent-range-")
@@ -37,6 +38,7 @@ test_that("latent result readers reject impossible metrics and invalid seeds", {
 })
 
 test_that("scenario merges validate every design count and fit-state flag", {
+  skip_in_cran_like_check()
   e <- latent_test_helpers(TRUE)
   study <- "two_level"
   origin <- system.file("validation", "sim", package = "llmsa", mustWork = TRUE)

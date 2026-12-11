@@ -33,6 +33,7 @@ latent_weight_expect_error <- function(expr, message) {
 }
 
 test_that("frequency information including the residual equals expanded observation pairs", {
+  skip_in_cran_like_check()
   dat <- expand.grid(item = factor(1:4), prompt = factor(1:3),
     model = factor(1:2), block = factor(1:2))
   dat <- dat[-c(2L, 7L, 19L, 34L, 45L), ]
@@ -82,6 +83,7 @@ test_that("weighted fixed spans drop unobserved interaction levels exactly", {
 })
 
 test_that("single observations per latent random level fail before either engine (seed 20261102)", {
+  skip_in_cran_like_check()
   called <- 0L
   forbidden <- function(...) { called <<- called + 1L; stop("Unexpected engine call.") }
   local_mocked_bindings(clmm = forbidden, .package = "ordinal")
@@ -155,6 +157,7 @@ test_that("a saturated fixed design has exactly zero residual information", {
 })
 
 test_that("zero frequency rows cannot hide equal partitions (seed 20261102)", {
+  skip_in_cran_like_check()
   called <- 0L
   forbidden <- function(...) { called <<- called + 1L; stop("Unexpected engine call.") }
   local_mocked_bindings(clmm = forbidden, .package = "ordinal")
@@ -184,6 +187,7 @@ test_that("zero frequency rows cannot hide equal partitions (seed 20261102)", {
 })
 
 test_that("latent diagnostics name all and only the confounded terms (seed 20261102)", {
+  skip_in_cran_like_check()
   for (type in c("ordinal", "binary")) {
     runs <- latent_test_runs(type, items = 12L, seed = 20261102L)
     runs$model_id <- runs$prompt_id
@@ -223,6 +227,7 @@ test_that("latent frequency multiplicities affect residual identifiability (seed
 })
 
 test_that("invalid latent frequencies fail with a named error before projection (seed 20261102)", {
+  skip_in_cran_like_check()
   message <- "Ordinal and binary weights must be finite, non-negative numeric values with a finite positive sum."
   for (type in c("ordinal", "binary")) {
     runs <- latent_test_runs(type, items = 6L, prompts = 1L, models = 1L, seed = 20261102L)
@@ -261,6 +266,7 @@ test_that("zero frequency rows supply neither response categories nor ordinal le
 })
 
 test_that("identifiable frequency-weighted fits retain direct engine components (seed 20261102)", {
+  skip_in_cran_like_check()
   for (type in c("ordinal", "binary")) {
     runs <- latent_test_runs(type, items = 12L, models = 2L, seed = 20261102L)
     dat <- latent_weight_frame(runs)

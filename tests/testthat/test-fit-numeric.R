@@ -1,4 +1,5 @@
 test_that("numeric responses retain their doubles, labels and analysed row mapping", {
+  skip_in_cran_like_check()
   r <- numeric_test_runs()
   r$value[1:3] <- c(1 / 3, 0.1 + 0.2, exp(1))
   r$value[4] <- NA_real_
@@ -26,6 +27,7 @@ test_that("numeric responses retain their doubles, labels and analysed row mappi
 })
 
 test_that("numeric parsing drops unreadable responses and diagnoses unusable inputs", {
+  skip_in_cran_like_check()
   r <- numeric_test_runs()
   r$value <- as.character(r$value)
   r$value[c(1, 3)] <- "unreadable"
@@ -46,6 +48,7 @@ test_that("numeric parsing drops unreadable responses and diagnoses unusable inp
 })
 
 test_that("explicit lme4 arguments keep their original engine and data semantics", {
+  skip_in_cran_like_check()
   r <- numeric_test_runs()
   d <- numeric_test_frame(r)
   form <- y ~ 1 + (1 | item) + (1 | prompt) + (1 | item:prompt)
@@ -142,6 +145,7 @@ test_that("the active set releases zero ratios and damps overshooting Newton ste
 })
 
 test_that("unbalanced fits retain transformation invariance and reject nonidentifiability", {
+  skip_in_cran_like_check()
   r <- numeric_test_runs()[-c(1, 5, 11), ]
   f <- suppressMessages(msa_fit(r))
   expect_identical(f$numerics$method, "analytic_reml")
@@ -166,6 +170,7 @@ test_that("unbalanced fits retain transformation invariance and reject nonidenti
 })
 
 test_that("conditioning handles tied scores and small representable variation", {
+  skip_in_cran_like_check()
   r <- numeric_test_runs()
   for (pattern in list(c(rep(1, 7), 2, 3, 4), c(rep(1, 7), 2, 2, 2))) {
     r$value <- rep(pattern, length.out = nrow(r))
@@ -189,6 +194,7 @@ test_that("conditioning handles tied scores and small representable variation", 
 })
 
 test_that("default models survive serialization and keep ordinary lme4 refits", {
+  skip_in_cran_like_check()
   f <- suppressMessages(msa_fit(numeric_test_runs()[-1, ]))
   f <- unserialize(serialize(f, NULL))
   expect_identical(f$model@optinfo$optimizer, "nloptwrap")
@@ -209,6 +215,7 @@ test_that("default models survive serialization and keep ordinary lme4 refits", 
 })
 
 test_that("start warnings retain provenance and propagate when completion fails", {
+  skip_in_cran_like_check()
   original <- lme4::lmer
   local_mocked_bindings(lmer = function(...) {
     warning("Synthetic start warning", call. = FALSE)

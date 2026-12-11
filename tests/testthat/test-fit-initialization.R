@@ -88,6 +88,7 @@ test_that("failed initialization retains its cause and re-emits every start warn
 })
 
 test_that("explicit fitting control keeps the engine outcome on the small-residual inputs", {
+  skip_in_cran_like_check()
   control <- lme4::lmerControl()
   for (case in c("removed", "missing", "balanced")) {
     runs <- initialization_test_runs(case)
@@ -110,6 +111,7 @@ test_that("explicit fitting control keeps the engine outcome on the small-residu
 })
 
 test_that("positive model residuals still fit at small absolute scales against the lmer oracle", {
+  skip_in_cran_like_check()
   for (case in c("removed", "missing", "balanced")) {
     runs <- initialization_test_runs(case)
     d <- numeric_test_frame(runs[!is.na(runs$value), ])

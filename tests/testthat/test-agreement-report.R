@@ -65,6 +65,7 @@ m3a_report_bias <- function(constant = FALSE, one_reference = FALSE) {
 }
 
 test_that("agreement print formatting covers all optional fields and a final newline", {
+  skip_in_cran_like_check()
   d <- expand.grid(rep = 1:2, prompt_id = c("p", "q"), model_id = c("m", "n"),
                     item_id = c("i1", "i2"), stringsAsFactors = FALSE)
   d$value <- rep(c("a", "a", "b", "c", "a", "b", "a", "b"), each = 2)

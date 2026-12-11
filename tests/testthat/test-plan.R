@@ -38,6 +38,7 @@ plan_test_summary <- function(x, singular, truth) {
 }
 
 test_that("planning replicates retain the actual fits in RNG order and all summaries recompute", {
+  skip_in_cran_like_check()
   scenarios <- plan_test_scenarios()
   vc <- list(item = 1, prompt = 0.1, model = 0.2, block = 0.01,
              item_prompt = 0.04, item_model = 0.08, prompt_model = 0.03, residual = 0.2)
@@ -79,6 +80,7 @@ test_that("planning replicates retain the actual fits in RNG order and all summa
 })
 
 test_that("a single prompt has no estimated prompt component and a single repetition has no EmpSE", {
+  skip_in_cran_like_check()
   scenario <- plan_test_scenarios()[1L, ]
   scenario$n_prompts <- 1L
   scenario$n_blocks <- NULL
@@ -154,6 +156,7 @@ test_that("planning rejects invalid GRR estimates without dropping repetitions",
 })
 
 test_that("planning retains both GRR endpoints and gives finite two-repetition standard errors", {
+  skip_in_cran_like_check()
   values <- c(0, 100, 1e-300, 100 - 1e-12)
   calls <- 0L
   real <- llmsa:::grr_stats
@@ -178,6 +181,7 @@ test_that("planning retains both GRR endpoints and gives finite two-repetition s
 })
 
 test_that("planning diagnoses the actual later scenario and repetition with an invalid estimate", {
+  skip_in_cran_like_check()
   real <- llmsa:::grr_stats
   for (invalid in c(-1e-9, 100 + 1e-9, NA_real_)) {
     calls <- 0L
@@ -194,6 +198,7 @@ test_that("planning diagnoses the actual later scenario and repetition with an i
 })
 
 test_that("a real zero-item-variance plan accepts a GRR estimate of one hundred and prints its truth once", {
+  skip_in_cran_like_check()
   # Synthetic design and seed; 100 follows from zero item variance, not a fitted oracle snapshot.
   scenario <- data.frame(n_items = 6L, n_prompts = 2L, n_models = 2L, n_reps = 2L)
   p <- msa_plan(scenario, vc = list(item = 0, prompt = 0.05, model = 0.05, residual = 0.1),
@@ -255,6 +260,7 @@ test_that("failed fits retain the original diagnostic, stop immediately and rest
 })
 
 test_that("planning reports the actual scenario sizes and seedless planning advances the RNG", {
+  skip_in_cran_like_check()
   scenario <- plan_test_scenarios()[1L, ]
   scenario$n_blocks <- NULL
   set.seed(149L)
@@ -266,6 +272,7 @@ test_that("planning reports the actual scenario sizes and seedless planning adva
 })
 
 test_that("plan printing shows every rounded summary and returns the unchanged result invisibly", {
+  skip_in_cran_like_check()
   old_options <- options(width = 220, OutDec = ".")
   on.exit(options(old_options), add = TRUE)
   # Presentation expectation, not an independent numerical validation.

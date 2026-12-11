@@ -1,4 +1,5 @@
 test_that("genuine ucminf, matrix and multi-term clmm paths use the actual optimizer", {
+  skip_in_cran_like_check()
   r <- latent_test_runs(prompts = 1L, models = 1L)
   control <- ordinal::clmm.control(method = "ucminf")
   one <- latent_test_capture(msa_fit(r, type = "ordinal", control = control))
@@ -24,6 +25,7 @@ test_that("genuine ucminf, matrix and multi-term clmm paths use the actual optim
 })
 
 test_that("singular glmer success and optimizer failure have independent flags", {
+  skip_in_cran_like_check()
   r <- latent_test_runs("binary", prompts = 1L, models = 1L)
   r <- do.call(rbind, lapply(paste0("P", 1:3), function(p) transform(r, prompt_id = p)))
   singular <- latent_test_capture(msa_fit(r, type = "binary", link = "logit"))
@@ -42,6 +44,7 @@ test_that("singular glmer success and optimizer failure have independent flags",
 })
 
 test_that("numeric completion and direct lmer report final status without extra warnings", {
+  skip_in_cran_like_check()
   r <- msa_simulate(18, 1, 1, 3, vc = list(item = 1, residual = 1), seed = 1729)
   balanced <- latent_test_capture(msa_fit(r))
   unbalanced <- latent_test_capture(msa_fit(r[-1L, ]))

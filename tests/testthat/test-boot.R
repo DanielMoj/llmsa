@@ -42,6 +42,7 @@ test_that("bootstrap counts every non-finite kind and keeps finite cells of part
 })
 
 test_that("bootstrap diagnostics come from the actual refits and exclude failed refits", {
+  skip_in_cran_like_check()
   fit <- suppressMessages(msa_fit(numeric_test_runs()))
   original <- get("refit", asNamespace("lme4"))
   calls <- 0L

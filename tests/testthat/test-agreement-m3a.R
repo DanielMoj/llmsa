@@ -53,6 +53,7 @@ test_that("a reference outside the scale cannot silently lose a pair", {
 })
 
 test_that("missing reference entries do not hide a unique known item reference", {
+  skip_in_cran_like_check()
   d <- m3a_attribute_runs(c("a", "a", "b", "b", NA, NA))
   d$reference <- factor(c(NA, "a", "b", NA, NA, NA))
   for (idx in list(seq_len(nrow(d)), rev(seq_len(nrow(d))))) {
@@ -191,6 +192,7 @@ test_that("scope grouping is independent of separator characters and block label
 })
 
 test_that("agreement degeneracies return NA with informative messages", {
+  skip_in_cran_like_check()
   d <- m3a_attribute_runs(rep("b", 6))
   for (lv in list("b", c("a", "b", "c"))) for (w in c("unweighted", "linear", "quadratic")) {
     expect_message(a <- msa_agreement(d, levels = lv, weights = w, reference = c(i1 = "b", i2 = "b", i3 = "b")), "kappa")

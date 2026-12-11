@@ -1,6 +1,7 @@
 # Regression inputs are synthetic; plan values come from shipped resources.
 
 test_that("E21: each model report contains diagnostics from that model's observed blocks", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); r <- ap1_test_runs(p)
   r$meta <- vapply(r$model_id, ap1_test_meta, "", plan = p)
   llama <- which(r$model_id == "llama" & r$block == 1L)
@@ -42,6 +43,7 @@ test_that("E21: each model report contains diagnostics from that model's observe
 })
 
 test_that("E22: missing providers trigger only for successful routed responses", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan()
   for (key in names(acmg_models(p))) {
     r <- data.frame(block = 1L, model_id = key, error = NA_character_,
@@ -61,6 +63,7 @@ test_that("E22: missing providers trigger only for successful routed responses",
 })
 
 test_that("E23: provenance uses successful row evidence and retains synthetic labels", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan()
   api <- ap1_test_meta("sol", p)
   mock <- '{"mock":true}'
@@ -117,6 +120,7 @@ test_that("E23: unverified API stores are rejected without changing bytes", {
 })
 
 test_that("E24: missing main items remain counted and PB accuracy uses PB references", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); items <- acmg_items(); main <- ap1_test_runs(p)
   absent <- items$item_id[items$source == "erepo"][1:2]
   main <- main[!(main$item_id == absent[1L] & main$model_id == "sol") &
@@ -164,6 +168,7 @@ test_that("E24: missing main items remain counted and PB accuracy uses PB refere
 })
 
 test_that("E25: all evaluated response and reference classes are checked before fitting", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); main <- ap1_test_runs(p)
   pb <- main[1L, ]; pb$prompt_id <- unlist(p$robustness$pb_design$prompt_ids)[1L]
   calls <- 0L
@@ -178,6 +183,7 @@ test_that("E25: all evaluated response and reference classes are checked before 
 })
 
 test_that("E25: PB completeness requires planned keys and its own reference column", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); items <- acmg_items()[1:6, ]
   pb <- acmg_design(items, p, "robustness")
   pb <- pb[pb$model_id == "sol", ]
@@ -213,6 +219,7 @@ test_that("E25: PB completeness requires planned keys and its own reference colu
 })
 
 test_that("E26: a pilot response without an API id blocks provider and all cost rules", {
+  skip_in_cran_like_check()
   p <- ap1_test_plan(); r <- ap1_test_pilot(p)
   for (key in names(acmg_models(p))) {
     bad <- r; at <- which(r$model_id == key)[1L]
@@ -230,6 +237,7 @@ test_that("E26: a pilot response without an API id blocks provider and all cost 
 })
 
 test_that("E27: rendered reports count missing provider and fingerprint fields on successful responses", {
+  skip_in_cran_like_check()
   skip_if_not_installed("rmarkdown"); skip_if_not_installed("knitr")
   p <- ap1_test_plan(); r <- ap1_test_runs(p)
   p$reporting$output_dir <- tempfile("ap1-missing-metadata-reports-")
