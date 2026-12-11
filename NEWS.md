@@ -1,4 +1,4 @@
-# llmsa (development version)
+# llmsa 0.3.0
 
 * `msa_agreement()` rejects explicit scales with missing or duplicated entries,
   comparing labels as text and naming each duplicated label in the error.
@@ -14,7 +14,6 @@
 * Section 2 of the validation report displays its missing-results sentence
   as an italic paragraph and retains the labelled counts table when runs
   are supplied.
-
 * `parse_number()` adds `ambiguous = c("warn", "na", "first")`. The default
   returns the previous first-number result and warns when a strict reading
   would reject it. `"na"` requires one freestanding valid number without a
@@ -78,6 +77,9 @@
   help documents limits concerning words, units and negation; its JSON
   example checks for jsonlite. The introduction selects whole-word matching
   and an explicit temporary report path.
+* `backend_ellmer()` requires R 4.3.0 or later. It reads the response from
+  ellmer with `@` on an S7 object, and earlier versions of R support `@` only
+  for S4 objects. Version 0.2.0 had the same requirement without stating it.
 
 The 0.3.x transition announces defaults of `ambiguous = "na"`,
 `whole_word = TRUE` and `placeholders = "error"` for version 0.4.0.

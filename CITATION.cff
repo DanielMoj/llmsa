@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
 title: "llmsa: Measurement System Analysis for Pipelines Built on Large Language Models"
-version: 0.2.0
-date-released: 2026-11-11
-doi: 10.5281/zenodo.24143759
+version: 0.3.0
+date-released: 2026-12-11
+doi: 10.5281/zenodo.24143758
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24143758

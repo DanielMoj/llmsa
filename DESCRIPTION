@@ -1,9 +1,9 @@
 Package: llmsa
 Type: Package
 Title: Measurement System Analysis for Pipelines Built on Large Language Models
-Version: 0.2.0.9000
+Version: 0.3.0
 Authors@R:
-    person("Daniel Andreas", "Moj", , "daniel.moj2@gmail.com", role = c("aut", "cre"),
+    person("Daniel Andreas", "Moj", , "daniel.moj2@gmail.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0009-0008-1594-6065"))
 Description: Treats a pipeline built on a large language model (LLM) as a
     measurement system and validates it with the tools that analytical
@@ -22,6 +22,7 @@ Description: Treats a pipeline built on a large language model (LLM) as a
     response can be validated, and results produced elsewhere can be
     imported.
 License: MIT + file LICENSE
+Copyright: file inst/COPYRIGHTS
 URL: https://danielmoj.github.io/llmsa/, https://github.com/DanielMoj/llmsa
 BugReports: https://github.com/DanielMoj/llmsa/issues
 Encoding: UTF-8
@@ -58,7 +59,7 @@ Suggests:
     rptR,
     RSQLite,
     SixSigma,
-    testthat (>= 3.0.0),
+    testthat (>= 3.1.7),
     unrepx,
     VCA,
     yaml

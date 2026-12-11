@@ -1,0 +1,53 @@
+Copyright and licences of the components of llmsa
+==================================================
+
+Package code, documentation, vignettes, report templates, the simulated data
+sets in data/ and all files not listed below:
+Copyright (c) 2026 Daniel Andreas Moj. Licence: MIT (see the files
+DESCRIPTION and LICENSE).
+
+The files below are frozen subsets of data published by others. Paths are
+relative to the installed package; in the sources they lie under inst/. Each
+folder holds a file QUELLE.txt with source, URL, state, licence, selection
+rule and generating script, and a file SHA256SUMS.
+
+1. extdata/llm-stability_2026-10-22/items.csv.gz
+
+   Source:  llm-stability (Atil et al.),
+            https://github.com/breckbaldwin/llm-stability,
+            commit c089c02ecfdb2a7fee0b321069a2d19cb8f11ae0.
+   Licence: Apache License, Version 2.0. A copy of the licence is the file
+            extdata/Apache-2.0.txt. It is the file LICENSE of the source
+            repository at the commit named above, unchanged.
+   Changes: The file is a derived subset. QUELLE.txt in the same folder
+            states the selection and the rules used to parse the answers.
+
+2. extdata/items_ap1_2026-10-24/items.csv
+   extdata/items_ap1_2026-10-24/pilot.csv
+
+   Source:  ClinGen Evidence Repository (ERepo), snapshot of 2026-10-22,
+            https://erepo.clinicalgenome.org/evrepo/api/classifications/all?format=tabbed
+   Licence: CC0 1.0. Attribution: ClinGen Variant Curation Expert Panels.
+   Also:    The columns with earlier classifications and their dates come
+            from ClinVar (see 3).
+            For 25 items, items.csv holds only gene symbol, transcript and
+            cDNA designation of variants selected from the list of Van Gijn
+            et al. (2018), doi:10.1136/jmedgenet-2017-105216. No
+            classification and no other content of that list is included.
+
+3. extdata/clinvar_2026-10-19/hrf_submissions.csv.gz
+   extdata/clinvar_2026-10-19/sample_submissions.csv.gz
+
+   Source:  ClinVar submission-level data, National Center for Biotechnology
+            Information, state of 2026-10-19,
+            https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/.
+   Licence: public domain.
+
+4. extdata/nist-strd-anova_2026-10-22/*.csv
+   extdata/nist-strd-anova_2026-10-22/*.csv.gz
+
+   Source:  NIST Statistical Reference Datasets, one-way analysis of
+            variance, National Institute of Standards and Technology,
+            https://www.itl.nist.gov/div898/strd/anova/anova.html,
+            collected on 2026-10-22.
+   Licence: public domain.
