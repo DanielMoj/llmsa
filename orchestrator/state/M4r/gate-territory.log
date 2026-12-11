@@ -1,0 +1,5 @@
+# stdout
+territory: letzter Diff sauber (builder/40-build, Runde 1, Basis 09158b0fb02c7210bca3858b0e8a4cf85b158e67, 2026-12-11T00:06:27+01:00)
+
+# runner
+exit=0 status=pass script=82-territory.sh
