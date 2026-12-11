@@ -523,13 +523,13 @@ decision record and a deprecation period.
 ## Citation
 
     Moj, D. A. (2026). llmsa: Measurement System Analysis for Pipelines Built on
-    Large Language Models. R package version 0.2.0.
-    https://doi.org/10.5281/zenodo.24143759
+    Large Language Models. R package version 0.3.0.
+    https://doi.org/10.5281/zenodo.24143758
 
 `citation("llmsa")` returns the same entry; a `CITATION.cff` is
-included. Version 0.2.0 is archived at Zenodo under the DOI above. The
-DOI [10.5281/zenodo.24143758](https://doi.org/10.5281/zenodo.24143758)
-stands for all versions and resolves to the latest one.
+included. The DOI above stands for all versions and resolves to the
+latest one archived at Zenodo. Version 0.2.0 has the DOI
+[10.5281/zenodo.24143759](https://doi.org/10.5281/zenodo.24143759).
 
 ## References
 

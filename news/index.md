@@ -1,49 +1,41 @@
 # Changelog
 
-## llmsa (development version)
+## llmsa 0.3.0
 
 - [`msa_agreement()`](https://danielmoj.github.io/llmsa/reference/msa_agreement.md)
   rejects explicit scales with missing or duplicated entries, comparing
   labels as text and naming each duplicated label in the error. This
   input check takes effect immediately, without a transition warning.
-
 - [`msa_bias()`](https://danielmoj.github.io/llmsa/reference/msa_bias.md)
   preserves the intercept and its t value when a slope underflows in the
   original units. A slope that rounds to zero from a nonzero scaled
   coefficient produces a message naming the regression, also in
   `linearity_note`.
-
 - `msa_bias()$by_condition` is ordered by `model_id` and then
   `prompt_id`, with missing identifiers last in each column. Version
   0.2.0 used the order in which conditions first appeared in the input.
-
 - With two numerically constant targets,
   [`msa_bias()`](https://danielmoj.github.io/llmsa/reference/msa_bias.md)
   explains the undefined R-squared in the same message as the missing
   residual degrees of freedom.
-
 - Section 2 of the validation report displays its missing-results
   sentence as an italic paragraph and retains the labelled counts table
   when runs are supplied.
-
 - [`parse_number()`](https://danielmoj.github.io/llmsa/reference/parsers.md)
   adds `ambiguous = c("warn", "na", "first")`. The default returns the
   previous first-number result and warns when a strict reading would
   reject it. `"na"` requires one freestanding valid number without a
   preceding comparison sign; `"first"` explicitly retains the old
   parser.
-
 - [`parse_choice()`](https://danielmoj.github.io/llmsa/reference/parsers.md)
   warns when `whole_word` is omitted and substring and word matching
   disagree. Explicit `FALSE` and `TRUE` select their previous behavior
   without a transition warning. Neither mode interprets negation.
-
 - [`msa_design()`](https://danielmoj.github.io/llmsa/reference/msa_design.md)
   adds `placeholders = c("warn", "error", "keep")`. Unknown placeholders
   in templates are reported together with their prompt ids; their names
   may contain Unicode letters. Actual item columns remain usable even
   when their names contain spaces or start with digits.
-
 - Prompt substitution now processes each original `{column}` site once.
   Inserted text is never searched again. This can affect field values
   containing braces (`{` or `}`), such as `{column}`, and sites inside
@@ -51,7 +43,6 @@
   inserted value. Prompt bytes remain unchanged from version 0.2.0 when
   field values and column names contain no braces and no substitution
   site is inside extra braces.
-
 - [`msa_design()`](https://danielmoj.github.io/llmsa/reference/msa_design.md)
   rejects missing templates and missing values of fields used by a
   template before substitution or placeholder warnings. Its error names
@@ -60,41 +51,34 @@
   levels and `NaN` are included; unused missing fields, empty strings
   and literal `"NA"` are unchanged. This input check takes effect
   immediately.
-
 - `prompt_hash` is now MD5 over the prompt’s UTF-8 bytes plus exactly
   one LF on every operating system. Embedded line endings are preserved.
   Values change under Windows; Linux and macOS retain their previous
   values. Existing stored hashes are kept; resume and evaluation do not
   read them.
-
 - The report shows its missing-bootstrap sentence as an italic paragraph
   and retains the labelled bootstrap table when supplied. It describes
   the selected `R_4s` reading only when that rule is included, and
   explains that metadata labelled “not reported” can appear alongside
   observed values.
-
 - Two derived convergence-sensitivity CSVs keep the ordinal diagnostic
   and performance tables available in the installed package without
   full-run replicates. The validation vignette names its actual data
   source; the CSVs record the source replicate file’s SHA-256. Full-run
   replicate and session files remain in the repository and Zenodo
   archive.
-
 - [`msa_plan()`](https://danielmoj.github.io/llmsa/reference/msa_plan.md)
   retains its endpoint and small-simulation behavior, with additional
   tests for estimates at 0 and 100, invalid estimates, two repetitions
   and single-row printing. An unreachable complex-number check has been
   removed; complex `nsim` still gives its named input error.
-
 - The validation vignette spells out the delta-method MCSE formulas for
   CV and inverse ARL and their sources, and clarifies the caller’s
   obligation to ensure that Westgard comparisons belong to the same run.
   Package help has been regenerated from the package description.
-
 - Known CSV limitation: after `resume = TRUE`, a response consisting of
   exactly the text `"NA"` is read as missing. SQLite stores are not
   affected.
-
 - With an explicit seed,
   [`msa_boot()`](https://danielmoj.github.io/llmsa/reference/msa_boot.md)
   and
@@ -102,12 +86,10 @@
   restore the caller’s random state, including its absence, on success
   and on error. Bootstrap statistics and the behavior of `seed = NULL`
   are unchanged.
-
 - [`msa_control_chart()`](https://danielmoj.github.io/llmsa/reference/msa_control_chart.md)
   rejects unknown rule names, including incorrect case. When estimating
   a parameter, `n_baseline` must be one finite whole number: at least
   two for an estimated SD, otherwise at least one.
-
 - [`msa_report()`](https://danielmoj.github.io/llmsa/reference/msa_report.md)
   defaults to `output_file = NULL` and writes an automatic target under
   [`tempdir()`](https://rdrr.io/r/base/tempfile.html), with an extension
@@ -115,13 +97,16 @@
   the normalized temporary directory in its warning. An explicit path
   still selects that path; explicit `NULL` selects a temporary target
   without a transition warning.
-
 - [`?msa_grr`](https://danielmoj.github.io/llmsa/reference/msa_grr.md)
   explains that the model does not estimate the item-by-prompt-by- model
   interaction and includes its variation in Repeatability. The parser
   help documents limits concerning words, units and negation; its JSON
   example checks for jsonlite. The introduction selects whole-word
   matching and an explicit temporary report path.
+- [`backend_ellmer()`](https://danielmoj.github.io/llmsa/reference/backends.md)
+  requires R 4.3.0 or later. It reads the response from ellmer with `@`
+  on an S7 object, and earlier versions of R support `@` only for S4
+  objects. Version 0.2.0 had the same requirement without stating it.
 
 The 0.3.x transition announces defaults of `ambiguous = "na"`,
 `whole_word = TRUE` and `placeholders = "error"` for version 0.4.0.

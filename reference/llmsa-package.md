@@ -34,9 +34,9 @@ Useful links:
 ## Author
 
 **Maintainer**: Daniel Andreas Moj <daniel.moj2@gmail.com>
-([ORCID](https://orcid.org/0009-0008-1594-6065))
+([ORCID](https://orcid.org/0009-0008-1594-6065)) \[copyright holder\]
 
 Authors:
 
 - Daniel Andreas Moj <daniel.moj2@gmail.com>
-  ([ORCID](https://orcid.org/0009-0008-1594-6065))
+  ([ORCID](https://orcid.org/0009-0008-1594-6065)) \[copyright holder\]
