@@ -1,13 +1,13 @@
 {
   "contract": 1,
   "project": "llmsa",
-  "ts": "2026-12-11T01:15:01+01:00",
+  "ts": "2026-12-11T01:25:35+01:00",
   "milestone": {
     "id": "M4r",
     "index": 13,
     "total": 13
   },
-  "phase": "gates",
+  "phase": "45-qa",
   "round": 1,
   "needs_human": false,
   "reason": "",
@@ -23,11 +23,11 @@
   },
   "parked": [],
   "last_events": [
-    "[20261210-225856] QA-Routenprobe bestanden (gemini-4-argon); Ausgabe: orchestrator/logs/qa-probe-20261210-225851-1.log",
     "[20261210-225856] === M4r start ===",
     "[20261210-225924] RUN builder 20-plan (M4r r1, Versuch 1) -> /mnt/c/Users/Danie/dev/Llmsa/llmsa/orchestrator/logs/M4r-20-plan-r1-a1-20261210-225924.log",
     "[20261210-231434] RUN reviewer 30-plan-review (M4r r1, Versuch 1) -> /mnt/c/Users/Danie/dev/Llmsa/llmsa/orchestrator/logs/M4r-30-plan-review-r1-a1-20261210-231434.log",
-    "[20261210-235316] RUN builder 40-build (M4r r1, Versuch 1) -> /mnt/c/Users/Danie/dev/Llmsa/llmsa/orchestrator/logs/M4r-40-build-r1-a1-20261210-235316.log"
+    "[20261210-235316] RUN builder 40-build (M4r r1, Versuch 1) -> /mnt/c/Users/Danie/dev/Llmsa/llmsa/orchestrator/logs/M4r-40-build-r1-a1-20261210-235316.log",
+    "[20261211-011531] RUN qa 45-qa (M4r r1, Versuch 1) -> /mnt/c/Users/Danie/dev/Llmsa/llmsa/orchestrator/logs/M4r-45-qa-r1-a1-20261211-011531.log"
   ],
   "exit": null,
   "role_guards": "on"
