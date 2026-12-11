@@ -81,7 +81,10 @@ reference, as Cohen's kappa with optional ordinal weights.</p>
 
 <dt id="arg-levels">levels<a class="anchor" aria-label="anchor" href="#arg-levels"></a></dt>
 <dd><p>The labels in scale order (needed for ordinal weights and
-for a clean category list). Default: sorted unique values.</p></dd>
+for a clean category list). Default: sorted unique values. An explicit
+scale must have no missing or duplicated entries when compared as text;
+otherwise the call fails with an error. This input check takes effect
+immediately, without a transition warning.</p></dd>
 
 
 <dt id="arg-reference">reference<a class="anchor" aria-label="anchor" href="#arg-reference"></a></dt>

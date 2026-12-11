@@ -1316,7 +1316,7 @@ rendering.
 | S-bias-1 | 0.959000 | 0.006270 | 1000 | 1.435295 | within report threshold |
 | S-bias-2 | 0.952000 | 0.006760 | 1000 | 0.295863 | within report threshold |
 
-Elapsed time: 11.691 seconds, with R 4.6.2 and llmsa 0.2.0.9000. The
+Elapsed time: 11.712 seconds, with R 4.6.2 and llmsa 0.2.0.9000. The
 independent class A acceptance study checks the same scenarios and each
 interval against the t formula. These results assess the bias interval
 with independent residuals; they do not establish linearity-band
@@ -1382,12 +1382,13 @@ allowance from ANK-TOL.mc_factor. It separately reproduces Parvin’s
 ongoing procedure from ANK-87, including the in-control history before a
 shift, and compares inverse average run length with the published values
 using that anchor’s tolerance. The inverse run-length MCSE uses the
-delta method (van der Vaart, 1998, *Asymptotic Statistics*, chapter 3,
+delta method (van der Vaart, 1998, *Asymptotic Statistics*, Cambridge
+University Press, chapter 3,
 [doi:10.1017/CBO9780511802256](https://doi.org/10.1017/CBO9780511802256)).
 Koehler, Brown and Haneuse (2009), *The American Statistician* 63(2),
 155–162, section 4.1,
 [doi:10.1198/tast.2009.0030](https://doi.org/10.1198/tast.2009.0030),
-discuss this method for Monte Carlo error. For simulated run lengths
+point to this method for Monte Carlo error. For simulated run lengths
 $`L_1,\ldots,L_n`$, let $`\bar L`$ be their mean and $`s_L`$ their
 sample SD. The estimator of inverse ARL and its approximate MCSE are
 

@@ -40,7 +40,10 @@ An object of class `msa_bias`, with:
 
 - by_condition:
 
-  The same quantities per observed prompt-model combination. With no
+  The same quantities per observed prompt-model combination, ascending
+  by `model_id` and then by `prompt_id`. Character identifiers follow
+  the session locale, numbers their numeric order and factors their
+  level order; missing identifiers come last in each column. With no
   valid pair all estimates are `NA`.
 
 - linearity:
@@ -90,7 +93,9 @@ The bias interval and p-value use the one-sample t calculation with
 inference. Numerically constant deviations give a point interval and an
 undefined p-value, with a message; the measured SD is retained.
 Constancy means a zero standard error, or a standard error smaller than
-ten times machine precision times the absolute mean.
+ten times machine precision times the absolute mean. Coverage of the
+bias interval is established only for independent deviations; correlated
+repeats of the same item make the interval too narrow.
 
 The handbook regression uses all valid single deviations (`N - 2`
 degrees of freedom, or `gm - 2` in a balanced design). The additional
@@ -108,10 +113,16 @@ the boundary counts as inclusion. This is not a prediction interval. A
 single reference value leaves linearity undefined without preventing
 bias estimation. Without residual degrees of freedom, coefficients are
 retained but inference and the band are undefined. Numerically constant
-targets have undefined R-squared. A residual norm no larger than ten
-times machine precision times the centered target norm is treated as
+targets have undefined R-squared, also with exactly two observations;
+the same message explains both the missing residual degrees of freedom
+and the undefined R-squared in that case. A residual norm no larger than
+ten times machine precision times the centered target norm is treated as
 zero: t and p are undefined and the band collapses onto the fitted line.
-These cases produce messages and `NA`, never `NaN`.
+These cases produce messages and `NA`, never `NaN`. The intercept and
+its t value are computed from scaled data, preserving them even when the
+slope in the original units is subnormal or rounds to zero. If the
+returned slope is zero but the scaled coefficient is not, a message
+names the affected regression and is retained in `linearity_note`.
 
 ## Examples
 
