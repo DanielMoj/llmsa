@@ -8,7 +8,7 @@
 * checking for empty or unneeded directories
 * building ‘llmsa_0.2.0.9000.tar.gz’
 
-* using log directory ‘/tmp/harness-r-check.MCRri3/llmsa.Rcheck’
+* using log directory ‘/tmp/harness-r-check.1tyl8z/llmsa.Rcheck’
 * using R version 4.6.1 (2026-06-24)
 * using platform: x86_64-pc-linux-gnu
 * R was compiled by
@@ -16,7 +16,7 @@
     GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0
 * running under: Ubuntu 26.04 LTS
 * using session charset: UTF-8
-* current time: 2026-12-10 23:07:35 UTC
+* current time: 2026-12-11 00:26:41 UTC
 * using options ‘--no-manual --as-cran’
 * checking for file ‘llmsa/DESCRIPTION’ ... OK
 * checking extension type ... Package
@@ -74,21 +74,21 @@ Version contains large components (0.2.0.9000)
 * checking installed files from ‘inst/doc’ ... OK
 * checking files in ‘vignettes’ ... OK
 * checking examples ... OK
-* checking examples with --run-donttest ... [34s/34s] OK
+* checking examples with --run-donttest ... [33s/33s] OK
 * checking for unstated dependencies in ‘tests’ ... OK
 * checking tests ...
-  Running ‘testthat.R’ [115s/115s]
+  Running ‘testthat.R’ [114s/115s]
  [115s/115s] OK
 * checking for unstated dependencies in vignettes ... OK
 * checking package vignettes ... OK
-* checking re-building of vignette outputs ... [53s/54s] OK
+* checking re-building of vignette outputs ... [51s/52s] OK
 * checking for non-standard things in the check directory ... OK
 * checking for detritus in the temp directory ... OK
 * DONE
 
 Status: 1 NOTE
 See
-  ‘/tmp/harness-r-check.MCRri3/llmsa.Rcheck/00check.log’
+  ‘/tmp/harness-r-check.1tyl8z/llmsa.Rcheck/00check.log’
 for details.
 
 r-check: pass — Status: 1 NOTE
@@ -101,7 +101,7 @@ r-check: pass — Status: 1 NOTE
 * checking for empty or unneeded directories
 * building ‘llmsa_0.2.0.9000.tar.gz’
 
-* using log directory ‘/tmp/harness-r-check.N83Vg1/llmsa.Rcheck’
+* using log directory ‘/tmp/harness-r-check.OFdB7v/llmsa.Rcheck’
 * using R version 4.6.1 (2026-06-24)
 * using platform: x86_64-pc-linux-gnu
 * R was compiled by
@@ -109,7 +109,7 @@ r-check: pass — Status: 1 NOTE
     GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0
 * running under: Ubuntu 26.04 LTS
 * using session charset: UTF-8
-* current time: 2026-12-10 23:12:18 UTC
+* current time: 2026-12-11 00:31:21 UTC
 * using options ‘--no-manual --as-cran’
 * checking for file ‘llmsa/DESCRIPTION’ ... OK
 * checking extension type ... Package
@@ -181,7 +181,7 @@ Version contains large components (0.2.0.9000)
 
 Status: 1 NOTE
 See
-  ‘/tmp/harness-r-check.N83Vg1/llmsa.Rcheck/00check.log’
+  ‘/tmp/harness-r-check.OFdB7v/llmsa.Rcheck/00check.log’
 for details.
 
 r-check: pass — Status: 1 NOTE

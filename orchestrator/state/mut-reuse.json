@@ -1,143 +1,333 @@
 {
-  "key": "75835df014e4feb8f851ce2c8c21b06b0de93b4dcefd70f5dd71a16381fa8574",
-  "milestone": "M4q",
+  "key": "f8db9f09d73c17a027cedacb62e7761dd410f4e3d6c98feeca1094eafeba82dd",
+  "milestone": "M4r",
   "round": 1,
-  "sha": "fc77063151c8f5641eef141923d15213021d4749",
-  "ts": "2026-12-09T18:52:39+01:00",
-  "files": "R/design.R,R/plan.R,R/utils.R",
-  "score": 94.94,
-  "report_sha256": "61373a5bd371ca48e74deb0b064160a4f1b2eea329e50defb2758525a200f063",
-  "detected": 488,
+  "sha": "bed831b173dbadffc57ec3193002876bf2de6f74",
+  "ts": "2026-12-11T16:18:37+01:00",
+  "files": "R/agreement.R",
+  "score": 92.65,
+  "report_sha256": "854b60f9ce1366542b3ede914bd3a7c8f5fc04b22c8438c6220d88cf9719c8b5",
+  "detected": 807,
   "survivors": [
     {
-      "file": "R/design.R",
-      "mutator": "\"\" → \"mutant\"",
-      "line": 154
+      "file": "R/agreement.R",
+      "mutator": "!<condition> → <condition>",
+      "line": 471
     },
     {
-      "file": "R/design.R",
+      "file": "R/agreement.R",
+      "mutator": "* → /",
+      "line": 288
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "&& → ||",
+      "line": 471
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "&& → ||",
+      "line": 471
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "^ → *",
+      "line": 609
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "+ → -",
+      "line": 104
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "+ → -",
+      "line": 104
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "+ → -",
+      "line": 106
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "+ → -",
+      "line": 112
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "+ → -",
+      "line": 113
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "+ → -",
+      "line": 143
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "< → <=",
+      "line": 613
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "<condition> → !(<condition>)",
+      "line": 471
+    },
+    {
+      "file": "R/agreement.R",
       "mutator": "<n> - 1 → <n> - 1",
-      "line": 181
+      "line": 253
     },
     {
-      "file": "R/design.R",
-      "mutator": "<non-empty string> → \"\"",
-      "line": 135
-    },
-    {
-      "file": "R/design.R",
-      "mutator": "<non-empty string> → \"\"",
-      "line": 135
-    },
-    {
-      "file": "R/design.R",
-      "mutator": "<non-empty string> → \"\"",
-      "line": 152
-    },
-    {
-      "file": "R/design.R",
-      "mutator": "<non-empty string> → \"\"",
-      "line": 157
-    },
-    {
-      "file": "R/design.R",
-      "mutator": "<non-empty string> → \"\"",
-      "line": 157
-    },
-    {
-      "file": "R/design.R",
-      "mutator": "<non-empty string> → \"\"",
-      "line": 157
-    },
-    {
-      "file": "R/design.R",
-      "mutator": "FALSE → TRUE",
-      "line": 116
-    },
-    {
-      "file": "R/design.R",
-      "mutator": "TRUE → FALSE",
-      "line": 103
-    },
-    {
-      "file": "R/design.R",
-      "mutator": "TRUE → FALSE",
-      "line": 139
-    },
-    {
-      "file": "R/design.R",
-      "mutator": "TRUE → FALSE",
-      "line": 159
-    },
-    {
-      "file": "R/plan.R",
+      "file": "R/agreement.R",
       "mutator": "<n> - 1 → <n> - 1",
-      "line": 131
+      "line": 490
     },
     {
-      "file": "R/plan.R",
+      "file": "R/agreement.R",
       "mutator": "<n> - 1 → <n> - 1",
-      "line": 140
+      "line": 490
     },
     {
-      "file": "R/plan.R",
+      "file": "R/agreement.R",
+      "mutator": "<n> - 1 → <n> - 1",
+      "line": 545
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "<n> - 1 → <n> - 1",
+      "line": 609
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "<n> - 1 → <n> - 1",
+      "line": 609
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "<n> + 1 → <n> + 1",
+      "line": 427
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "<n> + 1 → <n> + 1",
+      "line": 428
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "<n> + 1 → <n> + 1",
+      "line": 475
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "<n> + 1 → <n> + 1",
+      "line": 545
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "<n> + 1 → <n> + 1",
+      "line": 609
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "<n> + 1 → <n> + 1",
+      "line": 609
+    },
+    {
+      "file": "R/agreement.R",
       "mutator": "<non-empty string> → \"\"",
-      "line": 102
+      "line": 81
     },
     {
-      "file": "R/plan.R",
+      "file": "R/agreement.R",
       "mutator": "<non-empty string> → \"\"",
-      "line": 102
+      "line": 82
     },
     {
-      "file": "R/plan.R",
+      "file": "R/agreement.R",
       "mutator": "<non-empty string> → \"\"",
-      "line": 102
+      "line": 82
     },
     {
-      "file": "R/plan.R",
+      "file": "R/agreement.R",
+      "mutator": "== → !=",
+      "line": 545
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "> → <",
+      "line": 471
+    },
+    {
+      "file": "R/agreement.R",
       "mutator": "> → >=",
-      "line": 131
+      "line": 471
     },
     {
-      "file": "R/plan.R",
+      "file": "R/agreement.R",
       "mutator": "> → >=",
-      "line": 140
+      "line": 613
     },
     {
-      "file": "R/plan.R",
+      "file": "R/agreement.R",
+      "mutator": "|| → &&",
+      "line": 403
+    },
+    {
+      "file": "R/agreement.R",
       "mutator": "FALSE → TRUE",
-      "line": 26
+      "line": 74
     },
     {
-      "file": "R/plan.R",
+      "file": "R/agreement.R",
+      "mutator": "FALSE → TRUE",
+      "line": 185
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "FALSE → TRUE",
+      "line": 407
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "FALSE → TRUE",
+      "line": 426
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA → NA_real_",
+      "line": 97
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA → NA_real_",
+      "line": 100
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA → NA_real_",
+      "line": 148
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA → NA_integer_",
+      "line": 97
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA → NA_integer_",
+      "line": 100
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA → NA_integer_",
+      "line": 148
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA → NA_character_",
+      "line": 97
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_character_ → NA",
+      "line": 151
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_real_ → NA",
+      "line": 101
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_real_ → NA",
+      "line": 266
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_real_ → NA",
+      "line": 461
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_real_ → NA",
+      "line": 502
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_real_ → NA",
+      "line": 502
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_real_ → NA",
+      "line": 502
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_real_ → NA",
+      "line": 502
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_real_ → NA",
+      "line": 503
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_real_ → NA",
+      "line": 527
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_real_ → NA",
+      "line": 527
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_real_ → NA",
+      "line": 527
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_real_ → NA",
+      "line": 528
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_real_ → NA",
+      "line": 528
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_real_ → NA",
+      "line": 528
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_real_ → NA",
+      "line": 529
+    },
+    {
+      "file": "R/agreement.R",
+      "mutator": "NA_real_ → NA",
+      "line": 529
+    },
+    {
+      "file": "R/agreement.R",
       "mutator": "TRUE → FALSE",
-      "line": 21
+      "line": 189
     },
     {
-      "file": "R/plan.R",
-      "mutator": "TRUE → FALSE",
-      "line": 96
+      "file": "R/agreement.R",
+      "mutator": "x[<i>] → x[<i> + 1L]",
+      "line": 427
     },
     {
-      "file": "R/utils.R",
-      "mutator": "<n> - 1 → <n> - 1",
-      "line": 99
-    },
-    {
-      "file": "R/utils.R",
-      "mutator": "<non-empty string> → \"\"",
-      "line": 2
-    },
-    {
-      "file": "R/utils.R",
-      "mutator": "TRUE → FALSE",
-      "line": 8
-    },
-    {
-      "file": "R/utils.R",
-      "mutator": "TRUE → FALSE",
-      "line": 47
+      "file": "R/agreement.R",
+      "mutator": "x[<i>] → x[<i> + 1L]",
+      "line": 428
     }
   ]
 }
