@@ -2,7 +2,7 @@
 
 ## Status
 
-Angenommen (Betreiber, 11.12.2026). Betreiber-Commits außerhalb des Harness, ohne Mutationslauf. Ändert keine Datei unter `R/`, `man/` oder `vignettes/`. Unter `tests/` ändern sich nur Dateien in `tests/testthat/` (Nr. 3 bis 5). Unter `inst/` kommen `inst/COPYRIGHTS` und `inst/extdata/Apache-2.0.txt` hinzu (Nr. 8); keine bestehende Datei unter `inst/` ändert sich.
+Angenommen (Betreiber, 11.12.2026). Betreiber-Commits außerhalb des Harness, ohne Mutationslauf. Ändert keine Datei unter `R/` oder `vignettes/`. Unter `man/` ändert sich nur `man/llmsa-package.Rd`: Die Datei ist aus `DESCRIPTION` neu erzeugt und nennt die Rolle `cph` (wie BL-161). Unter `tests/` ändern sich nur Dateien in `tests/testthat/` (Nr. 3 bis 5). Unter `inst/` kommen `inst/COPYRIGHTS` und `inst/extdata/Apache-2.0.txt` hinzu (Nr. 8); keine bestehende Datei unter `inst/` ändert sich.
 
 ## Kontext
 

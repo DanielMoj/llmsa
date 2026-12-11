@@ -18,11 +18,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Daniel Andreas Moj \email{daniel.moj2@gmail.com} (\href{https://orcid.org/0009-0008-1594-6065}{ORCID})
+\strong{Maintainer}: Daniel Andreas Moj \email{daniel.moj2@gmail.com} (\href{https://orcid.org/0009-0008-1594-6065}{ORCID}) [copyright holder]
 
 Authors:
 \itemize{
-  \item Daniel Andreas Moj \email{daniel.moj2@gmail.com} (\href{https://orcid.org/0009-0008-1594-6065}{ORCID})
+  \item Daniel Andreas Moj \email{daniel.moj2@gmail.com} (\href{https://orcid.org/0009-0008-1594-6065}{ORCID}) [copyright holder]
 }
 
 }
