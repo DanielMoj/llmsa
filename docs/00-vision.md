@@ -40,7 +40,8 @@ Ausdrücklich nicht Teil des Projekts oder verworfen:
 - Kein weiteres Bioinformatik-Werkzeug für LLMs (MCP-Server, Skill-Bibliothek) und kein Benchmark für Trefferquoten; dieses Feld ist besetzt (MCPmed, gget-mcp, BioMCP, LifeSciBench, StatEval, StatABench).
 - Keine Entwicklung und kein Training von Sprachmodellen.
 - Keine Bewertung von Freitext durch ein zweites Modell (LLM-als-Richter, geschachtelte MSA) vor Version 0.5 (AP9).
-- Keine grafische Oberfläche, keine Python-Version.
+- Keine grafische Oberfläche. Keine Fassung der statistischen Auswertung in Python: Gerechnet wird in R. Zum Paket gehören der Datenaustausch über ein versioniertes JSONL-Format, der Export des Plans und ein Protokollierer für Python, der nur Zeilen schreibt (`docs/06-ausbau-stufe3-4.md` §M6a).
+- Keine Aussage über Konformität oder Zertifizierung: Das Paket erzeugt Belege für eine Validierung. Ob ein System eine Norm, eine Leitlinie oder eine Verordnung erfüllt, entscheidet es nicht, und kein Text des Pakets schreibt einer Norm eine Anforderung zu, die nicht am Wortlaut geprüft ist (ADR-069 Nr. 22).
 - Keine lokalen Modelle (Ollama, vLLM, llama.cpp, LM Studio als Laufzeit; Entscheidung 21.10.2026). Quantisierung ist deshalb kein Faktor des eigenen Laufs; offene Modelle laufen über OpenRouter mit festgelegtem Anbieter und Quantisierung.
 - Verworfene Themenkandidaten: Design-Auditor für Labordaten; Pharmakometrie auf In-vitro-Daten.
 - Verworfene Architektur der ersten Skizze: sechs Funktionsfamilien (`design_*`, `run_*`, `extract_*`, `grr_*`, `spc_*`, `report_*`) auf Basis von VCA, mcr, qcc, SixSigma; Quarto-Bericht. Umgesetzt ist das Präfix `msa_` mit lme4 und ordinal als einzigen Pflichtabhängigkeiten und einer R-Markdown-Vorlage. VCA, SixSigma, irr und weitere Pakete dienen nur der Gegenrechnung in der Validierungssuite.

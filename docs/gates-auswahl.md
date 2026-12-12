@@ -122,7 +122,7 @@ Wechsel je Phase (Betreiber-Commits zwischen Meilensteinen):
 | --- | --- |
 | Gate deps | K-M0-1 |
 | Gate lint | K-M0-3; Bauanteil von K-M1a-7, K-M1b-7, K-M1c-5, K-M1d-2, K-M1d-4, K-M1d-5; Bauanteil von K-M4p-1 (Beispiele in `?parsers`) und K-M4p-7 (Vignette `llmsa.Rmd`); ab M4q zwei Läufe, der zweite ohne Suggests (ADR-063 Nr. 6) |
-| Gate tests (Abnahmetests, Klasse-A-Simulationen, Kurzläufe der Klasse B) | K-M0-2, K-M0-4, K-M0-5, K-M0-7; K-M1a-1 bis K-M1a-7; K-M1b-1 bis K-M1b-7; K-M1c-1 bis K-M1c-5, K-M1c-7, K-M1c-8; K-M1d-1 bis K-M1d-8; K-M2-1 bis K-M2-7; K-M3a-1 bis K-M3a-7; K-M3b-1 bis K-M3b-6; K-M3c-1 bis K-M3c-6; K-M3d-1 bis K-M3d-6; K-M4p-1 bis K-M4p-7; K-M4q-1 bis K-M4q-7; K-M4r-1 bis K-M4r-5 |
+| Gate tests (Abnahmetests, Klasse-A-Simulationen, Kurzläufe der Klasse B) | K-M0-2, K-M0-4, K-M0-5, K-M0-7; K-M1a-1 bis K-M1a-7; K-M1b-1 bis K-M1b-7; K-M1c-1 bis K-M1c-5, K-M1c-7, K-M1c-8; K-M1d-1 bis K-M1d-8; K-M2-1 bis K-M2-7; K-M3a-1 bis K-M3a-7; K-M3b-1 bis K-M3b-6; K-M3c-1 bis K-M3c-6; K-M3d-1 bis K-M3d-6; K-M4p-1 bis K-M4p-7; K-M4q-1 bis K-M4q-7; K-M4r-1 bis K-M4r-5; K-M4a-1 bis K-M4a-7; K-M4b-1 bis K-M4b-5; K-M4c-1 bis K-M4c-7; K-M4j-1 bis K-M4j-7; K-M6a-1 bis K-M6a-7; K-M4d-1 bis K-M4d-7; K-M5a-1 bis K-M5a-7; K-M4k-1 bis K-M4k-6; K-M4e-1 bis K-M4e-7 |
 | Gate trace, territory, golden-adr, mutgate | K-M0-6 (Aggregat); Querschnitt aller Meilensteine |
 | Gate mutfull | K-M1c-6 |
 | Judge | keines; alle Kriterien sind maschinell entscheidbar |
@@ -341,3 +341,48 @@ Jeder Abnahmetest von M4r läuft im Mutationslauf je Mutant mit und muss kurz bl
 - Unverändert: `LINT_CMD`, `MUT_TEST_EXCLUDE`, `MUT_REUSE_PATHS`, `MUT_SCOPE_REGEX`, `MUT_SCORE_MIN`, `QA_REQUIRED_FROM`, `PUSH_REMOTE=0`.
 
 Die Datei ist nicht versioniert; die Änderung ist lokal und kein Commit.
+
+## 9. Nachtrag Block 1 (12.12.2026)
+
+Kein neues Gate. M4a, M4b, M4c, M4j, M6a, M4d, M5a, M4k und M4e laufen je mit den sieben Gates des Presets `r-paket`; `mutfull` ist nicht fällig (`MUTFULL_MILESTONES='M1c'`). Betreiberentscheidungen: ADR-069. Der Mutationslauf bricht seit ADR-068 je Mutant beim ersten fehlgeschlagenen Test ab (`MUT_FAIL_FAST=1`).
+
+### 9.1 Gates in Block 1
+
+| Gate | Was es in Block 1 entscheidet | Trägt |
+| --- | --- | --- |
+| deps | keine neue Abhängigkeit in allen neun Meilensteinen; `DESCRIPTION` bleibt in Imports und Suggests unverändert (ADR-069 Nr. 21). `python3`, das Modul `jsonschema` und `PropCIs` sind Werkzeuge der Abnahme: Sie stehen in der lokalen `toolchain.json`, nicht in `DESCRIPTION`, und der Orchestrator prüft sie bei jedem Start | K-M0-1 (Querschnitt) |
+| lint | zwei Läufe wie seit M4q; baut die Beispiele der neuen Hilfeseiten und die Vignette `llmsa.Rmd` mit ihren neuen Abschnitten. Die Prüfzeit je Meilenstein begrenzt ADR-069 Nr. 6; gemessen wird sie zwischen zwei Meilensteinen am Tarball | K-M0-3 (Querschnitt) |
+| tests | Abnahmetests `tests/acceptance/test-m4a-*.R`, `test-m4b-*.R`, `test-m4c-*.R`, `test-m4j-*.R`, `test-m6a-*.R`, `test-m4d-*.R`, `test-m5a-*.R`, `test-m4k-*.R` und `test-m4e-*.R`, Unit-Tests, QA-Tests. Der Abnahmetest zu K-M4d-4 rechnet den Kurzlauf der Studie `critical_cov`; sein Dateiname endet auf `-sim`. Die Abnahmetests zu K-M6a-3, K-M6a-4, K-M6a-5 und K-M4k-5 rufen `python3` auf, der zu K-M5a-2 rechnet mit `PropCIs` gegen; sie schlagen ohne das Werkzeug fehl. Die Abnahmetests zu K-M4a-4, K-M4d-3 und K-M4e-6 lesen lokale Dateien unter `reference/quellen/data/` und schlagen ohne sie fehl. In M4b und M4c ist der Lauf vor der QA-Phase in den QA-Tests rot, die das bisherige Verhalten festschreiben (§M4b Nr. 3.4, §M4c Nr. 1.7); das ist [QA-PENDING], und der Lauf nach der QA-Phase entscheidet | K-M4a-1 bis K-M4a-7; K-M4b-1 bis K-M4b-5; K-M4c-1 bis K-M4c-7; K-M4j-1 bis K-M4j-7; K-M6a-1 bis K-M6a-7; K-M4d-1 bis K-M4d-7; K-M5a-1 bis K-M5a-7; K-M4k-1 bis K-M4k-6; K-M4e-1 bis K-M4e-7 |
+| trace | jedes Kriterium aus `CRITERIA.json` steht mit seinem Zitat wörtlich in der Datei, die es als Quelle nennt: `docs/05-ausbau-stufe1-2.md` für M4a, M4b, M4c, M4j, M4d, M4k und M4e, `docs/06-ausbau-stufe3-4.md` für M6a und M5a; dazu die ID in einem Abnahmetest und jede ID aus dem Manifest in `CRITERIA.json`. Das Gate braucht für die zweite Datei keine Einstellung | Querschnitt |
+| territory | Pfadregeln wie bisher, dazu `_pkgdown.yml` für den Builder (9.2). Welche Dateien unter `R/` sich je Meilenstein ändern, nennt ADR-069 Nr. 2; das prüft das Code-Review. In M4b und M4c ändern Reviewer und QA bestehende Tests früherer Meilensteine in ihrem eigenen Territorium, der Reviewer in der ACCEPTANCE-Phase, QA in der QA-Phase (ADR-069 Nr. 3, Nr. 11 und Nr. 12) | Querschnitt |
+| mutgate | Dateimenge je Meilenstein nach der Tabelle unten. Für keine dieser Mengen gibt es eine Baseline, es gilt `MUT_SCORE_MIN`. Abnahmetests, deren Name auf `-build` oder `-sim` endet, laufen je Mutant nicht mit; alle übrigen laufen mit und bleiben kurz | Querschnitt |
+| golden-adr | Anker entstehen in der ACCEPTANCE-Phase, das ADR des Reviewers im Plan-Review, beide vor `plan/<MS>`; das Gate vergleicht ab diesem Tag und ist davon nicht berührt (ADR-064 Nr. 9.4). Im BUILD entstehen Golden-Dateien unter `inst/extdata/` (M4a, M6a) und unter `inst/schema/` (M6a, M4k); das Gate verlangt dafür ein ADR im Diff des Meilensteins, das der Builder anlegt (ADR-069 Nr. 9) | K-M0-7 (Querschnitt) |
+
+Dateimengen des Mutationsgates und Schätzung der Läufe mit `MUT_FAIL_FAST=1` und 14 Workern (bestehende Dateien mit der Zahl ihres letzten Laufs und einem Zuschlag, neue Dateien mit 1,1 Mutanten je geschätzter Zeile; Dauer aus dem Lauf am Stand von M4p, 1 074 Mutanten in 4 h 04 min):
+
+| Meilenstein | Dateien unter `R/` | Mutanten, geschätzt | Dauer, geschätzt |
+| --- | --- | --- | --- |
+| M4a | `failures.R`, `report-sections.R`, `report.R` | 625 | 3,1 h |
+| M4b | `parse-sensitivity.R`, `parse-lenient.R`, `parse.R` | 585 | 3,0 h |
+| M4c | `diagnostics.R`, `arms.R`, `run.R`, `backends.R`, `report-data.R` | 1 156 | 6,7 h |
+| M4j | `seal.R` | 330 | 1,8 h |
+| M6a | `jsonl.R` | 420 | 2,3 h |
+| M4d | `critical.R`, `resample.R` | 565 | 3,2 h |
+| M5a | `bridge.R`, `paired.R` | 920 | 5,4 h |
+| M4k | `traceability.R` | 330 | 2,0 h |
+| M4e | `repeatability.R` | 400 | 2,5 h |
+
+Zusammen rund 5 300 Mutanten und 30 Stunden; ein Rework mit zweitem Lauf kommt dazu. Die Zahlen sind Schätzungen, kein Kriterium.
+
+### 9.2 Konfiguration (`orchestrator/config.env`), Betreiber vor dem Start von M4a
+
+- `AUTONOMY_LEVEL` (letzte Zuweisung): 0, für den Halt nach der ACCEPTANCE-Phase jedes Meilensteins.
+- `MAX_MS_PER_RUN` (letzte Zuweisung): 1. Das Manifest enthält alle neun Einträge; der Orchestrator startet je Aufruf einen.
+- `MUT_FAIL_FAST`: 1, wie seit ADR-068.
+- `MUT_TEST_EXCLUDE` (letzte Zuweisung): in der Gruppe am Ende `m4q-[0-9]+-[a-z0-9-]+-build$` durch `m[456][a-z]-[0-9]+-[a-z0-9-]+-(build|sim)$` ersetzen. Das Muster trifft im Bestand dieselben zwei Dateien wie bisher.
+- `MUT_REUSE_PATHS`: `docs/06-ausbau-stufe3-4.md` hinter `docs/05-ausbau-stufe1-2.md` ergänzen.
+- `BUILDER_EXTRA_PATHS_REGEX`: in der Gruppe `|_pkgdown\.yml$` ergänzen. Ein neuer Export ohne Eintrag im Index der Hilfeseiten bricht den Bau der Dokumentationsseite.
+- `GOLDEN_PATH_REGEX`: `'^inst/extdata/|^inst/schema/'`. Unter `inst/schema/` entsteht die erste Datei in M6a.
+- Unverändert: `LINT_CMD`, `TEST_CMD`, `MUT_TEST_DIRS`, `MUT_STAGE_EXTRA_PATHS`, `MUT_SCOPE_REGEX`, `MUT_SCORE_MIN`, `MUT_TEST_TIMEOUT`, `REVIEWER_EXTRA_PATHS_REGEX`, `QA_REQUIRED_FROM`, `PUSH_REMOTE=0`.
+
+Die Datei ist nicht versioniert; die Änderungen sind lokal und kein Commit. Dasselbe gilt für `toolchain.json`: Vor M6a stehen dort `python3` und das Modul `jsonschema`, vor M5a `PropCIs`, je mit Versionsabfrage und Muster.

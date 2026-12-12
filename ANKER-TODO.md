@@ -26,6 +26,8 @@ Vorschläge der Projektierung, am 24.10.2026, 22:20 vom Betreiber mit den Änder
 | frf2_unrepx | Toleranz gegen FrF2 und unrepx | K-M3b-2, K-M3b-3 | Matrizen exakt bis auf Permutation und Vorzeichen; PSE, ME 1e-8 | Betreiberfestlegung |
 | resume_cutpoints | Zahl zufälliger Abbruchpunkte und Seeds im Fortsetzen-Test | K-M3d-1 | 50, Seeds 1 bis 50 | Betreiberfestlegung |
 | parser_cases | Zahl zufälliger Parser-Eingaben je Parser und Generator-Seed | K-M3d-2 | 10.000, Seed 20261024 | Parser laufen in Millisekunden; zehnfache Abdeckung ohne Mehrkosten (Revision 22:20) |
+| decompose_min_events | Mindestzahl der Ereignisse, ab der `msa_failures(decompose = TRUE)` die Ausfälle nach Faktoren zerlegt | K-M4a-7 | zehn Ereignisse je geschätztem Parameter (Achsenabschnitt und je Faktor eine Varianz), gezählt an der selteneren der zwei Ausprägungen | Betreiberfestlegung (ADR-069 Nr. 8). Orientierung: Peduzzi et al. (1996), J Clin Epidemiol 49(12):1373–1379, Zusammenfassung: „For EPV values of 10 or greater, no major problems occurred.“ Die Studie betrifft feste Effekte einer logistischen Regression; für Varianzkomponenten ist sie nur Orientierung. Gelesen ist die Zusammenfassung, nicht der Volltext |
+| iterative | Toleranz für die Gegenrechnung iterativ bestimmter Intervallgrenzen mit einem Paket | K-M5a-2 | absolut 1e-5 je Grenze | Betreiberfestlegung (ADR-069 Nr. 8). `PropCIs::scoreci.mp()` (0.3-0) halbiert seine Schrittweite höchstens 50-mal und endet bei einer Schrittweite unter 1e-7 oder einem Abstand des Scores unter 1e-6 (am Quelltext gelesen am 12.12.2026). Gemessen ist die Abweichung noch nicht; die Messung am installierten Paket folgt vor M5a und kann den Wert per ADR enger fassen |
 
 ## Querschnitt und M0
 
@@ -163,6 +165,91 @@ Kein Anker: Die Definition von `prompt_hash` (K-M4q-2) ist eine Festlegung (ADR-
 
 Kein Anker: Die Sollwerte des Referenzfalls zu K-M4r-2 (Achsenabschnitt 0,7 und t-Wert √(14/3) auf den skalierten Daten) folgen aus der geschlossenen Rechnung der einfachen linearen Regression und aus `stats::lm()`; die Spec nennt beide Belege. Die Werte −4/21 und −3/22 zu `levels` beschreiben den behobenen Fehler und sind kein Kriterium. Die Folge von `by_condition` (K-M4r-3) und der Satz zu R² (K-M4r-4) sind Festlegungen (ADR-065 Nr. 4 und Nr. 5).
 
+## M4a — Ausfallarten
+
+| ANK | Was | Kriterien | Vermutete Quelle und Fundstelle | Art | Status |
+| --- | --- | --- | --- | --- | --- |
+| ANK-97 | Ausfalltabelle der zwei AP1-Läufe: Dateinamen und SHA-256 der zwei Dateien; je Lauf, Modell, Prompt, Block und Code die Zahl der Aufrufe; je Lauf, Modell und Prompt die Zahl der Items und der Items mit mindestens einem inhaltlichen Ausfall | K-M4a-4 | Die zwei SQLite-Dateien der AP1-Erhebung (englische und deutsche Prompts), lokal unter `reference/quellen/data/ap1/` mit `SHA256SUMS` (nicht versioniert). Zählung mit einem eigenen Skript ohne Code des Pakets nach `docs/05-ausbau-stufe1-2.md` §M4a Nr. 1 und Nr. 2. Zweiter Beleg: Zählung des Betreibers vom 12.12.2026 außerhalb von R, lokal unter `reference/quellen/data/ap1/nachzaehlung_2026-12-12/` | Datenstand (geschützt, lokal) | offen; der Reviewer zählt in der ACCEPTANCE-Phase. Der Anker enthält Zählungen, keinen Antworttext |
+| ANK-98 | Konstruierter Satz zur Formel für Precision und Recall: zwölf erfundene Antworten mit drei eigenen Mustern, Urteilen und den Auswahlwahrscheinlichkeiten 1, 1/2 und 1/4; gewichtete und ungewichtete Precision und Recall als Brüche | K-M4a-5 | Festlegung nach §M4a Nr. 7.4; Rechnung von Hand. Zweiter Beleg: Satz und Rechnung des Betreibers vom 12.12.2026 außerhalb von R, lokal unter `reference/quellen/data/block1_2026-12-12/` (nicht versioniert) | Datenstand und Festlegung | offen; der Reviewer legt den Satz in der ACCEPTANCE-Phase an und rechnet von Hand |
+| ANK-TOL.parser_cases | Umfang und Seed der erzeugten Antworttexte im Generator zu K-M4a-1 | K-M4a-1 | vorhanden | Betreiberfestlegung | vorhanden, unverändert |
+| ANK-TOL.package_compare | Vergleich der exakten Grenze mit `stats::binom.test()` und der geschlossenen Rechnung | K-M4a-2 | vorhanden | Betreiberfestlegung | vorhanden, unverändert |
+| ANK-TOL.arithmetic | Vergleich von Precision und Recall mit den Werten des Ankers | K-M4a-5 | vorhanden | Betreiberfestlegung | vorhanden, unverändert |
+| ANK-TOL.decompose_min_events | Mindestzahl der Ereignisse für die Zerlegung | K-M4a-7 | neu, Abschnitt ANK-TOL | Betreiberfestlegung | Betreiber bestätigt mit ADR-069 Nr. 8; der Reviewer trägt den Eintrag in `reference/anchors/ANK-TOL.json` nach |
+
+Kein Anker: Die Vorrangfolge der elf Codes, die Musterliste und die Formate des Berichtsabschnitts sind Festlegungen der Spec (§M4a Nr. 1, Nr. 2 und Nr. 6). Die exakte Grenze (K-M4a-2) hat zwei Belege ohne Anker: `stats::binom.test()` und die geschlossene Rechnung über die Beta-Verteilung.
+
+## M4b — Parser-Sensitivität
+
+| ANK | Was | Kriterien | Vermutete Quelle und Fundstelle | Art | Status |
+| --- | --- | --- | --- | --- | --- |
+| ANK-99 | Fallliste für `parse_lenient()`: je Fall Antworttext, `levels`, `field`, `aliases`, die Regelmengen und der erwartete Wert je Regelmenge; dazu als Lauf mit zwei Parsern die erwarteten Codes je Aufruf und die vier Zahlen für `$resolved` | K-M4b-3, K-M4b-5 | Festlegung nach `docs/05-ausbau-stufe1-2.md` §M4b Nr. 2.7; die erwarteten Werte folgen von Hand aus §M4b Nr. 2.2. Zweiter Beleg: Umsetzung der vier Regeln außerhalb von R ohne Code des Pakets; ein Entwurf des Betreibers vom 12.12.2026 liegt lokal unter `reference/quellen/data/block1_2026-12-12/` (nicht versioniert) | Datenstand und Festlegung | offen; der Reviewer legt die Liste in der ACCEPTANCE-Phase an und rechnet jeden Fall selbst nach |
+| ANK-TOL.arithmetic | Vergleich des Anteils behobener Formatfehler mit dem Anker | K-M4b-5 | vorhanden | Betreiberfestlegung | vorhanden, unverändert |
+
+Kein Anker aus den AP1-Läufen: Sie enthalten keinen Formatfehler, den ein Parser beheben könnte (§M4b Nr. 2.8). ANK-02 bleibt unverändert (ADR-069 Nr. 3).
+
+## M4c — Laufbedingungen
+
+| ANK | Was | Kriterien | Vermutete Quelle und Fundstelle | Art | Status |
+| --- | --- | --- | --- | --- | --- |
+| ANK-94 | API-Aufzeichnungen unter `tests/fixtures/api/`, abgespielt über `backend_openai_compatible()` | K-M4c-2 | vorhanden | Datenstand | vorhanden, unverändert; neue Aufzeichnungen braucht M4c nicht |
+
+Kein Anker: Die konstruierten Läufe zu K-M4c-3 und ihre eingepflanzten Auffälligkeiten sind Festlegungen der Spec (§M4c Nr. 5.6); die Abstände rechnet der Reviewer von Hand. Der Name des Headers für die Kennung je Aufruf ist Anbieterdokumentation und kein Kriterium; der Betreiber ruft sie vor dem Start erneut ab (§M4c, Release-Bedingungen).
+
+## M4j — Siegel
+
+| ANK | Was | Kriterien | Vermutete Quelle und Fundstelle | Art | Status |
+| --- | --- | --- | --- | --- | --- |
+| ANK-100 | Testvektoren der Siegelform `llmsa-seal-v1`: je Vektor Tabelle, Typ, Salz (oder keines), kanonische Kopfzeile, Zeilen-Hashes und Gesamthash | K-M4j-1 | Rechnung nach `docs/05-ausbau-stufe1-2.md` §M4j Nr. 1 mit der Python-Standardbibliothek (`hashlib`), Betreiber am 12.12.2026, lokal unter `reference/quellen/data/seal_2026-12-12/` mit `SHA256SUMS` (nicht versioniert); dort auch die Gegenrechnung in R mit `digest`. Der Reviewer rechnet jeden Vektor mit einer eigenen Umsetzung ohne Code des Pakets nach | Datenstand und Festlegung | offen; der Reviewer übernimmt in der ACCEPTANCE-Phase und rechnet nach. Die Salze der Vektoren sind Testwerte und dürfen im Anker stehen |
+
+Kein Anker: Permutationsinvarianz, Zeitvergleich und Abweichungen bei `config` (K-M4j-2 bis K-M4j-7) sind Eigenschaften, die der Test an erzeugten Eingaben prüft.
+
+## M6a — Datenaustausch
+
+Kein neuer Anker. Schema, Beispieldateien und Fallliste entstehen mit dem Meilenstein (`docs/06-ausbau-stufe3-4.md` §M6a Nr. 1.8 und „Dateien“); Schema und Beispieldateien sind Golden-Dateien des Builders mit seinem ADR. Zweiter Beleg für das Urteil des Lesers ist ein Validator für JSON Schema 2020-12 außerhalb von R (K-M6a-3). ANK-TOL.data_size gilt für die Beispieldateien unverändert.
+
+## M4d — Kritische Fehler
+
+| ANK | Was | Kriterien | Vermutete Quelle und Fundstelle | Art | Status |
+| --- | --- | --- | --- | --- | --- |
+| ANK-101 | AP1-Endpunkt je Lauf und Modell auf den Aufrufen des Hauptplans: Zahl der Items der Auswahl, Zahl der Items mit kritischer Modalantwort für beide Paarmengen von `msa_critical_acmg()`, Zahl der Items mit Gleichstand; dazu die Regel der Auswahl | K-M4d-3 | Die zwei SQLite-Dateien der AP1-Erhebung, lokal unter `reference/quellen/data/ap1/` (nicht versioniert); Endpunkt nach ADR-004 Nr. 8 und `docs/03-anwendungspipeline.md` (Modalregel, ANK-68); Zählung mit einem eigenen Skript ohne Code des Pakets. Zweiter Beleg: Zählung des Betreibers vom 12.12.2026 außerhalb von R, lokal unter `reference/quellen/data/ap1/nachzaehlung_2026-12-12/` | Datenstand (geschützt, lokal) | offen; der Reviewer zählt in der ACCEPTANCE-Phase. Der Anker enthält Zählungen, keinen Antworttext |
+| ANK-44 | Paarmenge `medically_significant` (pathogen oder wahrscheinlich pathogen gegen die übrigen drei Klassen) | K-M4d-3, K-M4d-6 | vorhanden (Harrison et al. 2017) | Literatur (frei) | vorhanden, unverändert |
+| ANK-06, ANK-TOL.n_check, ANK-TOL.sim_runtime, ANK-TOL.mc_factor | Umfang von Volllauf und Kurzlauf, Laufzeitgrenze und Faktor für den Monte-Carlo-Fehler der Studie `critical_cov` | K-M4d-4 | vorhanden | Betreiberfestlegung | vorhanden, unverändert |
+| ANK-TOL.package_compare, ANK-TOL.arithmetic | Vergleich der Grenzen mit `stats::binom.test()` und `stats::prop.test()`; Vergleich des Schätzers `all_calls` mit der unabhängigen Nachrechnung | K-M4d-1, K-M4d-7 | vorhanden | Betreiberfestlegung | vorhanden, unverändert |
+
+Kein Anker: Die Ergebnisse des Volllaufs von `critical_cov` rechnet der Betreiber nach der Abnahme; sie sind Release-Bedingung und kein Kriterium (§M4d, Release-Bedingungen).
+
+## M5a — Versionsvergleich
+
+| ANK | Was | Kriterien | Vermutete Quelle und Fundstelle | Art | Status |
+| --- | --- | --- | --- | --- | --- |
+| ANK-102 | Beispiel ohne Replikate: die Wertepaare, mittlere Differenz, Standardabweichung der Differenzen, Übereinstimmungsgrenzen (mit dem Faktor 2 der Quelle) und Intervall der mittleren Differenz, je mit der Stellenzahl der Quelle als Toleranz | K-M5a-1 | Bland & Altman (1986), Lancet 327(8476):307–310, DOI 10.1016/S0140-6736(86)90837-8: Tabelle der Messwerte und die Abschnitte zu Übereinstimmungsgrenzen und Präzision. Zweiter Beleg: Nachrechnung aus den Wertepaaren der Tabelle | Literatur (geschützt, lokal) | offen; der Reviewer liest die Werte am Aufsatz ab und rechnet nach |
+| ANK-103 | Beispiel mit Replikaten: Daten, Varianzen innerhalb der Items, Standardabweichung der Differenzen und Übereinstimmungsgrenzen nach dem Verfahren für feste wahre Werte, in der berichtigten Fassung | K-M5a-1 | Bland & Altman (2007), J Biopharm Stat 17(4):571–582, DOI 10.1080/10543400701329422, Abschnitt 3; Berichtigung des Rechenfehlers im Beispiel: Jones (2019), J Biopharm Stat 29(3):574–575, DOI 10.1080/10543406.2019.1572618. Zweiter Beleg: Nachrechnung aus den Daten der Quelle | Literatur (geschützt, lokal) | offen; die Quellen liegen noch nicht vor (Betreiber, vor dem Start von M5a). Die Formel in `docs/06-ausbau-stufe3-4.md` §M5a Nr. 3.3 trägt (!) bis zur Prüfung an der Quelle |
+| ANK-104 | Symmetrietest auf einer Tafel mit leeren Paaren: Tafel, Statistik als Bruch, Freiheitsgrade und p-Wert | K-M5a-3 | Rechnung von Hand nach §M5a Nr. 4.5 (Bowker 1948, J Am Stat Assoc 43(244):572–574): Paare ohne Beobachtung entfallen, die Freiheitsgrade sind die Zahl der übrigen Paare. Zweiter Beleg: Rechnung des Betreibers vom 12.12.2026 mit Brüchen außerhalb von R, lokal unter `reference/quellen/data/block1_2026-12-12/` (nicht versioniert). `stats::mcnemar.test()` taugt auf solchen Tafeln nicht als Beleg | Datenstand und Festlegung | offen; der Reviewer legt die Tafel in der ACCEPTANCE-Phase an und rechnet von Hand |
+| ANK-105 | Annahmepläne: je Plan `q_max`, `alpha`, `q0`, `power`, Itemzahl, Annahmezahl, Abbruchpunkt und je Rate Annahmewahrscheinlichkeit und mittlere Fallzahl; Itemzahl, Annahmezahl und Abbruchpunkt exakt, die übrigen Werte mit ANK-TOL.arithmetic als Toleranz | K-M5a-6 | Rechnung nach §M5a Nr. 5 aus der Binomialverteilung mit exakten Brüchen außerhalb von R. Zweiter Beleg: `stats::pbinom()` im Abnahmetest und die Rechnung des Betreibers vom 12.12.2026 auf drei Wegen, lokal unter `reference/quellen/data/block1_2026-12-12/` (nicht versioniert) | Datenstand und Festlegung | offen; der Reviewer rechnet in der ACCEPTANCE-Phase |
+| ANK-106 | Beispiel für das Score-Intervall der gepaarten Differenz zweier Anteile: Tafel, Differenz und Intervallgrenzen mit der Stellenzahl der Quelle als Toleranz | K-M5a-1 | Tango (1998), Stat Med 17(8):891–908, DOI 10.1002/(SICI)1097-0258(19980430)17:8<891::AID-SIM780>3.0.CO;2-B: Zahlenbeispiel des Aufsatzes. Zweiter Beleg: Nachrechnung der Nullstellen außerhalb von R | Literatur (geschützt, lokal) | offen; die Quelle liegt noch nicht vor (Betreiber, vor dem Start von M5a). Die Formel in §M5a Nr. 4.7 trägt (!) bis zur Prüfung an der Quelle |
+| ANK-TOL.iterative | Toleranz der Gegenrechnung des Score-Intervalls mit `PropCIs::scoreci.mp()` | K-M5a-2 | neu, Abschnitt ANK-TOL | Betreiberfestlegung | Betreiber bestätigt mit ADR-069 Nr. 8; Messung am installierten Paket vor dem Start; der Reviewer trägt den Eintrag in `reference/anchors/ANK-TOL.json` nach |
+| ANK-TOL.package_compare, ANK-TOL.arithmetic | Gegenrechnung mit `stats`, `irr` und `DescTools`; Vergleich mit dem Handanker | K-M5a-2, K-M5a-3 | vorhanden | Betreiberfestlegung | vorhanden, unverändert |
+
+Kein Anker: Die Fälle der Gegenrechnung zu K-M5a-2 nennt die Spec (§M5a Nr. 4.9); die Sollwerte kommen zur Laufzeit aus den Paketen.
+
+## M4k — Rückführbarkeits-Übersicht
+
+| ANK | Was | Kriterien | Vermutete Quelle und Fundstelle | Art | Status |
+| --- | --- | --- | --- | --- | --- |
+| ANK-107 | Die neun Feldnamen des Vorschlags im Wortlaut, die drei zulässigen Werte von `traceability_status` mit ihrer Beschreibung, Zustand des Vorschlags, Zeitpunkte von Eröffnung und letzter Änderung, SHA-256 der abgerufenen Dateien | K-M4k-1 | Issue 28 im öffentlichen Repositorium `usnistgov/ai-metrology-submissions` („Proposal: optional metrological traceability fields for schema 1.1 …“), Anhang mit dem Feldtext; abgerufen am 12.12.2026 über `https://api.github.com/repos/usnistgov/ai-metrology-submissions/issues/28`, Kopie lokal unter `reference/quellen/text/nist_issue28_2026-12-12/` (nicht versioniert). Der Vorschlag war an diesem Tag offen und nicht angenommen | Regelwerk | offen; der Reviewer liest in der ACCEPTANCE-Phase am Original und vermerkt Abweichungen von der Kopie |
+| ANK-TOL.invariance | Vergleich der Wegpunkte mit den Schwellen des Fits | K-M4k-3 | vorhanden | Betreiberfestlegung | vorhanden, unverändert |
+
+Kein Anker: Die Zuordnung der Eingaben zu den Feldern und die Statusregel sind Festlegungen der Spec (§M4k Nr. 1.4 und Nr. 6).
+
+## M4e — Modellfreie Wiederholbarkeit
+
+| ANK | Was | Kriterien | Vermutete Quelle und Fundstelle | Art | Status |
+| --- | --- | --- | --- | --- | --- |
+| ANK-108 | Wiederholbarkeit in den zwei AP1-Läufen auf den Aufrufen des Hauptplans: je Lauf und Modell die Zahl der gezählten und der identischen Zellen, über Blöcke und innerhalb des Blocks | K-M4e-6 | Die zwei SQLite-Dateien der AP1-Erhebung, lokal unter `reference/quellen/data/ap1/` (nicht versioniert); Zählung mit einem eigenen Skript ohne Code des Pakets nach `docs/05-ausbau-stufe1-2.md` §M4e Nr. 2. Zweiter Beleg: Zählung des Betreibers vom 12.12.2026 außerhalb von R, lokal unter `reference/quellen/data/ap1/nachzaehlung_2026-12-12/` | Datenstand (geschützt, lokal) | offen; der Reviewer zählt in der ACCEPTANCE-Phase. Der Anker enthält Zählungen, keinen Antworttext |
+| ANK-TOL.invariance, ANK-TOL.package_compare, ANK-TOL.arithmetic | Vergleich mit `msa_agreement()`, mit `stats::binom.test()` und mit der Rechnung von Hand | K-M4e-1, K-M4e-2, K-M4e-3, K-M4e-5 | vorhanden | Betreiberfestlegung | vorhanden, unverändert |
+
+Kein Anker: Die konstruierten Läufe zu K-M4e-4 sind Festlegungen der Spec (§M4e Nr. 2.6).
+
 ## Nicht vergeben
 
-ANK-04, 05, 07–09, 11, 12, 15, 17–20, 22–24, 26, 27, 29–31, 38, 39, 48, 49, 77–79, 83–85, 88, 90–92 sind frei für Nachträge des Reviewers (jeder Nachtrag mit ADR, wenn er ein Kriterium ändert); die am 24.10. gestrichenen Nummern (Toleranzen, jetzt in ANK-TOL; Orakel ohne Anker) werden nicht neu belegt, damit alte Verweise eindeutig bleiben. ANK-33 bis ANK-36 sind vergeben (Nachträge des Reviewers: ADR-042, ADR-048, ADR-062, ADR-064); ANK-37 ist für M4r vorgemerkt.
+ANK-04, 05, 07–09, 11, 12, 15, 17–20, 22–24, 26, 27, 29–31, 38, 39, 48, 49, 77–79, 83–85, 88, 90–92 sind frei für Nachträge des Reviewers (jeder Nachtrag mit ADR, wenn er ein Kriterium ändert); die am 24.10. gestrichenen Nummern (Toleranzen, jetzt in ANK-TOL; Orakel ohne Anker) werden nicht neu belegt, damit alte Verweise eindeutig bleiben. ANK-33 bis ANK-37 sind vergeben (Nachträge des Reviewers: ADR-042, ADR-048, ADR-062, ADR-064, ADR-066). ANK-97 bis ANK-108 sind für Block 1 vorgemerkt (ADR-069 Nr. 19).

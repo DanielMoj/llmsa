@@ -89,5 +89,68 @@
     "criteriaRef": ["K-M4r-1", "K-M4r-2", "K-M4r-3", "K-M4r-4", "K-M4r-5"],
     "deps": ["M3a", "M3d", "M4q"],
     "effort": "high"
+  },
+  {
+    "id": "M4a",
+    "title": "Ausfallarten: msa_failures() mit elf Codes in fester Vorrangfolge und exakter Grenze auf Itemebene, Abschnitt Non-evaluable responses, Argument sections in msa_report()",
+    "criteriaRef": ["K-M4a-1", "K-M4a-2", "K-M4a-3", "K-M4a-4", "K-M4a-5", "K-M4a-6", "K-M4a-7"],
+    "deps": ["M4r"],
+    "effort": "max"
+  },
+  {
+    "id": "M4b",
+    "title": "Parser-Sensitivität: msa_parse_sensitivity() ohne Modellaufruf, parse_lenient() mit vier schaltbaren Regeln, Vektoreingaben der Parser elementweise",
+    "criteriaRef": ["K-M4b-1", "K-M4b-2", "K-M4b-3", "K-M4b-4", "K-M4b-5"],
+    "deps": ["M4a"],
+    "effort": "max"
+  },
+  {
+    "id": "M4c",
+    "title": "Laufbedingungen: fünf neue Spalten im Store, Versuchsarme mit msa_arms(), Kennung je Aufruf, msa_run_diagnostics() und Abschnitt Run conditions",
+    "criteriaRef": ["K-M4c-1", "K-M4c-2", "K-M4c-3", "K-M4c-4", "K-M4c-5", "K-M4c-6", "K-M4c-7"],
+    "deps": ["M4a"],
+    "effort": "max"
+  },
+  {
+    "id": "M4j",
+    "title": "Siegel für Testfälle, Pläne und Konfigurationen: msa_seal() und msa_verify_seal() mit kanonischer Form und SHA-256",
+    "criteriaRef": ["K-M4j-1", "K-M4j-2", "K-M4j-3", "K-M4j-4", "K-M4j-5", "K-M4j-6", "K-M4j-7"],
+    "deps": ["M4c"],
+    "effort": "max"
+  },
+  {
+    "id": "M6a",
+    "title": "Datenaustausch: JSONL-Format llmsa-run-v1 mit Schema, msa_write_jsonl(), msa_read_jsonl(), msa_export_plan() und ein Protokollierer für Python",
+    "criteriaRef": ["K-M6a-1", "K-M6a-2", "K-M6a-3", "K-M6a-4", "K-M6a-5", "K-M6a-6", "K-M6a-7"],
+    "deps": ["M4a", "M4c", "M4j"],
+    "effort": "max"
+  },
+  {
+    "id": "M4d",
+    "title": "Kritische Fehler: msa_critical() mit exakten einseitigen Grenzen auf Itemebene, msa_critical_plan(), msa_critical_acmg(), Abschnitt Critical errors, Kurzlauf der Studie critical_cov",
+    "criteriaRef": ["K-M4d-1", "K-M4d-2", "K-M4d-3", "K-M4d-4", "K-M4d-5", "K-M4d-6", "K-M4d-7"],
+    "deps": ["M4a", "M4j"],
+    "effort": "max"
+  },
+  {
+    "id": "M5a",
+    "title": "Versionsvergleich und Änderungskontrolle: msa_bridge_plan(), msa_bridge() gepaart je Item, Annahmepläne mit msa_bridge_n(), msa_bridge_report()",
+    "criteriaRef": ["K-M5a-1", "K-M5a-2", "K-M5a-3", "K-M5a-4", "K-M5a-5", "K-M5a-6", "K-M5a-7"],
+    "deps": ["M4a", "M4d", "M4j"],
+    "effort": "max"
+  },
+  {
+    "id": "M4k",
+    "title": "Rückführbarkeits-Übersicht: msa_traceability() mit neun Angaben und Status, msa_traceability_json() mit Schema, Abschnitt Metrological traceability summary",
+    "criteriaRef": ["K-M4k-1", "K-M4k-2", "K-M4k-3", "K-M4k-4", "K-M4k-5", "K-M4k-6"],
+    "deps": ["M4a", "M4c", "M6a"],
+    "effort": "max"
+  },
+  {
+    "id": "M4e",
+    "title": "Modellfreie Wiederholbarkeit: msa_repeatability() mit dem Anteil identischer Zellen und exakter Grenze auf Itemebene, msa_repeatability_compare() für zwei Versuchsarme, Abschnitt Model-free repeatability",
+    "criteriaRef": ["K-M4e-1", "K-M4e-2", "K-M4e-3", "K-M4e-4", "K-M4e-5", "K-M4e-6", "K-M4e-7"],
+    "deps": ["M4a", "M4c", "M4d", "M5a"],
+    "effort": "max"
   }
 ]
