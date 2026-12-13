@@ -1,0 +1,40 @@
+{
+  "milestone": "M4a",
+  "phase": "code",
+  "round": 1,
+  "verdict": "REWORK",
+  "blocking": [
+    {
+      "id": "E1",
+      "ref": "Gates lint, tests, mutgate (fail; gate-lint.log Z. 18-33, gate-tests.log Z. 1197, 14526, 14592, 14813, gate-mutgate.log Z. 3-31); ADR-021; ADR-026 Nr. 2; ADR-073",
+      "note": "reference/anchors/ANK-TOL.json hat seit der ACCEPTANCE von M4a die SHA-256 5b8e2bd0...f7b2 (decompose_min_events, ACC-3). Die bytegleichen Kopien unter inst/validation/{numeric,latent,m1d}/anchors/ANK-TOL.json und die Hashwerte in den vier SOURCES.json (numeric, latent, m1d, planning) stehen noch auf dfa241fe...51fd. Mit REPO_ROOT brechen die Leser deshalb mit \"SHA-256 mismatch\" ab: lint im Bau von validation.Rmd, tests in 15 Dateien früherer Meilensteine, mutgate im unmutierten Vorlauf. ADR-071 Nr. 2.3 hatte die Kopien für unverändert erklärt; ADR-073 ersetzt das. Abhilfe nach ADR-073 Nr. 2 bis 4: Rscript data-raw/make_validation_numeric.R, make_validation_latent.R und make_validation_m1d.R; in inst/validation/planning/SOURCES.json nur die zwei Hashwerte von ANK-TOL aus dem Manifest von Rscript data-raw/make_validation_planning.R --out <temporäres Verzeichnis> übernehmen. Erwartet sind genau sieben geänderte Dateien, in den Manifesten nur die Hashzeilen (latent Z. 32-33, m1d Z. 68-69, numeric Z. 32-33, planning Z. 26-27). Keine Änderung an Tests, Driftprüfungen, Toleranzen, Ankern oder inst/extdata/. Beleg in PROGRESS.md. An einer Kopie geprüft: Danach sind alle im Gate roten Dateien grün, und R CMD check endet zweimal mit \"Status: 1 NOTE\" (REVIEW.md, Prüfläufe B bis D)."
+    }
+  ],
+  "nonblocking": [
+    {
+      "id": "E2",
+      "ref": "tests/testthat/test-failures.R:237; ADR-067 Nr. 4.4 (a); docs/05 §M4a, Release-Bedingungen (Z. 448); .github/workflows/R-CMD-check.yaml:26, :39",
+      "note": "local_mocked_bindings(system.file = ..., .package = \"llmsa\") gelingt nur unter pkgload::load_all(). Am installierten Paket endet der Block mit \"Can't find binding for `system.file`\", als einziger Fehler unter 499 Blöcken (REVIEW.md, Prüflauf E). Gate und Mutationslauf laden den Quellstand, lint überspringt den Block. Die CI prüft aber mit NOT_CRAN: true am installierten Paket und wäre nach dem Push auf allen drei Betriebssystemen rot. Eine Abhilfe nur im Produkt gibt es nicht: Mit system.file <- NULL im Namensraum werden unter load_all() allein in test-failures.R zwei Blöcke rot. Außerdem überspringen die vier Zerlegungsblöcke außerhalb des Quellstands (helper-failures.R:33-36). Nicht im Rework, weil es eine Teständerung ist. Betreiber-Commit vor dem Push oder Builder beim nächsten Eingriff: eine interne Pfadfunktion als Attrappe nutzen, und die Zerlegungstests nach E1 auf die installierte Kopie von ANK-TOL zurückfallen lassen (BL-181 Nr. 1 und Nr. 2)."
+    },
+    {
+      "id": "E3",
+      "ref": "ADR-069 Nr. 6; ADR-067 Nr. 4.3, Nr. 4.4 (c), Nr. 4.7; tests/testthat/test-failures.R:19, :66, :138, :217, :307, :326",
+      "note": "Sechs Blöcke tragen skip_in_cran_like_check(), obwohl sie weder rendern noch einen Fit rechnen. Sie brauchen am Tarball 0,008 bis 0,039 s und am Quellstand 0,012 bis 0,036 s und liegen damit unter der Schwelle von 0,05 s nach ADR-069 Nr. 6. Nach dem Wortlaut von ADR-067 Nr. 4.4 wäre das blocking. Herabgestuft: Die Abhilfe liegt nur im Test, alle Blöcke laufen in Gate, Mutationslauf und CI, ADR-067 Nr. 4.7 sieht die Pflege vor der Einreichung vor, und zusammen kosten sie rund 0,11 s, weit unter 1,5 s. Den Aufruf beim nächsten Eingriff entfernen, in :217 erst nach der Abhilfe zu E2 (BL-181 Nr. 3)."
+    },
+    {
+      "id": "E4",
+      "ref": "ADR-019 Nr. 1 und Nr. 2; docs/05 §M4a Nr. 6.4; tests/testthat/test-report-sections.R:118-120",
+      "note": "Die Erwartungen prüfen den eigenen Wortlaut \"weighted precision 100.0 %\", \"weighted recall 100.0 %\" und \"4 labelled responses\", ohne Kennzeichnung als eigene Ausgabe. Die Werte selbst sind unabhängig hergeleitet; Produkt richtig. Beim nächsten Eingriff als \"Own-output contract\" kennzeichnen (BL-181 Nr. 4)."
+    },
+    {
+      "id": "E5",
+      "ref": "docs/01-fachspezifikation.md Z. 75; inst/extdata/llmsa-refusal_2026-12-12/SHA256SUMS; ADR-072 Nr. 1",
+      "note": "SHA256SUMS nennt nur refusal_patterns.csv, in den vier übrigen Ordnern unter inst/extdata/ steht auch QUELLE.txt. Nach docs/05 Nr. 2.1 und dem Abnahmetest reicht das; die Liste ist bytegleich mit der Spec. Empfohlen in Runde 2: die Zeile für QUELLE.txt ergänzen und ADR-072 Nr. 1 nachtragen (golden-adr). Sonst entscheidet der Betreiber (BL-181 Nr. 5)."
+    },
+    {
+      "id": "E6",
+      "ref": "[INFRA] PROGRESS.md Z. 240-267 (M3d-BUILD-INFRA-01); BL-86",
+      "note": "In der Builder-Sandbox endet tests/acceptance/test-m3d-6-report-conventions.R:119 (K-M3d-6) mit \"System failure for: socket() (Operation not permitted)\", weil httr2::req_dry_run() dort keinen Socket öffnen darf. Die Ursache liegt außerhalb des Builder-Territoriums; im tests-Gate ist K-M3d-6 grün (52 Erwartungen, gate-tests.log Z. 8254). Nonblocking für den Builder; Stand bei BL-86 nachgetragen."
+    }
+  ]
+}
