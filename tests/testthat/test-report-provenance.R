@@ -114,8 +114,9 @@ test_that("control chart reporting counts TRUE flags and sorts actual index posi
   expect_null(msa_report_control_chart(NULL))
   expect_error(msa_report(structure(list(), class = "msa_grr"), control_chart = data.frame()),
                 "`control_chart` must come from msa_control_chart().", fixed = TRUE)
-  expect_identical(tail(names(formals(msa_report)), 1L), "control_chart")
+  expect_identical(tail(names(formals(msa_report)), 2L), c("control_chart", "sections"))
   expect_null(formals(msa_report)$control_chart)
+  expect_null(formals(msa_report)$sections)
 })
 
 test_that("rendered Markdown and HTML retain provenance, conventions and missing ndc", {

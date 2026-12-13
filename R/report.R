@@ -66,6 +66,12 @@
 #'   and identifies the selected R_4s reading on consecutive values. Older
 #'   objects without a reading attribute use the original range interpretation;
 #'   an invalid reading attribute is an error.
+#' @param sections Optional list of result objects with a report section,
+#'   currently results of [msa_failures()]. Each element adds one section after
+#'   the existing nine, starting at section ten and in list order. Repeated
+#'   classes are allowed. `NULL` or an empty list adds no sections. An
+#'   unsupported element is an error naming its position before rendering.
+#'   This argument is separate from `assessment$sections`.
 #' @return The path of the rendered report, invisibly.
 #' @examples
 #' \donttest{
@@ -87,7 +93,7 @@ msa_report <- function(grr, runs = NULL, boot = NULL, agreement = NULL, bias = N
                        title = "Validation report: LLM pipeline as a measurement system",
                        author = "", output_file = NULL,
                        output_format = "html_document", quiet = TRUE,
-                       assessment = NULL, control_chart = NULL) {
+                       assessment = NULL, control_chart = NULL, sections = NULL) {
   output_missing <- missing(output_file)
   if (!inherits(grr, "msa_grr")) stop("`grr` must come from msa_grr().", call. = FALSE)
   if (!is.null(assessment)) validate_assessment(assessment)
@@ -96,6 +102,7 @@ msa_report <- function(grr, runs = NULL, boot = NULL, agreement = NULL, bias = N
   }
   control_chart_reading <- if (is.null(control_chart)) NULL else msa_control_chart_reading(control_chart)
   risk <- match.arg(risk)
+  report_sections <- msa_report_sections(sections)
   if (!requireNamespace("rmarkdown", quietly = TRUE) || !requireNamespace("knitr", quietly = TRUE)) {
     stop("Rendering needs packages `rmarkdown` and `knitr`.", call. = FALSE)
   }
@@ -114,6 +121,7 @@ msa_report <- function(grr, runs = NULL, boot = NULL, agreement = NULL, bias = N
     model_metadata = models$table, metadata_notes = models$notes,
     control_chart = msa_report_control_chart(control_chart),
     control_chart_reading = control_chart_reading,
+    sections = report_sections,
     # AIAG and contribution conventions: reference/anchors/ANK-16.json.
     ndc_constant = 1.41, contribution_thresholds = c(1, 9),
     package_version = as.character(utils::packageVersion("llmsa")),

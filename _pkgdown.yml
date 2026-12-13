@@ -10,6 +10,7 @@ reference:
   - msa_run
   - as_msa_runs
   - msa_counts
+  - msa_failures
   - backends
   - parsers
 - title: Precision and accuracy

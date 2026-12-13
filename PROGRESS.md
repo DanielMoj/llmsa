@@ -1,5 +1,291 @@
 # PROGRESS — Langzeitgedächtnis des Builders
 
+## M4a — BUILD, Runde 1 (13.12.2026)
+
+Der freigegebene PLAN ist mit ADR-070 und den bindenden Festlegungen von
+ADR-071 umgesetzt. PLAN-UPDATE und ARBITER liegen nicht vor. Gelesen
+wurden AGENTS, IMPLEMENTATION-RULES, PROTOCOLS, Handoff-Schema, PLAN,
+PLAN-REVIEW, CRITERIA samt ACC-Hinweisen, alle sieben Abnahmedateien
+einschließlich Setup, PROGRESS, LESSONS, docs/01 §§2/4/5/7, docs/05
+§M4a und ADR-069 bis ADR-071. Keine Planabweichung. ADR-072 begleitet
+die neuen Golden-Dateien und belegt die benannte Zerlegungskonstante.
+Die folgenden lokalen Prüffakten sind kein Gate-Verdict und keine Abnahme.
+Die M4a-Abnahme ist lokal grün; die Gesamtsuite bleibt wegen des unten
+belegten vorbestehenden Ankerkonflikts rot.
+
+### Umsetzung und Antworten auf PLAN-REVIEW
+
+- **K-M4a-1:** `msa_failures()` und der gemeinsame interne Einstieg
+  `msa_failure_calls()` setzen die elf Statuscodes in Vorrangfolge um,
+  einschließlich ADR-070 ohne Antwortspalte, textuellen JSON-Metadaten,
+  Importvorrang, längster Stufenphrase und erster passender Musterzeile.
+  Zusammengesetzte Schlüssel sind längencodiert; ursprüngliche Zeilen
+  stehen vor den eindeutigen noch nicht ausgeführten Planaufrufen.
+- **K-M4a-2/-3:** Getrennte Aufruf- und Itemzählungen, byteweise geordnete
+  Gruppen, exakte einseitige Clopper-Pearson-Grenze, stabile Rechnung bei
+  null Ausfällen und beschreibende Backendübersicht nach gespeicherter
+  Stunde. Auch leere Eingaben und Gruppen ohne inhaltliche Aufrufe sind
+  typisiert. Kein Intervall über abhängige Wiederholungen eines Items.
+- **K-M4a-4/-5:** Die Vorgabeliste ist zeichengleich eingefroren; AP1
+  wurde ausschließlich durch die unveränderte Abnahme lesend geprüft.
+  Labels werden über Kennungen verbunden. Inverse Auswahlgewichte werden
+  im Quotienten gemeinsam skaliert, damit sehr kleine gültige `prob`
+  keinen Überlauf erzeugen. Ohne Labels bleibt der Stand `not validated`.
+- **K-M4a-6:** `sections = NULL` folgt auf `control_chart`. Der interne
+  Verteiler sucht nur im Paketnamensraum, prüft vor Ausgabeziel und
+  Warnung und nennt bei ungültigen Elementen die Position. Auch Klassen,
+  deren Name einem internen Formathelfer entspricht, ergeben einen
+  benannten Fehler. Der Formatter liegt in der Klassendatei; die Vorlage
+  gibt fertige Blöcke ab Abschnitt 10 aus. Textkennungen bleiben auch mit
+  Markdown- und HTML-Zeichen erhalten. Die alten neun Abschnitte sind
+  außerhalb des neuen Parameters und des angehängten Chunks bytegleich.
+- **K-M4a-7:** Mindestzahlen für beide Ausprägungen vor der Prüfung auf
+  vollständige Trennung; Schwelle aus ANK-TOL, keine Laufzeitabfrage von
+  Repository-Ankern. Der binäre Fit verwendet die ursprünglichen
+  inhaltlichen Zeilen in ursprünglicher Folge, ohne Designattribut und
+  mit den festgelegten Stufen. Bedingungen des Fits werden durchgereicht.
+- **E1:** Einseitiges `arm` in Plan/Läufen führt zum benannten Fehler.
+- **E2:** Alle ursprünglichen Spalten bleiben erhalten, `block` wird bei
+  Bedarf ergänzt, `status`/`status_detail` existieren genau einmal;
+  Nichtschlüsselfelder ergänzter Planzeilen sind `NA`.
+- **E3:** Ganze Zählungen ohne Exponentialnotation/Tausendertrennzeichen,
+  Prozentwerte mit einer Nachkommastelle und Dezimalpunkt trotz `OutDec`;
+  Zerlegungssätze nennen nur Zahlen des Ergebnisobjekts.
+- **E4:** Feste Integer-/Double-Typen einschließlich leerer Tabellen;
+  alle sechs Zerlegungsfelder bleiben auch bei `NULL`-Werten vorhanden.
+- **BL-57/BL-158/BL-172:** Signatur fortgeführt; Warnungsbedingungen mit
+  `conditionCall() == NULL` und gekennzeichnetem eigenem Meldungsanfang
+  geprüft; der allgemeine Berichtstest nutzt den freigegebenen
+  `skip_in_cran_like_check()`-Schutz. Die sonstige Backlog-Disposition
+  des PLAN bleibt bestehen; BACKLOG wurde nicht verändert.
+
+### Umfang, Herkunft und Umgebung
+
+Unter `R/` ändern sich ausschließlich die neuen Dateien `failures.R`
+und `report-sections.R` sowie die Aufrufstellen/Roxygen in `report.R`.
+Hinzu kommen Vorlage, neuer Golden-Ordner mit drei Dateien, ADR-072,
+NAMESPACE und zwei Hilfeseiten, vier neue Unit-/Hilfsdateien, die drei
+benannten bestehenden Reporttests, ein kurzer Vignettenabschnitt,
+NEWS, der Referenzindex in `_pkgdown.yml` und dieser Eintrag.
+
+Die Musterliste unter `inst/extdata/llmsa-refusal_2026-12-12/` hat
+728 Bytes, UTF-8 ohne BOM, LF einschließlich Schluss-LF und SHA-256
+`f22c6d1e00dbe2e0a832a564060302aad397ce98de058760f9a8830e1b222348`.
+`QUELLE.txt`, `SHA256SUMS` und ADR-072 belegen die unveränderte Übernahme
+aus docs/05 §M4a Nr. 2.1. Kein AP1-Antworttext wurde übernommen.
+
+`Rscript --vanilla orchestrator/lib/r-deps.R --check-only` endete mit
+Exit 0 und `r-deps: pass — 32 Anforderungen erfüllt (R 4.6.1)`.
+Verwendet wurden unter anderem lme4 2.0.6, Matrix 1.7.4,
+ordinal 2026.7.26, jsonlite 2.0.0, testthat 3.3.2, pkgload 1.5.3,
+rmarkdown 2.32, knitr 1.52, roxygen2 8.1.1 und Pandoc 3.7.0.2.
+Keine Abhängigkeit wurde ergänzt, heruntergeladen oder aktualisiert;
+DESCRIPTION und Entwicklungsversion 0.3.0.9000 bleiben unverändert.
+
+### Ausgeführte Tests
+
+Arbeitsverzeichnis für Kopien, Protokolle und Hilfsskripte:
+`/tmp/llmsa-m4a-build-r1-5il6v77m` (nachfolgend `$M4A_BUILD_DIR`).
+`before/` ist die vor der Implementierung angelegte öffentliche
+Quellkopie; 548 Pfade wurden zusätzlich vorab mit SHA-256 erfasst.
+Der Treiber `run-suite.R` setzt REPO_ROOT auf das Repository,
+`NOT_CRAN=true`, `TZ=Europe/Berlin` und einen temporären Grafikpfad.
+Er führt `testthat::test_dir(..., load_package = "source")` ohne
+Abbruch nach den ersten Fehlern aus, speichert das vollständige
+Ergebnis und endet bei Fehlern mit Exit 1. Tests/Gates wurden nicht
+geändert, um den vorbestehenden Konflikt zu verdecken.
+
+Tatsächlich ausgeführte abschließende Befehle aus der Repositorywurzel:
+
+```sh
+Rscript --vanilla "$M4A_BUILD_DIR/run-suite.R" "$PWD" tests/testthat '^(failures|report)' targeted-unit-complete
+Rscript --vanilla "$M4A_BUILD_DIR/run-suite.R" "$PWD" tests/acceptance '^m4a-' acceptance-m4a-complete
+Rscript --vanilla "$M4A_BUILD_DIR/run-suite.R" "$PWD" tests/testthat '' unit-full-complete
+Rscript --vanilla "$M4A_BUILD_DIR/run-suite.R" "$PWD" tests/acceptance '^(m2-6-|m3d-(1|4|6)-|m4p-7-)' acceptance-regression
+```
+
+Die tatsächlichen Zusammenfassungen lauten:
+
+```text
+targeted-unit-complete: 49 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 1189 passed expectations; elapsed 24.951 s
+acceptance-m4a-complete: 39 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 109 passed expectations; elapsed 23.331 s
+unit-full-complete: 499 blocks; 2 failed expectations; 6 error blocks; 0 warnings; 1 skips; 13189 passed expectations; elapsed 220.438 s
+acceptance-regression: 34 blocks; 0 failed expectations; 1 error blocks; 0 warnings; 0 skips; 1673 passed expectations; elapsed 305.635 s
+```
+
+Im Gesamtlauf ist der eine Skip der vorhandene Negativtest für fehlendes
+ellmer (`test-backends.R:32`), weil ellmer installiert ist. Alle neuen
+Blöcke laufen außerhalb des CRAN-Modus. Die acht Fehler stammen aus
+`test-validation-bias.R` (sechs Fehlerblöcke) sowie
+`test-validation-latent.R:21` und `test-validation-numeric.R:115`.
+Die Einzelheiten und der Ausgangsbeleg stehen unten.
+
+Die zusätzliche Regression ergibt je Datei:
+
+| Test | Erfolgreiche Erwartungen | Fehlgeschlagene Erwartungen | Fehlerblöcke |
+| --- | ---: | ---: | ---: |
+| K-M2-6 Auswertung/Mock-CLI | 383 | 0 | 0 |
+| K-M3d-1 Resume, CSV und SQLite | 706 | 0 | 0 |
+| K-M3d-4 Berichtszahlen | 513 | 0 | 0 |
+| K-M3d-6 Konventionen | 33 | 0 | 1 |
+| K-M4p-7 Berichtsausgabe | 38 | 0 | 0 |
+
+Vor der Implementierung ergab die unveränderte M4a-Abnahme
+`FAIL 37 | WARN 0 | SKIP 0 | PASS 61` (39 Blöcke, 12.541 s).
+Zwischenstände der eigenen Tests deckten eine fehlerhafte Maskierung
+von Kennungen im HTML auf; der Produktcode wurde berichtigt. Ein
+ungültiger `scipen`-Testwert wurde durch einen gültigen negativen Wert
+ersetzt. Der erste Paketcheck beanstandete `xml2` im neuen HTML-Test;
+die Prüfung verwendet nun die bereits deklarierten Werkzeuge
+rmarkdown/Pandoc, weiterhin am tatsächlich gerenderten HTML.
+Erwartungen, Toleranzen und Abnahmedateien wurden nicht abgeschwächt.
+
+### Paket, API und Prüfzeit
+
+Die öffentliche Paketkopie enthält nur DESCRIPTION, NAMESPACE,
+Lizenz-/NEWS-/README-Dateien, `.Rbuildignore`, R, man, inst, data,
+vignettes und die regulären Unit-Tests. Der Tarball enthält keine
+Harness-, Quellen-, Fixture-, Abnahme- oder QA-Verzeichnisse.
+Roxygen wurde in einer getrennten Kopie ausgeführt; NAMESPACE und
+beide Rd-Dateien sind exakt reproduziert, andere Hilfeseiten unverändert.
+Eine automatische DESCRIPTION-Migration von roxygen wurde ausschließlich
+in dieser Hilfskopie belassen.
+
+Aus `$M4A_BUILD_DIR/package` bzw. den getrennten Check-Verzeichnissen:
+
+```sh
+env -u REPO_ROOT TZ=Europe/Berlin R CMD build --no-manual src
+env -u REPO_ROOT TZ=Europe/Berlin R CMD INSTALL --library=lib llmsa_0.3.0.9000.tar.gz
+env -u REPO_ROOT TZ=Europe/Berlin _R_CHECK_CRAN_INCOMING_REMOTE_=false R CMD check --as-cran --no-manual ../llmsa_0.3.0.9000.tar.gz
+env -u REPO_ROOT TZ=Europe/Berlin _R_CHECK_CRAN_INCOMING_REMOTE_=false _R_CHECK_DEPENDS_ONLY_=true _R_CHECK_FORCE_SUGGESTS_=false R CMD check --as-cran --no-manual ../llmsa_0.3.0.9000.tar.gz
+```
+
+Build einschließlich aller Vignetten und Installation endeten mit Exit 0.
+Beide abschließenden Paketchecks endeten ebenfalls mit Exit 0, ohne
+ERROR oder WARNING im Check-Status:
+
+```text
+Normal:       Status: 2 NOTEs
+Depends only: Status: 2 NOTEs
+```
+
+Die beiden NOTEs nennen die Entwicklungsversion `0.3.0.9000` und
+`Unable to verify current time.` im Offline-Umfeld. Das bestehende
+Offline-Verfahren wurde verwendet; die Systemuhrprüfung wurde nicht
+abgeschaltet. Beispiele, Tests und Vignetten einschließlich Wiederaufbau
+sind im regulären Check `OK`. Logs: `build-complete.log`,
+`install-complete.log`, `check-normal-complete.log` und
+`check-depends-complete.log`.
+
+`installed-check.R` prüft das tatsächlich installierte Paket, den
+API-Anker und zusätzlich alle Formals von `msa_report()` gegen die
+Quellkopie vor BUILD. Es führt das installierte Beispiel und den neuen
+Vignettenchunk mit den tatsächlich ausgeführten vorangehenden Chunks
+aus. Die neuen Unit-Dateien werden anschließend im CRAN-Modus geprüft.
+Auszug aus dem echten Output:
+
+```text
+ANK-02: 22 exports and 108 ordered argument defaults preserved.
+Export delta: msa_failures only; report formals preserved with trailing sections = NULL; print method registered.
+Installed refusal_patterns.csv SHA256: f22c6d1e00dbe2e0a832a564060302aad397ce98de058760f9a8830e1b222348
+Installed help includes all eleven statuses and the Clopper-Pearson reference.
+Installed msa_failures example: 0.008 s.
+New vignette chunk, with preceding original chunks evaluated: 0.013 s.
+CRAN-like new tests: 27 blocks; 18 skips; 73 passed expectations; 0 failed expectations; 0 errors; 0 warnings; active blocks 0.140 s.
+Combined example + vignette chunk + active new test blocks: 0.161 s.
+```
+
+Die 18 geschützten Blöcke folgen ADR-069 Nr. 6: alle neuen Fit-/Render-
+Blöcke und die gemessenen längeren Blöcke. Die neun übrigen Blöcke
+einschließlich des schnellen neuen Exports bleiben aktiv. Der Schutz
+greift nur in CRAN-ähnlichen Paketchecks, nicht in den vollständigen
+Unit-, Abnahme-, Mutations- oder CI-Läufen. Keine neue Check-Ausnahme.
+
+### Offene Handoff-Befunde und Prüfgrenzen
+
+**M4a-BUILD-01 — vorbestehender Ankerkonflikt; Entscheidung durch
+Reviewer/Betreiber erforderlich.** Ref: `test-validation-bias.R:29/73/99/118/129/154`,
+`test-validation-latent.R:21`, `test-validation-numeric.R:115`,
+`inst/validation/latent/reference_checks.R:62` und ADR-071 Nr. 2.3:
+„Die älteren installierten Kopien von ANK-TOL unter `inst/validation/`
+enthalten den Eintrag nicht und bleiben unverändert“.
+
+Der aktuelle Originalanker hat bereits bei BUILD-Beginn SHA-256
+`5b8e2bd0a54a4481c45caabb578aa3bfc1e590e157479607a1c07e4d32a0f7b2`.
+Die unveränderten Manifeste und Kopien unter numeric, latent, planning
+und m1d nennen weiterhin
+`dfa241fe399a817e725091cafa6047e0054e0bd50f4b53813d48459a474451fd`.
+Die Prüfungen gegen den vollständigen Originalhash scheitern daher
+vor einer fachlichen Gegenrechnung. Dieser Befund wird nicht durch
+Abschalten von REPO_ROOT in der Quellsuite verdeckt. Reproduktion auf
+den gesicherten Produktdateien vor BUILD:
+
+```sh
+Rscript --vanilla "$M4A_BUILD_DIR/run-suite.R" "$M4A_BUILD_DIR/before" tests/testthat '^validation-(bias|latent|numeric)$' baseline-validation
+```
+
+```text
+baseline-validation: 21 blocks; 2 failed expectations; 6 error blocks; 0 warnings; 0 skips; 184 passed expectations; elapsed 4.618 s
+Latent validation SHA-256 mismatch: /mnt/c/Users/Danie/dev/Llmsa/llmsa/reference/anchors/ANK-TOL.json
+Validation SHA-256 mismatch: /mnt/c/Users/Danie/dev/Llmsa/llmsa/reference/anchors/ANK-TOL.json
+```
+
+Handoff-Vorschlag: den Konflikt in BACKLOG aufnehmen und verbindlich
+entscheiden, wie Originalanker und eingefrorene Validierungsressourcen
+wieder konsistent werden. Dazu ist ein abgegrenzter Änderungsauftrag
+mit Herkunftsbeleg nötig; Hashprüfungen dürfen nicht gelockert werden.
+Im vorliegenden BUILD bleiben die nach ADR-071 eingefrorenen Ressourcen
+unverändert. Die lokale Gesamtsuite wird ausdrücklich nicht als grün erklärt.
+
+**M3d-BUILD-INFRA-01 / BL-86 — [INFRA], für den Builder nonblocking.**
+Ref: K-M3d-6, `test-m3d-6-report-conventions.R:119`,
+`setup-m3d.R:545`, `setup-m2.R:787`. Der unveränderte Replay verwendet
+`httr2::req_dry_run()` und damit einen in dieser Sandbox gesperrten
+Socket. Seine Fehlerzeilen liefern fehlende Metadaten; der Helfer endet
+beim JSON-Lesen, bevor der Bericht geprüft wird. Die direkte Diagnose
+liest nur Fehlertexte und bestätigt:
+
+```text
+Replay helper result: missing value where TRUE/FALSE needed
+Stored call errors only (no response content):
+System failure for: socket() (Operation not permitted)
+```
+
+Die unveränderte Abnahmedatei samt Setup wurde bytegleich in die
+Quellkopie vor BUILD übernommen und dort ebenfalls ausgeführt:
+
+```sh
+Rscript --vanilla "$M4A_BUILD_DIR/run-suite.R" "$M4A_BUILD_DIR/before" tests/acceptance '^m3d-6-' baseline-report-conventions
+```
+
+```text
+baseline-report-conventions: 7 blocks; 0 failed expectations; 1 error blocks; 0 warnings; 0 skips; 33 passed expectations; elapsed 5.510 s
+```
+
+Der bestehende Handoff bleibt: den unveränderten Prüfweg im regulären
+Gate-Umfeld mit lokalen Sockets ausführen. Kein fremder Test oder
+Backendcode wurde angepasst.
+
+Historische Differenzprüfungen zu K-M4q-4/-5 und K-M4r-5 sowie der
+Golden-ADR-Teil von K-M0-7 verwenden intern Git und wurden nicht
+gestartet. Die aktuellen Report-Unit-Tests, der API-Anker und die oben
+benannten direkten Regressionen wurden ausgeführt. Mutation bleibt
+einmal je Runde nach QA beim Orchestrator; ebenso Territoriumsprüfung,
+Phasen-Commit, sämtliche Gate-Fakten und Freigaben. Die drei
+Betriebssysteme und pkgdown sind weiterhin Betreiberprüfungen nach DONE.
+
+Der abschließende SHA-256-Abgleich (`python3 "$M4A_BUILD_DIR/verify-scope.py"`)
+prüft alle 548 vorab erfassten Pfade sowie sämtliche neuen Dateien im
+freigegebenen Umfang. Unverändert sind insbesondere 113 Abnahme-/Setup-
+Dateien, sechs Fixture-Dateien, je zwölf E2E-/Fuzz-Dateien, 66 Anker und
+vier M4a-Handoff-Dateien. Die öffentlichen Änderungen sind bytegleich
+im finalen Tarball; neue ausgelieferte Texte/Kommentare enthalten keine
+Arbeitsablauf-Kennungen oder Rollenwörter. Der ältere Inhalt dieses
+PROGRESS-Dokuments bleibt erhalten. Keine Git-Kommandos, keine fremden
+Territorien, keine Änderung an Schwellen, Gates oder Orchestrator-Zustand.
+Vollständige lokale Outputs und RDS-Ergebnisse liegen unter
+`$M4A_BUILD_DIR/logs/`; die maßgeblichen Auszüge sind hier festgehalten.
+
 ## M4r — BUILD, Runde 1 (10./11.12.2026)
 
 Der freigegebene PLAN (Runde 1) ist mit den verbindlichen Präzisierungen

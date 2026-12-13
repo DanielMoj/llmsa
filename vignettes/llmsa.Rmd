@@ -92,6 +92,23 @@ msa_counts(runs)
 A response that cannot be parsed is a failed measurement and is counted
 as such; it does not silently disappear.
 
+### Non-evaluable responses
+
+`msa_failures()` distinguishes content failures from backend errors and
+unexecuted calls. Its upper confidence bound uses items as the units,
+because repeated calls of an item are dependent. Refusal detection remains
+`not validated` until it is assessed against supplied labels.
+
+```{r failures, eval = requireNamespace("jsonlite", quietly = TRUE)}
+failures <- msa_failures(runs, levels = tiers)
+failures$summary
+```
+
+Subsequent analyses can treat non-evaluable answers as a separate category,
+count them as errors in a worst-case assessment, or route them to a human.
+The choice depends on the intended use; `msa_failures()` does not replace
+or estimate a missing answer.
+
 ## 3. Precision: variance components and gauge R&R
 
 For an ordinal outcome the model is a cumulative link mixed model; the

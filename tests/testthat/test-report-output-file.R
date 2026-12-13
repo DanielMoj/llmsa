@@ -1,10 +1,15 @@
 report_output_capture <- function(expr) {
   warnings <- messages <- character()
+  warning_conditions <- list()
   value <- tryCatch(withCallingHandlers(expr,
-    warning = function(w) { warnings <<- c(warnings, conditionMessage(w)); invokeRestart("muffleWarning") },
+    warning = function(w) {
+      warnings <<- c(warnings, conditionMessage(w))
+      warning_conditions[[length(warning_conditions) + 1L]] <<- w
+      invokeRestart("muffleWarning")
+    },
     message = function(m) { messages <<- c(messages, conditionMessage(m)); invokeRestart("muffleMessage") }),
     error = identity)
-  list(value = value, warnings = warnings, messages = messages)
+  list(value = value, warnings = warnings, messages = messages, warning_conditions = warning_conditions)
 }
 
 report_output_wd <- function() {
@@ -43,6 +48,9 @@ test_that("automatic report targets are unique temporary files with the format's
     expect_identical(length(got$warnings), if (mode == "omitted") 1L else 0L)
     expect_identical(got$messages, character())
     if (mode == "omitted") {
+      expect_null(conditionCall(got$warning_conditions[[1L]]))
+      # Own-output contract: the stable start of the transition warning.
+      expect_true(startsWith(got$warnings, "No `output_file` supplied; writing the report to the temporary directory '"))
       expect_match(got$warnings, "output_file", fixed = TRUE)
       expect_match(got$warnings, dirname(path), fixed = TRUE)
       expect_match(got$warnings, "0.3.x", fixed = TRUE)

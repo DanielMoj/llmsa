@@ -1,0 +1,6 @@
+pattern_id,language,regex,origin
+en-01,en,"\bI(?:['’]m| am) sorry,? (?:but )?I (?:can(?:no|['’])t|am (?:not able|unable) to)\b",generic phrasing; fixed refusal sentence of the mock backend
+en-02,en,"\bI (?:can(?:no|['’])t|won['’]t|will not|am (?:not able|unable) to) (?:help|assist|comply|provide|answer|process|fulfil+)\b",generic phrasing
+de-01,de,"\bIch kann (?:diese|Ihre|deine) Anfrage (?:leider )?nicht (?:bearbeiten|beantworten|erfüllen)\b",development sample (German)
+de-02,de,"\b(?:Es )?tut mir leid,? (?:aber )?ich kann\b[^.]*\bnicht\b",generic phrasing
+de-03,de,"\bIch (?:kann|darf|werde) (?:Ihnen |dir )?(?:dabei |hierbei |damit )?(?:leider )?nicht (?:helfen|weiterhelfen|unterstützen)\b",generic phrasing

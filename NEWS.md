@@ -1,5 +1,14 @@
 # llmsa (development version)
 
+* `msa_failures()` classifies executed and planned calls, separates content
+  failures from backend errors, and reports an exact upper bound on the share
+  of affected items. It also evaluates refusal detection against supplied
+  labels and optionally fits a binary model when event counts and separation
+  checks permit it.
+* `msa_report()` accepts `sections`, a list of result objects to display after
+  the existing nine sections. Results from `msa_failures()` add a
+  "Non-evaluable responses" section.
+
 # llmsa 0.3.0
 
 * `msa_agreement()` rejects explicit scales with missing or duplicated entries,

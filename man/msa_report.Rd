@@ -21,7 +21,8 @@ msa_report(
   output_format = "html_document",
   quiet = TRUE,
   assessment = NULL,
-  control_chart = NULL
+  control_chart = NULL,
+  sections = NULL
 )
 }
 \arguments{
@@ -71,6 +72,13 @@ lists TRUE counts and sorted index positions for each rule and \code{reject},
 and identifies the selected R_4s reading on consecutive values. Older
 objects without a reading attribute use the original range interpretation;
 an invalid reading attribute is an error.}
+
+\item{sections}{Optional list of result objects with a report section,
+currently results of \code{\link[=msa_failures]{msa_failures()}}. Each element adds one section after
+the existing nine, starting at section ten and in list order. Repeated
+classes are allowed. \code{NULL} or an empty list adds no sections. An
+unsupported element is an error naming its position before rendering.
+This argument is separate from \code{assessment$sections}.}
 }
 \value{
 The path of the rendered report, invisibly.

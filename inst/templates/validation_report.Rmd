@@ -33,6 +33,7 @@ params:
   contribution_thresholds: NULL
   package_version: ""
   rendered_at: ""
+  sections: NULL
 ---
 
 ```{r setup, include=FALSE}
@@ -283,4 +284,19 @@ if (nrow(params$model_metadata)) {
 si <- utils::sessionInfo()
 cat(paste(c(si$R.version$platform, paste("Packages:", paste(sort(names(si$otherPkgs)), collapse = ", ")),
             paste("Loaded:", paste(sort(names(si$loadedOnly)), collapse = ", "))), collapse = "\n"))
+```
+
+```{r additional-sections, results='asis'}
+for (i in seq_along(params$sections)) {
+  section <- params$sections[[i]]
+  cat("\n\n## ", 9L + i, ". ", section$title, "\n\n", sep = "")
+  for (block in section$blocks) {
+    if (block$type == "paragraph") {
+      cat(block$text, "\n\n", sep = "")
+    } else {
+      print(knitr::kable(block$data, format = "pipe", row.names = FALSE, caption = block$caption))
+      cat("\n\n")
+    }
+  }
+}
 ```

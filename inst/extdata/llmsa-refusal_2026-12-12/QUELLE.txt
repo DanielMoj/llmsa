@@ -1,0 +1,7 @@
+Source: project specification docs/05-ausbau-stufe1-2.md, msa_failures(), refusal pattern list.
+Date: 2026-12-12.
+License: MIT, as part of llmsa.
+Selection: the complete prescribed CSV code block, without content changes.
+Encoding: UTF-8, no BOM, LF line endings including a final LF.
+The list contains generic refusal phrases and no item content or recorded responses.
+The detection procedure is not validated without an assessment on labelled responses.

@@ -1,8 +1,8 @@
 test_that("the validation report renders", {
+  skip_in_cran_like_check()
   skip_if_not_installed("rmarkdown")
   skip_if_not_installed("knitr")
   skip_if_not(rmarkdown::pandoc_available(), "pandoc not available")
-  skip_on_cran()
   fit <- msa_fit(ic50_demo, type = "numeric")
   lv <- c("B", "LB", "VUS", "LP", "P")
   ag <- msa_agreement(acmg_demo, levels = lv, reference = "reference")
