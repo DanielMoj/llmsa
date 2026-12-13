@@ -344,7 +344,7 @@ Die Datei ist nicht versioniert; die Änderung ist lokal und kein Commit.
 
 ## 9. Nachtrag Block 1 (12.12.2026)
 
-Kein neues Gate. M4a, M4b, M4c, M4j, M6a, M4d, M5a, M4k und M4e laufen je mit den sieben Gates des Presets `r-paket`; `mutfull` ist nicht fällig (`MUTFULL_MILESTONES='M1c'`). Betreiberentscheidungen: ADR-069. Der Mutationslauf bricht seit ADR-068 je Mutant beim ersten fehlgeschlagenen Test ab (`MUT_FAIL_FAST=1`).
+Kein neues Gate. M4a, M4b, M4c, M4j, M6a, M4d, M5a, M4k und M4e laufen je mit den sieben Gates des Presets `r-paket`; `mutfull` ist nicht fällig (`MUTFULL_MILESTONES='M1c'`). Betreiberentscheidungen: ADR-069. Seit ADR-068 endet der Testlauf eines Mutanten vor der nächsten Testdatei, sobald ein Fehlschlag verbucht ist (`MUT_FAIL_FAST=1`).
 
 ### 9.1 Gates in Block 1
 
@@ -358,17 +358,17 @@ Kein neues Gate. M4a, M4b, M4c, M4j, M6a, M4d, M5a, M4k und M4e laufen je mit de
 | mutgate | Dateimenge je Meilenstein nach der Tabelle unten. Für keine dieser Mengen gibt es eine Baseline, es gilt `MUT_SCORE_MIN`. Abnahmetests, deren Name auf `-build` oder `-sim` endet, laufen je Mutant nicht mit; alle übrigen laufen mit und bleiben kurz | Querschnitt |
 | golden-adr | Anker entstehen in der ACCEPTANCE-Phase, das ADR des Reviewers im Plan-Review, beide vor `plan/<MS>`; das Gate vergleicht ab diesem Tag und ist davon nicht berührt (ADR-064 Nr. 9.4). Im BUILD entstehen Golden-Dateien unter `inst/extdata/` (M4a, M6a) und unter `inst/schema/` (M6a, M4k); das Gate verlangt dafür ein ADR im Diff des Meilensteins, das der Builder anlegt (ADR-069 Nr. 9) | K-M0-7 (Querschnitt) |
 
-Dateimengen des Mutationsgates und Schätzung der Läufe mit `MUT_FAIL_FAST=1` und 14 Workern (bestehende Dateien mit der Zahl ihres letzten Laufs und einem Zuschlag, neue Dateien mit 1,1 Mutanten je geschätzter Zeile; Dauer aus dem Lauf am Stand von M4p, 1 074 Mutanten in 4 h 04 min):
+Dateimengen des Mutationsgates und Schätzung der Läufe mit `MUT_FAIL_FAST=1` und 14 Workern (bestehende Dateien mit der Zahl ihres letzten Laufs und einem Zuschlag, neue Dateien mit 1,1 Mutanten je geschätzter Zeile; Dauer aus dem Lauf am Stand von M4p mit Template 1.2.1, 1 074 Mutanten in 3 h 59 min 47 s):
 
 | Meilenstein | Dateien unter `R/` | Mutanten, geschätzt | Dauer, geschätzt |
 | --- | --- | --- | --- |
-| M4a | `failures.R`, `report-sections.R`, `report.R` | 625 | 3,1 h |
+| M4a | `failures.R`, `report-sections.R`, `report.R` | 625 | 3,0 h |
 | M4b | `parse-sensitivity.R`, `parse-lenient.R`, `parse.R` | 585 | 3,0 h |
-| M4c | `diagnostics.R`, `arms.R`, `run.R`, `backends.R`, `report-data.R` | 1 156 | 6,7 h |
-| M4j | `seal.R` | 330 | 1,8 h |
+| M4c | `diagnostics.R`, `arms.R`, `run.R`, `backends.R`, `report-data.R` | 1 156 | 6,6 h |
+| M4j | `seal.R` | 330 | 1,7 h |
 | M6a | `jsonl.R` | 420 | 2,3 h |
 | M4d | `critical.R`, `resample.R` | 565 | 3,2 h |
-| M5a | `bridge.R`, `paired.R` | 920 | 5,4 h |
+| M5a | `bridge.R`, `paired.R` | 920 | 5,3 h |
 | M4k | `traceability.R` | 330 | 2,0 h |
 | M4e | `repeatability.R` | 400 | 2,5 h |
 

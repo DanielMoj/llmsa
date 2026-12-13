@@ -1,3 +1,5 @@
+# llmsa (development version)
+
 # llmsa 0.3.0
 
 * `msa_agreement()` rejects explicit scales with missing or duplicated entries,
