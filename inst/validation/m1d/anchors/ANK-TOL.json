@@ -1,7 +1,7 @@
 {
   "id": "ANK-TOL",
-  "title": "Toleranzen und Betreiberfestlegungen ohne Messwertcharakter (17 benannte Einträge)",
-  "criteria": ["docs/01 §2, §7, §8", "K-M1a-1", "K-M1a-3", "K-M1a-4", "K-M1a-6", "K-M1b-1", "K-M1b-2", "K-M1b-3", "K-M1b-5", "K-M1c-1", "K-M1c-3", "K-M1c-4", "K-M1d-5", "K-M1d-6", "K-M1d-7", "K-M2-1", "K-M2-3", "K-M2-6", "K-M2-7", "K-M3a-1", "K-M3a-2", "K-M3a-3", "K-M3a-5", "K-M3a-7", "K-M3b-2", "K-M3b-3", "K-M3b-5", "K-M3c-3", "K-M3c-4", "K-M3c-5", "K-M3c-6", "K-M3d-1", "K-M3d-2"],
+  "title": "Toleranzen und Betreiberfestlegungen ohne Messwertcharakter (18 benannte Einträge)",
+  "criteria": ["docs/01 §2, §7, §8", "K-M1a-1", "K-M1a-3", "K-M1a-4", "K-M1a-6", "K-M1b-1", "K-M1b-2", "K-M1b-3", "K-M1b-5", "K-M1c-1", "K-M1c-3", "K-M1c-4", "K-M1d-5", "K-M1d-6", "K-M1d-7", "K-M2-1", "K-M2-3", "K-M2-6", "K-M2-7", "K-M3a-1", "K-M3a-2", "K-M3a-3", "K-M3a-5", "K-M3a-7", "K-M3b-2", "K-M3b-3", "K-M3b-5", "K-M3c-3", "K-M3c-4", "K-M3c-5", "K-M3c-6", "K-M3d-1", "K-M3d-2", "K-M4a-7"],
   "value": {
     "reml_anova": {
       "component_tol_fraction_of_total_variance": 1e-4,
@@ -94,13 +94,19 @@
       "n": 10000,
       "seed": 20261024,
       "quote": "10.000, Seed 20261024"
+    },
+    "decompose_min_events": {
+      "events_per_parameter": 10,
+      "parameters": "Achsenabschnitt und je Faktor (Item, Prompt, Modell) mit mindestens zwei Stufen eine Varianz (docs/05 §M4a Nr. 5.2)",
+      "counted_at": "seltenere der zwei Ausprägungen: die Zahl der Ausfälle und die Zahl der Aufrufe mit ok erreichen je events_per_parameter mal die Zahl der Parameter",
+      "quote": "zehn Ereignisse je geschätztem Parameter (Achsenabschnitt und je Faktor eine Varianz), gezählt an der selteneren der zwei Ausprägungen"
     }
   },
   "unit": "je Eintrag benannt: relative oder absolute Toleranzen (dimensionslos bzw. in Einheiten der verglichenen Größe), Anteile der Gesamtvarianz σ²_TV, Faktoren von Monte-Carlo-Standardfehlern, Minuten, Byte, Anzahlen, Seeds",
   "tolerance": 0,
   "tolerance_note": "Betreiberfestlegungen, exakt",
   "source_url": "ANKER-TODO.md, Abschnitt „ANK-TOL — Toleranzen und Betreiberfestlegungen“",
-  "source": "Betreiberfestlegung: Vorschläge der Projektierung, am 24.10.2026, 22:20 vom Betreiber mit den neun Änderungen der Toleranzrevision bestätigt (OFFENE-PUNKTE §5c, Betreiberunterlage außerhalb des Repos); Spalte „Vorschlag“ der Tabelle in ANKER-TODO.md; reml_anova.optimizer und reml_anova.quote geändert am 28.10.2026 mit Betreiberentscheidung E3 (docs/decisions/ADR-016-betreiberentscheidungen-acceptance-m1a.md)",
+  "source": "Betreiberfestlegung: Vorschläge der Projektierung, am 24.10.2026, 22:20 vom Betreiber mit den neun Änderungen der Toleranzrevision bestätigt (OFFENE-PUNKTE §5c, Betreiberunterlage außerhalb des Repos); Spalte „Vorschlag“ der Tabelle in ANKER-TODO.md; reml_anova.optimizer und reml_anova.quote geändert am 28.10.2026 mit Betreiberentscheidung E3 (docs/decisions/ADR-016-betreiberentscheidungen-acceptance-m1a.md); decompose_min_events festgelegt am 12.12.2026 mit docs/decisions/ADR-069-betreiberentscheidungen-vor-block-1.md Nr. 8",
   "quote": "Vorschläge der Projektierung, am 24.10.2026, 22:20 vom Betreiber mit den Änderungen der Toleranzrevision bestätigt (OFFENE-PUNKTE §5c).",
   "quote_location": "ANKER-TODO.md, Abschnitt ANK-TOL, erster Absatz; die Werte stehen je Eintrag in der Spalte „Vorschlag“ (Feld quote je Eintrag, wörtlich)",
   "further_quotes": [
@@ -109,5 +115,5 @@
   ],
   "retrieved": "2026-10-27",
   "method": "Spalte „Vorschlag“ je Eintrag wörtlich übernommen (Feld quote) und als Zahlen kodiert. Die Datei war für ACCEPTANCE M0 vorgesehen, lag aber nicht vor; geerntet in ACCEPTANCE M2, weil docs/01 §7 die Größengrenze data_size für den neuen Ordner inst/extdata/items_ap1_2026-10-24/ verlangt, K-M2-3 parser_cases und K-M2-6 und K-M2-7 arithmetic, engine_ordinal und mc_factor verwenden.",
-  "verification": "OFFENE-PUNKTE §5c nennt dieselben Werte (reml_anova 1e-4 · σ²_TV; oracle 1e-4 · σ²_TV und 1e-8 relativ; invariance 1e-6 · σ²_TV; nist_digits 1e-8 und LRE-Regel; mc_factor 4 und 3; rptr 5e-4; engine_ordinal und package_compare 1e-8; parser_cases 10.000; data_size 1 MB, 100 KB, 3 MB, 5 MB; unverändert engine_boot, arithmetic, bias_report, frf2_unrepx, resume_cutpoints, n_check, sim_runtime). Nachtrag 28.10.2026 (ADR-016, E3): reml_anova gilt mit lmerControl(optimizer = \"bobyqa\") statt Standard-lmerControl, die Toleranz 1e-4 · σ²_TV bleibt; Messbefund der Acceptance M1a (ACC-5): mit Standard-lmerControl in 4 von 20 balancierten simulierten Plänen Abweichungen von 1.0e-4 bis 4.7e-4 · σ²_TV vom exakten ANOVA-Schätzer, mit bobyqa höchstens 2.0e-6 · σ²_TV. Die Spalte „Vorschlag“ von reml_anova in ANKER-TODO.md trägt denselben Wortlaut wie reml_anova.quote."
+  "verification": "OFFENE-PUNKTE §5c nennt dieselben Werte (reml_anova 1e-4 · σ²_TV; oracle 1e-4 · σ²_TV und 1e-8 relativ; invariance 1e-6 · σ²_TV; nist_digits 1e-8 und LRE-Regel; mc_factor 4 und 3; rptr 5e-4; engine_ordinal und package_compare 1e-8; parser_cases 10.000; data_size 1 MB, 100 KB, 3 MB, 5 MB; unverändert engine_boot, arithmetic, bias_report, frf2_unrepx, resume_cutpoints, n_check, sim_runtime). Nachtrag 28.10.2026 (ADR-016, E3): reml_anova gilt mit lmerControl(optimizer = \"bobyqa\") statt Standard-lmerControl, die Toleranz 1e-4 · σ²_TV bleibt; Messbefund der Acceptance M1a (ACC-5): mit Standard-lmerControl in 4 von 20 balancierten simulierten Plänen Abweichungen von 1.0e-4 bis 4.7e-4 · σ²_TV vom exakten ANOVA-Schätzer, mit bobyqa höchstens 2.0e-6 · σ²_TV. Die Spalte „Vorschlag“ von reml_anova in ANKER-TODO.md trägt denselben Wortlaut wie reml_anova.quote. Nachtrag 13.12.2026 (Reviewer, ACCEPTANCE M4a; ADR-069 Nr. 8 und Nr. 19): Eintrag decompose_min_events aus der Spalte „Vorschlag“ von ANKER-TODO.md, Abschnitt ANK-TOL, wörtlich übernommen (Feld quote) und als Zahl kodiert (events_per_parameter = 10); Betreiberfestlegung vom 12.12.2026, kein Messwert. Die Spalte „Begründung“ nennt als Orientierung Peduzzi et al. (1996), J Clin Epidemiol 49(12):1373–1379, gelesen nur in der Zusammenfassung; der Reviewer hat die Quelle nicht geprüft, der Wert beruht allein auf der Betreiberfestlegung."
 }

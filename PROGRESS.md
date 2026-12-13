@@ -1,5 +1,114 @@
 # PROGRESS — Langzeitgedächtnis des Builders
 
+## M4a — REWORK, Runde 2 (13.12.2026)
+
+Antwort auf das Code-Review und Verdict aus Runde 1. Der einzige
+blocking-Befund **E1** ist nach ADR-073 umgesetzt: Die vorhandenen
+Erzeuger haben die drei ANK-TOL-Kopien unter
+`inst/validation/{numeric,latent,m1d}/anchors/` aktualisiert. In den
+vier `SOURCES.json` dieser Ordner und von `planning` ändern sich
+ausschließlich die beiden Hashwerte von ANK-TOL. Der Planungs-Erzeuger
+lief nach `/tmp`; seine weiteren Manifestfelder wurden nicht ins Repo
+übernommen. Die sieben erwarteten Änderungen wurden byteweise gegen
+eine Sicherung geprüft. Damit ist M4a-BUILD-01 fachlich bearbeitet;
+die neuen Gate-Fakten und die Abnahme stehen noch aus.
+
+**E5** ist ebenfalls umgesetzt: `SHA256SUMS` des Verweigerungsmuster-
+Ordners nennt zusätzlich die unveränderte `QUELLE.txt`. ADR-072 Nr. 1
+begründet die Golden-Änderung; Nr. 3 führt die durch ADR-073 ersetzte
+Aussage nach. Musterliste, Herkunftstext und bestehende Prüfsummenzeile
+sind unverändert. **E2–E4** bleiben OUT-OF-TERRITORY, nonblocking
+(bestehende Tests dürfen in diesem Rework nicht geändert werden;
+BL-181 Nr. 1–4). **E6** bleibt OUT-OF-TERRITORY, [INFRA], nonblocking
+(Socket-Sperre; BL-86). BACKLOG wurde nicht geändert.
+
+Jede Befund-ID, ihre Fundstellen, die vollständigen Prüfkommandos und
+echte Output-Auszüge stehen in
+`orchestrator/handoff/M4a/REWORK-NOTES.md`. Keine ARBITER-Datei für M4a.
+Arbeitsverzeichnis der lokalen Belege:
+`/tmp/llmsa-m4a-rework-r2-0p58ebyi`; vorab 724 Dateihashes erfasst.
+Keine Git-Kommandos, keine neuen oder geänderten Tests, keine Änderung
+an R-Code, Originalankern, Toleranzen, Ergebnisdateien oder Gates.
+
+### Erzeugung und Integrität
+
+Ausgeführt aus der Repo-Wurzel, alle Exit 0:
+
+```sh
+Rscript data-raw/make_validation_numeric.R
+Rscript data-raw/make_validation_latent.R
+Rscript data-raw/make_validation_m1d.R
+Rscript data-raw/make_validation_planning.R --out /tmp/llmsa-m4a-rework-r2-0p58ebyi/planning-generated
+```
+
+```text
+Numeric validation inputs: 11 NIST tables; 5 byte-identical anchors; 224678 stored data bytes
+Latent validation inputs: 5 byte-identical anchors; SHA-256 provenance recorded
+M1d validation inputs: 11 byte-identical anchors; SHA-256 provenance recorded
+Planning inputs: 1 byte-identical anchor; 3 existing anchor copies reused; SHA-256 provenance recorded.
+```
+
+Die drei Kopien haben wie das Original SHA-256
+`5b8e2bd0a54a4481c45caabb578aa3bfc1e590e157479607a1c07e4d32a0f7b2`.
+Die 17 bisherigen Werte und `tolerance` bleiben unverändert, ebenso
+ANK-89, sämtliche NIST-Daten und alle weiteren Validierungsressourcen.
+`verify-artifacts.py` endet mit Exit 0. `sha256sum -c SHA256SUMS` im
+Musterlistenordner meldet `refusal_patterns.csv: OK` und `QUELLE.txt: OK`.
+
+### Ausgeführte Gegenprüfungen
+
+Alle fünf Quellstand-Läufe nutzen `REPO_ROOT`, `NOT_CRAN=true` und
+`testthat::test_dir(load_package = "source")`. Echter Abschlussoutput,
+jeweils Exit 0; Einzelkommandos und Logs im REWORK-Handoff:
+
+```text
+validation-unit: 48 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 923 passed expectations; elapsed 56.495 s
+acceptance-regression: 75 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 727 passed expectations; elapsed 64.448 s
+qa-regression: 7 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 245 passed expectations; elapsed 45.094 s
+m1d-findings: 11 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 112 passed expectations; elapsed 4.735 s
+planning-simulation: 1 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 59 passed expectations; elapsed 230.826 s
+```
+
+Das sind 142 Blöcke mit 2066 Erwartungen. Die M4a-Abnahme ist darin
+mit allen 39 Blöcken und 109 Erwartungen enthalten. Die zuvor roten
+Vignettenprüfungen ohne Git sowie QA-M1b-004 und QA-M3c-E2E-3 bestehen.
+Die unveränderte Planungssimulation rechnet je 1000 Wiederholungen
+(ANK-06), Seeds 20261109–20261112, und prüft auch die Vignettentabelle.
+
+`R CMD build --no-manual src` einschließlich aller Vignetten und
+`R CMD INSTALL --library=lib --install-tests llmsa_0.3.0.9000.tar.gz`
+enden mit Exit 0. Beide `R CMD check --as-cran --no-manual`-Läufe wie
+im lint-Gate, einmal ohne Suggests, behalten `REPO_ROOT` und enden
+mit Exit 0 und jeweils `Status: 2 NOTEs`, ohne ERROR oder WARNING im
+Check-Status. Die NOTEs nennen die Entwicklungsversion und die offline
+nicht prüfbare Systemzeit. Der Paketquellstand wurde ohne Git in ein
+temporäres Verzeichnis kopiert. Keine Abschaltung der Driftprüfung.
+
+**E2 bleibt reproduzierbar rot:** Die separate Prüfung von
+`test-failures.R` am installierten Paket mit `NOT_CRAN=true` und ohne
+`REPO_ROOT` ergibt Exit 1 und folgenden echten Output:
+
+```text
+Error in `local_mocked_bindings(system.file = function(...) "", .package = "llmsa")`: Can't find binding for `system.file`
+installed-failures: 18 blocks; 0 failed expectations; 1 error blocks; 0 warnings; 0 skips; 478 passed expectations
+```
+
+Dies ist der außerhalb des Rework-Auftrags liegende Testfehler aus
+BL-181, kein verschwiegener erfolgreicher Gesamtlauf. Die Socket-Belege
+zu E6 aus BUILD wurden erneut gelesen; das reguläre Gate meldete für
+K-M3d-6 bereits 52 erfolgreiche Erwartungen. Die vollständigen
+Abnahmedateien K-M1d-7 und K-M4q-6/-7 mit Git-Aufrufen bleiben beim
+Orchestrator. Unter `reports/mutation/` liegt nur `unmutated.json`;
+kein Mutant ist gelaufen, kein Äquivalenzclaim wird gestellt.
+`gates.json` bleibt unverändert auf Runde 1. Mutation, Gate-Neulauf,
+Territoriumsentscheidung, Review und Commit folgen im Harness.
+
+Die abschließende Hashprüfung (`verify-scope.py`, Exit 0) ergibt
+11 geänderte beziehungsweise neue Dateien: sieben E1-Ressourcen,
+das E5-Manifest, ADR-072, REWORK-NOTES und PROGRESS. Alle 17 R-Dateien,
+240 Testdateien, 66 Originalanker-Dateien, 32 Gate-Skripte und sechs
+Orchestrator-Hilfsdateien sind bytegleich; `gates.json` ist unverändert.
+
 ## M4a — BUILD, Runde 1 (13.12.2026)
 
 Der freigegebene PLAN ist mit ADR-070 und den bindenden Festlegungen von

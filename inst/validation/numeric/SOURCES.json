@@ -29,8 +29,8 @@
     "ANK-TOL": {
       "original": "reference/anchors/ANK-TOL.json",
       "copied": "inst/validation/numeric/anchors/ANK-TOL.json",
-      "original_sha256": "dfa241fe399a817e725091cafa6047e0054e0bd50f4b53813d48459a474451fd",
-      "copied_sha256": "dfa241fe399a817e725091cafa6047e0054e0bd50f4b53813d48459a474451fd"
+      "original_sha256": "5b8e2bd0a54a4481c45caabb578aa3bfc1e590e157479607a1c07e4d32a0f7b2",
+      "copied_sha256": "5b8e2bd0a54a4481c45caabb578aa3bfc1e590e157479607a1c07e4d32a0f7b2"
     }
   },
   "datasets": {
