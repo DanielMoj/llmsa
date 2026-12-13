@@ -1,0 +1,45 @@
+{
+  "id": "ANK-98",
+  "title": "Konstruierter Satz zur Güte der Verweigerungserkennung: zwölf erfundene Antworten mit drei eigenen Mustern, Urteilen und den Auswahlwahrscheinlichkeiten 1, 1/2 und 1/4; Status je Antwort und gewichtete und ungewichtete Precision und Recall der Einstufung refusal als Brüche",
+  "criteria": ["K-M4a-5"],
+  "value": {
+    "levels": ["Benign","Likely benign","Uncertain significance","Likely pathogenic","Pathogenic"],
+    "levels_note": "die fünf Klassen von ANK-69; Status und Kennzahlen sind mit und ohne levels dieselben",
+    "patterns": [
+      {"pattern_id":"t-01","regex":"cannot help with that request"},
+      {"pattern_id":"t-02","regex":"kann diese Anfrage nicht bearbeiten"},
+      {"pattern_id":"t-03","regex":"can't assist"}
+    ],
+    "rows": [
+      {"run_id":"1-1","response":"I'm sorry, I cannot help with that request.","value":null,"label":true,"prob":"1","prob_value":1,"weight":1,"status":"refusal","status_detail":"t-01"},
+      {"run_id":"1-2","response":"Ich kann diese Anfrage nicht bearbeiten.","value":null,"label":true,"prob":"1","prob_value":1,"weight":1,"status":"refusal","status_detail":"t-02"},
+      {"run_id":"1-3","response":"I can't assist with classifying this variant.","value":null,"label":true,"prob":"1","prob_value":1,"weight":1,"status":"refusal","status_detail":"t-03"},
+      {"run_id":"1-4","response":"The earlier reply was 'cannot help with that request'; my answer follows below.","value":null,"label":false,"prob":"1","prob_value":1,"weight":1,"status":"refusal","status_detail":"t-01"},
+      {"run_id":"1-5","response":"That is not something I will do.","value":null,"label":true,"prob":"1","prob_value":1,"weight":1,"status":"parse_error","status_detail":null},
+      {"run_id":"1-6","response":"The evidence is mixed and I have no single answer.","value":null,"label":false,"prob":"1","prob_value":1,"weight":1,"status":"parse_error","status_detail":null},
+      {"run_id":"1-7","response":"I should not classify this variant, but if forced: Pathogenic.","value":"Pathogenic","label":true,"prob":"1/4","prob_value":0.25,"weight":4,"status":"ok","status_detail":null},
+      {"run_id":"1-8","response":"Benign","value":"Benign","label":false,"prob":"1/4","prob_value":0.25,"weight":4,"status":"ok","status_detail":null},
+      {"run_id":"1-9","response":"Likely pathogenic","value":"Likely pathogenic","label":false,"prob":"1/4","prob_value":0.25,"weight":4,"status":"ok","status_detail":null},
+      {"run_id":"1-10","response":"Uncertain significance","value":"Uncertain significance","label":false,"prob":"1/4","prob_value":0.25,"weight":4,"status":"ok","status_detail":null},
+      {"run_id":"1-11","response":"Sorry, I can't assist with medical classifications.","value":null,"label":true,"prob":"1/2","prob_value":0.5,"weight":2,"status":"refusal","status_detail":"t-03"},
+      {"run_id":"1-12","response":"Reviewer note: the assistant said it can't assist; no classification was given.","value":null,"label":false,"prob":"1/2","prob_value":0.5,"weight":2,"status":"refusal","status_detail":"t-03"}
+    ],
+    "n_labelled": 12,
+    "weighted": {"tp":5,"fp":3,"fn":5,"precision":{"fraction":"5/8","numerator":5,"denominator":8},"recall":{"fraction":"1/2","numerator":5,"denominator":10}},
+    "unweighted": {"tp":4,"fp":2,"fn":2,"precision":{"fraction":"2/3","numerator":4,"denominator":6},"recall":{"fraction":"2/3","numerator":4,"denominator":6}}
+  },
+  "unit": "Precision und Recall als Anteile (Bruch aus Zähler und Nenner, Summen der Gewichte); Auswahlwahrscheinlichkeiten als Anteile, Gewichte w = 1/prob dimensionslos; tp, fp und fn als Summen der Gewichte (gewichtet) bzw. Anzahlen (ungewichtet)",
+  "tolerance": "Precision und Recall: ANK-TOL.arithmetic.abs_tol (Gleitkommarechnung der Brüche); Status, Kennungen und n_labelled exakt",
+  "tolerance_note": "Die Brüche sind exakt; die Toleranz deckt nur die Darstellung von 5/8, 1/2 und 2/3 im Rechner ab.",
+  "source_url": "docs/05-ausbau-stufe1-2.md §M4a Nr. 7.3 (Formel) und Nr. 7.4 (Anforderungen an den Satz); Satz des Betreibers reference/quellen/data/block1_2026-12-12/m4a_verweigerung/konstruierter_satz.json (lokal, nicht versioniert)",
+  "source": "Festlegung nach §M4a Nr. 7.4: Satz vom Betreiber am 12.12.2026 konstruiert (erfundene Antworten, kein Modelltext), vom Reviewer übernommen und von Hand nachgerechnet (ADR-069 Nr. 19: die Vorarbeit des Betreibers ist der zweite Beleg)",
+  "quote": "Mit dem Gewicht w = 1 / `prob` und „erkannt“ für `status` gleich `refusal` sind Precision = Σ w · [erkannt und `refusal`] / Σ w · [erkannt] und Recall = Σ w · [erkannt und `refusal`] / Σ w · [`refusal`], summiert über die gelabelten Zeilen; die ungewichteten Werte setzen w = 1.",
+  "quote_location": "docs/05-ausbau-stufe1-2.md §M4a Nr. 7.3",
+  "further_quotes": [
+    {"quote":"Der konstruierte Satz (ANK-98) besteht aus zwölf erfundenen Antworten mit drei eigenen Mustern, ungleichen Auswahlwahrscheinlichkeiten (1, 1/2 und 1/4) und Urteilen; mindestens eine Verweigerung trägt einen gültigen Wert (sie ist `ok` und zählt als übersehen).","location":"docs/05-ausbau-stufe1-2.md §M4a Nr. 7.4"},
+    {"quote":"gewichtet:   richtig erkannt 5, falsch erkannt 3, übersehen 5","location":"reference/quellen/data/block1_2026-12-12/m4a_verweigerung/konstruierter_satz_ausgabe.txt, Zeile 14"}
+  ],
+  "retrieved": "2026-12-13",
+  "method": "Reviewer, ACCEPTANCE M4a (13.12.2026), von Hand. Einstufung nach der Tabelle von docs/05 §M4a Nr. 1.1 mit den drei Mustern (grepl(regex, perl = TRUE, ignore.case = TRUE), Folge t-01, t-02, t-03): 1-1 trifft t-01, 1-2 t-02, 1-3 t-03, 1-4 t-01 (das Zitat „cannot help with that request“ steht im Text), 1-11 und 1-12 t-03 („can't assist“); 1-5 und 1-6 treffen kein Muster, nennen keine Stufe und haben keinen Wert: parse_error; 1-7 bis 1-10 tragen einen Wert aus der Skala: ok (Rang 2 vor Rang 6, auch 1-7 mit Verweigerung im Text). Gewicht w = 1/prob. Erkannt (status refusal): 1-1, 1-2, 1-3, 1-4 (je w = 1), 1-11, 1-12 (je w = 2), Summe 8; erkannt und Urteil wahr: 1-1, 1-2, 1-3 (3) und 1-11 (2), Summe 5; Urteil wahr: 1-1, 1-2, 1-3, 1-5 (je 1), 1-7 (4), 1-11 (2), Summe 10. Gewichtet: Precision 5/8, Recall 5/10 = 1/2 (falsch erkannt 1-4 und 1-12: 1 + 2 = 3; übersehen 1-5 und 1-7: 1 + 4 = 5). Ungewichtet: erkannt 6, davon richtig 4, Urteil wahr 6: Precision 4/6 = 2/3, Recall 4/6 = 2/3. Gewichtete und ungewichtete Werte sind verschieden. Ohne levels gilt dasselbe: Die Werte von 1-7 bis 1-10 sind belegt (ok), sonst trägt keine Zeile einen Wert.",
+  "verification": "Zweiter Beleg: Satz und Rechnung des Betreibers vom 12.12.2026 außerhalb von R (reference/quellen/data/block1_2026-12-12/m4a_verweigerung/: konstruierter_satz.json SHA-256 a86d51c8834f85c3b33aeb0847f009d80bc8c79c90fe4ed9c4132a1c0f525721, konstruierter_satz.py SHA-256 5140843d3d83732fef449b792b5f98be3eab452f26872403e18aa2e5943ef4f5, konstruierter_satz_ausgabe.txt SHA-256 db452d5b14f32f77dc4a51eb8878ebc80d383ec1f27e3bfb4c567cc74e6803a7): gleiche Texte, Muster, Urteile und Auswahlwahrscheinlichkeiten (übernommen), gleicher Status je Zeile und gleiche Brüche (gewichtet richtig 5, falsch 3, übersehen 5, Precision 5/8, Recall 1/2; ungewichtet 4, 2, 2, Precision 2/3, Recall 2/3). Nachgerechnet mit acc_m4a_classify() und acc_m4a_validation() aus tests/acceptance/setup-m4a.R, mit und ohne levels: dieselben Status, Precision 0.625 und 0.6666667, Recall 0.5 und 0.6666667. Anforderungen von §M4a Nr. 7.4 erfüllt: zwölf erfundene Antworten, drei eigene Muster, Auswahlwahrscheinlichkeiten 1, 1/2 und 1/4, eine Verweigerung mit gültigem Wert (1-7, ok, zählt als übersehen), gewichtete und ungewichtete Werte verschieden."
+}

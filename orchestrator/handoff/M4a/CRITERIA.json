@@ -1,0 +1,239 @@
+{
+  "criteria": [
+    {
+      "id": "K-M4a-1",
+      "quote": "**K-M4a-1:** `msa_failures(runs)$calls` enthält für jeden Aufruf des Plans und jede Zeile von `runs` genau eine Zeile, und `status` ist dort der erste zutreffende Code der Vorrangfolge von §M4a Nr. 1; das gilt für jede Kombination des Generators nach §M4a Nr. 1.9 (Umfang und Seed der erzeugten Antworttexte: `ankerRef: ANK-TOL.parser_cases`), verglichen mit einer vom Produkt unabhängigen Umsetzung der Tabelle. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    },
+    {
+      "id": "K-M4a-2",
+      "quote": "**K-M4a-2:** In `msa_failures()$summary` ist `upper` je Zeile die exakte einseitige obere Grenze nach Clopper und Pearson für `items_nonevaluable` von `items` zum Niveau `conf_level`: Sie stimmt mit `stats::binom.test(x, n, alternative = \"less\", conf.level = conf_level)$conf.int[2]` und mit der geschlossenen Rechnung nach §M4a Nr. 3.3 überein, je innerhalb von `ankerRef: ANK-TOL.package_compare`, auch bei x = 0 und bei x = n. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    },
+    {
+      "id": "K-M4a-3",
+      "quote": "**K-M4a-3:** Aufrufe mit `backend_error`, `timeout` oder `not_run` gehen in keine Itemzahl und in keine Zerlegung ein: `items`, `items_nonevaluable`, `prop_items` und `upper` jeder Zeile von `$summary` und das Feld `$decomposition` sind gleich denen des Aufrufs auf denselben Daten ohne diese Aufrufe (§M4a Nr. 4.3), und `$backend` nennt sie je Block, Stunde und Code mit Anzahl, erstem und letztem Zeitstempel. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    },
+    {
+      "id": "K-M4a-4",
+      "quote": "**K-M4a-4:** Auf den zwei AP1-Läufen (geschützte Dateien nach §M4a Nr. 7) stimmen die Zählungen von `msa_failures(by = c(\"model\", \"prompt\", \"block\"))` je Modell, Prompt, Block und Code und, mit `by = c(\"model\", \"prompt\")`, die Zahl der Items und der Items mit mindestens einem inhaltlichen Ausfall je Modell und Prompt mit `ankerRef: ANK-97` überein; der Abnahmetest schlägt fehl, wenn eine der Dateien fehlt. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    },
+    {
+      "id": "K-M4a-5",
+      "quote": "**K-M4a-5:** Auf dem konstruierten Satz (`ankerRef: ANK-98`) gleichen die gewichtete und die ungewichtete Precision und der gewichtete und der ungewichtete Recall der Einstufung `refusal`, die `msa_failures(labels = , refusal_patterns = )` ausgibt, den von Hand gerechneten Werten des Ankers innerhalb von `ankerRef: ANK-TOL.arithmetic`; ohne `labels` ist `$refusal_validation$status` gleich `\"not validated\"`. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    },
+    {
+      "id": "K-M4a-6",
+      "quote": "**K-M4a-6:** Mit `sections = list(f)` für ein Ergebnis `f` von `msa_failures()` enthält der HTML-Bericht von `msa_report()` hinter Abschnitt 9 genau einen weiteren Abschnitt mit der Überschrift „10. Non-evaluable responses“, und jede dort gedruckte Zahl gleicht dem Wert in `f` in den Formaten von §M4a Nr. 6.4; ohne `sections` endet der Bericht mit Abschnitt 9. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    },
+    {
+      "id": "K-M4a-7",
+      "quote": "**K-M4a-7:** Mit `decompose = TRUE` enthält `$decomposition` einen Fit genau dann, wenn die Bedingungen von §M4a Nr. 5.2 gelten (Mindestzahl: `ankerRef: ANK-TOL.decompose_min_events`); dann stimmt `msa_grr()` auf diesem Fit mit `msa_grr()` auf dem direkten Aufruf von `msa_fit()` nach §M4a Nr. 5.3 am selben Stand überein (`identical()`), sonst ist `$decomposition$status` gleich `\"not estimated\"`, und `reason` nennt `too_few_events` oder `separation`. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    }
+  ],
+  "open": [
+    {
+      "id": "ACC-1",
+      "status": "Anker erhoben in ACCEPTANCE M4a (13.12.2026)",
+      "ref": "ANKER-TODO.md, Abschnitt M4a, Zeile ANK-97; docs/05 §M4a Nr. 7.1 Z. 404: „Die zwei AP1-Läufe (englische und deutsche Prompts, je Hauptplan und Robustheitsplan) liegen als SQLite-Dateien lokal unter `reference/quellen/data/ap1/`; Dateinamen und SHA-256 stehen im Anker.“; Nr. 7.2 Z. 405: „Der Reviewer erhebt ihn mit einem eigenen Skript ohne Code des Pakets nach der Tabelle aus Nr. 1 und der Liste aus Nr. 2.“",
+      "kind": "Anker",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "ANK-97 neu (K-M4a-4): je Lauf (en: ap1_runs_3_nach_nachholen.sqlite, SHA-256 e43926bd…9a25; de: ap1_de_3_nach_faltung.sqlite, SHA-256 d4874511…b759; je 9090 Zeilen der Tabelle runs) planned und die elf Zählungen n_<code> je Modell, Prompt und Block (54 Gruppen) und items und items_nonevaluable je Modell und Prompt (45 Gruppen). Erhoben mit der Mini-Referenz acc_m4a_classify() und acc_m4a_summary() aus tests/acceptance/setup-m4a.R, ohne Code des Pakets, levels = die fünf Klassen von ANK-69, Vorgabeliste aus dem Codeblock von §M4a Nr. 2.1 (SHA-256 geprüft). Ergebnis en: 8992 ok, 52 truncated, 46 backend_error; de: 8988 ok, 75 truncated, 21 refusal (alle de-01), 6 backend_error; kein timeout, empty, content_filter, out_of_scale, ambiguous, parse_error oder not_run (die Dateien tragen keinen Plan). Zweiter Beleg: Nachzählung des Betreibers vom 12.12.2026 außerhalb von R; Zählungen je Code gleich in allen 73 (en) und 75 (de) Zellen über 0, wenn ihr Code text_no_value als refusal gelesen wird (ihr Skript wendet die Liste nicht an); items_nonevaluable gleich in allen 90 Gruppen; items weicht in sieben Gruppen um 1 bis 2 ab, weil die Nachzählung jedes Item mit einer Zeile zählt, §M4a Nr. 3.2 aber nur Items mit einem inhaltlichen Status (diese Items haben in der Gruppe nur Backendfehler); der Anker folgt Nr. 3.2. Der Hintergrund von Nr. 2.5 ist nachgerechnet (Block 1: 12 670 Antworten mit Wert ohne Treffer, 12 Antworten mit Text ohne Wert, alle getroffen). Der Anker enthält Zählungen, keinen Antworttext; die Dateien bleiben außerhalb des Repos."
+    },
+    {
+      "id": "ACC-2",
+      "status": "Anker erhoben in ACCEPTANCE M4a (13.12.2026)",
+      "ref": "ANKER-TODO.md, Abschnitt M4a, Zeile ANK-98; docs/05 §M4a Nr. 7.4 Z. 407: „Der Anker nennt Texte, Muster, Urteile, Auswahlwahrscheinlichkeiten und die von Hand gerechneten Werte als Brüche; gewichtete und ungewichtete Werte sind verschieden.“",
+      "kind": "Anker",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "ANK-98 neu (K-M4a-5): der konstruierte Satz des Betreibers vom 12.12.2026 (zwölf erfundene Antworten, drei eigene Muster t-01 bis t-03, Urteile, Auswahlwahrscheinlichkeiten 1, 1/2 und 1/4) übernommen und von Hand nachgerechnet: Status je Antwort nach §M4a Nr. 1.1 (sechs refusal, zwei parse_error, vier ok; 1-7 ist eine Verweigerung mit gültigem Wert, also ok und übersehen), gewichtet Precision 5/8 und Recall 1/2, ungewichtet Precision 2/3 und Recall 2/3. Zweiter Beleg: Satz, Skript und Ausgabe des Betreibers (SHA-256 im Anker), gleiche Status und Brüche; mit acc_m4a_classify() und acc_m4a_validation() mit und ohne levels nachgerechnet. Die Tests nehmen prob als Zahl (prob_value) und vergleichen innerhalb von ANK-TOL.arithmetic."
+    },
+    {
+      "id": "ACC-3",
+      "status": "Anker ergänzt in ACCEPTANCE M4a (13.12.2026)",
+      "ref": "ANKER-TODO.md, Abschnitt M4a, Zeile ANK-TOL.decompose_min_events; ADR-069 Nr. 8: „Neue Toleranzen: `ANK-TOL.decompose_min_events` (zehn Ereignisse je geschätztem Parameter, gezählt an der selteneren Ausprägung)“; docs/05 §M4a Nr. 5.2 Z. 389",
+      "kind": "Anker",
+      "owner": "Reviewer, Betreiber",
+      "blocking_builder": false,
+      "note": "ANK-TOL.decompose_min_events neu (K-M4a-7): events_per_parameter = 10; parameters = Achsenabschnitt und je Faktor Item, Prompt, Modell mit mindestens zwei Stufen eine Varianz; gezählt an beiden Ausprägungen (Ausfälle und ok erreichen je 10 mal die Zahl der Parameter, §M4a Nr. 5.2). Der Wert beruht allein auf der Festlegung des Betreibers in ADR-069 Nr. 8; eine Quelle hat der Reviewer nicht geprüft. Titel auf 18 benannte Einträge, criteria um K-M4a-7 ergänzt; die übrigen Einträge unverändert."
+    },
+    {
+      "id": "ACC-4",
+      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "ref": "docs/05 §M4a Nr. 1.1 Z. 332 (timeout): „`error` ist belegt und meldet keine leere Antwort (Nr. 1.3), und der Fehlertext enthält `timed out` oder `timeout` ohne Rücksicht auf Groß- und Kleinschreibung, oder eine Spalte `http_status` nennt 408 oder 504“; Z. 333 (backend_error); Nr. 1.3 Z. 344: „Solche Zeilen sind kein Backendfehler“; Nr. 4.1 Z. 382; „Nicht in M4a“ Z. 438",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Lesart des Abnahmetests: timeout gilt, wenn error belegt ist und keine leere Antwort meldet und zusätzlich der Fehlertext timed out oder timeout enthält oder http_status 408 oder 504 nennt. Ein http_status 408 oder 504 ohne belegten Fehlertext oder bei einem Text, der mit „Empty response:“ beginnt, macht die Zeile nicht zum timeout; sie wird nach den übrigen Zeilen der Tabelle eingestuft. Gründe: Rang 1 umfasst die Backendfehler, und beide Zeilen von Rang 1 setzen einen belegten Fehlertext ohne leere Antwort voraus; nach Nr. 1.3 ist eine Zeile mit leerer Antwort nie ein Backendfehler, timeout steht aber in $backend als Backendfehler (Nr. 4.1). Die Zeilen, an denen sich die zwei Lesarten unterscheiden (5267 der 14 871 Aufrufe des Generators mit http_status), prüft ein eigener Testblock („http_status 408 or 504 without a belegter backend error text (reading ACC-4)“); die übrigen Blöcke vergleichen sie nicht, und K-M4a-2 prüft für diesen Datensatz nur upper gegen items und items_nonevaluable der eigenen Zeile. Kippt die Lesart, ändert sich nur dieser Block."
+    },
+    {
+      "id": "ACC-5",
+      "status": "Lücke, festgehalten in ACCEPTANCE M4a (13.12.2026); Entscheidung durch den Betreiber",
+      "ref": "docs/05 §M4a Nr. 1.3 Z. 344: „Mit `finish_reason` `length` sind sie `truncated`, mit `content_filter` `content_filter`, sonst `empty`.“; Nr. 1.4 Z. 345: „Der Inhalt ist leer, wenn `error` eine leere Antwort meldet oder `response` fehlt (`NA`) oder nur aus Leerraum besteht. Fehlt die Spalte `response`, gilt kein Inhalt als leer, und kein Muster trifft.“",
+      "kind": "Lücke",
+      "owner": "Betreiber",
+      "blocking_builder": false,
+      "note": "Fehlt die Spalte response und meldet error eine leere Antwort, ohne dass finish_reason length oder content_filter ist (und ohne gültigen Wert), ergibt Nr. 1.3 empty, der letzte Satz von Nr. 1.4 wörtlich gelesen aber keinen leeren Inhalt und damit parse_error. Der Abnahmetest entscheidet das nicht: Die Mini-Referenz gibt solchen Zeilen keinen Status, und die Variante ohne Spalte response lässt sie weg (mit und ohne levels; 336 Zeilen). Alle übrigen Zeilen ohne Spalte response werden verglichen. Der Builder hält seine Lesart im ADR des Meilensteins fest; der Betreiber entscheidet, ob ein Test dazukommt."
+    },
+    {
+      "id": "ACC-6",
+      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "ref": "docs/05 §M4a Nr. 1.2 Z. 343: „„Belegt“ heißt: nicht `NA` und nicht die leere Zeichenkette.“; Nr. 1.4 Z. 345 („nur aus Leerraum besteht“); Nr. 1.10 Z. 351 („verglichen als Text“)",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Leerraum in response sind Leerzeichen, Tabulator, Wagenrücklauf und Zeilenvorschub; der Generator nutzt \"\", \" \", \"\\t\", \"\\n \\n\" und \" \\r\\n\\t \" (andere Leerzeichen wie U+00A0 oder \\v kommen nicht vor). „Belegt“ gilt für error, value, meta und status als Text: nicht NA und nicht \"\". value ist eine der Stufen, wenn sein Text einer Stufe zeichengleich ist (ohne Umwandlung von Groß- und Kleinschreibung oder Leerraum); die Werte des Generators sind die fünf Klassen, \"Possibly benign\", \"VUS\" und \"class 3\". Ein Fehlertext meldet eine leere Antwort, wenn er mit „Empty response:“ beginnt (die vier Texte aus R/run.R:88–96); „Upstream reported: Empty response: no choices.“ ist ein Backendtext."
+    },
+    {
+      "id": "ACC-7",
+      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "ref": "docs/05 §M4a Nr. 1.7 Z. 348: „`finish_reason` ist das Feld dieses Namens im JSON-Objekt der Spalte `meta`, verglichen in Kleinbuchstaben. Ohne Spalte `meta`, bei fehlendem oder unlesbarem Eintrag und ohne das Feld ist es unbekannt.“",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "finish_reason ist das Feld der obersten Ebene des JSON-Objekts, wenn es ein einzelner Text ist, in Kleinbuchstaben. Unbekannt sind: NA, \"\", ein JSON-Objekt ohne das Feld, unlesbares JSON ('{\"finish_reason\":' und 'not json') und die fehlende Spalte. Der Generator nutzt die Schreibweisen stop/STOP, length/Length, content_filter/CONTENT_FILTER und error/Error. Nicht geprüft: JSON null oder ein Wert, der kein Text ist, ein Feld finish_reason nur in verschachtelten Objekten, Werte anderer Anbieter, der Fehler ohne jsonlite (ACC-20). status_detail finish_reason_unknown gilt nur bei empty mit unbekanntem finish_reason (Nr. 1.8)."
+    },
+    {
+      "id": "ACC-8",
+      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "ref": "docs/05 §M4a Nr. 1.5 Z. 346: „Stufen im Text (Rang 8) werden gesucht wie in `parse_choice(whole_word = TRUE)`“",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Die Mini-Referenz zerlegt die Antwort nach tolower() in die maximalen Folgen von [[:alnum:]] (in UTF-8 zählen é, ü und ß als Buchstaben) und sucht die Stufen über den ganzen Text, Stufen mit mehr Wörtern zuerst; ein Wort, das eine längere Stufe belegt, zählt nicht noch einmal. Mindestens zwei verschiedene Stufen ergeben ambiguous; dieselbe Stufe mehrfach zählt einmal. Für die fünf Klassen von ANK-69 gleicht das der Suche von links nach rechts in parse_choice(whole_word = TRUE), weil keine Klasse aus zwei Wörtern mit einem Wort endet, mit dem eine andere beginnt; die Probe mit einer Umsetzung von links nach rechts gibt auf allen Generatordaten dieselben Status. Gesucht wird nur mit übergebenem levels und vorhandener Spalte response."
+    },
+    {
+      "id": "ACC-9",
+      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "ref": "docs/05 K-M4a-1 Z. 315 („enthält für jeden Aufruf des Plans und jede Zeile von `runs` genau eine Zeile“); Nr. 1.6 Z. 347 („Ein Aufruf ist durch `block`, `item_id`, `prompt_id`, `model_id` und `rep` bestimmt, bei einem Lauf mit Versuchsarmen (Spalte `arm`, §M4c) zusätzlich durch `arm`; fehlt `block`, gilt Block 1.“)",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "$calls ist ein data.frame mit mindestens den Spalten block, item_id, prompt_id, model_id, rep (mit Spalte arm in runs auch arm), status und status_detail; weitere Spalten sind frei. Zeilen werden über den Schlüssel als Text abgeglichen (block \"1\", wenn die Spalte fehlt), ihre Folge ist frei. Verlangt sind je Zeile von runs und je Aufruf des Plans ohne Zeile genau eine Zeile, keine weitere; status mit identischem Text, status_detail ebenso (NA gleich NA). Aufrufe des Plans ohne Zeile haben status not_run und status_detail NA."
+    },
+    {
+      "id": "ACC-10",
+      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "ref": "docs/05 §M4a Nr. 1.9 Z. 350 (Generator); ANK-TOL.parser_cases",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Zwei Datensätze: A mit Spalte http_status (200, 408, 429, 504) und B ohne. Jede Kombination aus error (fehlt: NA und \"\"; Backendtext: 5 Texte, darunter HTTP 429 und 500 und „Upstream reported: Empty response: no choices.“; Zeitüberschreitung: 5 Texte; jeder der vier Texte für leere Antworten), finish_reason (unbekannt: 5 Formen; stop, length, content_filter, error: je 2), response (fehlt NA; leer \"\"; nur Leerraum: 4; Verweigerung: 9 Texte in Deutsch und Englisch, auch in Groß- und Kleinschreibung und einer mit zwei Stufen; eine Stufe: 6; zwei Stufen: 5; sonstiger Text) und value (fehlt: NA und \"\"; Stufe: die fünf Klassen; keine Stufe: 3) steht zweimal in runs, einmal als Aufruf des Plans und einmal außerhalb; Aufrufe des Plans ohne Zeile sind not_run (A 41, B 49); levels übergeben oder nicht. Die Formen einer Kategorie wechseln reihum. Die sonstigen Texte: 10 000 mit Seed 20261024 (ANK-TOL.parser_cases); A nimmt Text 1 bis 840 in den Kombinationen und Text 1051 bis 10 000 in weiteren Zeilen, die reihum durch die übrigen Kombinationen laufen; B nimmt Text 841 bis 1050. Der Plan kommt aus msa_design(order = \"fixed\"). Varianten von B: ohne Spalte meta, error, response (ACC-5) oder block, ohne Plan, mit zwei Armen ohne Plan, mit importierter Spalte status, mit eigener Musterliste."
+    },
+    {
+      "id": "ACC-11",
+      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "ref": "docs/05 §M4a Nr. 1.6 Z. 347 („Enthält `runs` denselben Aufruf mehrfach, endet `msa_failures()` mit einem Fehler, der die Zahl der mehrfachen Aufrufe nennt.“); Nr. 1.8 Z. 349",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Import: Ein belegter Eintrag der Spalte status ersetzt die Einstufung seiner Zeile, auch not_run oder ein Code, den die Zeile sonst nicht erreichte; status_detail kommt dann aus der Spalte status_detail von runs (verglichen nur, wenn die Spalte da ist; ohne sie ist status_detail importierter Zeilen nicht festgelegt und ungeprüft). Fehler mit der Zahl der Zeilen und dem Namen runs: sieben Einträge außerhalb der elf Codes; fünf Einträge ok ohne belegtes value. Mehrfache Aufrufe: drei Aufrufe stehen je zweimal; die Meldung nennt runs und die Zahl 3 (beide Zählweisen, zusätzliche Zeilen und mehrfache Aufrufe, ergeben 3)."
+    },
+    {
+      "id": "ACC-12",
+      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "ref": "docs/05 §M4a Nr. 1.10 Z. 351 („Jede ungültige Eingabe endet mit einem benannten Fehler, der das Argument nennt (ADR-062 Nr. 1.1); `conditionCall()` ist `NULL`.“); Nr. 2.3 Z. 369; Nr. 6.1 Z. 395; Nr. 7.3 Z. 406",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Benannter Fehler nach ADR-062 Nr. 1.1: Klasse error, die Meldung enthält den Namen des Arguments (grepl(fixed = TRUE)); bei msa_failures() zusätzlich conditionCall() NULL. Geprüfte ungültige Eingaben: runs ohne Spalte value oder item_id, runs als Text; by \"item\", \"arm\" ohne Spalte arm, by = 1; conf_level 1, 0, 1.5, NA, Länge 2, Text; decompose NA, Text, Länge 2; levels mit NA oder doppeltem Eintrag; refusal_patterns als Text, ohne regex, ohne Zeilen, mit doppelter pattern_id, mit regex NA, mit einem Ausdruck, der sich nicht übersetzen lässt (die Meldung nennt refusal_patterns und die Kennung bad-1); labels nach ACC-17; sections nach ACC-18. Gültig und ungeprüft bleiben by = character() (eine Zeile über alles, in K-M4a-2 und K-M4a-3 genutzt) und levels = character()."
+    },
+    {
+      "id": "ACC-13",
+      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "ref": "docs/05 §M4a Nr. 3.1 Z. 375 („aufsteigend nach diesen Spalten in der Folge von `order(method = \"radix\")` auf UTF-8-Text (unabhängig von der Locale)“); Nr. 3.2 Z. 376; Nr. 3.3 Z. 377",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "$summary: Die Spalten aus by heißen wie in runs (model_id, prompt_id, block, arm) oder wie der Eintrag von by (model, prompt); beides gilt. Eine Zeile je Kombination der Werte unter den Aufrufen, auch für Gruppen nur mit not_run oder Backendfehlern (dann items 0, prop_items NA, upper NA). Folge: order(method = \"radix\") auf den Werten als Text in der Folge von by; die Daten von K-M4a-2 stehen in umgekehrter Planfolge, und ihre Kennungen ordnen sich nach radix anders als ohne Rücksicht auf Groß- und Kleinschreibung (\"Zeta\" < \"_m\" < \"alpha\", \"P2\" < \"p1\" < \"p10\"). Grenze: Auf dem Prüfrechner sind nur die Locales C, C.utf8 und POSIX installiert; eine Sortierung nach der Locale fiele hier nicht auf. Zählungen exakt, ihre Summe gleich planned; prop_items innerhalb von ANK-TOL.arithmetic; upper gegen geschlossene Rechnung und binom.test() je innerhalb von ANK-TOL.package_compare, bei items = 0 NA. Geprüft für conf_level 0.95 (Vorgabe), 0.9, 0.99, 0.8 und by Vorgabe, c(\"prompt\", \"model\"), \"block\", character(), c(\"model\", \"prompt\", \"block\"); Fälle x = 0, x = n, 0 < x < n, n = 0 und n = 1."
+    },
+    {
+      "id": "ACC-14",
+      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "ref": "docs/05 K-M4a-3 Z. 317; §M4a Nr. 4.3 Z. 384: „„Ohne diese Aufrufe“ in K-M4a-3 heißt: derselbe Aufruf auf den Zeilen von `runs`, die einen inhaltlichen Status haben, ohne das Attribut `design`.“",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "„Gleich“ heißt identical() je Zeile für items, items_nonevaluable, prop_items und upper, Zeilen über die Werte von by als Text abgeglichen. Eine Zeile des vollen Aufrufs ohne Gegenstück (Gruppe nur mit Backendfehlern, timeout oder not_run; im Test Modell m0) hat items 0, items_nonevaluable 0, prop_items NA und upper NA. $decomposition: jedes Feld außer fit identical(), fit in beiden oder in keinem, mit Fits msa_grr() identical() (wie K-M4a-7). Daten: Studie mit 24 Items, 2 Prompts, 2 Modellen, 2 Wiederholungen, 2 Blöcken (Seed 20261214; 4 % ohne Zeile, 4 % Backendfehler, 3 % timeout; Item i24 bei m2 und p2 nur Backendfehler) und sechs Aufrufe von m0 außerhalb des Plans; by Vorgabe, \"block\", c(\"model\", \"prompt\", \"block\"), character(), \"prompt\"; conf_level Vorgabe und 0.8; levels übergeben und nicht. Zerlegung: geschätzt (Studie), not requested, too_few_events (kleiner Lauf mit vier Backendfehlern und Zeitüberschreitungen)."
+    },
+    {
+      "id": "ACC-15",
+      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "ref": "docs/05 §M4a Nr. 4.1 Z. 382; Nr. 4.2 Z. 383 („`not_run` steht nur in `$calls` und in den Zählungen von `$summary`.“)",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "$backend: je Block, Fenster und Code eine Zeile nur für backend_error und timeout; window sind die ersten 13 Zeichen von timestamp; first und last der kleinste und größte Zeitstempel als Text (Bytefolge, wie sort(method = \"radix\")); block als Text verglichen; Folge der Zeilen frei. Die Testdaten haben je Block einen Zeitversatz (Block 1 +0100 über 09 bis 11 Uhr, Block 2 +0000 von 23 bis 01 Uhr mit Datumswechsel), sodass Text- und Zeitfolge übereinstimmen. Ohne Spalte timestamp sind window, first und last NA. Ohne Backendfehler und Zeitüberschreitungen hat $backend null Zeilen und die Spalten block, window, status, n, first, last."
+    },
+    {
+      "id": "ACC-16",
+      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "ref": "docs/05 §M4a Nr. 7.1 Z. 404 („Der Abnahmetest liest die Tabelle `runs` nur lesend, übergibt als `levels` die fünf Klassen der Skala und nutzt die Vorgabeliste.“); ADR-069 Nr. 9",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "K-M4a-4: Der Test öffnet jede Datei mit RSQLite::SQLITE_RO, prüft vorher die SHA-256 aus ANK-97 und liest die Tabelle runs ganz; as_msa_runs() ohne Plan (kein not_run); levels = die fünf Klassen von ANK-69, refusal_patterns = NULL. Verglichen exakt: planned und die elf n_<code> je Modell, Prompt und Block (by = c(\"model\", \"prompt\", \"block\")) und items und items_nonevaluable je Modell und Prompt (by = c(\"model\", \"prompt\")); Gruppen über die Werte als Text abgeglichen, keine fehlende und keine zusätzliche. Fehlt eine Datei oder trägt sie eine andere SHA-256, endet der Test mit einem Fehler und gilt als fehlgeschlagen; er überspringt nicht. Die Folge der Zeilen prüft K-M4a-2."
+    },
+    {
+      "id": "ACC-17",
+      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "ref": "docs/05 §M4a Nr. 7.3 Z. 406 („jede `run_id` kommt in `labels` einmal und in `runs` genau einmal vor“; „Ein Nenner 0 ergibt `NA`.“)",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "labels werden über run_id als Text mit runs verbunden; nur die gelabelten Zeilen zählen; n_labelled ist die Zahl der Zeilen von labels. Nenner 0: Teilmengen der Zeilen 5 bis 10 (nichts erkannt), 4, 6, 8, 9, 10, 12 (kein Urteil refusal) und 6, 8, 9, 10 (beides) von ANK-98; erwartet NA nach der Mini-Referenz. $refusal_validation$status ist mit labels \"validated\" und ohne labels identical() \"not validated\". Benannter Fehler mit labels in der Meldung und conditionCall() NULL bei prob 0, 1.5 oder NA, refusal NA, einer run_id zweimal in labels, einer run_id, die runs nicht enthält, einer run_id zweimal in runs, labels ohne prob oder ohne refusal, labels als Text. Zusätzlich prüft der Test die Status des konstruierten Satzes in $calls gegen den Anker."
+    },
+    {
+      "id": "ACC-18",
+      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "ref": "docs/05 §M4a Nr. 6.1 Z. 395, Nr. 6.2 Z. 396, Nr. 6.4 Z. 398 („Formate: Zählungen als ganze Zahlen ohne Tausendertrennzeichen; Anteile, Grenzen, Precision und Recall in Prozent mit einer Nachkommastelle (`formatC(100 * x, digits = 1, format = \"f\")`), `NA` als `NA`.“), Nr. 6.6 Z. 400",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Geprüft im HTML mit xml2 wie K-M4q-4. Abschnitt: die Überschrift der Ebene 2 „10. Non-evaluable responses“ (Leerraum normalisiert) und ihre Geschwister. „Genau ein weiterer Abschnitt“: Die Überschriften der Ebene 2 sind die des Berichts ohne sections und diese; die Abschnitte 1 bis 8 sind textgleich zum Bericht ohne sections (Abschnitt 9 nur über den Titel, er enthält Zeit und Sitzung); ohne sections ist die letzte Überschrift die von Abschnitt 9. Tabellen nach Spaltenköpfen (ohne Groß- und Kleinschreibung und ohne Zeichen außer Buchstaben und Ziffern): Aufrufe mit planned (der Kopf darf weitergehen) und einer Spalte je Code, der in $summary vorkommt (Kopf Code oder n_Code), Items mit items, items_nonevaluable, prop_items und upper (der Kopf darf weitergehen), $backend mit block, window, status, n, first, last, wenn es Zeilen hat; die Spalten aus by in beiden ersten Tabellen; genau diese Tabellen; Zeilen in der Folge von $summary. Zählungen als formatC(x, format = \"d\"), die Daten enthalten die Zählung 1100; Prozentwerte wie in Nr. 6.4, die Zelle darf mit „%“ oder „ %“ enden; NA als NA. Die Beschriftung der Items-Tabelle nennt das Niveau (90, 90.0, 0.9 oder 0.90 bei 0.9). Satz zur Verweigerungserkennung: ein Absatz oder Listenpunkt mit „not validated“ oder „precision“ und dann mit gewichteter Precision, gewichtetem Recall und n_labelled in den Formaten; Satz zur Zerlegung: enthält den Text von $decomposition$status und steht nach dem Satz zur Verweigerungserkennung; Folge: Aufrufe, Items, $backend, Satz zur Verweigerungserkennung. „Jede dort gedruckte Zahl“: Jede Zahl außerhalb der Tabellenkörper (Absätze, Listenpunkte, Beschriftungen; nicht Teil eines Worts) ist ein Wert von f in den Formaten von Nr. 6.4 oder das Niveau; eine Zahl, die kein Wert von f ist (etwa ein Jahr einer Quellenangabe), ist ein Befund. Zwei Ergebnisse ergeben Abschnitte 10 und 11 in der Folge der Liste. Ein Element ohne Berichtsabschnitt ist ein benannter Fehler, der sections und die Position nennt (conditionCall() frei). formals(): sections als letztes Argument hinter control_chart mit Vorgabe NULL."
+    },
+    {
+      "id": "ACC-19",
+      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "ref": "docs/05 §M4a Nr. 5.1 bis 5.4 Z. 388 bis 391; ADR-069 Nr. 8",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Regel der Mini-Referenz: Ereignisse sind die inhaltlichen Ausfälle, Nichtereignisse die Aufrufe mit ok, über alle Aufrufe mit inhaltlichem Status, unabhängig von by; Parameter = 1 + Zahl der Faktoren Item, Prompt, Modell mit mindestens zwei Stufen unter diesen Aufrufen (der Block zählt nicht; Nr. 5.2 nennt drei Faktoren); (a) beide Zahlen mindestens ANK-TOL.decompose_min_events mal die Parameter, sonst too_few_events; (b) sonst separation, wenn bei einem der drei Faktoren jede Stufe nur Ausfälle oder nur ok hat; (a) vor (b). $decomposition$min_events darf 10 (je Parameter) oder 10 mal die Parameter sein, Nr. 5.2 legt das nicht fest; n_events und n_nonevents exakt; status und reason mit identical(); fit erbt von msa_fit genau dann, wenn status \"estimated\" ist, sonst NULL; reason bei \"estimated\" ungeprüft. Direkter Aufruf nach Nr. 5.3: msa_fit(type = \"binary\", levels = c(\"ok\", \"non_evaluable\")) auf den Zeilen von runs mit inhaltlichem Status in der Folge von runs, value ersetzt, ohne Attribut design, übrige Argumente auf Vorgabe; die Testdaten stehen in Schlüsselfolge gleich Planfolge. Vergleich: msa_grr() auf beiden Fits mit identical() in derselben Sitzung (Probe: zwei direkte Fits auf denselben Daten geben identische msa_grr()). Warnungen und Meldungen des direkten Aufrufs müssen unter denen von msa_failures() sein (Nr. 5.3). Fälle: b40 (genau an der Mindestzahl bei vier Parametern), b39e und b39n (je eins darunter), p3 (ein Modell, drei Parameter, genau an der Mindestzahl), p3_29, Trennung durch Modell, Trennung durch Items, zu wenig Ereignisse bei Trennung (too_few_events), Studie von K-M4a-3 (110 Ausfälle, 231 ok)."
+    },
+    {
+      "id": "ACC-20",
+      "status": "Hinweis, festgehalten in ACCEPTANCE M4a (13.12.2026)",
+      "ref": "docs/05 §M4a Nr. 1.7 Z. 348 („ist jsonlite nicht installiert, endet `msa_failures()` mit einem Fehler, der jsonlite nennt“); Nr. 1.11 Z. 352; „Dokumentation in diesem Meilenstein“ Z. 410 bis 417; „Tests und Prüfzeit“ Z. 423",
+      "kind": "Hinweis",
+      "owner": "Reviewer, Builder",
+      "blocking_builder": false,
+      "note": "Kein Abnahmetest: der Fehler ohne jsonlite (jsonlite ist in jeder Prüfumgebung installiert und lässt sich in einer Sitzung nicht entfernen); Nr. 1.11 (msa_failures() hat kein Argument für einen Store; msa_run(), as_msa_runs(), msa_counts() und print() für Läufe prüfen die bestehenden Abnahmetests von M2 und M3); die Hilfeseiten, die Vignette, NEWS.md und _pkgdown.yml (Code-Review); print() für das Ergebnis (Unit-Tests des Builders); die Lücke ACC-5; status_detail importierter Zeilen ohne Spalte status_detail (ACC-11)."
+    },
+    {
+      "id": "ACC-21",
+      "status": "Hinweis, festgehalten in ACCEPTANCE M4a (13.12.2026)",
+      "ref": "docs/05 §M4a „Tests und Prüfzeit“ Z. 424 („Die Abnahmetests zu K-M4a-4 lesen geschützte Dateien und schlagen ohne sie fehl; sie laufen im Mutationslauf mit. Kein Test dieses Meilensteins baut das Paket oder rechnet eine Simulation.“); ADR-069 Nr. 7",
+      "kind": "Hinweis",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Kein M4a-Test baut das Paket oder rechnet eine Simulation; kein Dateiname endet auf -build oder -sim; alle sieben Dateien (tests/acceptance/test-m4a-1-precedence-calls.R bis test-m4a-7-decomposition.R, Hilfen in setup-m4a.R) laufen je Mutant. Laufzeit an der Probe-Attrappe: rund 13 bis 15 s für alle M4a-Tests, davon rund 6 s K-M4a-4 (SHA-256 und Lesen der zwei Dateien von je rund 27 MB, nach Nr. 7 und ADR-069 Nr. 9 verlangt); Generatordaten, AP1-Tabellen, SHA-256 und Aufrufe des Produkts werden je Testlauf einmal gerechnet (acc_m4a_memo()); der Bericht ohne sections ist der von K-M4q-4 (acc_m4q_report(\"none\"))."
+    },
+    {
+      "id": "ACC-22",
+      "status": "Prüflauf in ACCEPTANCE M4a (13.12.2026)",
+      "ref": "tests/acceptance/test-m4a-*.R und setup-m4a.R; Stand 1d23fc0 mit Arbeitsbaum",
+      "kind": "Prüflauf",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Rotlauf am Stand 0.3.0.9000 mit diesen Testdateien (testthat::test_dir(filter = \"m4a\", load_package = \"source\")): 39 Testblöcke, 31 rot (msa_failures() fehlt, keine Vorgabeliste unter inst/extdata/, kein Argument sections), 8 grün (Konstruktion der Testdaten und Anker, Vorhandensein und SHA-256 der AP1-Dateien, Bericht ohne sections endet mit Abschnitt 9), 0 Fehler, 0 übersprungen, rund 11 s. Erfüllbarkeit: Eine eigene Umsetzung von §M4a als Probe-Attrappe in einer temporären Kopie des Pakets außerhalb des Repos (msa_failures(), Berichtsabschnitt, sections in msa_report(), Vorgabeliste mit SHA256SUMS und QUELLE.txt) besteht alle 39 Blöcke in rund 15 s; sie sucht Stufen von links nach rechts wie parse_choice() und stimmt auf allen Testdaten mit der Mini-Referenz überein. Trennschärfe: 39 Sabotagen der Attrappe machen je mindestens einen Block rot, keine bleibt grün: http_status übergangen; truncated vor ok; Leerraum nicht leer; Muster mit Groß- und Kleinschreibung; letzter statt erster Treffer; finish_reason ohne Kleinschreibung; Stufensuche als Teilstring; Fehlertexte für leere Antworten als Backendfehler; Import übergangen; Import ohne status_detail; kein not_run; mehrfache Aufrufe erlaubt; Arm übergangen; leere Vorgabeliste; Items über alle Aufrufe; zweiseitige Grenze; Grenze 0 bei x = 0; conf_level übergangen; prop_items in Prozent; keine Sortierung; Sortierung ohne die Folge von by; Fenster in UTC umgerechnet; not_run in $backend; first und last vertauscht; Mindestzahl ohne Parameter; Trennung vor Mindestzahl; Fit mit Backendfehlern; Meldungen des Fits verschluckt; reason anders geschrieben; gewichtete gleich ungewichteten Werten; erkannt als jeder Ausfall; Tausendertrennzeichen; zwei Nachkommastellen; anderer Titel; Niveau fehlt in der Beschriftung; Satz vor den Tabellen; Jahreszahl in der Beschriftung; ungültiges Element in sections übergangen; conditionCall() gesetzt. Die Probedateien unter tests/acceptance/.probe-m4a/ und die temporäre Kopie sind gelöscht."
+    }
+  ]
+}
