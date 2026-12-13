@@ -1,0 +1,44 @@
+# stdout
+* checking for file ‘src/DESCRIPTION’ ... OK
+* preparing ‘llmsa’:
+* checking DESCRIPTION meta-information ... OK
+* installing the package (it is needed to build vignettes)
+* creating vignettes ... ERROR
+--- re-building ‘clinvar-raters.Rmd’ using rmarkdown
+--- finished re-building ‘clinvar-raters.Rmd’
+
+--- re-building ‘llm-stability.Rmd’ using rmarkdown
+--- finished re-building ‘llm-stability.Rmd’
+
+--- re-building ‘llmsa.Rmd’ using rmarkdown
+--- finished re-building ‘llmsa.Rmd’
+
+--- re-building ‘validation.Rmd’ using rmarkdown
+
+Quitting from validation.Rmd:125-139 [latent-setup]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<error/rlang_error>
+Error:
+! Latent validation SHA-256 mismatch: /mnt/c/Users/Danie/dev/Llmsa/llmsa/reference/anchors/ANK-TOL.json
+---
+Backtrace:
+    ▆
+ 1. └─latent_validation$latent_context()
+ 2.   └─latent_verify_resources(resource_dir, root)
+ 3.     └─latent_hash(file.path(repo_root, original), e[["original_sha256"]])
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Error: processing vignette 'validation.Rmd' failed with diagnostics:
+Latent validation SHA-256 mismatch: /mnt/c/Users/Danie/dev/Llmsa/llmsa/reference/anchors/ANK-TOL.json
+--- failed re-building ‘validation.Rmd’
+
+SUMMARY: processing the following file failed:
+  ‘validation.Rmd’
+
+Error: Vignette re-building failed.
+Execution halted
+r-check: fail — R CMD build fehlgeschlagen
+lint: Kommando meldet fachlichen Fehlschlag rc=1
+
+# runner
+exit=1 status=fail script=20-lint.sh
