@@ -39,7 +39,7 @@
   "open": [
     {
       "id": "ACC-1",
-      "status": "Anker erhoben in ACCEPTANCE M4a (13.12.2026)",
+      "status": "Anker erhoben in ACCEPTANCE M4a (13.12.2026); begründet und unabhängig nachgerechnet in ADR-071 Nr. 2.1 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "ANKER-TODO.md, Abschnitt M4a, Zeile ANK-97; docs/05 §M4a Nr. 7.1 Z. 404: „Die zwei AP1-Läufe (englische und deutsche Prompts, je Hauptplan und Robustheitsplan) liegen als SQLite-Dateien lokal unter `reference/quellen/data/ap1/`; Dateinamen und SHA-256 stehen im Anker.“; Nr. 7.2 Z. 405: „Der Reviewer erhebt ihn mit einem eigenen Skript ohne Code des Pakets nach der Tabelle aus Nr. 1 und der Liste aus Nr. 2.“",
       "kind": "Anker",
       "owner": "Reviewer",
@@ -48,7 +48,7 @@
     },
     {
       "id": "ACC-2",
-      "status": "Anker erhoben in ACCEPTANCE M4a (13.12.2026)",
+      "status": "Anker erhoben in ACCEPTANCE M4a (13.12.2026); begründet und unabhängig nachgerechnet in ADR-071 Nr. 2.2 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "ANKER-TODO.md, Abschnitt M4a, Zeile ANK-98; docs/05 §M4a Nr. 7.4 Z. 407: „Der Anker nennt Texte, Muster, Urteile, Auswahlwahrscheinlichkeiten und die von Hand gerechneten Werte als Brüche; gewichtete und ungewichtete Werte sind verschieden.“",
       "kind": "Anker",
       "owner": "Reviewer",
@@ -57,7 +57,7 @@
     },
     {
       "id": "ACC-3",
-      "status": "Anker ergänzt in ACCEPTANCE M4a (13.12.2026)",
+      "status": "Anker ergänzt in ACCEPTANCE M4a (13.12.2026); begründet in ADR-071 Nr. 2.3 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "ANKER-TODO.md, Abschnitt M4a, Zeile ANK-TOL.decompose_min_events; ADR-069 Nr. 8: „Neue Toleranzen: `ANK-TOL.decompose_min_events` (zehn Ereignisse je geschätztem Parameter, gezählt an der selteneren Ausprägung)“; docs/05 §M4a Nr. 5.2 Z. 389",
       "kind": "Anker",
       "owner": "Reviewer, Betreiber",
@@ -66,7 +66,7 @@
     },
     {
       "id": "ACC-4",
-      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "status": "Übernommen in ADR-071 Nr. 1 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "docs/05 §M4a Nr. 1.1 Z. 332 (timeout): „`error` ist belegt und meldet keine leere Antwort (Nr. 1.3), und der Fehlertext enthält `timed out` oder `timeout` ohne Rücksicht auf Groß- und Kleinschreibung, oder eine Spalte `http_status` nennt 408 oder 504“; Z. 333 (backend_error); Nr. 1.3 Z. 344: „Solche Zeilen sind kein Backendfehler“; Nr. 4.1 Z. 382; „Nicht in M4a“ Z. 438",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -75,7 +75,7 @@
     },
     {
       "id": "ACC-5",
-      "status": "Lücke, festgehalten in ACCEPTANCE M4a (13.12.2026); Entscheidung durch den Betreiber",
+      "status": "Lücke, festgehalten in ACCEPTANCE M4a (13.12.2026); entschieden durch den Betreiber in ADR-070 (13.12.2026)",
       "ref": "docs/05 §M4a Nr. 1.3 Z. 344: „Mit `finish_reason` `length` sind sie `truncated`, mit `content_filter` `content_filter`, sonst `empty`.“; Nr. 1.4 Z. 345: „Der Inhalt ist leer, wenn `error` eine leere Antwort meldet oder `response` fehlt (`NA`) oder nur aus Leerraum besteht. Fehlt die Spalte `response`, gilt kein Inhalt als leer, und kein Muster trifft.“",
       "kind": "Lücke",
       "owner": "Betreiber",
@@ -84,7 +84,7 @@
     },
     {
       "id": "ACC-6",
-      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "status": "Übernommen in ADR-071 Nr. 1 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "docs/05 §M4a Nr. 1.2 Z. 343: „„Belegt“ heißt: nicht `NA` und nicht die leere Zeichenkette.“; Nr. 1.4 Z. 345 („nur aus Leerraum besteht“); Nr. 1.10 Z. 351 („verglichen als Text“)",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -93,7 +93,7 @@
     },
     {
       "id": "ACC-7",
-      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "status": "Übernommen in ADR-071 Nr. 1 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "docs/05 §M4a Nr. 1.7 Z. 348: „`finish_reason` ist das Feld dieses Namens im JSON-Objekt der Spalte `meta`, verglichen in Kleinbuchstaben. Ohne Spalte `meta`, bei fehlendem oder unlesbarem Eintrag und ohne das Feld ist es unbekannt.“",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -102,7 +102,7 @@
     },
     {
       "id": "ACC-8",
-      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "status": "Übernommen in ADR-071 Nr. 1 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "docs/05 §M4a Nr. 1.5 Z. 346: „Stufen im Text (Rang 8) werden gesucht wie in `parse_choice(whole_word = TRUE)`“",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -111,7 +111,7 @@
     },
     {
       "id": "ACC-9",
-      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "status": "Übernommen in ADR-071 Nr. 1 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "docs/05 K-M4a-1 Z. 315 („enthält für jeden Aufruf des Plans und jede Zeile von `runs` genau eine Zeile“); Nr. 1.6 Z. 347 („Ein Aufruf ist durch `block`, `item_id`, `prompt_id`, `model_id` und `rep` bestimmt, bei einem Lauf mit Versuchsarmen (Spalte `arm`, §M4c) zusätzlich durch `arm`; fehlt `block`, gilt Block 1.“)",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -120,7 +120,7 @@
     },
     {
       "id": "ACC-10",
-      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "status": "Übernommen in ADR-071 Nr. 1 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "docs/05 §M4a Nr. 1.9 Z. 350 (Generator); ANK-TOL.parser_cases",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -129,7 +129,7 @@
     },
     {
       "id": "ACC-11",
-      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "status": "Übernommen in ADR-071 Nr. 1 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "docs/05 §M4a Nr. 1.6 Z. 347 („Enthält `runs` denselben Aufruf mehrfach, endet `msa_failures()` mit einem Fehler, der die Zahl der mehrfachen Aufrufe nennt.“); Nr. 1.8 Z. 349",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -138,7 +138,7 @@
     },
     {
       "id": "ACC-12",
-      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "status": "Übernommen in ADR-071 Nr. 1 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "docs/05 §M4a Nr. 1.10 Z. 351 („Jede ungültige Eingabe endet mit einem benannten Fehler, der das Argument nennt (ADR-062 Nr. 1.1); `conditionCall()` ist `NULL`.“); Nr. 2.3 Z. 369; Nr. 6.1 Z. 395; Nr. 7.3 Z. 406",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -147,7 +147,7 @@
     },
     {
       "id": "ACC-13",
-      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "status": "Übernommen in ADR-071 Nr. 1 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "docs/05 §M4a Nr. 3.1 Z. 375 („aufsteigend nach diesen Spalten in der Folge von `order(method = \"radix\")` auf UTF-8-Text (unabhängig von der Locale)“); Nr. 3.2 Z. 376; Nr. 3.3 Z. 377",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -156,7 +156,7 @@
     },
     {
       "id": "ACC-14",
-      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "status": "Übernommen in ADR-071 Nr. 1 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "docs/05 K-M4a-3 Z. 317; §M4a Nr. 4.3 Z. 384: „„Ohne diese Aufrufe“ in K-M4a-3 heißt: derselbe Aufruf auf den Zeilen von `runs`, die einen inhaltlichen Status haben, ohne das Attribut `design`.“",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -165,7 +165,7 @@
     },
     {
       "id": "ACC-15",
-      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "status": "Übernommen in ADR-071 Nr. 1 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "docs/05 §M4a Nr. 4.1 Z. 382; Nr. 4.2 Z. 383 („`not_run` steht nur in `$calls` und in den Zählungen von `$summary`.“)",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -174,7 +174,7 @@
     },
     {
       "id": "ACC-16",
-      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "status": "Übernommen in ADR-071 Nr. 1 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "docs/05 §M4a Nr. 7.1 Z. 404 („Der Abnahmetest liest die Tabelle `runs` nur lesend, übergibt als `levels` die fünf Klassen der Skala und nutzt die Vorgabeliste.“); ADR-069 Nr. 9",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -183,7 +183,7 @@
     },
     {
       "id": "ACC-17",
-      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "status": "Übernommen in ADR-071 Nr. 1 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "docs/05 §M4a Nr. 7.3 Z. 406 („jede `run_id` kommt in `labels` einmal und in `runs` genau einmal vor“; „Ein Nenner 0 ergibt `NA`.“)",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -192,7 +192,7 @@
     },
     {
       "id": "ACC-18",
-      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "status": "Übernommen in ADR-071 Nr. 1 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "docs/05 §M4a Nr. 6.1 Z. 395, Nr. 6.2 Z. 396, Nr. 6.4 Z. 398 („Formate: Zählungen als ganze Zahlen ohne Tausendertrennzeichen; Anteile, Grenzen, Precision und Recall in Prozent mit einer Nachkommastelle (`formatC(100 * x, digits = 1, format = \"f\")`), `NA` als `NA`.“), Nr. 6.6 Z. 400",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -201,7 +201,7 @@
     },
     {
       "id": "ACC-19",
-      "status": "Festgehalten in ACCEPTANCE M4a (13.12.2026); Übernahme in ein ADR des Reviewers in PLAN-REVIEW M4a",
+      "status": "Übernommen in ADR-071 Nr. 1 (PLAN-REVIEW M4a, 13.12.2026)",
       "ref": "docs/05 §M4a Nr. 5.1 bis 5.4 Z. 388 bis 391; ADR-069 Nr. 8",
       "kind": "Auslegung",
       "owner": "Reviewer",
@@ -234,6 +234,15 @@
       "owner": "Reviewer",
       "blocking_builder": false,
       "note": "Rotlauf am Stand 0.3.0.9000 mit diesen Testdateien (testthat::test_dir(filter = \"m4a\", load_package = \"source\")): 39 Testblöcke, 31 rot (msa_failures() fehlt, keine Vorgabeliste unter inst/extdata/, kein Argument sections), 8 grün (Konstruktion der Testdaten und Anker, Vorhandensein und SHA-256 der AP1-Dateien, Bericht ohne sections endet mit Abschnitt 9), 0 Fehler, 0 übersprungen, rund 11 s. Erfüllbarkeit: Eine eigene Umsetzung von §M4a als Probe-Attrappe in einer temporären Kopie des Pakets außerhalb des Repos (msa_failures(), Berichtsabschnitt, sections in msa_report(), Vorgabeliste mit SHA256SUMS und QUELLE.txt) besteht alle 39 Blöcke in rund 15 s; sie sucht Stufen von links nach rechts wie parse_choice() und stimmt auf allen Testdaten mit der Mini-Referenz überein. Trennschärfe: 39 Sabotagen der Attrappe machen je mindestens einen Block rot, keine bleibt grün: http_status übergangen; truncated vor ok; Leerraum nicht leer; Muster mit Groß- und Kleinschreibung; letzter statt erster Treffer; finish_reason ohne Kleinschreibung; Stufensuche als Teilstring; Fehlertexte für leere Antworten als Backendfehler; Import übergangen; Import ohne status_detail; kein not_run; mehrfache Aufrufe erlaubt; Arm übergangen; leere Vorgabeliste; Items über alle Aufrufe; zweiseitige Grenze; Grenze 0 bei x = 0; conf_level übergangen; prop_items in Prozent; keine Sortierung; Sortierung ohne die Folge von by; Fenster in UTC umgerechnet; not_run in $backend; first und last vertauscht; Mindestzahl ohne Parameter; Trennung vor Mindestzahl; Fit mit Backendfehlern; Meldungen des Fits verschluckt; reason anders geschrieben; gewichtete gleich ungewichteten Werten; erkannt als jeder Ausfall; Tausendertrennzeichen; zwei Nachkommastellen; anderer Titel; Niveau fehlt in der Beschriftung; Satz vor den Tabellen; Jahreszahl in der Beschriftung; ungültiges Element in sections übergangen; conditionCall() gesetzt. Die Probedateien unter tests/acceptance/.probe-m4a/ und die temporäre Kopie sind gelöscht."
+    },
+    {
+      "id": "ACC-23",
+      "status": "Neu in PLAN-REVIEW M4a (13.12.2026)",
+      "ref": "ADR-071 Nr. 3 bis 7; orchestrator/handoff/M4a/PLAN-REVIEW.md E1 bis E4; docs/05 §M4a Nr. 1.6, 1.8, 1.10, 5.2 und 6.4; K-M4a-3 und K-M4a-6",
+      "kind": "Hinweis",
+      "owner": "Builder",
+      "blocking_builder": false,
+      "note": "Festlegungen des Reviewers ohne Abnahmetest; Belege durch Unit-Tests des Builders: (1) min_events ist events_per_parameter mal die Parameterzahl, in jedem Status, auch \"not requested\" (ADR-071 Nr. 3.1); (2) status_detail importierter Zeilen ohne Spalte status_detail ist NA (Nr. 3.2); (3) leerer Lauf (keine Zeile, kein Planaufruf) und labels ohne Zeilen wie Nr. 3.3; (4) Spalte arm nur in runs oder nur im Plan: benannter Fehler, der runs und arm nennt, in beiden Richtungen (Nr. 4); (5) $calls mit je genau einer Spalte status und status_detail, block auch ohne Spalte in runs, Folge: Zeilen von runs, dann not_run in Planfolge (Nr. 5); (6) eine Zählung ab 100000 ohne 1e+05 und Prozentwerte mit Punkt unter OutDec = \",\" (Nr. 6); (7) Typen von $summary und die sechs Elemente von $decomposition gleich im vollen Aufruf und ohne die nichtinhaltlichen Aufrufe (Nr. 7). Kein Abnahmetest ändert sich."
     }
   ]
 }

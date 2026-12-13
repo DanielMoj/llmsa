@@ -1,0 +1,29 @@
+{
+  "milestone": "M4a",
+  "phase": "plan",
+  "round": 1,
+  "verdict": "PASS",
+  "blocking": [],
+  "nonblocking": [
+    {
+      "id": "E1",
+      "ref": "docs/05 §M4a Nr. 1.6 Z. 347 und Nr. 1.10 Z. 351; PLAN.md Z. 56; tests/acceptance/setup-m4a.R:296–298 und 523–528; ADR-071 Nr. 4",
+      "note": "Der Plan legt nicht fest, was geschieht, wenn genau eines von runs und Plan (Attribut design) die Spalte arm hat: Der Schlüsselabgleich fände keinen Planaufruf, jeder erschiene als not_run neben ebenso vielen ungeplanten Zeilen, ohne Meldung. ADR-071 Nr. 4: benannter Fehler, der runs und arm nennt; ohne Plan bleibt Nr. 1.6 unverändert. Kein Abnahmetest berührt den Fall (Variante mit Armen ohne Plan); Unit-Test des Builders für beide Richtungen (ACC-23)."
+    },
+    {
+      "id": "E2",
+      "ref": "K-M4a-1; ACC-9; docs/05 §M4a Nr. 1.8 Z. 349; PLAN.md Z. 56 und 80; ADR-071 Nr. 5",
+      "note": "Der Plan nennt die Spalten von $calls nicht. Mit importierten Spalten status und status_detail in runs drohen doppelte Spaltennamen; ohne Spalte block in runs fehlte ein Schlüssel nach ACC-9. ADR-071 Nr. 5: Schlüsselspalten nach ACC-9 je genau einmal, block auch ohne Spalte in runs (Wert 1), je genau eine Spalte status und status_detail mit dem Ergebnis (vorhandene ersetzt), übrige Spalten von runs erhalten, Planzeilen dort NA; Folge: Zeilen von runs, dann not_run in Planfolge."
+    },
+    {
+      "id": "E3",
+      "ref": "K-M4a-6; docs/05 §M4a Nr. 6.4 Z. 398; PLAN.md Z. 128; R/report.R:124; ADR-071 Nr. 6",
+      "note": "Der Plan nennt das Ziel der Formate, nicht die Fallen: as.character() und format() schreiben 100000 als 1e+05, und formatC() nimmt decimal.mark aus OutDec, das msa_report() erst unmittelbar vor dem Rendern auf \".\" setzt (Prüflauf E). Der Satz zur Zerlegung darf nur Zahlen aus f drucken (n_events, n_nonevents, min_events), nicht den Faktor 10 oder die Parameterzahl. ADR-071 Nr. 6: formatC(x, format = \"d\", big.mark = \"\") oder gleichwertig, decimal.mark = \".\" oder Formatierung unter gesetztem OutDec mit Wiederherstellung; Unit-Tests mit einer Zählung ab 100000 und OutDec = \",\"."
+    },
+    {
+      "id": "E4",
+      "ref": "K-M4a-3; ACC-14; PLAN.md Z. 88 und 98–110; ADR-071 Nr. 7",
+      "note": "K-M4a-3 vergleicht mit identical(), also auch Typen und Listennamen: Ein logisches NA statt NA_real_ in prop_items oder upper oder ein mit x$reason <- NULL entferntes Element machte gleiche Werte ungleich. ADR-071 Nr. 7: Zählungen integer, prop_items und upper double mit NA_real_, $decomposition als list() mit allen sechs Elementen in fester Folge (reason und fit bei Bedarf NULL-Elemente), n_events, n_nonevents und min_events in jedem Fall vom selben Typ, alle Felder nur aus den Aufrufen mit inhaltlichem Status."
+    }
+  ]
+}
