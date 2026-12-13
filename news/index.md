@@ -1,5 +1,7 @@
 # Changelog
 
+## llmsa (development version)
+
 ## llmsa 0.3.0
 
 - [`msa_agreement()`](https://danielmoj.github.io/llmsa/reference/msa_agreement.md)
