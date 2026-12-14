@@ -1,416 +1,319 @@
-# REVIEW — M4a, Runde 1
+# REVIEW — M4a, Runde 2
 
-Rolle: Reviewer · Phase: `50-code-review` · Runde: 1 · Stand: 13.12.2026 · Gegenstand: Diff seit `plan/M4a` (Commit `7132653`) bis HEAD `0f96835` (Gates r1 nach QA) · Gate-Fakten: `orchestrator/state/M4a/gates.json`, Runde 1, 13.12.2026 19:19, SHA `ed45546`. Es gibt keine `ARBITER.md`, keine `PLAN-UPDATE.md`, keine `REVIEW-INPUT.md` und keine `MUT-EQUIV.json`. Keine Git-Kommandos; den Diff habe ich ohne Git aus den Objekten unter `.git` gelesen (Prüflauf A).
+Rolle: Reviewer · Phase: `50-code-review` · Runde: 2 · Stand: 14.12.2026 · Gegenstand: Diff seit `plan/M4a` (Commit `7132653`) bis HEAD `af1f53d` (Gates r2), darin das Rework `b5d4775` → `97a1fd2` · Gate-Fakten: `orchestrator/state/M4a/gates.json`, Runde 2, 14.12.2026 02:03, SHA `97a1fd2`. Es gibt keine `ARBITER.md`, keine `PLAN-UPDATE.md`, keine `REVIEW-INPUT.md` und keine `MUT-EQUIV.json`. Keine Git-Kommandos; den Diff habe ich ohne Git aus den Objekten unter `.git` gelesen (Prüflauf A).
+
+Runde 1 steht in `REVIEW.md` von `b5d4775`. Was dort geprüft ist, gilt weiter: Seit Runde 1 ändern sich weder `R/` noch `tests/`, `reference/anchors/`, Abnahme oder Konfiguration (Prüflauf A).
 
 ## Ergebnis
 
-**Verdict REWORK, ein blocking-Befund (E1).**
+**Verdict PASS, blocking leer.**
 
-- **Gates:** lint, tests und mutgate sind `fail`, deps, trace, territory, golden-adr und mutfull `pass`; `result = fail`.
-  - Alle drei roten Gates haben dieselbe Ursache (E1): Die Kopien von ANK-TOL unter `inst/validation/` und ihre Hashwerte stehen noch auf dem Stand vor der ACCEPTANCE von M4a.
-  - Code und Tests von M4a sind im Gate grün.
-  - mutgate brach vor dem ersten Mutanten ab. Es gibt keinen Mutationsbericht und damit keine Überlebenden zu nennen.
-- **Ursache von E1:** ADR-071 Nr. 2.3 aus dem Plan-Review hatte die Kopien für unverändert erklärt. Der Builder hat sich daran gehalten und den Konflikt gemeldet. ADR-073 ersetzt die Festlegung; die Abhilfe liegt in `inst/validation/` und ist im Builder-Territorium.
-- **Spec:**
-  - K-M4a-1 bis K-M4a-7 sind umgesetzt, ihre Abnahmetests im Gate grün.
-  - ADR-070 und ADR-071 Nr. 3 bis 8 sind eingehalten.
-  - Die Dokumentationsliste von docs/05 §M4a ist vollständig.
-  - BL-57, BL-158 (Teil `R/report.R`) und BL-172 sind umgesetzt.
-- **Eigene Belege:**
-  - Die Abhilfe nach ADR-073 an einer Kopie des Arbeitsbaums: genau sieben geänderte Dateien (Prüflauf B).
-  - Danach ist jede im Gate rote Testdatei grün, `R CMD build` und beide Prüfungen wie im Gate lint enden mit „Status: 1 NOTE“ (Prüflauf C).
-  - Die übrigen Tests bleiben grün (Prüflauf D).
-- **MUT-EQUIV:** keine Anträge, daher keine `MUT-EQUIV-APPROVED.json`.
-- **Nonblocking, alle minor:**
-  - E2: Ein Unit-Test ersetzt `system.file` und scheitert am installierten Paket. Die CI wird nach dem Push rot, die Gates zeigen es nicht.
-  - E3: Sechs Blöcke unter 0,05 s tragen `skip_in_cran_like_check()`.
-  - E4: eigener Wortlaut ohne Kennzeichnung in `test-report-sections.R:118–120`;
-  - E5: `SHA256SUMS` des neuen Ordners nennt `QUELLE.txt` nicht.
-  - E6: [INFRA] Socket in der Builder-Sandbox.
+- **Gates:** alle acht `pass`, `result = pass`.
+  - lint: beide Prüfungen „Status: 1 NOTE“ (Versionsnummer), `validation.Rmd` baut wieder.
+  - tests: 0 Fehlschläge in allen fünf Ordnern; alle 15 in Runde 1 roten Testdateien sind grün.
+  - mutgate: 88,05 bei verlangten 80 (Baseline 88,05, Floor 80), 821 Mutanten.
+- **E1 erledigt.** Der Builder hat ADR-073 Nr. 2 bis 4 genau umgesetzt:
+  - Die drei Kopien von ANK-TOL sind bytegleich mit dem Original (SHA-256 `5b8e2bd0…f7b2`).
+  - In den vier Manifesten ändern sich nur die zwei Hashzeilen (latent Z. 32–33, m1d Z. 68–69, numeric Z. 32–33, planning Z. 26–27).
+  - Keine weitere Datei unter `inst/validation/` ändert sich (Prüfläufe A, B).
+- **E5 erledigt.** `SHA256SUMS` nennt auch `QUELLE.txt`; beide Hashwerte stimmen. ADR-072 Nr. 1 begründet die Golden-Änderung (golden-adr `pass`).
+- **Mutation:**
+  - 92 Überlebende, keine `NoCoverage`, keine Äquivalenzanträge.
+  - An den geprüften Stellen rechnet das Produkt richtig; die nicht äquivalenten Überlebenden zeigen Testlücken (E7, nonblocking).
+  - BL-158 Teil `R/report.R` ist damit belegt: Beide früheren Überlebenden sind entdeckt.
+- **Nonblocking:**
+  - E2 bis E4 sind unverändert offen (BL-181). Sie sind Teständerungen, die das Rework nicht vornehmen durfte.
+  - E6 [INFRA] ist unverändert (BL-86).
+  - E7 ist neu: Testlücken aus dem Mutationsbericht (BL-182).
 - **Backlog:**
-  - Neu: BL-181 (E2 bis E5).
-  - Stand nachgetragen: BL-57, BL-158, BL-172 und BL-86 (E6).
+  - Neu: BL-182 (E7).
+  - Erledigt: BL-172.
+  - Stand nachgetragen: BL-158 (Teil `R/report.R` erledigt), BL-181 (Nr. 5 erledigt) und BL-86.
 
 ### An den Betreiber
 
-1. **ANK-TOL und seine Kopien (E1, ADR-073).**
-   - Die ACCEPTANCE hat einen Anker geändert, von dem drei installierte Kopien mit Hashprüfung im vollen Modus liegen. Weder der Plan noch das Plan-Review haben das bemerkt.
-   - ADR-073 Nr. 5 verlangt künftig, dass der Plan die betroffenen Kopien nennt. Ob das zusätzlich in `orchestrator/LESSONS.md` oder in die Prompts gehört, entscheidet der Betreiber.
-   - Nach ADR-069 Nr. 3 melde ich: Am Stand vor BUILD waren damit schon Abnahme- und QA-Tests früherer Meilensteine rot (QA-M1b-004, QA-M3c-E2E-3 und die Vignettentests). Geändert werden muss keiner von ihnen.
-2. **CI nach dem Push (E2).**
-   - `tests/testthat/test-failures.R:237` endet am installierten Paket mit einem Fehler. Die CI prüft mit `NOT_CRAN: true` und wäre auf allen drei Betriebssystemen rot.
-   - Die Abhilfe liegt nur im Test; das Rework darf sie nicht vornehmen.
-   - Vorschlag: Betreiber-Commit vor dem Push, wie bei BL-167 und BL-170 (BL-181 Nr. 1).
-3. **Einstufung von E3.**
-   - Nach dem Wortlaut von ADR-067 Nr. 4.4 ist ein Skip, den keine Auswahlregel deckt, ein blocking-Befund.
-   - Ich habe herabgestuft: Die Abhilfe liegt nur im Test, alle Blöcke laufen in Gate, Mutationslauf und CI, und ADR-067 Nr. 4.7 sieht die Neuerzeugung der Liste vor jeder Einreichung vor.
-   - Will der Betreiber das anders, braucht es eine Entscheidung, wer die Tests ändert.
-4. **Dauer des Mutationslaufs.**
-   - Nach der Abhilfe läuft mutgate über 821 Mutanten; der Vorlauf dauerte 367,7 s.
-   - In M4r brauchten 928 Mutanten 49.478 s. Grob geschätzt sind es hier rund 12 Stunden; das ist nicht gemessen.
+1. **CI nach dem Push (E2, BL-181 Nr. 1).**
+   - Der Builder hat den Fehler am installierten Paket bestätigt: `test-failures.R` endet dort mit Exit 1 und einem Fehlerblock, „Can't find binding for `system.file`“ (REWORK-NOTES r2).
+   - Ohne Betreiber-Commit vor dem Push ist die Prüfung auf drei Betriebssystemen rot. Die Release-Bedingung nach DONE (docs/05 Z. 448) wäre dann nicht erfüllt.
+   - Vorschlag: ein Betreiber-Commit mit BL-181 Nr. 1 bis 4 und den Tests aus BL-182.
+2. **Wer schließt BL-182?**
+   - In Block 1 ändert kein späterer Meilenstein `R/failures.R` oder `R/report-sections.R` (docs/05 Z. 397, 527, 646, 873). Die Regel aus ADR-060 Nr. 7 („in dem Meilenstein, der die Datei ohnehin ändert“) greift deshalb nicht.
+   - Die Abhilfe liegt nur in Tests. Ohne Betreiber-Commit bleibt die Lücke bis nach Block 1 offen.
+   - Zwei Lücken betreffen Spec-Stellen, Nr. 2.2 und Nr. 6.1. Für sie eignet sich zusätzlich eine Abnahmeprüfung in einer späteren ACCEPTANCE, etwa M4b, die die Ausfallarten nach M4a zeigt.
+3. **Dauer des Mutationslaufs.**
+   - mutgate r2 lief nach den Dateizeiten rund 4 h 30 min, von 21:33 (Ende tests-Gate) bis 02:03. Der unmutierte Vorlauf dauerte 412,5 s.
+   - Meine Schätzung aus Runde 1 (rund 12 h) war zu hoch.
+4. **Anmerkung zur Bewertung des Gates (keine Maßnahme verlangt).**
+   - mutgate zählt die 3 Timeouts als entdeckt und lässt die 51 RuntimeErrors aus dem Nenner: (675 + 3) / (675 + 3 + 92) = 88,05.
+   - Unter den RuntimeErrors sind 16 Mutanten, die schon beim Laden scheitern, und 35, deren Tests mit einem Fehler enden.
 
 ### Ablauf
 
-REWORK: Der Builder setzt in Runde 2 ADR-073 Nr. 2 bis 4 um. Danach laufen die Gates einschließlich des Mutationslaufs, dann das Code-Review Runde 2.
+PASS: Der Orchestrator schließt M4a ab und hält nach `AUTONOMY_LEVEL=0`. Vor dem Push steht der Betreiber-Commit zu BL-181 Nr. 1 (oben Nr. 1).
 
 ## Gelesen
 
 - **Rollen und Protokoll:** `AGENTS.md`, `CLAUDE.md`, `IMPLEMENTATION-RULES.md`, `contracts/PROTOCOLS.md`, `orchestrator/handoff/SCHEMA.md`, `orchestrator/LESSONS.md`.
-- **Spezifikation und ADRs:**
-  - docs/05 §M4a ganz (Z. 309–448), docs/01 §6 und §7 (Daten).
-  - ADR-070, ADR-071 und ADR-072; aus ADR-069 Nr. 3, 5, 6 und 20.
-  - Zu Ressourcen, Prüfzeit und Tests: ADR-021, ADR-026 Nr. 2, ADR-049 Nr. 6, ADR-055 Nr. 4, ADR-067 Nr. 4 und ADR-019 Nr. 1 und 2.
+- **Spezifikation und ADRs:** docs/05 §M4a ganz (Z. 309–448); dazu ADR-070, ADR-071 (insbesondere Nr. 5 bis 8), ADR-072 alt und neu und ADR-073.
+  - Zu Dateien späterer Meilensteine: docs/05 Z. 397, 527, 622, 646, 833, 873, 969 und 1061.
 - **Handoff:**
-  - `PLAN.md`, `PLAN-REVIEW.md` und `verdict-plan.json` (M4a, Runde 1);
-  - `CRITERIA.json` mit K-M4a-1 bis K-M4a-7 und ACC-1 bis ACC-23;
-  - `QA.md`.
-- **Builder:** `PROGRESS.md`, Abschnitt M4a (Z. 3–270), und `NEWS.md`.
+  - `CRITERIA.json`: K-M4a-1 bis K-M4a-7, ACC-1 bis ACC-23, alle mit `blocking_builder: false`;
+  - `PLAN-REVIEW.md`, `QA.md`, `REVIEW.md` und `verdict-code.json` aus Runde 1;
+  - `REWORK-NOTES.md` (Runde 2).
+- **Builder:** `PROGRESS.md`, neuer Abschnitt „M4a — REWORK, Runde 2“ (Z. 3–110).
 - **Gates:**
-  - `gates.json` und alle `gate-*.log` unter `orchestrator/state/M4a/`;
-  - `reports/mutation/unmutated.json`, das einzige Mutationsartefakt;
+  - `gates.json` und alle `gate-*.log` unter `orchestrator/state/M4a/` (Runde 2);
+  - `reports/mutation/mutation.json` und `report.key`;
+  - `orchestrator/lib/r-mutation.R` Z. 146–233 (Testweg des Adapters).
   - `orchestrator/state/M4a/shots/` ist leer.
-- **Diff:** jede geänderte Datei ganz (Prüflauf A). Dazu die Erzeuger `data-raw/make_validation_{numeric,latent,m1d,planning}.R` und `inst/validation/sim/planning_rule.R`.
-- **Backlog:** die Einträge aus docs/05 §M4a „Backlog in diesem Meilenstein“, dazu BL-86, BL-171 und BL-177.
+- **Diff:** jede im Rework geänderte Datei ganz; dazu `R/failures.R`, `R/report-sections.R`, `R/report.R` Z. 90–146 und die Schleife der Vorlage (`inst/templates/validation_report.Rmd:289–302`) zu den Überlebenden.
+- **Backlog:** BL-57, BL-86, BL-158, BL-172, BL-177 und BL-181.
 
 ## Gates (Fakten)
 
 | Gate | Status | Detail |
 | --- | --- | --- |
-| deps | pass | |
-| lint | fail | `R CMD build` scheitert an `validation.Rmd` [latent-setup]: „Latent validation SHA-256 mismatch: …/reference/anchors/ANK-TOL.json“ (`gate-lint.log` Z. 18–33). `llmsa.Rmd` mit dem neuen Abschnitt baut (Z. 13–14). |
-| tests | fail | siehe unten |
+| deps | pass | 32 Anforderungen erfüllt (R 4.6.1) |
+| lint | pass | `R CMD build` mit allen Vignetten; beide `R CMD check --as-cran` „Status: 1 NOTE“ (`gate-lint.log` Z. 89, 182), Tests und Vignetten `OK` |
+| tests | pass | 1.163 Tests in fünf Ordnern, 0 fehlgeschlagen, 0 Fehler, 1 übersprungen (Z. 3437) |
 | trace | pass | „alle Kriterien sind wörtlich und beidseitig verknüpft“ |
-| territory | pass | letzter Diff sauber (QA, Runde 1, Basis `770f07d`) |
-| mutgate | fail | unmutierter Vorlauf rot, kein Mutant gelaufen (`gate-mutgate.log` Z. 3–31) |
+| territory | pass | letzter Diff sauber (Builder, `60-rework`, Runde 2, Basis `b5d4775`) |
+| mutgate | pass | score 88,05, required 80, baseline 88,05, floor 80 (`gate-mutgate.log` Z. 1117) |
 | golden-adr | pass | „Änderung und ADR liegen im selben Meilenstein“ |
 | mutfull | pass | „nicht fällig in M4a“ |
 
-- **tests** (Erwartungen, `gate-tests.log` Z. 1197, 14526, 14592, 14813, 15170):
+- **tests** (`gate-tests.log` Z. 958, 2858, 2896, 3080, 3436):
 
-  | Ordner | PASS | FAIL | WARN | SKIP |
-  | --- | ---: | ---: | ---: | ---: |
-  | testthat | 13.041 | 8 | 0 | 1 |
-  | acceptance | 19.902 | 704 | 8 | 0 |
-  | simulation | 226 | 2 | 0 | 0 |
-  | e2e | 3.220 | 2 | 0 | 0 |
-  | fuzz | 14.805 | 0 | 1 | 0 |
+  | Ordner | PASS | FAIL | WARN | SKIP | Runde 1 FAIL |
+  | --- | ---: | ---: | ---: | ---: | ---: |
+  | testthat | 13.102 | 0 | 0 | 1 | 8 |
+  | acceptance | 20.759 | 0 | 8 | 0 | 704 |
+  | simulation | 257 | 0 | 0 | 0 | 2 |
+  | e2e | 3.245 | 0 | 0 | 0 | 2 |
+  | fuzz | 14.805 | 0 | 1 | 0 | 0 |
 
-  - **Rote Dateien**, alle mit „SHA-256 mismatch“ zu ANK-TOL oder einem Folgefehler davon:
-    - tests/testthat: `test-validation-bias.R`, `test-validation-latent.R`, `test-validation-numeric.R`;
-    - tests/acceptance: die Vignettentests K-M1a-4, K-M1a-7, K-M1b-7, K-M1c-5, K-M1d-7, K-M3a-7 und K-M3c-6 und die Bautests K-M4q-6 und K-M4q-7;
-    - tests/simulation: `test-plan-satterthwaite.R`;
-    - tests/e2e: QA-M1b-004 und QA-M3c-E2E-3.
   - **M4a im Gate:**
-    - Abnahme: K-M4a-1 24, K-M4a-2 9, K-M4a-3 12, K-M4a-4 10, K-M4a-5 17, K-M4a-6 26 und K-M4a-7 11 Erwartungen, alle grün.
-    - Unit-Tests: `test-failures.R` 483, `test-failures-decomposition.R` 45, `test-report-sections.R` 205, `test-report-output-file.R` 71, `test-report-provenance.R` 88 und `test-report.R` 36 Erwartungen.
-    - QA: `test-m4a-qa-e2e.R` 55 und `test-m4a-qa-fuzz.R` 1.238 Erwartungen.
-    - `m0-api-snapshot` (ANK-02) ist grün mit 259 Erwartungen.
-  - Der Skip ist wie bisher `test-backends.R:32` (ellmer installiert). Die Warnungen stehen nur in Tests früherer Meilensteine.
+    - Abnahme: K-M4a-1 24, K-M4a-2 9, K-M4a-3 12, K-M4a-4 10, K-M4a-5 17, K-M4a-6 26 und K-M4a-7 11 Erwartungen (Z. 2650–2693).
+    - Unit-Tests: `failures` 483, `failures-decomposition` 45, `report-sections` 205, `report-output-file` 71, `report-provenance` 88 und `report` 36 Erwartungen.
+    - QA: `m4a-qa-e2e` 55, `m4a-qa-fuzz` 1.238 Erwartungen.
+    - `m0-api-snapshot` (ANK-02): 259 Erwartungen.
+  - **In Runde 1 rot, jetzt grün** (Erwartungen):
+    - tests/testthat: `validation-bias` 65, `validation-latent` 59, `validation-numeric` 121;
+    - tests/acceptance: `m1a-4-nist` 106, `m1a-7-vignette` 148, `m1b-7-vignette` 240, `m1c-5-vignette` 55, `m1d-7-findings` 514, `m3a-7-vignette` 18, `m3c-6-vignette` 51, `m4q-6-convergence-sensitivity-build` 78, `m4q-7-package-size-build` 22;
+    - tests/simulation: `plan-satterthwaite` 59;
+    - tests/e2e: `m1b-qa-e2e` 26, `m3c-qa-e2e` 219.
+  - Warnungen gibt es wie bisher nur in `m1b-4-two-levels` (2), `m2-3-prompts-parser` (6) und `m3d-qa-fuzz` (1). Der Skip ist wie bisher `test-backends.R:32` (ellmer installiert).
 - **mutgate:**
-  - 821 Mutanten in `R/failures.R`, `R/report-sections.R` und `R/report.R` (Z. 2).
-  - Der unmutierte Lauf dauerte 367,7 s, mit 929 Tests, davon 19 fehlgeschlagen und 7 abgebrochen (Z. 3).
-  - Abbruch vor dem ersten Mutanten, weil schon unmutiert 26 Tests scheitern (Z. 30). Es sind dieselben Dateien wie im tests-Gate, ohne die nach `MUT_TEST_EXCLUDE` ausgelassenen.
+  - Z. 2: 821 Mutanten in `R/failures.R`, `R/report-sections.R` und `R/report.R`.
+  - Z. 3: unmutierter Lauf 412,5 s, 929 Tests, 0 fehlgeschlagen.
+  - Z. 1112: „KILLED 675 | SURVIVED 92 | NO COVERAGE 0 | ERRORS 54 | TOTAL 821“.
+  - Z. 1115: 3 Mutanten über dem Zeitlimit von 2063 s. Es sind drei Endlosschleifen in `msa_failure_ambiguous()`: `R/failures.R:232` zweimal und `:243`.
 
-## Einwände (Runde 1)
+## Rework des Builders
 
-- [E1] (blocking) Gates lint, tests und mutgate (fail; `gate-lint.log` Z. 18–33, `gate-tests.log` Z. 1197, 14526, 14592, 14813, `gate-mutgate.log` Z. 3–31); ADR-021; ADR-026 Nr. 2; ADR-073 — **Befund:** Alle drei roten Gates haben eine Ursache.
-  - `reference/anchors/ANK-TOL.json` hat seit der ACCEPTANCE von M4a die SHA-256 `5b8e2bd0…f7b2` (Eintrag `decompose_min_events`, ACC-3).
-  - Die bytegleichen Kopien unter `inst/validation/{numeric,latent,m1d}/anchors/ANK-TOL.json` und die Hashwerte in den vier `SOURCES.json` (numeric, latent, m1d, planning) stehen noch auf `dfa241fe…51fd`.
-  - Mit gesetztem `REPO_ROOT` brechen die Leser deshalb benannt ab („Latent validation SHA-256 mismatch“, „Validation SHA-256 mismatch“, „Planning SHA-256 mismatch“): lint im Bau von `validation.Rmd`, tests in 15 Dateien früherer Meilensteine, mutgate im Vorlauf.
-  - Der Builder hat ADR-071 Nr. 2.3 befolgt („bleiben unverändert“) und den Konflikt mit Beleg am Stand vor BUILD gemeldet (`PROGRESS.md` Z. 206–238). Die Festlegung war falsch; ADR-073 ersetzt sie.
-  - Die Spec schweigt zu `inst/validation/`; ein Widerspruch zwischen Spec-Stellen liegt nicht vor, daher kein ESCALATE.
+`REWORK-NOTES.md` beantwortet jede Befund-ID. Geprüft habe ich das am Diff, nicht an den Angaben der Notizen.
 
-  — **Vorschlag:** Rework nach ADR-073 Nr. 2 bis 4.
-  - Kopien und Manifeste mit `Rscript data-raw/make_validation_numeric.R`, `make_validation_latent.R` und `make_validation_m1d.R` neu erzeugen.
-  - In `inst/validation/planning/SOURCES.json` nur die zwei Hashwerte von ANK-TOL übernehmen, aus dem Manifest von `Rscript data-raw/make_validation_planning.R --out <temporäres Verzeichnis>`.
-  - Erwartet sind genau sieben geänderte Dateien, in den Manifesten nur die Hashzeilen: latent Z. 32–33, m1d Z. 68–69, numeric Z. 32–33, planning Z. 26–27.
-  - Keine Änderung an Tests, Driftprüfungen, Toleranzen, Ankern oder `inst/extdata/`.
-  - Beleg in `PROGRESS.md`. An einer Kopie geprüft (Prüfläufe B bis D).
-- [E2] (minor) `tests/testthat/test-failures.R:237`; ADR-067 Nr. 4.4 (a); docs/05 §M4a, Release-Bedingungen (Z. 448); `.github/workflows/R-CMD-check.yaml:26`, `:39` — **Befund:** Der Block „custom pattern lists are checked and re-read on every call“ ersetzt `system.file` mit `local_mocked_bindings(system.file = function(...) "", .package = "llmsa")`.
-  - Das gelingt nur unter `pkgload::load_all()`, das eine eigene Fassung von `system.file` in die Importumgebung des Pakets legt.
-  - Am installierten Paket hat der Namensraum keine solche Bindung. Der Block endet dort mit „Can't find binding for `system.file`“, als einziger Fehler unter 499 Blöcken (Prüflauf E).
-  - Test-Gate und Mutationslauf laden aus dem Quellstand; das Gate lint überspringt den Block (`skip_in_cran_like_check()`). Die CI aber prüft mit `NOT_CRAN: true` am installierten Paket und meldet nach dem Push auf allen drei Betriebssystemen „checking tests … ERROR“ (gefolgert aus dem Nachstellen, nicht in der CI beobachtet).
-  - Eine Abhilfe nur im Produkt habe ich nicht gefunden. Eine Bindung `system.file <- NULL` im Namensraum heilt das installierte Paket, nimmt aber unter `load_all(export_all = TRUE)` den Hilfsfunktionen der Tests die Fassung von pkgload: Allein in `test-failures.R` werden zwei Blöcke rot (Prüflauf E).
-  - Verwandt: Die vier Blöcke in `test-failures-decomposition.R` überspringen außerhalb des Quellstands (`helper-failures.R:33–36`) und laufen deshalb in der CI nicht.
+- **Umfang** (Prüflauf A): Das Rework ändert genau elf Dateien außerhalb des Orchestratorzustands.
+  - Sieben Dateien zu E1 unter `inst/validation/`.
+  - `inst/extdata/llmsa-refusal_2026-12-12/SHA256SUMS` (E5).
+  - `docs/decisions/ADR-072-…` sowie `PROGRESS.md` und `REWORK-NOTES.md`.
+  - `R/`, `tests/`, `reference/anchors/`, `DESCRIPTION`, `.Rbuildignore`, `tests/testthat.R` und `.github/workflows/` sind bytegleich mit dem Stand vor dem Rework; `reference/anchors/` und `tests/acceptance/` auch mit `plan/M4a`.
+- **E1** (Prüflauf B):
+  - Die drei Kopien sind bytegleich mit `reference/anchors/ANK-TOL.json`. Das Original ist seit `plan/M4a` unverändert (Blob `7368e5c3`).
+  - In jedem Manifest stehen genau zwei geänderte Zeilen mit `original_sha256` und `copied_sha256`, alt `dfa241fe…51fd`, neu `5b8e2bd0…f7b2`.
+  - Das Planungsmanifest behält `generator`, `study`, `provenance` und `results`. Die Abhilfe deckt sich mit meiner Probe aus Runde 1 (Prüflauf B dort).
+- **E5:**
+  - `SHA256SUMS` hat zwei Zeilen in LF ohne CR. Beide Hashwerte habe ich nachgerechnet: `refusal_patterns.csv` `f22c6d1e…2348`, `QUELLE.txt` `746243a1…cabc0`.
+  - Liste und Herkunftsdatei sind bytegleich mit Runde 1.
+  - ADR-073 Nr. 4 („`inst/extdata/` … bleiben unverändert“) gilt dem Umfang der Erzeuger zu E1. Die Zeile zu E5 hatte REVIEW r1 E5 für Runde 2 empfohlen.
+- **ADR-072:** Der neue Statusabsatz, Nr. 1 (Zeile für `QUELLE.txt`) und Nr. 3 (Verweis auf ADR-073 statt „bleiben unverändert“) sind die einzigen Änderungen.
+- **E2 bis E4:** Der Builder hat sie nicht angefasst, wie der Rework-Auftrag verlangt (keine Änderung bestehender Tests). E2 hat er am installierten Paket nachgestellt; Exit 1 mit dem bekannten Fehler.
+- **E6:** Der Builder zitiert nur die BUILD-Belege; kein Scheinfix.
+- **Belege:**
+  - In `PROGRESS.md` und `REWORK-NOTES.md` stehen die Ausgabezeilen der Erzeuger, die Liste der geänderten Dateien und der Hashvergleich, wie ADR-073 (Konsequenzen) es verlangt.
+  - Die lokalen Paketchecks des Builders enden mit „Status: 2 NOTEs“. Die zweite NOTE ist „Unable to verify current time“ in der Builder-Sandbox (BL-86). Im lint-Gate bleibt nur die NOTE zur Versionsnummer; die Zeitprüfung ist dort `OK` (`gate-lint.log` Z. 40).
 
-  — **Vorschlag:** Nicht im Rework, denn es ist eine Teständerung.
-  - Betreiber-Commit vor dem Push, sonst Builder beim nächsten Eingriff: die Attrappe auf eine interne Funktion richten, über die das Produkt den Pfad der Vorgabeliste holt.
-  - Die Zerlegungstests nach E1 auf die installierte Kopie von ANK-TOL zurückgreifen lassen, wie `numeric_anchor()` (`helper-validation-numeric.R:2–9`).
-  - Neu BL-181 Nr. 1 und Nr. 2.
-- [E3] (minor) ADR-069 Nr. 6; ADR-067 Nr. 4.3, Nr. 4.4 (c), Nr. 4.7; `tests/testthat/test-failures.R:19`, `:66`, `:138`, `:217`, `:307`, `:326` — **Befund:** Diese sechs Blöcke beginnen mit `skip_in_cran_like_check()`, rendern nicht und rechnen keinen Fit.
-  - Sie dauern am Tarball 0,008 bis 0,039 s und in einem zweiten Lauf am Quellstand 0,012 bis 0,036 s (Prüflauf F). Die Auswahlregel nach ADR-069 Nr. 6 (ab 0,05 s) deckt sie nicht.
-  - Die übrigen geschützten Blöcke sind gedeckt: Sie rendern einen Bericht, rechnen mit `decompose = TRUE` (docs/05 Z. 422) oder liegen mit 0,045 bis 0,095 s an oder über der Schwelle.
-  - Nach dem Wortlaut von ADR-067 Nr. 4.4 wäre das blocking. Ich stufe herab:
-    1. Die Abhilfe liegt nur im Test.
-    2. Alle sechs Blöcke laufen in Test-Gate, Mutationslauf und CI.
-    3. ADR-067 Nr. 4.7 lässt den Betreiber die Liste vor jeder Einreichung am Tarball neu messen und neu erzeugen.
-    4. Ohne den Aufruf kämen in der Prüfung wie auf CRAN zusammen rund 0,11 s dazu, weit unter 1,5 s.
-  - `:217` hält zugleich E2 aus der Prüfung wie auf CRAN heraus.
+## Einwände (Runde 2)
 
-  — **Vorschlag:** beim nächsten Eingriff in die Datei oder bei der Pflege vor der Einreichung den Aufruf in diesen Blöcken entfernen; in `:217` erst nach der Abhilfe zu E2. Neu BL-181 Nr. 3.
-- [E4] (minor) ADR-019 Nr. 1 und Nr. 2; docs/05 §M4a Nr. 6.4; `tests/testthat/test-report-sections.R:118–120` — **Befund:** Die drei Erwartungen suchen den eigenen Wortlaut des Satzes zur Verweigerungserkennung im HTML: „weighted precision 100.0 %“, „weighted recall 100.0 %“, „4 labelled responses“.
-  - Die Werte sind unabhängig hergeleitet: eine gelabelte Verweigerung, die erkannt wird, und vier Labels.
-  - Für den Wortlaut gibt es keine unabhängige Referenz. Er ist aber nicht als eigene Ausgabe gekennzeichnet, anders als `test-report-output-file.R:52`.
-  - Das Produkt ist richtig: Nr. 6.4 verlangt einen Satz mit gewichteter Precision, gewichtetem Recall und der Zahl der gelabelten Antworten.
+- [E1] (erledigt) Gates lint, tests und mutgate r1; ADR-073 — **Befund:** Die Kopien von ANK-TOL und die Manifeste folgen dem Original. Siehe „Rework des Builders“, Prüfläufe A und B. Alle drei Gates sind in Runde 2 `pass`. — **Vorschlag:** keiner.
+- [E2] (minor) `tests/testthat/test-failures.R:237`; ADR-067 Nr. 4.4 (a); docs/05 §M4a, Release-Bedingungen (Z. 448) — **Befund:** unverändert seit Runde 1.
+  - Am installierten Paket endet der Block mit „Can't find binding for `system.file`“. Der Builder hat das in Runde 2 bestätigt (REWORK-NOTES r2, E2).
+  - Die vier Zerlegungsblöcke überspringen außerhalb des Quellstands.
 
-  — **Vorschlag:** beim nächsten Eingriff Kommentar „Own-output contract“ an Z. 118–120. Neu BL-181 Nr. 4.
-- [E5] (minor) docs/01-fachspezifikation.md Z. 75 („`SHA256SUMS` (eine Zeile je Datei)“); `inst/extdata/llmsa-refusal_2026-12-12/SHA256SUMS`; ADR-072 Nr. 1 — **Befund:** `SHA256SUMS` nennt nur `refusal_patterns.csv`. In allen vier übrigen Ordnern unter `inst/extdata/` nennt die Datei auch `QUELLE.txt`.
-  - docs/05 §M4a Nr. 2.1 verlangt nur, dass `SHA256SUMS` und `QUELLE.txt` neben der Liste liegen.
-  - Der Abnahmetest prüft nur die Zeile der Liste (`test-m4a-1-precedence-calls.R:28–32`).
-  - Die Liste selbst ist bytegleich mit der Spec: SHA-256 `f22c6d1e…2348`, 728 Bytes, LF.
+  — **Vorschlag:** Betreiber-Commit vor dem Push (BL-181 Nr. 1). Nr. 2 ist jetzt möglich, weil die installierten Kopien von ANK-TOL seit Runde 2 `decompose_min_events` enthalten.
+- [E3] (minor) ADR-069 Nr. 6; ADR-067 Nr. 4.3, Nr. 4.4 (c), Nr. 4.7; `tests/testthat/test-failures.R:19`, `:66`, `:138`, `:217`, `:307`, `:326` — **Befund:** unverändert. Die Herabstufung aus Runde 1 gilt weiter: Die Abhilfe liegt nur im Test, alle Blöcke laufen in Gate, Mutationslauf und CI. — **Vorschlag:** wie Runde 1 (BL-181 Nr. 3).
+- [E4] (minor) ADR-019 Nr. 1 und Nr. 2; docs/05 §M4a Nr. 6.4; `tests/testthat/test-report-sections.R:118–120` — **Befund:** unverändert; eigener Wortlaut ohne Kennzeichnung. — **Vorschlag:** wie Runde 1 (BL-181 Nr. 4).
+- [E5] (erledigt) docs/01-fachspezifikation.md Z. 75; ADR-072 Nr. 1 — **Befund:** `SHA256SUMS` nennt beide Dateien, die Hashwerte stimmen, ADR-072 Nr. 1 ist nachgetragen, golden-adr `pass`. — **Vorschlag:** keiner (BL-181 Nr. 5 erledigt).
+- [E6] (minor) [INFRA] REWORK-NOTES r2, E6; BL-86 — **Befund:** Die Socket-Sperre der Builder-Sandbox besteht weiter. Im tests-Gate r2 ist K-M3d-6 grün (52 Erwartungen, `gate-tests.log` Z. 2641). — **Vorschlag:** keine Maßnahme am Produkt; Stand bei BL-86.
+- [E7] (minor) mutgate M4a r2 (pass, 88,05; `reports/mutation/mutation.json`); docs/05 §M4a Nr. 1.10 (Z. 351), Nr. 2.2 (Z. 368), Nr. 2.3 (Z. 369), Nr. 6.1 (Z. 395), Nr. 6.4 (Z. 398); ADR-071 Nr. 8.4, Nr. 8.9; ADR-072 Nr. 5 und Nr. 6 — **Befund:** Nicht äquivalente Überlebende zeigen, dass Tests diese Eigenschaften nicht festhalten.
+  - **Gemeinsam:** Das Produkt rechnet an jeder Stelle richtig. Mit Beispiel geprüft sind `:314`, `:196`, `:504`, `:132`, `:176`, `:263`, `:335` und `R/report-sections.R:14`, `:45` (Prüflauf D); die übrigen habe ich am Code gelesen. Zeile und `mutatorName` wörtlich aus dem Bericht:
+  - **Spec-Stellen:**
+    - `R/failures.R:314` `TRUE → FALSE` (`ignore.case` beim Treffen der Muster, Nr. 2.2): Der Mutant stuft „i'm sorry, but i can't help with that.“ und dieselbe Antwort in Großbuchstaben als `parse_error` ein, das Produkt als `refusal`. Kein Test hat eine Verweigerung, die nur ohne Rücksicht auf Groß- und Kleinschreibung trifft.
+    - `R/report-sections.R:14` `FALSE → TRUE` (`inherits`, Nr. 6.1 und ADR-072 Nr. 6): Der Mutant nimmt eine Funktion `msa_report_section_foo` aus der globalen Umgebung an und baut ihren Abschnitt. Das Produkt endet benannt („no report section is available for this class.“).
+    - `R/failures.R:196` `TRUE → FALSE` (Spalte 53, `perl` in der Übersetzungsprüfung, Nr. 2.2 und Nr. 2.3): Der Mutant lehnt das gültige Perl-Muster `(?<=I )cannot` mit „cannot compile pattern“ ab. Das Produkt übersetzt es und stuft als `refusal` ein. Die fünf Muster der Vorgabeliste übersetzt auch TRE.
+    - `R/failures.R:504` `!<condition> → <condition>` und `<condition> → !(<condition>)` (Spalte 45) sowie `:504` `<non-empty string> → ""` (Spalten 84 und 112), Satz zur Zerlegung nach Nr. 6.4: Der Mutant schreibt „Decomposition: not requested ().“ und lässt bei „not estimated“ den Grund `too_few_events` weg.
+    - `R/failures.R:132` `|| → &&` (Nr. 1.10): Mit `by = list("model")` endet der Mutant mit dem unbenannten Fehler „invalid subscript type 'list'“.
+    - `R/failures.R:190`, `:191`, `:281`, `:285`, `:410`, `:411` `<non-empty string> → ""` (Nr. 1.10): Der Argumentname in der Meldung für Spalten, die kein Vektor sind, fällt weg. Kein Test übergibt eine Listenspalte.
+  - **Weitere Lücken:**
+    - `R/failures.R:176` `<non-empty string> → ""` (Spalten 22 und 61, Schlüsselcodierung, ADR-072 Nr. 5): Der Mutant meldet einen falschen doppelten Aufruf für vertauschte fehlende Kennungen (`item_id` `NA`/`"a"`, `prompt_id` `"a"`/`NA`). Ohne Trennzeichen kollidiert `("0", "abcdefgh1z")` mit `("10abcdefgh", "z")`.
+    - `R/report-sections.R:45` `<non-empty string> → ""` (Maskierung des Backticks, ADR-071 Nr. 8.4): Aus „m\`1“ wird „m1“ statt „m&#96;1“.
+    - `R/failures.R:335` `x[<i>] → x[<i> + 1L]` (Plan mit Faktorspalten und `not_run`-Zeile): Der Mutant liefert `NA` statt `i2` als Kennung. Es ist ein Zweig ohne unterscheidenden Test (ADR-071 Nr. 8.9).
+    - `R/failures.R:263` `NULL → NA`: `$calls` trägt dann das Attribut `design = NA`.
+    - `R/failures.R:187` und `:405` `|| → &&`: Andere Fehlerwege bei einer Liste statt eines Datenrahmens.
+    - `R/failures.R:402`, `:403` `NA_real_ → NA` (viermal): `$refusal_validation` ohne `labels` hätte logische `NA`. ADR-071 Nr. 7 legt diese Typen nicht fest.
+    - `R/failures.R:250` `NULL → NA` (zweimal): Vorgabewerte des internen Einstiegs, der nur mit allen Argumenten aufgerufen wird (ADR-071 Nr. 8.9, „keine Vorratsparameter“).
 
-  — **Vorschlag:** in Runde 2 empfohlen, weil der Builder ohnehin ändert: die Zeile für `QUELLE.txt` ergänzen und ADR-072 Nr. 1 nachtragen (Golden-Datei, golden-adr). Sonst entscheidet der Betreiber. Neu BL-181 Nr. 5.
-- [E6] (minor) [INFRA] `PROGRESS.md` Z. 240–267 (M3d-BUILD-INFRA-01); BL-86 — **Befund:** In der Builder-Sandbox endet `tests/acceptance/test-m3d-6-report-conventions.R:119` (K-M3d-6) mit „System failure for: socket() (Operation not permitted)“, weil `httr2::req_dry_run()` dort keinen Socket öffnen darf. Die Ursache liegt außerhalb des Builder-Territoriums. Im tests-Gate ist K-M3d-6 grün (52 Erwartungen, `gate-tests.log` Z. 8254). — **Vorschlag:** keine Maßnahme am Produkt; Stand bei BL-86 nachgetragen.
+  — **Vorschlag:** Tests unter `tests/testthat/`, keine Produktänderung.
+  - Je ein Block mit einer Verweigerung in anderer Schreibweise, einem Formatter in der globalen Umgebung, einem Perl-Muster, dem Satz zur Zerlegung in allen drei Zuständen, `by` als Liste, einer Listenspalte, vertauschten `NA`-Kennungen, einem Backtick in einer Kennung und einem Plan mit Faktorspalten.
+  - Für die zwei Spec-Stellen Nr. 2.2 und Nr. 6.1 zusätzlich eine Abnahmeprüfung in einer späteren ACCEPTANCE.
+  - Das Rework durfte das nicht: Neue Tests sind dort nur bei rotem mutgate erlaubt, und mutgate ist grün. Betreiber-Commit, sonst Builder in einem Plan (BL-182).
+  - Die übrigen Überlebenden fordern keine Maßnahme (Abschnitt „Mutation und MUT-EQUIV“).
 
-## Prüfung nach Gesichtspunkten
+## Prüfung nach Gesichtspunkten (Runde 2)
 
 ### Spec- und Vertragstreue
 
-- **K-M4a-1** (docs/05 Nr. 1, Nr. 2; ADR-070; ADR-071 Nr. 1, 3, 4, 5):
-  - **Signatur:** `msa_failures(runs, by = c("model", "prompt"), conf_level = 0.95, decompose = FALSE, refusal_patterns = NULL, levels = NULL, labels = NULL)` (`R/failures.R:129–131`).
-  - **Vorrang:**
-    - `timeout` nur in Zeilen mit belegtem Fehlertext, der nicht mit `Empty response:` beginnt (ACC-4; `:296–304`). `ok` nie bei einem solchen Fehler (`:305`).
-    - Danach `truncated` und `content_filter` aus `finish_reason` (`:306–307`). `empty` auch aus dem Fehlerpräfix ohne Spalte `response` (ADR-070; `:297`, `:308`), mit `finish_reason_unknown` (`:311`).
-    - Erste passende Musterzeile in Listenfolge (`:312–317`), dann `out_of_scale` (`:318`).
-    - `ambiguous` nur mit `levels` und Spalte `response` (`:319–322`). Die Wortsuche in `msa_failure_ambiguous()` (`:225–247`) zerlegt wie `parse_choice(whole_word = TRUE)` (`R/parse.R:136–163`) in Folgen von Buchstaben und Ziffern nach `tolower()`, nimmt an jeder Position die längste Stufe und verbraucht die Wörter (ACC-8).
-  - **Leerraum und „belegt“** nach ACC-6: `msa_failure_present()` (`:169`) und `^[ \t\r\n]*$` (`:308`); eine Stufe nur bei zeichengleichem Text (`:305`).
-  - **`finish_reason`** nur als einzelner Text der obersten Ebene, in Kleinbuchstaben, gelesen mit `jsonlite::parse_json()` (ACC-7; `:208–223`). Ohne jsonlite ein benannter Fehler, sobald ein Eintrag belegt ist (Nr. 1.7; `:212–214`).
-  - **Import** (ACC-11; ADR-071 Nr. 3.2):
-    - Ein belegter `status` ersetzt beide Felder (`:323–324`); ohne Spalte `status_detail` ist das Detail `NA`.
-    - Unbekannte Codes und `ok` ohne Wert sind Fehler mit der Zahl der Zeilen (`:291–294`).
-    - Mehrfache Aufrufe zählen als verschiedene mehrfache Schlüssel (`:268–270`); die Schlüssel sind längencodiert (`:172–179`).
-  - **Arme nur auf einer Seite** sind ein Fehler (ADR-071 Nr. 4; `:276–278`).
-  - **`$calls`** nach ADR-071 Nr. 5:
-    - `block` wird bei Bedarf mit 1 ergänzt (`:265`); `status` und `status_detail` gibt es genau einmal (`:325–326`).
-    - Planaufrufe ohne Zeile folgen in Planfolge, mit `NA` in allen Feldern außer dem Schlüssel (`:327–341`).
-- **K-M4a-2** (Nr. 3; ADR-071 Nr. 1.9, 3.3, 7):
-  - `$summary` (`:346–379`) ordnet die Gruppen mit `order(method = "radix")` auf dem Text in UTF-8 und hat Zeilen auch für Gruppen nur aus `not_run` oder Backendfehlern.
-  - Zählungen sind `integer`, `prop_items` und `upper` sind `double` mit `NA_real_`.
-  - `upper` ist 1 bei x = n, `-expm1(log1p(-conf_level) / n)` bei x = 0 und sonst `qbeta(conf_level, x + 1, n - x)`, also die exakte einseitige Grenze.
-  - Der leere Lauf hat mit `by = character()` eine Zeile, sonst keine.
-- **K-M4a-3** (Nr. 4; ACC-14, ACC-15):
-  - Itemzahlen (`:363–367`) und Zerlegung (`:433–437`) sehen nur die inhaltlichen Codes.
-  - `$backend` (`:381–399`) hat nur `timeout` und `backend_error`, `window` aus den ersten 13 Zeichen. `first` und `last` sind die Ränder der Bytefolge; eine Gruppe nur aus fehlenden Zeitstempeln ergibt `NA` ohne Warnung (ADR-071 Nr. 8.8).
-- **K-M4a-4:** Das Produkt liest keine AP1-Datei; die Abnahme ist im Gate grün (10 Erwartungen).
-- **K-M4a-5** (Nr. 7.3; ADR-071 Nr. 1.13, 3.3; ADR-072 Nr. 2):
-  - `labels` werden über `run_id` als Text verbunden; jede Kennung steht einmal in `labels` und genau einmal in `runs` (`:410–415`).
-  - Erkannt heißt `refusal` (`:416`). Ein Nenner 0 ergibt `NA` (`:419`).
-  - Die Gewichte sind `min(prob) / prob` (`:421`). Der gemeinsame Faktor kürzt sich im Quotienten heraus, die Formel ist die aus Nr. 7.3.
-  - Leere `labels` ergeben `"validated"`, `n_labelled` 0 und viermal `NA`.
-- **K-M4a-6** (Nr. 6; ADR-071 Nr. 6, 8.4, 8.7):
-  - `sections = NULL` ist das letzte Argument (`R/report.R:96`) und wird vor Ausgabeziel und Warnung geprüft (`:105`).
-  - Der Verteiler (`R/report-sections.R:3–28`) sucht nur im Namensraum in der Folge der Klassen. Er nennt die Position eines ungültigen Elements und lehnt die reservierten Titel nach Nr. 6.5 ab.
-  - Die Vorlage gibt nur aus und nummeriert ab 10 (`inst/templates/validation_report.Rmd:289–300`).
-  - Der Abschnitt von `msa_failures()` (`R/failures.R:477–510`) hat die Folge aus Nr. 6.4:
-    - Aufrufe mit den vorkommenden Codes;
-    - Items mit dem Niveau in der Beschriftung;
-    - `$backend` nur mit Zeilen;
-    - Satz zur Verweigerungserkennung;
-    - Satz zur Zerlegung, der nur `n_events`, `n_nonevents` und `min_events` druckt (ADR-071 Nr. 6).
-  - Zählungen erscheinen mit `formatC(format = "d", big.mark = "")`, Prozente mit `formatC(…, decimal.mark = ".")`, unabhängig von `OutDec` (`R/report-sections.R:30–39`). Text aus den Daten wird maskiert (`:41–51`).
-- **K-M4a-7** (Nr. 5; ADR-071 Nr. 1.15, 3.1, 7):
-  - Die Parameterzahl ist 1 plus die Faktoren Item, Prompt und Modell mit mindestens zwei Stufen unter den inhaltlichen Aufrufen; `min_events` ist `10L` mal diese Zahl und steht in jedem Status (`:438–442`).
-  - (a) wird vor (b) geprüft (`:445–457`).
-  - Der Fit läuft auf den inhaltlichen Zeilen in ursprünglicher Folge ohne Planattribut, mit `type = "binary"` und `levels = c("ok", "non_evaluable")` (`:458–460`).
-  - Die Felder stehen in fester Folge. `reason` und `fit` bleiben `NULL`-Elemente (`:440`).
-- **Hinweise ADR-071 Nr. 8:**
-  - Das Beispiel rechnet ohne `meta` (`:122–127`), der Vignettenabschnitt nur mit jsonlite.
-  - Die Vorgabeliste wird mit `encoding = "UTF-8"` gelesen (`:185`).
-  - Neue Kommentare nennen keine Kennungen.
-  - `sections = f` endet an Position 1; ein doppelter Eintrag in `by` ist ein Fehler (`:132–136`).
-- **Dateien** (docs/05 Z. 428):
-  - Unter `R/` ändern sich nur `failures.R` (neu, 510 Zeilen), `report-sections.R` (neu, 56 Zeilen) und `report.R`.
-  - Die übrigen geänderten Dateien stehen in der Liste; dazu kommen ADR-072, `PROGRESS.md` und die QA-Dateien.
-  - `inst/validation/` ist unverändert. Genau das ist E1.
-
-### Dokumentation (docs/05 Z. 410–417)
-
-- **`?msa_failures`** (`R/failures.R:1–121`) nennt:
-  - die elf Codes in Vorrangfolge und die inhaltlichen Ausfälle;
-  - die Grenze auf Itemebene mit Begründung (abhängige Wiederholungen) und Backendfehler nur beschreibend;
-  - Ablageort der Liste und „not validated“ ohne `labels`;
-  - die Bedingungen der Zerlegung und Clopper und Pearson (1934);
-  - dass nicht auswertbare Antworten weder ersetzt noch geschätzt werden.
-- **`?msa_report`** beschreibt `sections` (`R/report.R:69–74`).
-- **Vignette:** `vignettes/llmsa.Rmd` hat den Abschnitt „Non-evaluable responses“ mit einem Aufruf und den drei Lesarten, sonst keine Änderung.
-- **`NEWS.md`** hat je einen Eintrag für `msa_failures()` und `sections`; `_pkgdown.yml` führt `msa_failures` im Referenzindex.
-- **ADR-069 Nr. 5:** Die neuen Texte enthalten keine Wörter aus dem Arbeitsablauf und keine Kennungen. Treffer gibt es nur in älterem Text (`man/msa_report.Rd:87`, `NEWS.md:167`, `:227`; BL-177). Für die Zahl 10 nennen Hilfe und Bericht keine Literaturquelle (ADR-071 Nr. 2.3).
-
-### Backlog in diesem Meilenstein (docs/05 Z. 430–434)
-
-- **BL-172:**
-  - `tests/testthat/test-report.R:2` beginnt mit `skip_in_cran_like_check()`, `skip_on_cran()` ist entfernt.
-  - Nach `helper-cran-check.R:14–18` läuft der Block im Mutationslauf. Belegt ist das erst mit dem nächsten Mutationsbericht.
-- **BL-158, Teil `R/report.R`:**
-  - `test-report-output-file.R:51` prüft `conditionCall()` der Warnung auf `NULL`.
-  - `:52–53` prüfen den gekennzeichneten Anfang ihres Textes.
-  - Nichts wurde entfernt (Prüflauf A).
-- **BL-57:** `sections = NULL` steht am Ende mit Vorgabewert. `test-report-provenance.R:117–119` prüft die zwei letzten Formals und `NULL` als Vorgabe.
+- Der Produktcode ist seit Runde 1 bytegleich. Die Prüfung von K-M4a-1 bis K-M4a-7, ADR-070 und ADR-071 Nr. 3 bis 8 aus Runde 1 gilt weiter. Alle sieben Abnahmedateien sind im Gate r2 grün.
+- An keinem Überlebenden habe ich ein falsches Produktverhalten gefunden (Prüflauf D). Die Testlücken stehen unter E7.
+- `inst/validation/` folgt jetzt ADR-073; `inst/extdata/` ändert sich nur in `SHA256SUMS` (E5).
 
 ### API-Diff
 
-- **Exporte:** `NAMESPACE` bekommt `export(msa_failures)` und `S3method(print, msa_failures)`.
-- **Argumente:** Nur `msa_report()` bekommt ein Argument, am Ende mit Vorgabe.
-- **ANK-02:** Der Anker ist unverändert. Die Obermengenprüfung `m0-api-snapshot` ist im Gate grün (259 Erwartungen).
-- **Verhalten:** Ohne `sections` ändert sich am Bericht nichts. Die Abnahme K-M4a-6 vergleicht die Abschnitte 1 bis 9 mit dem Bericht ohne `sections`.
+- Unverändert seit Runde 1: `export(msa_failures)`, `S3method(print, msa_failures)` und `msa_report(sections = NULL)` als letztes Argument.
+- ANK-02 ist seit `plan/M4a` bytegleich; `m0-api-snapshot` ist grün (259 Erwartungen).
 
 ### Entkernte Tests
 
-- **Geänderte bestehende Testdateien** (Prüflauf A):
-  - `test-report.R`: Skip-Art wie BL-172 verlangt.
-  - `test-report-output-file.R`: nur hinzugefügte Erwartungen und das Sammeln der Bedingungen.
-  - `test-report-provenance.R:117–119`: Formals mit `sections`, zusätzlich `expect_null()`.
-  - Keine Erwartung ist entfernt oder gelockert.
-- Abnahmetests, QA-Tests früherer Meilensteine und Anker sind seit `plan/M4a` unverändert.
+Keine Testdatei hat sich im Rework geändert (Prüflauf A). Bestehende Abnahme- und QA-Tests sind seit `plan/M4a` unverändert.
 
 ### Gelockerte Konfiguration
 
-- `DESCRIPTION`, `.Rbuildignore`, `tests/acceptance/`, `reference/anchors/` und `orchestrator/config.env` sind seit `plan/M4a` unverändert.
-- **Neue Skips:**
-  - `skip_in_cran_like_check()` in 18 neuen Blöcken; sechs davon deckt die Auswahlregel nicht (E3).
-  - Die vier Zerlegungsblöcke überspringen außerhalb des Quellstands (E2).
-  - Das Test-Gate zählt einen Skip wie zuvor.
+- `DESCRIPTION`, `.Rbuildignore`, `tests/testthat.R` und `.github/workflows/R-CMD-check.yaml` sind seit `plan/M4a` bytegleich.
+- Driftprüfungen und Toleranzen sind unverändert; der volle Modus mit `REPO_ROOT` ist im Gate aktiv.
+- Keine neuen Skips.
 
-### Harte Erwartungswerte und neue Tests
+### Harte Erwartungswerte
 
-- **Unabhängige Sollwerte:**
-  - Clopper-Pearson gegen `stats::binom.test()` und geschlossene Rechnung;
-  - Gewichte von Hand: gewichtet tp 2, fp 4, fn 4, nachgerechnet;
-  - Multiplikator der Zerlegung aus ANK-TOL statt als Literal;
-  - Toleranzen aus ANK-TOL über `numeric_tolerance()`.
-- **Gekennzeichnete eigene Ausgabe:** `test-report-output-file.R:52`. Ungekennzeichnet sind nur `test-report-sections.R:118–120` (E4).
-- **Prüfzeit nach ADR-069 Nr. 6 und docs/05 Z. 422:**
-  - In einer Prüfung wie auf CRAN laufen `msa_failures()` im Beispiel (0,003 s) und in sieben Blöcken ohne Fit und Bericht. Die aktiven neuen Blöcke brauchen je höchstens 0,014 s (Prüflauf F).
-  - Alle Blöcke, die rendern oder mit `decompose = TRUE` rechnen, tragen den Aufruf.
-  - `print()` hat seinen Unit-Test (`test-failures.R:379–391`).
+Keine neuen Tests, daher keine neuen Erwartungswerte. Die Hashwerte in den Manifesten stammen von den Erzeugern; ich habe sie nachgerechnet.
 
 ### Erfundene Daten
 
-- Alle Fixtures sind synthetisch und als solche benannt (`helper-failures.R:1`). Es gibt keinen Antworttext aus AP1, auch nicht in ADR-072 oder in `QUELLE.txt`.
+Keine. Die Kopien von ANK-TOL sind bytegleich mit dem Anker. Die Ergebnisdateien und die NIST-Daten sind unverändert.
 
 ### Golden und Anker
 
-- `refusal_patterns.csv` ist bytegleich mit dem Codeblock aus Nr. 2.1; ADR-072 begleitet den neuen Ordner (golden-adr `pass`). Zu `SHA256SUMS` siehe E5.
-- `reference/anchors/` ist seit `plan/M4a` unverändert. Die Änderung an ANK-TOL stammt aus der ACCEPTANCE (E1, ADR-073).
+- Golden-Pfade: Nur `SHA256SUMS` im neuen Ordner ändert sich, begleitet von ADR-072 Nr. 1 im selben Meilenstein (golden-adr `pass`).
+- `reference/anchors/` ist seit `plan/M4a` bytegleich (66 Dateien).
 
 ### Sichtbare Defekte
 
-- **Bericht:** Der neue Abschnitt rendert. Ein Lauf am installierten Paket mit `sections` zeigt Abschnitt 10 mit beiden Tabellen und beiden Sätzen (Abnahme K-M4a-6 und `test-report-sections.R:63–122`, im Gate grün). `orchestrator/state/M4a/shots/` ist leer.
-- **CI:** Die CI würde nach dem Push an E2 scheitern.
+- Keine neuen Artefakte; `orchestrator/state/M4a/shots/` ist leer.
+- Den Bericht hat Runde 1 geprüft. Seitdem ist er nicht geändert, und K-M4a-6 ist grün.
+- Der Mutant zu `R/failures.R:504` zeigt, dass ein fehlerhafter Satz zur Zerlegung unbemerkt bliebe (E7). Das Produkt schreibt „Decomposition: not requested.“ und „Decomposition: not estimated (too_few_events).“.
+- Die CI nach dem Push scheitert an E2.
 
 ## Mutation und MUT-EQUIV
 
-- mutgate ist rot, weil der unmutierte Vorlauf scheitert (E1). mutfull ist in M4a nicht fällig.
-- **Bericht:** Unter `reports/mutation/` liegt nur `unmutated.json` (13.12.2026 19:19) mit den 26 roten Tests. Ein `mutation.json` gibt es nicht. `gate-mutgate.log` nennt keinen Mutanten.
-- **Überlebende:** Keine zu nennen, weder `Survived` noch `NoCoverage`. Die Prüfung der 821 Mutanten folgt im Code-Review Runde 2.
-- **MUT-EQUIV:** Es gibt keine `MUT-EQUIV.json`, daher schreibe ich keine `MUT-EQUIV-APPROVED.json`.
+- **Bericht** (Prüflauf C): `reports/mutation/mutation.json`, Schema 1.0, `report.key` mit SHA `97a1fd2`.
+  - Die Quelle im Bericht gleicht jeder der drei Dateien im Arbeitsbaum.
+  - Status je Datei (Killed / Survived / RuntimeError / Timeout):
+    - `R/failures.R`: 530 / 70 / 31 / 3;
+    - `R/report-sections.R`: 53 / 12 / 10 / 0;
+    - `R/report.R`: 92 / 10 / 10 / 0.
+  - Score nachgerechnet: 678 / 770 = 88,05, wie im Gate.
+- **MUT-EQUIV:** Es gibt keine `MUT-EQUIV.json`. Ich schreibe keine `MUT-EQUIV-APPROVED.json`.
+- **Überlebende ohne Maßnahme** (je Mutant Zeile und `mutatorName` aus dem Bericht):
+  - **Äquivalent, geprüft an einem Raster oder belegt durch eine Zwangsumwandlung:**
+    - `R/failures.R:238` `x[<i>] → x[<i> + 1L]` und `:236` `+ → -`: über 4.000 zufällige Antworten `identical()` zum Produkt.
+    - `:428`, `:429` `<n> + 1 → <n> + 1`: Ein gemeinsamer Faktor kürzt sich.
+    - `:310`, `:338`, `:368`, `:374`, `:393` (zweimal) `NA_character_ → NA` beziehungsweise `NA_real_ → NA`: Spätere Zuweisung, `c()` oder `vapply()` wandeln den Typ um.
+    - `:209`, `:217`, `:218` (zweimal), `:220` (zweimal), `:246`: Wert nur intern verglichen oder ohne Namen übernommen.
+    - `:173`, `:395`, `:396` `"" → "mutant"`: konstanter Schlüssel beziehungsweise `FUN.VALUE`.
+    - `:185` (Spalte 104), `:262`, `:331`, `:435` (zweimal): Einstellungen ohne Wirkung auf einen Datenrahmen.
+    - `:196` (Spalten 42 und 73): Der Prüftext und `ignore.case` ändern das Übersetzen nicht.
+    - `R/report-sections.R:11` `NULL → NA`; `:35` `"" → "mutant"` (Werte höchstens 100); `:44`, `:48`, `:49` `TRUE → FALSE` (einzelne Literalzeichen); `:55` `<non-empty string> → ""` (die Vorlage behandelt jeden Block außer `paragraph` als Tabelle, Z. 294–297).
+    - `R/report.R:131` (zweimal), `:129`, `:130` (zweimal), `:133`: frisches temporäres Verzeichnis, einziger `on.exit()`-Aufruf.
+  - **Wirkung nur ohne installiertes Paket oder auf anderen Plattformen:**
+    - `R/failures.R:206` und `R/report.R:106` (zweimal) `TRUE → FALSE` (`quietly`);
+    - `R/failures.R:185` (Spalte 76, `encoding` in einer UTF-8-Locale);
+    - `R/report.R:138` `<non-empty string> → ""` (`winslash`, unter Linux wirkungsgleich, BL-158; unter Windows deckt es die Prüfung auf drei Betriebssystemen ab).
+  - **Teilabgleich von Attributnamen:** `R/failures.R:271` und `R/report.R:118` `TRUE → FALSE` (`exact`).
+  - **Meldungs- und Beschriftungstexte**, deren Wortlaut die Spec nicht festlegt. Die Tests prüfen das Argument, die Position, die Zahl oder das Niveau:
+    - `R/failures.R:164` (zweimal), `:199`, `:200`, `:270`, `:292`, `:294`;
+    - `R/failures.R:467` (dreimal) und `:473` (`print()`, Nr. „Tests und Prüfzeit“ verlangt nur Zählungen, Grenze und unsichtbare Rückgabe);
+    - `R/failures.R:487`, `:488`, `:489`, `:493` (Beschriftungen; das Niveau bleibt in der Beschriftung der Itemtabelle);
+    - `R/report-sections.R:10`, `:17`, `:19`, `:24`.
+- **BL-158, Teil `R/report.R`:** `R/report.R:137` `<non-empty string> → ""` (Anfang der Warnung zu `output_file`) und `:140` `FALSE → TRUE` (`call.`) sind `Killed`.
 
 ## QA
 
-- QA lief einmal (Runde 1) und meldet keinen Befund (`QA.md` Abschnitt 3).
-- Die neuen Suiten sind im Gate grün:
-  - QA-M4a-E2E-1 bis -3 mit 55 Erwartungen;
-  - QA-M4a-FUZZ-1 und -2 mit 1.238 Erwartungen;
-  - Seed 20261213.
-- Es gibt keinen reproduzierenden roten QA-Test. QA-M1b-004 und QA-M3c-E2E-3 sind rot wegen E1 und nach der Abhilfe grün (Prüflauf C).
-- **Zwei Angaben in `QA.md` stimmen nicht (nur zur Kenntnis):**
-  - Z. 8 nennt `vignettes/llm-stability.Rmd` als geändert; geändert ist `vignettes/llmsa.Rmd`.
-  - Z. 11 führt die roten Gates auf fehlende `.rds`-Dateien unter `inst/validation/` zurück. Die Ursache ist der Hash von ANK-TOL (E1).
+- QA lief einmal, in Runde 1, ohne Befund (`QA.md` Abschnitt 3). Beide M4a-Suiten sind im Gate r2 grün: 55 und 1.238 Erwartungen, Seed 20261213.
+- Es gibt keinen reproduzierenden roten QA-Test. QA-M1b-004 und QA-M3c-E2E-3 sind nach E1 grün (26 und 219 Erwartungen).
+- QA prüft in QA-M4a-E2E die Maskierung des Backticks (`QA.md` Abschnitt 2 Nr. 3). Der Mutant zu `R/report-sections.R:45` überlebt sie trotzdem. Er entfernt das Zeichen, statt es zu maskieren; das hält der Test offenbar nicht fest (E7).
 
 ## Eigene Prüfläufe
 
-Proben lagen unter `orchestrator/handoff/M4a/.probe-r1/` und in einer Kopie des Arbeitsbaums unter `/tmp` (ohne `.git`, ohne `orchestrator/state` und `reports`; `../quellen` und `reference/quellen` als Verweis). Alle sind gelöscht. Tests liefen mit `REPO_ROOT` auf der Kopie, `NOT_CRAN=true` und `TZ=Europe/Berlin` und, wo nicht anders gesagt, über `testthat::test_dir(load_package = "source")` wie im Test-Gate.
+Alle Proben lagen unter `orchestrator/handoff/M4a/.probe-r2/` und sind gelöscht. R 4.6.1, `pkgload::load_all()` aus dem Arbeitsbaum, ohne Schreibzugriff auf versionierte Dateien.
 
 **A. Diff ohne Git.**
 
-- **Leser:** Eigener Leser für lose und gepackte Objekte unter `.git`: zlib, Pack-Index v2, OFS- und REF-Deltas, SHA-1 je Objekt geprüft.
+- **Leser:** Eigener Leser für lose Objekte und Packs (Index v2, OFS- und REF-Deltas), mit SHA-1-Prüfung je Objekt.
 - **Commits:**
-  - `plan/M4a` ist ein annotierter Tag auf `7132653`.
-  - Erste Eltern ab HEAD: `0f96835` (Gates r1) ← `ed45546` (QA r1) ← `770f07d` (Gates r1 vor QA) ← `a5baef2` (Build r1) ← `7132653`.
-  - Der Baum wächst von 1.143 auf 1.171 Dateien.
-- **Geändert:**
-  - `NAMESPACE`, `NEWS.md`, `PROGRESS.md`, `_pkgdown.yml`;
-  - `R/report.R`, `inst/templates/validation_report.Rmd`, `man/msa_report.Rd`, `vignettes/llmsa.Rmd`;
-  - `tests/testthat/test-report.R`, `test-report-output-file.R`, `test-report-provenance.R`;
-  - Orchestratorzustand.
-- **Neu:**
-  - `R/failures.R`, `R/report-sections.R`, `man/msa_failures.Rd`;
-  - `docs/decisions/ADR-072-…`;
-  - drei Dateien unter `inst/extdata/llmsa-refusal_2026-12-12/`;
-  - `tests/testthat/helper-failures.R`, `test-failures.R`, `test-failures-decomposition.R`, `test-report-sections.R`;
-  - aus der QA `tests/e2e/test-m4a-qa-e2e.R`, `tests/fuzz/test-m4a-qa-fuzz.R` und `QA.md`.
-- **Arbeitsbaum:** Er gleicht HEAD bis auf `STATUS.md` und `orchestrator/state/summary.json` (Orchestrator).
+  - `plan/M4a` ist ein annotierter Tag (`480f56ac`) auf `7132653`.
+  - Erste Eltern ab HEAD: `af1f53d` (Gates r2) ← `97a1fd2` (Rework r2) ← `b5d4775` (Review r1) ← `0f96835` ← `ed45546` ← `770f07d` ← `a5baef2` ← `7132653`.
+  - Der Baum wächst von 1.143 auf 1.179 Dateien.
+- **Rework** `b5d4775` → `97a1fd2`: 17 Pfade, davon fünf unter `orchestrator/state/` und `STATUS.md`. Die übrigen elf stehen unter „Rework des Builders“.
+- **Arbeitsbaum gegen HEAD:**
+  - Abweichend sind `STATUS.md` und `orchestrator/state/summary.json` (Orchestrator).
+  - Dazu kommen sieben QA-Dateien früherer Meilensteine und von M4a, die im Arbeitsbaum CRLF tragen. Nach CRLF → LF sind sie bytegleich mit ihren Blobs (`* text=auto eol=lf`).
 
-**B. Abhilfe zu E1 an der Kopie.**
+**B. Bytes zu E1 und E5.**
 
-- **Erzeuger:** Die drei Erzeuger in der Reihenfolge von ADR-073 Nr. 2 endeten mit Exit 0:
-  - „Numeric validation inputs: 11 NIST tables; 5 byte-identical anchors; 224678 stored data bytes“;
-  - „Latent validation inputs: 5 byte-identical anchors; SHA-256 provenance recorded“;
-  - „M1d validation inputs: 11 byte-identical anchors; SHA-256 provenance recorded“.
-- **Planung:** `make_validation_planning.R --out <temporär>` meldete „1 byte-identical anchor; 3 existing anchor copies reused“. Sein Block `anchors` gleicht dem im Repo bis auf die zwei Hashwerte von ANK-TOL; die Kopie von ANK-89 ist bytegleich.
-- **Dateien:** Geändert sind genau die sieben Dateien aus E1, neu ist keine.
-  - In den Manifesten unterscheiden sich nur die Zeilen latent 32–33, m1d 68–69, numeric 32–33 und planning 26–27.
-  - Die drei Kopien sind bytegleich mit dem Original; `inst/extdata/nist-strd-anova_2026-10-22/` ist unverändert.
-  - In der Probe habe ich das Planungsmanifest mit jsonlite neu geschrieben (gleiche Werte, andere Zeilenumbrüche). Die Abhilfe übernimmt nur die zwei Werte.
-- **ANK-TOL alt und neu:** Verschieden sind `title`, `criteria`, `source`, `verification` und der neue Eintrag unter `value`. Die 17 bisherigen Einträge und `tolerance` sind gleich.
-- **Hashsuche:** Keine versionierte Datei außer den vier Manifesten hält den alten Hash oder einen Hash der sieben Dateien fest; `PROGRESS.md` zitiert ihn nur.
+- SHA-256 des Originals und der drei Kopien: `5b8e2bd0a54a4481c45caabb578aa3bfc1e590e157479607a1c07e4d32a0f7b2`, Bytes identisch.
+- `diff -u` der vier Manifeste vor und nach dem Rework: je ein Hunk mit zwei Zeilen.
+- `tools::sha256sum()` der zwei Dateien im Ordner der Musterliste gleicht beiden Zeilen von `SHA256SUMS`.
 
-**C. Die im Gate roten Dateien an der reparierten Kopie** (Blöcke; fehlgeschlagen/Fehler; bestandene Erwartungen):
+**C. Mutationsbericht.**
 
-| Gruppe | Ergebnis |
-| --- | --- |
-| tests/testthat `^validation-` (48 Blöcke) | 0 / 0; 923 |
-| Abnahme K-M1a-4, K-M1a-7, K-M1b-7, K-M1c-5, K-M1d-7, K-M3a-7, K-M3c-6 (45 Blöcke) | 0 / 1; 1.128 — der Fehler ist der Git-Block von K-M1d-7 bei abgeschaltetem Git |
-| K-M1d-7 mit nachgebildetem `git cat-file blob` (9 Blöcke) | 0 / 0; 514 |
-| tests/simulation `test-plan-satterthwaite.R` (1 Block, 219 s) | 0 / 0; 59 |
-| tests/e2e QA-M1b-004 und QA-M3c-E2E-3 (7 Blöcke) | 0 / 0; 245 |
-| Abnahme K-M4q-6 und K-M4q-7 mit nachgebildetem `git ls-files -z` und `git cat-file blob` (7 Blöcke) | 0 / 0; 100 |
+- Mit jsonlite gelesen: Status je Datei und Mutant mit Zeile, Spalte, `mutatorName` und Ersatz.
+- Die Quelle im Bericht habe ich gegen den Arbeitsbaum geprüft.
+- Unter den 51 RuntimeErrors scheitern 16 beim Laden (`parse()`); 35 haben keinen `statusReason` und sind Fehler zur Testzeit.
 
-- **Git-Nachbildung:** `git ls-files -z` und `git cat-file blob <tag>:<pfad>` bildete eine Probedatei unter `tests/acceptance/` der Kopie mit dem Objektleser aus A nach. Andere Git-Aufrufe blieben gesperrt.
-- **Gate lint nachgestellt** (`orchestrator/lib/r-check.sh` zweimal wie `config.env:206`):
-  - Export der 780 versionierten Dateien der Kopie, `R CMD build --no-manual` mit `REPO_ROOT`: Exit 0.
-  - `R CMD check --as-cran --no-manual` mit und ohne Suggests (`_R_CHECK_DEPENDS_ONLY_=true`): je „Status: 1 NOTE“ (Versionsnummer), Exit 0.
-  - Die Vignetten wurden im vollen Modus neu gebaut, die Tests liefen 17 s.
+**D. Verhalten der Überlebenden.**
 
-**D. Weitere Läufe an der reparierten Kopie.**
+- **Aufbau:** Je Mutant habe ich die eine Quellzeile mit `sub(fixed = TRUE)` ersetzt, die Datei in eine Umgebung mit Elternteil `asNamespace("llmsa")` ausgewertet und die Funktion im Namensraum vertauscht. Aufrufe liefen über `llmsa::msa_failures()`; den Verteiler und den Formatter habe ich direkt aufgerufen.
+- **Ergebnisse:**
 
-| Gruppe | Ergebnis |
-| --- | --- |
-| tests/testthat ganz (499 Blöcke) | 0 / 0; 13.102; ein Skip (ellmer) |
-| tests/e2e ganz (43 Blöcke) | 0 / 0; 3.245 |
-| tests/fuzz ganz (28 Blöcke) | 0 / 0; 14.805; eine Warnung wie im Gate |
-| Abnahme, die `inst/validation/` liest und im Gate grün war: K-M1b-4, K-M1b-7 (volle Ergebnisse), K-M1c-5 (volle Ergebnisse), K-M1c-8, K-M1d-6, K-M2-5, K-M2-6 (62 Blöcke, 637 s) | 0 / 0; 4.998; zwei Warnungen in K-M1b-4 wie im Gate (`gate-tests.log` Z. 1406, 1419) |
-| Abnahme mit Kurzläufen: K-M1b-2, K-M1b-3, K-M1c-3, K-M1c-4 (41 Blöcke, 518 s) | 0 / 0; 6.293 |
+  | Mutant | Produkt | Mutant |
+  | --- | --- | --- |
+  | `R/failures.R:314` `TRUE → FALSE` | `refusal` ×3 | `parse_error` ×2, `refusal` |
+  | `R/failures.R:196` Spalte 53 `TRUE → FALSE`, Muster `(?<=I )cannot` | `refusal` | „cannot compile pattern "lb": TRE pattern compilation error 'Invalid regexp'“ |
+  | `R/report-sections.R:14` `FALSE → TRUE` | benannter Fehler an Position 1 | Abschnitt „Foreign“ angenommen |
+  | `R/report-sections.R:45` | `m&#96;1` | `m1` |
+  | `R/failures.R:504` `!<condition> → <condition>` | „not requested.“ / „not estimated (too_few_events).“ | „not requested ().“ / „not estimated.“ |
+  | `R/failures.R:176` Spalte 22 | 2 Zeilen | „`runs` contains 1 duplicated call(s).“ |
+  | `R/failures.R:176` Spalte 61 | 2 Zeilen | „`runs` contains 1 duplicated call(s).“ |
+  | `R/failures.R:263` `NULL → NA` | kein Attribut `design` | `design = NA` |
+  | `R/failures.R:132` `\|\| → &&`, `by = list("model")` | benannter Fehler zu `by` | „invalid subscript type 'list'“ |
+  | `R/failures.R:335` `x[<i>] → x[<i> + 1L]` | Kennungen `i1,i2` | `i1,NA` |
+  | `R/failures.R:238`, `:236` | — | über 4.000 Antworten `identical()` (Anteil `ambiguous` 0,54) |
 
-**E. Tests am installierten Paket (E2).**
+- `$refusal_validation$precision` ohne `labels` ist im Produkt `double`.
 
-- **Aufbau wie in der CI:** Paket aus dem Tarball von C installiert, alle Unit-Tests des Tarballs in einem Prozess über `load_package = "installed"`, `NOT_CRAN=true`, ohne `REPO_ROOT`.
-- **Ergebnis:** 499 Blöcke, 0 fehlgeschlagen, 1 Fehler, 14 übersprungen.
-  - Der Fehler: `test-failures.R:237`, „Can't find binding for `system.file`“.
-  - Die Skips: die vier Zerlegungsblöcke („The event-count reference is available only in the source checkout“), die Originalvergleiche der Validierung und Tests mit Aufzeichnungen, die nicht im Tarball liegen.
-- **Gegenprobe mit `system.file <- NULL` in `R/failures.R`**, nur `test-failures.R`:
-  - Installiert: 0 Fehler, 483 Erwartungen bestanden.
-  - Unter `load_all()`: 2 Fehler in `:243` und `:328` („Numeric test anchor is missing: ANK-TOL“ aus `numeric_anchor()`). In `package:llmsa` steht dann `NULL` statt der Fassung von pkgload, und die Hilfsfunktion findet `base::system.file`.
-  - Ohne die Bindung unter `load_all()`: 0 Fehler.
+**E. BL-172 im Weg des Mutationsadapters.**
 
-**F. Prüfzeit.**
-
-- **Zeit je Block am Tarball** (Aufbau wie E) für die geschützten Blöcke von `test-failures.R`:
-  - unter 0,05 s: Z. 19 0,010 s, Z. 66 0,021 s, Z. 138 0,017 s, Z. 217 0,039 s (bis zum Fehler), Z. 307 0,008 s, Z. 326 0,015 s;
-  - an der Schwelle: Z. 159 0,045 s, Z. 241 0,047 s;
-  - darüber: Z. 189 0,095 s, Z. 289 0,010 s und 0,059 s (stark streuend), Z. 355 0,066 s.
-- **Zweiter Lauf am Quellstand** (warm, während zweier paralleler Prüfungen): die sechs Blöcke aus E3 0,012 bis 0,036 s.
-- **`test-report-sections.R`:** Die geschützten Blöcke dauern 0,058 s, 0,055 s und 1,68 s (Bericht).
-- **Prüfung wie auf CRAN** (`_R_CHECK_PACKAGE_NAME_` gesetzt, ohne `NOT_CRAN`):
-  - Alle aktiven neuen Blöcke brauchen je höchstens 0,014 s; das Beispiel von `msa_failures()` 0,003 s.
-  - Zusammen mit dem Vignettenchunk bleibt das weit unter 1,5 s (ADR-069 Nr. 6).
+- **Aufbau:** `callr::r()` mit `testthat::test_dir(tests/testthat, filter = "^report$", load_package = "source")`, ohne `NOT_CRAN` und ohne `_R_CHECK_PACKAGE_NAME_`, wie `orchestrator/lib/r-mutation.R:204–226`.
+- **Ergebnis:**
+  - „the validation report renders“: 4 Erwartungen, nicht übersprungen, 0 Fehlschläge.
+  - Die zwei anderen Blöcke: 8 und 24 Erwartungen.
+- Der Bericht selbst nennt keine Testnamen.
 
 ## Backlog
 
-- **Neu:** BL-181 (E2 bis E5).
+- **Neu:** BL-182 (E7).
+- **Erledigt:** BL-172 (Prüflauf E).
 - **Stand nachgetragen:**
-  - BL-57: `sections` am Ende mit Vorgabe;
-  - BL-158: Teil `R/report.R` umgesetzt, Wirkung erst im Mutationslauf belegt;
-  - BL-172: umgesetzt, Wirkung erst im Mutationslauf belegt;
+  - BL-158: Teil `R/report.R` erledigt, Teil `R/parse.R` in M4b;
+  - BL-181: Nr. 5 erledigt, Nr. 1 bestätigt, Nr. 2 jetzt möglich;
   - BL-86 (E6).
-- **Nicht im Backlog:** E1 ist blocking und steht in ADR-073.
+- **Nicht im Backlog:** E1 ist erledigt und steht in ADR-073.

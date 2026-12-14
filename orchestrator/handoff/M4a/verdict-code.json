@@ -1,40 +1,44 @@
 {
   "milestone": "M4a",
   "phase": "code",
-  "round": 1,
-  "verdict": "REWORK",
-  "blocking": [
-    {
-      "id": "E1",
-      "ref": "Gates lint, tests, mutgate (fail; gate-lint.log Z. 18-33, gate-tests.log Z. 1197, 14526, 14592, 14813, gate-mutgate.log Z. 3-31); ADR-021; ADR-026 Nr. 2; ADR-073",
-      "note": "reference/anchors/ANK-TOL.json hat seit der ACCEPTANCE von M4a die SHA-256 5b8e2bd0...f7b2 (decompose_min_events, ACC-3). Die bytegleichen Kopien unter inst/validation/{numeric,latent,m1d}/anchors/ANK-TOL.json und die Hashwerte in den vier SOURCES.json (numeric, latent, m1d, planning) stehen noch auf dfa241fe...51fd. Mit REPO_ROOT brechen die Leser deshalb mit \"SHA-256 mismatch\" ab: lint im Bau von validation.Rmd, tests in 15 Dateien früherer Meilensteine, mutgate im unmutierten Vorlauf. ADR-071 Nr. 2.3 hatte die Kopien für unverändert erklärt; ADR-073 ersetzt das. Abhilfe nach ADR-073 Nr. 2 bis 4: Rscript data-raw/make_validation_numeric.R, make_validation_latent.R und make_validation_m1d.R; in inst/validation/planning/SOURCES.json nur die zwei Hashwerte von ANK-TOL aus dem Manifest von Rscript data-raw/make_validation_planning.R --out <temporäres Verzeichnis> übernehmen. Erwartet sind genau sieben geänderte Dateien, in den Manifesten nur die Hashzeilen (latent Z. 32-33, m1d Z. 68-69, numeric Z. 32-33, planning Z. 26-27). Keine Änderung an Tests, Driftprüfungen, Toleranzen, Ankern oder inst/extdata/. Beleg in PROGRESS.md. An einer Kopie geprüft: Danach sind alle im Gate roten Dateien grün, und R CMD check endet zweimal mit \"Status: 1 NOTE\" (REVIEW.md, Prüfläufe B bis D)."
-    }
-  ],
+  "round": 2,
+  "verdict": "PASS",
+  "blocking": [],
   "nonblocking": [
     {
+      "id": "E1",
+      "ref": "Gates lint, tests, mutgate r1; ADR-073 Nr. 2-4",
+      "note": "Erledigt im Rework r2: Die drei Kopien unter inst/validation/{numeric,latent,m1d}/anchors/ANK-TOL.json sind bytegleich mit dem Original (SHA-256 5b8e2bd0...f7b2). In den vier SOURCES.json ändern sich nur die zwei Hashzeilen (latent Z. 32-33, m1d Z. 68-69, numeric Z. 32-33, planning Z. 26-27). Keine weitere Datei unter inst/validation/, R/, tests/ oder reference/anchors/ ist geändert (REVIEW r2, Prüfläufe A und B). lint, tests und mutgate sind in Runde 2 pass; alle 15 in Runde 1 roten Testdateien sind grün."
+    },
+    {
       "id": "E2",
-      "ref": "tests/testthat/test-failures.R:237; ADR-067 Nr. 4.4 (a); docs/05 §M4a, Release-Bedingungen (Z. 448); .github/workflows/R-CMD-check.yaml:26, :39",
-      "note": "local_mocked_bindings(system.file = ..., .package = \"llmsa\") gelingt nur unter pkgload::load_all(). Am installierten Paket endet der Block mit \"Can't find binding for `system.file`\", als einziger Fehler unter 499 Blöcken (REVIEW.md, Prüflauf E). Gate und Mutationslauf laden den Quellstand, lint überspringt den Block. Die CI prüft aber mit NOT_CRAN: true am installierten Paket und wäre nach dem Push auf allen drei Betriebssystemen rot. Eine Abhilfe nur im Produkt gibt es nicht: Mit system.file <- NULL im Namensraum werden unter load_all() allein in test-failures.R zwei Blöcke rot. Außerdem überspringen die vier Zerlegungsblöcke außerhalb des Quellstands (helper-failures.R:33-36). Nicht im Rework, weil es eine Teständerung ist. Betreiber-Commit vor dem Push oder Builder beim nächsten Eingriff: eine interne Pfadfunktion als Attrappe nutzen, und die Zerlegungstests nach E1 auf die installierte Kopie von ANK-TOL zurückfallen lassen (BL-181 Nr. 1 und Nr. 2)."
+      "ref": "tests/testthat/test-failures.R:237; ADR-067 Nr. 4.4 (a); docs/05 §M4a, Release-Bedingungen (Z. 448); BL-181 Nr. 1 und 2",
+      "note": "Unverändert offen. Am installierten Paket endet der Block mit \"Can't find binding for `system.file`\"; der Builder hat das in REWORK-NOTES r2 bestätigt (Exit 1, ein Fehlerblock). Die CI wäre nach dem Push rot. Es ist eine Teständerung und gehört nicht ins Rework: Betreiber-Commit vor dem Push. BL-181 Nr. 2 ist jetzt möglich, weil die installierten Kopien von ANK-TOL decompose_min_events enthalten."
     },
     {
       "id": "E3",
-      "ref": "ADR-069 Nr. 6; ADR-067 Nr. 4.3, Nr. 4.4 (c), Nr. 4.7; tests/testthat/test-failures.R:19, :66, :138, :217, :307, :326",
-      "note": "Sechs Blöcke tragen skip_in_cran_like_check(), obwohl sie weder rendern noch einen Fit rechnen. Sie brauchen am Tarball 0,008 bis 0,039 s und am Quellstand 0,012 bis 0,036 s und liegen damit unter der Schwelle von 0,05 s nach ADR-069 Nr. 6. Nach dem Wortlaut von ADR-067 Nr. 4.4 wäre das blocking. Herabgestuft: Die Abhilfe liegt nur im Test, alle Blöcke laufen in Gate, Mutationslauf und CI, ADR-067 Nr. 4.7 sieht die Pflege vor der Einreichung vor, und zusammen kosten sie rund 0,11 s, weit unter 1,5 s. Den Aufruf beim nächsten Eingriff entfernen, in :217 erst nach der Abhilfe zu E2 (BL-181 Nr. 3)."
+      "ref": "ADR-069 Nr. 6; ADR-067 Nr. 4.3, Nr. 4.4 (c), Nr. 4.7; tests/testthat/test-failures.R:19, :66, :138, :217, :307, :326; BL-181 Nr. 3",
+      "note": "Unverändert. Sechs Blöcke unter 0,05 s tragen skip_in_cran_like_check(). Herabstufung wie in Runde 1: Die Abhilfe liegt nur im Test, und alle Blöcke laufen in Gate, Mutationslauf und CI."
     },
     {
       "id": "E4",
-      "ref": "ADR-019 Nr. 1 und Nr. 2; docs/05 §M4a Nr. 6.4; tests/testthat/test-report-sections.R:118-120",
-      "note": "Die Erwartungen prüfen den eigenen Wortlaut \"weighted precision 100.0 %\", \"weighted recall 100.0 %\" und \"4 labelled responses\", ohne Kennzeichnung als eigene Ausgabe. Die Werte selbst sind unabhängig hergeleitet; Produkt richtig. Beim nächsten Eingriff als \"Own-output contract\" kennzeichnen (BL-181 Nr. 4)."
+      "ref": "ADR-019 Nr. 1 und Nr. 2; docs/05 §M4a Nr. 6.4; tests/testthat/test-report-sections.R:118-120; BL-181 Nr. 4",
+      "note": "Unverändert. Die Erwartungen prüfen den eigenen Wortlaut des Satzes zur Verweigerungserkennung ohne Kennzeichnung als eigene Ausgabe. Die Werte sind unabhängig hergeleitet, das Produkt ist richtig."
     },
     {
       "id": "E5",
-      "ref": "docs/01-fachspezifikation.md Z. 75; inst/extdata/llmsa-refusal_2026-12-12/SHA256SUMS; ADR-072 Nr. 1",
-      "note": "SHA256SUMS nennt nur refusal_patterns.csv, in den vier übrigen Ordnern unter inst/extdata/ steht auch QUELLE.txt. Nach docs/05 Nr. 2.1 und dem Abnahmetest reicht das; die Liste ist bytegleich mit der Spec. Empfohlen in Runde 2: die Zeile für QUELLE.txt ergänzen und ADR-072 Nr. 1 nachtragen (golden-adr). Sonst entscheidet der Betreiber (BL-181 Nr. 5)."
+      "ref": "docs/01-fachspezifikation.md Z. 75; ADR-072 Nr. 1; BL-181 Nr. 5",
+      "note": "Erledigt im Rework r2: inst/extdata/llmsa-refusal_2026-12-12/SHA256SUMS nennt refusal_patterns.csv (f22c6d1e...2348) und QUELLE.txt (746243a1...cabc0), beide nachgerechnet. Liste und Herkunftsdatei sind bytegleich. ADR-072 Nr. 1 ist nachgetragen, golden-adr r2 pass."
     },
     {
       "id": "E6",
-      "ref": "[INFRA] PROGRESS.md Z. 240-267 (M3d-BUILD-INFRA-01); BL-86",
-      "note": "In der Builder-Sandbox endet tests/acceptance/test-m3d-6-report-conventions.R:119 (K-M3d-6) mit \"System failure for: socket() (Operation not permitted)\", weil httr2::req_dry_run() dort keinen Socket öffnen darf. Die Ursache liegt außerhalb des Builder-Territoriums; im tests-Gate ist K-M3d-6 grün (52 Erwartungen, gate-tests.log Z. 8254). Nonblocking für den Builder; Stand bei BL-86 nachgetragen."
+      "ref": "[INFRA] REWORK-NOTES r2, E6; PROGRESS.md M3d-BUILD-INFRA-01; BL-86",
+      "note": "Unverändert: Die Builder-Sandbox sperrt Sockets (K-M3d-6, httr2::req_dry_run()). Im tests-Gate r2 ist K-M3d-6 grün (52 Erwartungen, gate-tests.log Z. 2641). Nonblocking für den Builder; Stand bei BL-86."
+    },
+    {
+      "id": "E7",
+      "ref": "mutgate M4a r2 (pass, 88,05; reports/mutation/mutation.json); docs/05 §M4a Nr. 1.10, Nr. 2.2, Nr. 2.3, Nr. 6.1, Nr. 6.4; ADR-071 Nr. 8.4, Nr. 8.9; ADR-072 Nr. 5, Nr. 6; BL-182",
+      "note": "Nicht äquivalente Überlebende zeigen Testlücken; das Produkt rechnet richtig (REVIEW r2, Prüflauf D). Spec-Stellen: R/failures.R:314 TRUE → FALSE (ignore.case, Nr. 2.2; der Mutant stuft Verweigerungen in anderer Schreibweise als parse_error ein); R/report-sections.R:14 FALSE → TRUE (inherits, Nr. 6.1; der Mutant nimmt einen Formatter aus der globalen Umgebung an); R/failures.R:196 TRUE → FALSE (perl in der Übersetzungsprüfung; der Mutant lehnt ein gültiges Perl-Muster ab); R/failures.R:504 (vier Mutanten; Satz zur Zerlegung, Nr. 6.4); R/failures.R:132 || → && und :190, :191, :281, :285, :410, :411 <non-empty string> → \"\" (benannte Fehler, Nr. 1.10). Weitere: :176 (Schlüsselcodierung, zwei Mutanten), R/report-sections.R:45 (Backtick), :335 (Plan mit Faktorspalten), :263, :187, :405, :402, :403, :250. Abhilfe nur in Tests (Betreiber-Commit oder Builder in einem Plan); für Nr. 2.2 und Nr. 6.1 zusätzlich eine Abnahmeprüfung in einer späteren ACCEPTANCE. Kein späterer Meilenstein von Block 1 ändert R/failures.R oder R/report-sections.R."
     }
   ]
 }
