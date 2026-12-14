@@ -17,7 +17,6 @@ test_that("failure summaries count affected items rather than dependent calls", 
 })
 
 test_that("reported empty responses retain precedence with or without response text", {
-  skip_in_cran_like_check()
   skip_if_not_installed("jsonlite")
   errors <- paste0("Empty response: message content ",
                     c("is null.", "has length zero.", "is NA.", "is an empty string."))
@@ -64,7 +63,6 @@ test_that("metadata must be JSON text with a single top-level finish reason", {
 })
 
 test_that("jsonlite is required only when at least one metadata entry is populated", {
-  skip_in_cran_like_check()
   local_mocked_bindings(msa_failure_has_jsonlite = function() FALSE)
   runs <- failures_test_runs()
   expect_identical(msa_failures(runs)$calls$status, rep("ok", nrow(runs)))
@@ -136,7 +134,6 @@ test_that("arm on only one side of the plan match is rejected in either directio
 })
 
 test_that("imported statuses replace both classification fields without duplicate columns", {
-  skip_in_cran_like_check()
   runs <- failures_test_runs(4L)
   runs$value <- c(NA, NA, "outside", NA)
   runs$response <- "I cannot help with that."
@@ -215,7 +212,6 @@ test_that("invalid arguments produce named errors without warnings or calls", {
 })
 
 test_that("custom pattern lists are checked and re-read on every call", {
-  skip_in_cran_like_check()
   runs <- failures_test_runs(2L)
   runs$value <- NA_character_
   runs$response <- c("REFUSE this request", "say nothing")
@@ -234,7 +230,12 @@ test_that("custom pattern lists are checked and re-read on every call", {
   }
   patterns$regex[2L] <- "(unclosed"
   failures_test_error(msa_failures(runs, refusal_patterns = patterns), c("refusal_patterns", "second"))
-  local_mocked_bindings(system.file = function(...) "", .package = "llmsa")
+  # An installed namespace has no binding for system.file() that a test could
+  # replace. The reader of the list therefore runs as a copy of itself whose
+  # enclosure supplies a system.file() that finds nothing.
+  reader <- msa_failure_patterns
+  environment(reader) <- list2env(list(system.file = function(...) ""), parent = environment(reader))
+  local_mocked_bindings(msa_failure_patterns = reader, .package = "llmsa")
   failures_test_error(msa_failures(runs), "refusal_patterns")
 })
 
@@ -305,7 +306,6 @@ test_that("byte ordering and zero-item groups do not depend on the collation opt
 })
 
 test_that("backend groups retain stored hours and handle entirely missing timestamps", {
-  skip_in_cran_like_check()
   runs <- failures_test_runs(6L)
   runs$block <- c(2L, 2L, 2L, 1L, 1L, 1L)
   runs$error <- c("HTTP 504", "Request TIMED OUT", "HTTP 500", "HTTP 500", "HTTP 500", NA)
@@ -324,7 +324,6 @@ test_that("backend groups retain stored hours and handle entirely missing timest
 })
 
 test_that("labels are joined by identifier and inverse-probability weights are stable", {
-  skip_in_cran_like_check()
   tolerance <- numeric_tolerance("arithmetic", "abs_tol")
   runs <- failures_test_runs()
   runs$value <- c(NA, NA, NA, "valid")
