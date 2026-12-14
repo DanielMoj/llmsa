@@ -10,6 +10,8 @@
   : Import results produced elsewhere
 - [`msa_counts()`](https://danielmoj.github.io/llmsa/reference/msa_counts.md)
   : Realised cell counts of a study
+- [`msa_failures()`](https://danielmoj.github.io/llmsa/reference/msa_failures.md)
+  : Describe non-evaluable responses
 - [`backend_mock()`](https://danielmoj.github.io/llmsa/reference/backends.md)
   [`backend_ellmer()`](https://danielmoj.github.io/llmsa/reference/backends.md)
   [`backend_openai_compatible()`](https://danielmoj.github.io/llmsa/reference/backends.md)

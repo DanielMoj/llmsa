@@ -27,7 +27,8 @@ msa_report(
   output_format = "html_document",
   quiet = TRUE,
   assessment = NULL,
-  control_chart = NULL
+  control_chart = NULL,
+  sections = NULL
 )
 ```
 
@@ -113,6 +114,17 @@ msa_report(
   values. Older objects without a reading attribute use the original
   range interpretation; an invalid reading attribute is an error.
 
+- sections:
+
+  Optional list of result objects with a report section, currently
+  results of
+  [`msa_failures()`](https://danielmoj.github.io/llmsa/reference/msa_failures.md).
+  Each element adds one section after the existing nine, starting at
+  section ten and in list order. Repeated classes are allowed. `NULL` or
+  an empty list adds no sections. An unsupported element is an error
+  naming its position before rendering. This argument is separate from
+  `assessment$sections`.
+
 ## Value
 
 The path of the rendered report, invisibly.
@@ -160,6 +172,6 @@ if (requireNamespace("rmarkdown", quietly = TRUE) && rmarkdown::pandoc_available
                     output_file = tempfile(fileext = ".html"))
   out
 }
-#> [1] "/tmp/RtmpLReE4f/file1c697c10549e.html"
+#> [1] "/tmp/RtmpOoXCs4/file1c631da5a508.html"
 # }
 ```

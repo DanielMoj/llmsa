@@ -129,6 +129,47 @@ msa_counts(runs)
 A response that cannot be parsed is a failed measurement and is counted
 as such; it does not silently disappear.
 
+### Non-evaluable responses
+
+[`msa_failures()`](https://danielmoj.github.io/llmsa/reference/msa_failures.md)
+distinguishes content failures from backend errors and unexecuted calls.
+Its upper confidence bound uses items as the units, because repeated
+calls of an item are dependent. Refusal detection remains
+`not validated` until it is assessed against supplied labels.
+
+``` r
+
+failures <- msa_failures(runs, levels = tiers)
+failures$summary
+#>   model_id prompt_id planned n_not_run n_timeout n_backend_error n_ok
+#> 1  model-a   concise     144         0         0               0  139
+#> 2  model-a  criteria     144         0         0               0  142
+#> 3  model-a      role     144         0         0               0  142
+#> 4  model-b   concise     144         0         0               0  142
+#> 5  model-b  criteria     144         0         0               0  140
+#> 6  model-b      role     144         0         0               0  142
+#>   n_truncated n_content_filter n_empty n_refusal n_out_of_scale n_ambiguous
+#> 1           0                0       0         5              0           0
+#> 2           0                0       0         2              0           0
+#> 3           0                0       0         2              0           0
+#> 4           0                0       0         2              0           0
+#> 5           0                0       0         4              0           0
+#> 6           0                0       0         2              0           0
+#>   n_parse_error items items_nonevaluable prop_items     upper
+#> 1             0    24                  5 0.20833333 0.3891393
+#> 2             0    24                  2 0.08333333 0.2398010
+#> 3             0    24                  2 0.08333333 0.2398010
+#> 4             0    24                  2 0.08333333 0.2398010
+#> 5             0    24                  4 0.16666667 0.3418073
+#> 6             0    24                  1 0.04166667 0.1828925
+```
+
+Subsequent analyses can treat non-evaluable answers as a separate
+category, count them as errors in a worst-case assessment, or route them
+to a human. The choice depends on the intended use;
+[`msa_failures()`](https://danielmoj.github.io/llmsa/reference/msa_failures.md)
+does not replace or estimate a missing answer.
+
 ## 3. Precision: variance components and gauge R&R
 
 For an ordinal outcome the model is a cumulative link mixed model; the

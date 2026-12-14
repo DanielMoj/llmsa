@@ -36,7 +36,11 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="llmsa-development-version">llmsa (development version)<a class="anchor" aria-label="anchor" href="#llmsa-development-version"></a></h2>
-</div>
+<ul><li>
+<code><a href="../reference/msa_failures.html">msa_failures()</a></code> classifies executed and planned calls, separates content failures from backend errors, and reports an exact upper bound on the share of affected items. It also evaluates refusal detection against supplied labels and optionally fits a binary model when event counts and separation checks permit it.</li>
+<li>
+<code><a href="../reference/msa_report.html">msa_report()</a></code> accepts <code>sections</code>, a list of result objects to display after the existing nine sections. Results from <code><a href="../reference/msa_failures.html">msa_failures()</a></code> add a “Non-evaluable responses” section.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="llmsa-030">llmsa 0.3.0<a class="anchor" aria-label="anchor" href="#llmsa-030"></a></h2>
 <ul><li>
