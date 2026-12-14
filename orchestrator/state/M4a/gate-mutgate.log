@@ -1,34 +1,1123 @@
 # stdout
 r-mutation: 821 Mutanten in R/failures.R, R/report-sections.R, R/report.R; Tests: tests/testthat, tests/acceptance, tests/e2e, tests/fuzz; ausgelassen nach MUT_TEST_EXCLUDE='^(m2-[0-9]|m0-testthat-count$|m1b-[23]-|m1b-7-vignette-full|m1c-[34]-|m1c-5-vignette-full|m1c-8-check-runs|m1d-|m[456][a-z]-[0-9]+-[a-z0-9-]+-(build|sim)$)': tests/testthat/test-m1d-data.R, tests/testthat/test-m1d-findings.R, tests/acceptance/test-m0-testthat-count.R, tests/acceptance/test-m1b-2-recovery-scripts.R, tests/acceptance/test-m1b-3-two-level-script.R, tests/acceptance/test-m1b-7-vignette-full-results.R, tests/acceptance/test-m1c-3-coverage-script.R, tests/acceptance/test-m1c-4-coverage-rerun.R, tests/acceptance/test-m1c-5-vignette-full-results.R, tests/acceptance/test-m1c-8-check-runs.R, tests/acceptance/test-m1d-1-llm-stability-data.R, tests/acceptance/test-m1d-2-llm-stability-vignette.R, tests/acceptance/test-m1d-3-clinvar-data.R, tests/acceptance/test-m1d-4-clinvar-vignette.R, tests/acceptance/test-m1d-5-size-licence-network.R, tests/acceptance/test-m1d-6-full-runs.R, tests/acceptance/test-m1d-7-findings.R, tests/acceptance/test-m1d-8-robustness-wording.R, tests/acceptance/test-m2-1-items.R, tests/acceptance/test-m2-2-memorisation.R, tests/acceptance/test-m2-3-prompts-parser.R, tests/acceptance/test-m2-4-backends.R, tests/acceptance/test-m2-5-plan.R, tests/acceptance/test-m2-6-evaluate.R, tests/acceptance/test-m2-7-robustness-pilot.R, tests/acceptance/test-m4q-6-convergence-sensitivity-build.R, tests/acceptance/test-m4q-7-package-size-build.R, tests/e2e/test-m1d-qa-e2e.R, tests/fuzz/test-m1d-qa-fuzz.R
-r-mutation: unmutierter Testlauf: 367.7 s; 929 Tests, davon 19 fehlgeschlagen, 7 abgebrochen
-r-mutation: rot: tests/testthat/test-validation-bias.R: bias coverage uses every interval and agrees with independent t calculations [abgebrochen]
-r-mutation: rot: tests/testthat/test-validation-bias.R: coverage is deterministic and preserves the caller RNG including absence [abgebrochen]
-r-mutation: rot: tests/testthat/test-validation-bias.R: coverage follows the loaded namespace and does not omit failed repetitions [abgebrochen]
-r-mutation: rot: tests/testthat/test-validation-bias.R: reporting overcoverage does not stop coverage table generation [abgebrochen]
-r-mutation: rot: tests/testthat/test-validation-bias.R: coverage failures name their scenario and repetition and restore RNG [abgebrochen]
-r-mutation: rot: tests/testthat/test-validation-bias.R: coverage rejects non-finite intervals and malformed calculation inputs [abgebrochen]
-r-mutation: rot: tests/testthat/test-validation-latent.R: latent copies match the original anchors when the repository is available [fehlgeschlagen]
-r-mutation: rot: tests/testthat/test-validation-numeric.R: numeric documentation copies match every reachable original anchor [fehlgeschlagen]
-r-mutation: rot: tests/acceptance/test-m1a-4-nist.R: K-M1a-4: vignettes/validation.Rmd reports the LRE of msa_fit and of stats::aov for both quantities per dataset SmLs04-SmLs09 [fehlgeschlagen]
-r-mutation: rot: tests/acceptance/test-m1a-7-vignette.R: K-M1a-7: the vignette knits in the repository without error, shows the section and writes nothing into vignettes/ [fehlgeschlagen]
-r-mutation: rot: tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the vignette knits in the repository without error and shows the section [fehlgeschlagen]
-r-mutation: rot: tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the section shows the checks of K-M1b-1 with ANK-21 and ANK-TOL.engine_ordinal, expected and observed values [fehlgeschlagen]
-r-mutation: rot: tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the section shows the checks of K-M1b-5 with ANK-25, ANK-28 and ANK-TOL.rptr, published and observed values [fehlgeschlagen]
-r-mutation: rot: tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the section tabulates bias and EmpSE with MCSE per scenario of ordinal_recovery from the results file and names n_sim from it [fehlgeschlagen]
-r-mutation: rot: tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the section tabulates bias and EmpSE with MCSE per scenario of binary_recovery from the results file and names n_sim from it [fehlgeschlagen]
-r-mutation: rot: tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the section tabulates bias and EmpSE with MCSE per scenario of two_level from the results file and names n_sim from it [fehlgeschlagen]
-r-mutation: rot: tests/acceptance/test-m1c-5-vignette.R: K-M1c-5: the vignette knits in the repository without error and shows the section [fehlgeschlagen]
-r-mutation: rot: tests/acceptance/test-m1c-5-vignette.R: K-M1c-5: the section tabulates coverage with MCSE per scenario from the results file and names n_sim from it [fehlgeschlagen]
-r-mutation: rot: tests/acceptance/test-m3a-7-vignette.R: K-M3a-7: the knitted vignettes/validation.Rmd holds a section on the coverage of the bias interval with a table of coverage, MCSE and n_sim for S-bias-1 and S-bias-2 [fehlgeschlagen]
-r-mutation: rot: tests/acceptance/test-m3a-7-vignette.R: K-M3a-7: the coverage the vignette reports for S-bias-1 and S-bias-2 lies within ANK-TOL.mc_factor (pass) MCSE of 0.95, with n_sim >= ANK-06 and MCSE = sqrt(c (1 - c) / n_sim) [fehlgeschlagen]
-r-mutation: rot: tests/acceptance/test-m3a-7-vignette.R: K-M3a-7: no coverage or MCSE value of the table is typed into validation.Rmd [fehlgeschlagen]
-r-mutation: rot: tests/acceptance/test-m3c-6-vignette.R: K-M3c-6: the knitted vignettes/validation.Rmd holds a section on the planning rule with a table of the candidate plans S-plan-1 to S-plan-4 (plan, items, prompts, nu, cv_rule, cv_empirical, boundary_share, mcse_boundary, n_sim) [fehlgeschlagen]
-r-mutation: rot: tests/acceptance/test-m3c-6-vignette.R: K-M3c-6: per candidate plan nu = prompts - 1 and cv_rule = sqrt(2 / nu) (ankerRef: ANK-89); n_sim >= ANK-06; the boundary share is a proportion with MCSE sqrt(p (1 - p) / n_sim); cv_empirical is positive [fehlgeschlagen]
-r-mutation: rot: tests/acceptance/test-m3c-6-vignette.R: K-M3c-6: no number of the planning-rule table is typed into validation.Rmd [fehlgeschlagen]
-r-mutation: rot: tests/e2e/test-m1b-qa-e2e.R: QA-M1b-004: test-validation-latent.R succeeds in a staged package copy with REPO_ROOT set (as in 86-mutgate.sh / r-mutation.R) (seed = 20261031) [fehlgeschlagen]
-r-mutation: rot: tests/e2e/test-m3c-qa-e2e.R: QA-M3c-E2E-3: offline planning reader, generator round-trip and validation vignette table & literal guards hold end-to-end (seed = 20261108) [abgebrochen]
-r-mutation: Abbruch vor dem ersten Mutanten: Schon unmutiert scheitern 26 Tests (/mnt/c/Users/Danie/dev/Llmsa/llmsa/reports/mutation/unmutated.json)
-mutgate: fail (unmutierter Vorlauf rot, kein Mutant gelaufen; 26 Tests: tests/testthat/test-validation-bias.R: bias coverage uses every interval and agrees with independent t calculations [abgebrochen] | tests/testthat/test-validation-bias.R: coverage is deterministic and preserves the caller RNG including absence [abgebrochen] | tests/testthat/test-validation-bias.R: coverage follows the loaded namespace and does not omit failed repetitions [abgebrochen] | tests/testthat/test-validation-bias.R: reporting overcoverage does not stop coverage table generation [abgebrochen] | tests/testthat/test-validation-bias.R: coverage failures name their scenario and repetition and restore RNG [abgebrochen] | tests/testthat/test-validation-bias.R: coverage rejects non-finite intervals and malformed calculation inputs [abgebrochen] | tests/testthat/test-validation-latent.R: latent copies match the original anchors when the repository is available [fehlgeschlagen] | tests/testthat/test-validation-numeric.R: numeric documentation copies match every reachable original anchor [fehlgeschlagen] | tests/acceptance/test-m1a-4-nist.R: K-M1a-4: vignettes/validation.Rmd reports the LRE of msa_fit and of stats::aov for both quantities per dataset SmLs04-SmLs09 [fehlgeschlagen] | tests/acceptance/test-m1a-7-vignette.R: K-M1a-7: the vignette knits in the repository without error, shows the section and writes nothing into vignettes/ [fehlgeschlagen] | tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the vignette knits in the repository without error and shows the section [fehlgeschlagen] | tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the section shows the checks of K-M1b-1 with ANK-21 and ANK-TOL.engine_ordinal, expected and observed values [fehlgeschlagen] | tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the section shows the checks of K-M1b-5 with ANK-25, ANK-28 and ANK-TOL.rptr, published and observed values [fehlgeschlagen] | tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the section tabulates bias and EmpSE with MCSE per scenario of ordinal_recovery from the results file and names n_sim from it [fehlgeschlagen] | tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the section tabulates bias and EmpSE with MCSE per scenario of binary_recovery from the results file and names n_sim from it [fehlgeschlagen] | tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the section tabulates bias and EmpSE with MCSE per scenario of two_level from the results file and names n_sim from it [fehlgeschlagen] | tests/acceptance/test-m1c-5-vignette.R: K-M1c-5: the vignette knits in the repository without error and shows the section [fehlgeschlagen] | tests/acceptance/test-m1c-5-vignette.R: K-M1c-5: the section tabulates coverage with MCSE per scenario from the results file and names n_sim from it [fehlgeschlagen] | tests/acceptance/test-m3a-7-vignette.R: K-M3a-7: the knitted vignettes/validation.Rmd holds a section on the coverage of the bias interval with a table of coverage, MCSE and n_sim for S-bias-1 and S-bias-2 [fehlgeschlagen] | tests/acceptance/test-m3a-7-vignette.R: K-M3a-7: the coverage the vignette reports for S-bias-1 and S-bias-2 lies within ANK-TOL.mc_factor (pass) MCSE of 0.95, with n_sim >= ANK-06 and MCSE = sqrt(c (1 - c) / n_sim) [fehlgeschlagen] | tests/acceptance/test-m3a-7-vignette.R: K-M3a-7: no coverage or MCSE value of the table is typed into validation.Rmd [fehlgeschlagen] | tests/acceptance/test-m3c-6-vignette.R: K-M3c-6: the knitted vignettes/validation.Rmd holds a section on the planning rule with a table of the candidate plans S-plan-1 to S-plan-4 (plan, items, prompts, nu, cv_rule, cv_empirical, boundary_share, mcse_boundary, n_sim) [fehlgeschlagen] | tests/acceptance/test-m3c-6-vignette.R: K-M3c-6: per candidate plan nu = prompts - 1 and cv_rule = sqrt(2 / nu) (ankerRef: ANK-89); n_sim >= ANK-06; the boundary share is a proportion with MCSE sqrt(p (1 - p) / n_sim); cv_empirical is positive [fehlgeschlagen] | tests/acceptance/test-m3c-6-vignette.R: K-M3c-6: no number of the planning-rule table is typed into validation.Rmd [fehlgeschlagen] | tests/e2e/test-m1b-qa-e2e.R: QA-M1b-004: test-validation-latent.R succeeds in a staged package copy with REPO_ROOT set (as in 86-mutgate.sh / r-mutation.R) (seed = 20261031) [fehlgeschlagen] | tests/e2e/test-m3c-qa-e2e.R: QA-M3c-E2E-3: offline planning reader, generator round-trip and validation vignette table & literal guards hold end-to-end (seed = 20261108) [abgebrochen])
+r-mutation: unmutierter Testlauf: 412.5 s; 929 Tests, davon 0 fehlgeschlagen, 0 abgebrochen
+r-mutation: Zeitlimit je Mutant: 2063 s (MUT_TEST_TIMEOUT=353 s, 5 × unmutierter Lauf = 2063 s)
+r-mutation: Testlauf je Mutant endet nach der ersten Testdatei mit Fehlschlag (MUT_FAIL_FAST=1)
+mut-watch: aktiv: Fenster 1200s, ab 90 % CPU ohne Kindprozess, höchstens 5 Maßnahmen (Steuerprozess 35527)
+ℹ Mutation Testing
+  |   K |   S |   N |   E |   T |   % | Mutator  | File 
+✔ |   1 |   0 |   0 |   0 |   1 | 100 | - → +    | failures.R 
+✔ |   2 |   0 |   0 |   0 |   2 | 100 | - → +    | failures.R 
+x |   2 |   0 |   0 |   1 |   3 | 100 | !<condit | failures.R 
+x |   2 |   0 |   0 |   2 |   4 | 100 | !<condit | failures.R 
+✔ |   3 |   0 |   0 |   2 |   5 | 100 | !<condit | failures.R 
+✔ |   4 |   0 |   0 |   2 |   6 | 100 | !<condit | failures.R 
+✔ |   5 |   0 |   0 |   2 |   7 | 100 | !<condit | failures.R 
+✔ |   6 |   0 |   0 |   2 |   8 | 100 | !<condit | failures.R 
+✔ |   7 |   0 |   0 |   2 |   9 | 100 | !<condit | failures.R 
+✔ |   8 |   0 |   0 |   2 |  10 | 100 | !<condit | failures.R 
+✔ |   9 |   0 |   0 |   2 |  11 | 100 | !<condit | failures.R 
+✔ |  10 |   0 |   0 |   2 |  12 | 100 | !<condit | failures.R 
+✔ |  11 |   0 |   0 |   2 |  13 | 100 | !<condit | failures.R 
+✔ |  12 |   0 |   0 |   2 |  14 | 100 | !<condit | failures.R 
+✔ |  13 |   0 |   0 |   2 |  15 | 100 | !<condit | failures.R 
+✔ |  14 |   0 |   0 |   2 |  16 | 100 | !<condit | failures.R 
+✔ |  15 |   0 |   0 |   2 |  17 | 100 | !<condit | failures.R 
+✔ |  16 |   0 |   0 |   2 |  18 | 100 | !<condit | failures.R 
+✔ |  17 |   0 |   0 |   2 |  19 | 100 | !<condit | failures.R 
+✔ |  18 |   0 |   0 |   2 |  20 | 100 | !<condit | failures.R 
+✔ |  19 |   0 |   0 |   2 |  21 | 100 | !<condit | failures.R 
+✔ |  20 |   0 |   0 |   2 |  22 | 100 | !<condit | failures.R 
+x |  20 |   0 |   0 |   3 |  23 | 100 | !<condit | failures.R 
+✔ |  21 |   0 |   0 |   3 |  24 | 100 | !<condit | failures.R 
+✔ |  22 |   0 |   0 |   3 |  25 | 100 | !<condit | failures.R 
+x |  22 |   1 |   0 |   3 |  26 |  96 | !<condit | failures.R 
+✔ |  23 |   1 |   0 |   3 |  27 |  96 | != → ==  | failures.R 
+✔ |  24 |   1 |   0 |   3 |  28 |  96 | != → ==  | failures.R 
+✔ |  25 |   1 |   0 |   3 |  29 |  96 | != → ==  | failures.R 
+✔ |  26 |   1 |   0 |   3 |  30 |  96 | != → ==  | failures.R 
+✔ |  27 |   1 |   0 |   3 |  31 |  96 | != → ==  | failures.R 
+✔ |  28 |   1 |   0 |   3 |  32 |  96 | != → ==  | failures.R 
+✔ |  29 |   1 |   0 |   3 |  33 |  96 | != → ==  | failures.R 
+✔ |  30 |   1 |   0 |   3 |  34 |  97 | "" → "mu | failures.R 
+x |  30 |   2 |   0 |   3 |  35 |  94 | "" → "mu | failures.R 
+x |  30 |   3 |   0 |   3 |  36 |  91 | "" → "mu | failures.R 
+x |  30 |   4 |   0 |   3 |  37 |  89 | "" → "mu | failures.R 
+x |  30 |   5 |   0 |   3 |  38 |  86 | "" → "mu | failures.R 
+x |  30 |   6 |   0 |   3 |  39 |  84 | "" → "mu | failures.R 
+x |  30 |   7 |   0 |   3 |  40 |  82 | "" → "mu | failures.R 
+✔ |  31 |   7 |   0 |   3 |  41 |  82 | * → /    | failures.R 
+✔ |  32 |   7 |   0 |   3 |  42 |  83 | / → *    | failures.R 
+✔ |  33 |   7 |   0 |   3 |  43 |  83 | / → *    | failures.R 
+✔ |  34 |   7 |   0 |   3 |  44 |  84 | / → *    | failures.R 
+✔ |  35 |   7 |   0 |   3 |  45 |  84 | / → *    | failures.R 
+✔ |  36 |   7 |   0 |   3 |  46 |  84 | & → |    | failures.R 
+✔ |  37 |   7 |   0 |   3 |  47 |  85 | & → |    | failures.R 
+✔ |  38 |   7 |   0 |   3 |  48 |  85 | & → |    | failures.R 
+✔ |  39 |   7 |   0 |   3 |  49 |  85 | & → |    | failures.R 
+✔ |  40 |   7 |   0 |   3 |  50 |  86 | & → |    | failures.R 
+✔ |  41 |   7 |   0 |   3 |  51 |  86 | & → |    | failures.R 
+✔ |  42 |   7 |   0 |   3 |  52 |  86 | & → |    | failures.R 
+✔ |  43 |   7 |   0 |   3 |  53 |  86 | & → |    | failures.R 
+✔ |  44 |   7 |   0 |   3 |  54 |  87 | & → |    | failures.R 
+✔ |  45 |   7 |   0 |   3 |  55 |  87 | & → |    | failures.R 
+✔ |  46 |   7 |   0 |   3 |  56 |  87 | & → |    | failures.R 
+✔ |  47 |   7 |   0 |   3 |  57 |  87 | & → |    | failures.R 
+✔ |  48 |   7 |   0 |   3 |  58 |  87 | & → |    | failures.R 
+✔ |  49 |   7 |   0 |   3 |  59 |  88 | & → |    | failures.R 
+✔ |  50 |   7 |   0 |   3 |  60 |  88 | & → |    | failures.R 
+✔ |  51 |   7 |   0 |   3 |  61 |  88 | & → |    | failures.R 
+✔ |  52 |   7 |   0 |   3 |  62 |  88 | & → |    | failures.R 
+✔ |  53 |   7 |   0 |   3 |  63 |  88 | & → |    | failures.R 
+✔ |  54 |   7 |   0 |   3 |  64 |  89 | && → ||  | failures.R 
+x |  54 |   8 |   0 |   3 |  65 |  87 | && → ||  | failures.R 
+✔ |  55 |   8 |   0 |   3 |  66 |  87 | && → ||  | failures.R 
+✔ |  56 |   8 |   0 |   3 |  67 |  88 | && → ||  | failures.R 
+✔ |  57 |   8 |   0 |   3 |  68 |  88 | && → ||  | failures.R 
+✔ |  58 |   8 |   0 |   3 |  69 |  88 | && → ||  | failures.R 
+✔ |  59 |   8 |   0 |   3 |  70 |  88 | && → ||  | failures.R 
+x |  59 |   9 |   0 |   3 |  71 |  87 | + → -    | failures.R 
+x |  59 |   9 |   0 |   4 |  72 |  87 | + → -    | failures.R 
+✔ |  60 |   9 |   0 |   4 |  73 |  87 | + → -    | failures.R 
+✔ |  61 |   9 |   0 |   4 |  74 |  87 | + → -    | failures.R 
+✔ |  62 |   9 |   0 |   4 |  75 |  88 | < → >    | failures.R 
+✔ |  63 |   9 |   0 |   4 |  76 |  88 | < → <=   | failures.R 
+✔ |  64 |   9 |   0 |   4 |  77 |  88 | <= → >=  | failures.R 
+x |  64 |   9 |   0 |   5 |  78 |  88 | <= → >=  | failures.R 
+✔ |  65 |   9 |   0 |   5 |  79 |  88 | <= → >=  | failures.R 
+✔ |  66 |   9 |   0 |   5 |  80 |  88 | <= → >=  | failures.R 
+✔ |  67 |   9 |   0 |   5 |  81 |  88 | <= → <   | failures.R 
+✔ |  68 |   9 |   0 |   5 |  82 |  89 | <= → <   | failures.R 
+✔ |  69 |   9 |   0 |   5 |  83 |  89 | <= → <   | failures.R 
+✔ |  70 |   9 |   0 |   5 |  84 |  89 | <= → <   | failures.R 
+x |  70 |   9 |   0 |   6 |  85 |  89 | <conditi | failures.R 
+x |  70 |   9 |   0 |   7 |  86 |  89 | <conditi | failures.R 
+✔ |  71 |   9 |   0 |   7 |  87 |  89 | <conditi | failures.R 
+✔ |  72 |   9 |   0 |   7 |  88 |  89 | <conditi | failures.R 
+✔ |  73 |   9 |   0 |   7 |  89 |  89 | <conditi | failures.R 
+✔ |  74 |   9 |   0 |   7 |  90 |  90 | <conditi | failures.R 
+✔ |  75 |   9 |   0 |   7 |  91 |  90 | <conditi | failures.R 
+✔ |  76 |   9 |   0 |   7 |  92 |  90 | <conditi | failures.R 
+✔ |  77 |   9 |   0 |   7 |  93 |  90 | <conditi | failures.R 
+✔ |  78 |   9 |   0 |   7 |  94 |  90 | <conditi | failures.R 
+✔ |  79 |   9 |   0 |   7 |  95 |  90 | <conditi | failures.R 
+✔ |  80 |   9 |   0 |   7 |  96 |  90 | <conditi | failures.R 
+✔ |  81 |   9 |   0 |   7 |  97 |  90 | <conditi | failures.R 
+✔ |  82 |   9 |   0 |   7 |  98 |  90 | <conditi | failures.R 
+x |  82 |   9 |   0 |   8 |  99 |  90 | <conditi | failures.R 
+x |  82 |   9 |   0 |   9 | 100 |  91 | <conditi | failures.R 
+✔ |  83 |   9 |   0 |   9 | 101 |  91 | <conditi | failures.R 
+✔ |  84 |   9 |   0 |   9 | 102 |  91 | <conditi | failures.R 
+✔ |  85 |   9 |   0 |   9 | 103 |  91 | <conditi | failures.R 
+✔ |  86 |   9 |   0 |   9 | 104 |  91 | <conditi | failures.R 
+✔ |  87 |   9 |   0 |   9 | 105 |  91 | <conditi | failures.R 
+✔ |  88 |   9 |   0 |   9 | 106 |  91 | <conditi | failures.R 
+✔ |  89 |   9 |   0 |   9 | 107 |  91 | <conditi | failures.R 
+✔ |  90 |   9 |   0 |   9 | 108 |  91 | <conditi | failures.R 
+✔ |  91 |   9 |   0 |   9 | 109 |  91 | <conditi | failures.R 
+✔ |  92 |   9 |   0 |   9 | 110 |  91 | <conditi | failures.R 
+✔ |  93 |   9 |   0 |   9 | 111 |  91 | <conditi | failures.R 
+✔ |  94 |   9 |   0 |   9 | 112 |  91 | <conditi | failures.R 
+✔ |  95 |   9 |   0 |   9 | 113 |  92 | <conditi | failures.R 
+✔ |  96 |   9 |   0 |   9 | 114 |  92 | <conditi | failures.R 
+✔ |  97 |   9 |   0 |   9 | 115 |  92 | <conditi | failures.R 
+✔ |  98 |   9 |   0 |   9 | 116 |  92 | <conditi | failures.R 
+✔ |  99 |   9 |   0 |   9 | 117 |  92 | <conditi | failures.R 
+✔ | 100 |   9 |   0 |   9 | 118 |  92 | <conditi | failures.R 
+✔ | 101 |   9 |   0 |   9 | 119 |  92 | <conditi | failures.R 
+✔ | 102 |   9 |   0 |   9 | 120 |  92 | <conditi | failures.R 
+✔ | 103 |   9 |   0 |   9 | 121 |  92 | <conditi | failures.R 
+✔ | 104 |   9 |   0 |   9 | 122 |  92 | <conditi | failures.R 
+✔ | 105 |   9 |   0 |   9 | 123 |  92 | <conditi | failures.R 
+✔ | 106 |   9 |   0 |   9 | 124 |  92 | <conditi | failures.R 
+✔ | 107 |   9 |   0 |   9 | 125 |  92 | <conditi | failures.R 
+x | 107 |   9 |   0 |  10 | 126 |  92 | <conditi | failures.R 
+✔ | 108 |   9 |   0 |  10 | 127 |  92 | <conditi | failures.R 
+✔ | 109 |   9 |   0 |  10 | 128 |  92 | <conditi | failures.R 
+✔ | 110 |   9 |   0 |  10 | 129 |  93 | <conditi | failures.R 
+✔ | 111 |   9 |   0 |  10 | 130 |  93 | <conditi | failures.R 
+✔ | 112 |   9 |   0 |  10 | 131 |  93 | <conditi | failures.R 
+✔ | 113 |   9 |   0 |  10 | 132 |  93 | <conditi | failures.R 
+✔ | 114 |   9 |   0 |  10 | 133 |  93 | <conditi | failures.R 
+✔ | 115 |   9 |   0 |  10 | 134 |  93 | <conditi | failures.R 
+x | 115 |  10 |   0 |  10 | 135 |  92 | <conditi | failures.R 
+✔ | 116 |  10 |   0 |  10 | 136 |  92 | <n> - 1  | failures.R 
+✔ | 117 |  10 |   0 |  10 | 137 |  92 | <n> - 1  | failures.R 
+✔ | 118 |  10 |   0 |  10 | 138 |  92 | <n> - 1  | failures.R 
+✔ | 119 |  10 |   0 |  10 | 139 |  92 | <n> - 1  | failures.R 
+✔ | 120 |  10 |   0 |  10 | 140 |  92 | <n> - 1  | failures.R 
+✔ | 121 |  10 |   0 |  10 | 141 |  92 | <n> - 1  | failures.R 
+✔ | 122 |  10 |   0 |  10 | 142 |  92 | <n> - 1  | failures.R 
+✔ | 123 |  10 |   0 |  10 | 143 |  93 | <n> - 1  | failures.R 
+✔ | 124 |  10 |   0 |  10 | 144 |  93 | <n> - 1  | failures.R 
+✔ | 125 |  10 |   0 |  10 | 145 |  93 | <n> - 1  | failures.R 
+✔ | 126 |  10 |   0 |  10 | 146 |  93 | <n> - 1  | failures.R 
+✔ | 127 |  10 |   0 |  10 | 147 |  93 | <n> - 1  | failures.R 
+✔ | 128 |  10 |   0 |  10 | 148 |  93 | <n> - 1  | failures.R 
+✔ | 129 |  10 |   0 |  10 | 149 |  93 | <n> - 1  | failures.R 
+✔ | 130 |  10 |   0 |  10 | 150 |  93 | <n> - 1  | failures.R 
+✔ | 131 |  10 |   0 |  10 | 151 |  93 | <n> - 1  | failures.R 
+✔ | 132 |  10 |   0 |  10 | 152 |  93 | <n> - 1  | failures.R 
+✔ | 133 |  10 |   0 |  10 | 153 |  93 | <n> - 1  | failures.R 
+✔ | 134 |  10 |   0 |  10 | 154 |  93 | <n> - 1  | failures.R 
+✔ | 135 |  10 |   0 |  10 | 155 |  93 | <n> - 1  | failures.R 
+✔ | 136 |  10 |   0 |  10 | 156 |  93 | <n> - 1  | failures.R 
+✔ | 137 |  10 |   0 |  10 | 157 |  93 | <n> + 1  | failures.R 
+✔ | 138 |  10 |   0 |  10 | 158 |  93 | <n> + 1  | failures.R 
+✔ | 139 |  10 |   0 |  10 | 159 |  93 | <n> + 1  | failures.R 
+✔ | 140 |  10 |   0 |  10 | 160 |  93 | <n> + 1  | failures.R 
+✔ | 141 |  10 |   0 |  10 | 161 |  93 | <n> + 1  | failures.R 
+✔ | 142 |  10 |   0 |  10 | 162 |  93 | <n> + 1  | failures.R 
+✔ | 143 |  10 |   0 |  10 | 163 |  93 | <n> + 1  | failures.R 
+✔ | 144 |  10 |   0 |  10 | 164 |  93 | <n> + 1  | failures.R 
+✔ | 145 |  10 |   0 |  10 | 165 |  93 | <n> + 1  | failures.R 
+✔ | 146 |  10 |   0 |  10 | 166 |  93 | <n> + 1  | failures.R 
+✔ | 147 |  10 |   0 |  10 | 167 |  94 | <n> + 1  | failures.R 
+✔ | 148 |  10 |   0 |  10 | 168 |  94 | <n> + 1  | failures.R 
+✔ | 149 |  10 |   0 |  10 | 169 |  94 | <n> + 1  | failures.R 
+✔ | 150 |  10 |   0 |  10 | 170 |  94 | <n> + 1  | failures.R 
+x | 150 |  11 |   0 |  10 | 171 |  93 | <n> + 1  | failures.R 
+x | 150 |  12 |   0 |  10 | 172 |  93 | <n> + 1  | failures.R 
+✔ | 151 |  12 |   0 |  10 | 173 |  93 | <n> + 1  | failures.R 
+✔ | 152 |  12 |   0 |  10 | 174 |  93 | <n> + 1  | failures.R 
+✔ | 153 |  12 |   0 |  10 | 175 |  93 | <n> + 1  | failures.R 
+✔ | 154 |  12 |   0 |  10 | 176 |  93 | <n> + 1  | failures.R 
+✔ | 155 |  12 |   0 |  10 | 177 |  93 | <n> + 1  | failures.R 
+✔ | 156 |  12 |   0 |  10 | 178 |  93 | <non-emp | failures.R 
+✔ | 157 |  12 |   0 |  10 | 179 |  93 | <non-emp | failures.R 
+✔ | 158 |  12 |   0 |  10 | 180 |  93 | <non-emp | failures.R 
+x | 158 |  12 |   0 |  11 | 181 |  93 | <non-emp | failures.R 
+✔ | 159 |  12 |   0 |  11 | 182 |  93 | <non-emp | failures.R 
+✔ | 160 |  12 |   0 |  11 | 183 |  93 | <non-emp | failures.R 
+✔ | 161 |  12 |   0 |  11 | 184 |  93 | <non-emp | failures.R 
+✔ | 162 |  12 |   0 |  11 | 185 |  93 | <non-emp | failures.R 
+✔ | 163 |  12 |   0 |  11 | 186 |  93 | <non-emp | failures.R 
+✔ | 164 |  12 |   0 |  11 | 187 |  93 | <non-emp | failures.R 
+✔ | 165 |  12 |   0 |  11 | 188 |  93 | <non-emp | failures.R 
+✔ | 166 |  12 |   0 |  11 | 189 |  93 | <non-emp | failures.R 
+✔ | 167 |  12 |   0 |  11 | 190 |  93 | <non-emp | failures.R 
+✔ | 168 |  12 |   0 |  11 | 191 |  93 | <non-emp | failures.R 
+✔ | 169 |  12 |   0 |  11 | 192 |  93 | <non-emp | failures.R 
+✔ | 170 |  12 |   0 |  11 | 193 |  93 | <non-emp | failures.R 
+✔ | 171 |  12 |   0 |  11 | 194 |  93 | <non-emp | failures.R 
+✔ | 172 |  12 |   0 |  11 | 195 |  93 | <non-emp | failures.R 
+✔ | 173 |  12 |   0 |  11 | 196 |  93 | <non-emp | failures.R 
+✔ | 174 |  12 |   0 |  11 | 197 |  93 | <non-emp | failures.R 
+✔ | 175 |  12 |   0 |  11 | 198 |  93 | <non-emp | failures.R 
+✔ | 176 |  12 |   0 |  11 | 199 |  93 | <non-emp | failures.R 
+✔ | 177 |  12 |   0 |  11 | 200 |  94 | <non-emp | failures.R 
+✔ | 178 |  12 |   0 |  11 | 201 |  94 | <non-emp | failures.R 
+✔ | 179 |  12 |   0 |  11 | 202 |  94 | <non-emp | failures.R 
+✔ | 180 |  12 |   0 |  11 | 203 |  94 | <non-emp | failures.R 
+✔ | 181 |  12 |   0 |  11 | 204 |  94 | <non-emp | failures.R 
+✔ | 182 |  12 |   0 |  11 | 205 |  94 | <non-emp | failures.R 
+✔ | 183 |  12 |   0 |  11 | 206 |  94 | <non-emp | failures.R 
+✔ | 184 |  12 |   0 |  11 | 207 |  94 | <non-emp | failures.R 
+x | 184 |  12 |   0 |  12 | 208 |  94 | <non-emp | failures.R 
+x | 184 |  13 |   0 |  12 | 209 |  93 | <non-emp | failures.R 
+x | 184 |  14 |   0 |  12 | 210 |  93 | <non-emp | failures.R 
+x | 184 |  15 |   0 |  12 | 211 |  92 | <non-emp | failures.R 
+✔ | 185 |  15 |   0 |  12 | 212 |  92 | <non-emp | failures.R 
+x | 185 |  16 |   0 |  12 | 213 |  92 | <non-emp | failures.R 
+✔ | 186 |  16 |   0 |  12 | 214 |  92 | <non-emp | failures.R 
+✔ | 187 |  16 |   0 |  12 | 215 |  92 | <non-emp | failures.R 
+✔ | 188 |  16 |   0 |  12 | 216 |  92 | <non-emp | failures.R 
+✔ | 189 |  16 |   0 |  12 | 217 |  92 | <non-emp | failures.R 
+✔ | 190 |  16 |   0 |  12 | 218 |  92 | <non-emp | failures.R 
+✔ | 191 |  16 |   0 |  12 | 219 |  92 | <non-emp | failures.R 
+x | 191 |  17 |   0 |  12 | 220 |  92 | <non-emp | failures.R 
+✔ | 192 |  17 |   0 |  12 | 221 |  92 | <non-emp | failures.R 
+✔ | 193 |  17 |   0 |  12 | 222 |  92 | <non-emp | failures.R 
+✔ | 194 |  17 |   0 |  12 | 223 |  92 | <non-emp | failures.R 
+x | 194 |  18 |   0 |  12 | 224 |  91 | <non-emp | failures.R 
+x | 194 |  19 |   0 |  12 | 225 |  91 | <non-emp | failures.R 
+✔ | 195 |  19 |   0 |  12 | 226 |  91 | <non-emp | failures.R 
+✔ | 196 |  19 |   0 |  12 | 227 |  91 | <non-emp | failures.R 
+✔ | 197 |  19 |   0 |  12 | 228 |  91 | <non-emp | failures.R 
+x | 197 |  20 |   0 |  12 | 229 |  91 | <non-emp | failures.R 
+x | 197 |  21 |   0 |  12 | 230 |  90 | <non-emp | failures.R 
+✔ | 198 |  21 |   0 |  12 | 231 |  90 | <non-emp | failures.R 
+✔ | 199 |  21 |   0 |  12 | 232 |  90 | <non-emp | failures.R 
+✔ | 200 |  21 |   0 |  12 | 233 |  90 | <non-emp | failures.R 
+✔ | 201 |  21 |   0 |  12 | 234 |  91 | <non-emp | failures.R 
+✔ | 202 |  21 |   0 |  12 | 235 |  91 | <non-emp | failures.R 
+✔ | 203 |  21 |   0 |  12 | 236 |  91 | <non-emp | failures.R 
+✔ | 204 |  21 |   0 |  12 | 237 |  91 | <non-emp | failures.R 
+✔ | 205 |  21 |   0 |  12 | 238 |  91 | <non-emp | failures.R 
+✔ | 206 |  21 |   0 |  12 | 239 |  91 | <non-emp | failures.R 
+✔ | 207 |  21 |   0 |  12 | 240 |  91 | <non-emp | failures.R 
+✔ | 208 |  21 |   0 |  12 | 241 |  91 | <non-emp | failures.R 
+✔ | 209 |  21 |   0 |  12 | 242 |  91 | <non-emp | failures.R 
+✔ | 210 |  21 |   0 |  12 | 243 |  91 | <non-emp | failures.R 
+✔ | 211 |  21 |   0 |  12 | 244 |  91 | <non-emp | failures.R 
+✔ | 212 |  21 |   0 |  12 | 245 |  91 | <non-emp | failures.R 
+✔ | 213 |  21 |   0 |  12 | 246 |  91 | <non-emp | failures.R 
+✔ | 214 |  21 |   0 |  12 | 247 |  91 | <non-emp | failures.R 
+✔ | 215 |  21 |   0 |  12 | 248 |  91 | <non-emp | failures.R 
+✔ | 216 |  21 |   0 |  12 | 249 |  91 | <non-emp | failures.R 
+✔ | 217 |  21 |   0 |  12 | 250 |  91 | <non-emp | failures.R 
+x | 217 |  22 |   0 |  12 | 251 |  91 | <non-emp | failures.R 
+✔ | 218 |  22 |   0 |  12 | 252 |  91 | <non-emp | failures.R 
+✔ | 219 |  22 |   0 |  12 | 253 |  91 | <non-emp | failures.R 
+x | 219 |  22 |   0 |  13 | 254 |  91 | <non-emp | failures.R 
+✔ | 220 |  22 |   0 |  13 | 255 |  91 | <non-emp | failures.R 
+✔ | 221 |  22 |   0 |  13 | 256 |  91 | <non-emp | failures.R 
+✔ | 222 |  22 |   0 |  13 | 257 |  91 | <non-emp | failures.R 
+✔ | 223 |  22 |   0 |  13 | 258 |  91 | <non-emp | failures.R 
+x | 223 |  23 |   0 |  13 | 259 |  91 | <non-emp | failures.R 
+x | 223 |  24 |   0 |  13 | 260 |  90 | <non-emp | failures.R 
+✔ | 224 |  24 |   0 |  13 | 261 |  90 | <non-emp | failures.R 
+✔ | 225 |  24 |   0 |  13 | 262 |  90 | <non-emp | failures.R 
+✔ | 226 |  24 |   0 |  13 | 263 |  90 | <non-emp | failures.R 
+x | 226 |  25 |   0 |  13 | 264 |  90 | <non-emp | failures.R 
+✔ | 227 |  25 |   0 |  13 | 265 |  90 | <non-emp | failures.R 
+✔ | 228 |  25 |   0 |  13 | 266 |  90 | <non-emp | failures.R 
+x | 228 |  26 |   0 |  13 | 267 |  90 | <non-emp | failures.R 
+✔ | 229 |  26 |   0 |  13 | 268 |  90 | <non-emp | failures.R 
+✔ | 230 |  26 |   0 |  13 | 269 |  90 | <non-emp | failures.R 
+✔ | 231 |  26 |   0 |  13 | 270 |  90 | <non-emp | failures.R 
+✔ | 232 |  26 |   0 |  13 | 271 |  90 | <non-emp | failures.R 
+✔ | 233 |  26 |   0 |  13 | 272 |  90 | <non-emp | failures.R 
+✔ | 234 |  26 |   0 |  13 | 273 |  90 | <non-emp | failures.R 
+✔ | 235 |  26 |   0 |  13 | 274 |  90 | <non-emp | failures.R 
+✔ | 236 |  26 |   0 |  13 | 275 |  90 | <non-emp | failures.R 
+✔ | 237 |  26 |   0 |  13 | 276 |  90 | <non-emp | failures.R 
+✔ | 238 |  26 |   0 |  13 | 277 |  90 | <non-emp | failures.R 
+✔ | 239 |  26 |   0 |  13 | 278 |  90 | <non-emp | failures.R 
+✔ | 240 |  26 |   0 |  13 | 279 |  90 | <non-emp | failures.R 
+✔ | 241 |  26 |   0 |  13 | 280 |  90 | <non-emp | failures.R 
+✔ | 242 |  26 |   0 |  13 | 281 |  90 | <non-emp | failures.R 
+✔ | 243 |  26 |   0 |  13 | 282 |  90 | <non-emp | failures.R 
+✔ | 244 |  26 |   0 |  13 | 283 |  90 | <non-emp | failures.R 
+✔ | 245 |  26 |   0 |  13 | 284 |  90 | <non-emp | failures.R 
+✔ | 246 |  26 |   0 |  13 | 285 |  90 | <non-emp | failures.R 
+✔ | 247 |  26 |   0 |  13 | 286 |  90 | <non-emp | failures.R 
+✔ | 248 |  26 |   0 |  13 | 287 |  90 | <non-emp | failures.R 
+✔ | 249 |  26 |   0 |  13 | 288 |  90 | <non-emp | failures.R 
+✔ | 250 |  26 |   0 |  13 | 289 |  91 | <non-emp | failures.R 
+✔ | 251 |  26 |   0 |  13 | 290 |  91 | <non-emp | failures.R 
+✔ | 252 |  26 |   0 |  13 | 291 |  91 | <non-emp | failures.R 
+✔ | 253 |  26 |   0 |  13 | 292 |  91 | <non-emp | failures.R 
+✔ | 254 |  26 |   0 |  13 | 293 |  91 | <non-emp | failures.R 
+✔ | 255 |  26 |   0 |  13 | 294 |  91 | <non-emp | failures.R 
+✔ | 256 |  26 |   0 |  13 | 295 |  91 | <non-emp | failures.R 
+✔ | 257 |  26 |   0 |  13 | 296 |  91 | <non-emp | failures.R 
+✔ | 258 |  26 |   0 |  13 | 297 |  91 | <non-emp | failures.R 
+✔ | 259 |  26 |   0 |  13 | 298 |  91 | <non-emp | failures.R 
+✔ | 260 |  26 |   0 |  13 | 299 |  91 | <non-emp | failures.R 
+✔ | 261 |  26 |   0 |  13 | 300 |  91 | <non-emp | failures.R 
+✔ | 262 |  26 |   0 |  13 | 301 |  91 | <non-emp | failures.R 
+✔ | 263 |  26 |   0 |  13 | 302 |  91 | <non-emp | failures.R 
+✔ | 264 |  26 |   0 |  13 | 303 |  91 | <non-emp | failures.R 
+✔ | 265 |  26 |   0 |  13 | 304 |  91 | <non-emp | failures.R 
+✔ | 266 |  26 |   0 |  13 | 305 |  91 | <non-emp | failures.R 
+✔ | 267 |  26 |   0 |  13 | 306 |  91 | <non-emp | failures.R 
+✔ | 268 |  26 |   0 |  13 | 307 |  91 | <non-emp | failures.R 
+✔ | 269 |  26 |   0 |  13 | 308 |  91 | <non-emp | failures.R 
+✔ | 270 |  26 |   0 |  13 | 309 |  91 | <non-emp | failures.R 
+✔ | 271 |  26 |   0 |  13 | 310 |  91 | <non-emp | failures.R 
+x | 271 |  27 |   0 |  13 | 311 |  91 | <non-emp | failures.R 
+✔ | 272 |  27 |   0 |  13 | 312 |  91 | <non-emp | failures.R 
+x | 272 |  28 |   0 |  13 | 313 |  91 | <non-emp | failures.R 
+✔ | 273 |  28 |   0 |  13 | 314 |  91 | <non-emp | failures.R 
+✔ | 274 |  28 |   0 |  13 | 315 |  91 | <non-emp | failures.R 
+✔ | 275 |  28 |   0 |  13 | 316 |  91 | <non-emp | failures.R 
+✔ | 276 |  28 |   0 |  13 | 317 |  91 | <non-emp | failures.R 
+✔ | 277 |  28 |   0 |  13 | 318 |  91 | <non-emp | failures.R 
+✔ | 278 |  28 |   0 |  13 | 319 |  91 | <non-emp | failures.R 
+✔ | 279 |  28 |   0 |  13 | 320 |  91 | <non-emp | failures.R 
+✔ | 280 |  28 |   0 |  13 | 321 |  91 | <non-emp | failures.R 
+✔ | 281 |  28 |   0 |  13 | 322 |  91 | <non-emp | failures.R 
+✔ | 282 |  28 |   0 |  13 | 323 |  91 | <non-emp | failures.R 
+✔ | 283 |  28 |   0 |  13 | 324 |  91 | <non-emp | failures.R 
+✔ | 284 |  28 |   0 |  13 | 325 |  91 | <non-emp | failures.R 
+✔ | 285 |  28 |   0 |  13 | 326 |  91 | <non-emp | failures.R 
+✔ | 286 |  28 |   0 |  13 | 327 |  91 | <non-emp | failures.R 
+✔ | 287 |  28 |   0 |  13 | 328 |  91 | <non-emp | failures.R 
+✔ | 288 |  28 |   0 |  13 | 329 |  91 | <non-emp | failures.R 
+✔ | 289 |  28 |   0 |  13 | 330 |  91 | <non-emp | failures.R 
+✔ | 290 |  28 |   0 |  13 | 331 |  91 | <non-emp | failures.R 
+x | 290 |  29 |   0 |  13 | 332 |  91 | <non-emp | failures.R 
+x | 290 |  30 |   0 |  13 | 333 |  90 | <non-emp | failures.R 
+x | 290 |  30 |   0 |  14 | 334 |  91 | <non-emp | failures.R 
+x | 290 |  30 |   0 |  15 | 335 |  91 | <non-emp | failures.R 
+x | 290 |  30 |   0 |  16 | 336 |  91 | <non-emp | failures.R 
+x | 290 |  30 |   0 |  17 | 337 |  91 | <non-emp | failures.R 
+x | 290 |  30 |   0 |  18 | 338 |  91 | <non-emp | failures.R 
+x | 290 |  30 |   0 |  19 | 339 |  91 | <non-emp | failures.R 
+✔ | 291 |  30 |   0 |  19 | 340 |  91 | <non-emp | failures.R 
+✔ | 292 |  30 |   0 |  19 | 341 |  91 | <non-emp | failures.R 
+✔ | 293 |  30 |   0 |  19 | 342 |  91 | <non-emp | failures.R 
+✔ | 294 |  30 |   0 |  19 | 343 |  91 | <non-emp | failures.R 
+✔ | 295 |  30 |   0 |  19 | 344 |  91 | <non-emp | failures.R 
+✔ | 296 |  30 |   0 |  19 | 345 |  91 | <non-emp | failures.R 
+✔ | 297 |  30 |   0 |  19 | 346 |  91 | <non-emp | failures.R 
+✔ | 298 |  30 |   0 |  19 | 347 |  91 | <non-emp | failures.R 
+✔ | 299 |  30 |   0 |  19 | 348 |  91 | <non-emp | failures.R 
+✔ | 300 |  30 |   0 |  19 | 349 |  91 | <non-emp | failures.R 
+✔ | 301 |  30 |   0 |  19 | 350 |  91 | <non-emp | failures.R 
+x | 301 |  31 |   0 |  19 | 351 |  91 | <non-emp | failures.R 
+x | 301 |  32 |   0 |  19 | 352 |  90 | <non-emp | failures.R 
+x | 301 |  33 |   0 |  19 | 353 |  90 | <non-emp | failures.R 
+x | 301 |  34 |   0 |  19 | 354 |  90 | <non-emp | failures.R 
+✔ | 302 |  34 |   0 |  19 | 355 |  90 | <non-emp | failures.R 
+✔ | 303 |  34 |   0 |  19 | 356 |  90 | <non-emp | failures.R 
+✔ | 304 |  34 |   0 |  19 | 357 |  90 | <non-emp | failures.R 
+x | 304 |  35 |   0 |  19 | 358 |  90 | <non-emp | failures.R 
+x | 304 |  36 |   0 |  19 | 359 |  89 | <non-emp | failures.R 
+✔ | 305 |  36 |   0 |  19 | 360 |  90 | <non-emp | failures.R 
+✔ | 306 |  36 |   0 |  19 | 361 |  90 | <non-emp | failures.R 
+✔ | 307 |  36 |   0 |  19 | 362 |  90 | <non-emp | failures.R 
+✔ | 308 |  36 |   0 |  19 | 363 |  90 | <non-emp | failures.R 
+✔ | 309 |  36 |   0 |  19 | 364 |  90 | == → !=  | failures.R 
+✔ | 310 |  36 |   0 |  19 | 365 |  90 | == → !=  | failures.R 
+✔ | 311 |  36 |   0 |  19 | 366 |  90 | == → !=  | failures.R 
+✔ | 312 |  36 |   0 |  19 | 367 |  90 | == → !=  | failures.R 
+✔ | 313 |  36 |   0 |  19 | 368 |  90 | == → !=  | failures.R 
+✔ | 314 |  36 |   0 |  19 | 369 |  90 | == → !=  | failures.R 
+✔ | 315 |  36 |   0 |  19 | 370 |  90 | == → !=  | failures.R 
+✔ | 316 |  36 |   0 |  19 | 371 |  90 | == → !=  | failures.R 
+✔ | 317 |  36 |   0 |  19 | 372 |  90 | == → !=  | failures.R 
+✔ | 318 |  36 |   0 |  19 | 373 |  90 | == → !=  | failures.R 
+✔ | 319 |  36 |   0 |  19 | 374 |  90 | == → !=  | failures.R 
+✔ | 320 |  36 |   0 |  19 | 375 |  90 | == → !=  | failures.R 
+✔ | 321 |  36 |   0 |  19 | 376 |  90 | == → !=  | failures.R 
+✔ | 322 |  36 |   0 |  19 | 377 |  90 | == → !=  | failures.R 
+✔ | 323 |  36 |   0 |  19 | 378 |  90 | > → <    | failures.R 
+✔ | 324 |  36 |   0 |  19 | 379 |  90 | > → <    | failures.R 
+✔ | 325 |  36 |   0 |  19 | 380 |  90 | > → <    | failures.R 
+✔ | 326 |  36 |   0 |  19 | 381 |  90 | > → >=   | failures.R 
+✔ | 327 |  36 |   0 |  19 | 382 |  90 | > → >=   | failures.R 
+✔ | 328 |  36 |   0 |  19 | 383 |  90 | > → >=   | failures.R 
+✔ | 329 |  36 |   0 |  19 | 384 |  90 | >= → <=  | failures.R 
+✔ | 330 |  36 |   0 |  19 | 385 |  90 | >= → <=  | failures.R 
+✔ | 331 |  36 |   0 |  19 | 386 |  90 | >= → <=  | failures.R 
+✔ | 332 |  36 |   0 |  19 | 387 |  90 | >= → >   | failures.R 
+✔ | 333 |  36 |   0 |  19 | 388 |  90 | >= → >   | failures.R 
+✔ | 334 |  36 |   0 |  19 | 389 |  90 | >= → >   | failures.R 
+✔ | 335 |  36 |   0 |  19 | 390 |  90 | | → &    | failures.R 
+✔ | 336 |  36 |   0 |  19 | 391 |  90 | | → &    | failures.R 
+✔ | 337 |  36 |   0 |  19 | 392 |  90 | | → &    | failures.R 
+✔ | 338 |  36 |   0 |  19 | 393 |  90 | | → &    | failures.R 
+✔ | 339 |  36 |   0 |  19 | 394 |  90 | | → &    | failures.R 
+✔ | 340 |  36 |   0 |  19 | 395 |  90 | | → &    | failures.R 
+x | 340 |  37 |   0 |  19 | 396 |  90 | || → &&  | failures.R 
+✔ | 341 |  37 |   0 |  19 | 397 |  90 | || → &&  | failures.R 
+✔ | 342 |  37 |   0 |  19 | 398 |  90 | || → &&  | failures.R 
+✔ | 343 |  37 |   0 |  19 | 399 |  90 | || → &&  | failures.R 
+✔ | 344 |  37 |   0 |  19 | 400 |  90 | || → &&  | failures.R 
+✔ | 345 |  37 |   0 |  19 | 401 |  90 | || → &&  | failures.R 
+✔ | 346 |  37 |   0 |  19 | 402 |  90 | || → &&  | failures.R 
+✔ | 347 |  37 |   0 |  19 | 403 |  90 | || → &&  | failures.R 
+✔ | 348 |  37 |   0 |  19 | 404 |  90 | || → &&  | failures.R 
+✔ | 349 |  37 |   0 |  19 | 405 |  90 | || → &&  | failures.R 
+✔ | 350 |  37 |   0 |  19 | 406 |  90 | || → &&  | failures.R 
+x | 350 |  38 |   0 |  19 | 407 |  90 | || → &&  | failures.R 
+✔ | 351 |  38 |   0 |  19 | 408 |  90 | || → &&  | failures.R 
+✔ | 352 |  38 |   0 |  19 | 409 |  90 | || → &&  | failures.R 
+✔ | 353 |  38 |   0 |  19 | 410 |  90 | || → &&  | failures.R 
+✔ | 354 |  38 |   0 |  19 | 411 |  90 | || → &&  | failures.R 
+✔ | 355 |  38 |   0 |  19 | 412 |  90 | || → &&  | failures.R 
+✔ | 356 |  38 |   0 |  19 | 413 |  90 | || → &&  | failures.R 
+x | 356 |  39 |   0 |  19 | 414 |  90 | || → &&  | failures.R 
+✔ | 357 |  39 |   0 |  19 | 415 |  90 | || → &&  | failures.R 
+✔ | 358 |  39 |   0 |  19 | 416 |  90 | || → &&  | failures.R 
+✔ | 359 |  39 |   0 |  19 | 417 |  90 | || → &&  | failures.R 
+✔ | 360 |  39 |   0 |  19 | 418 |  90 | || → &&  | failures.R 
+✔ | 361 |  39 |   0 |  19 | 419 |  90 | || → &&  | failures.R 
+✔ | 362 |  39 |   0 |  19 | 420 |  90 | || → &&  | failures.R 
+✔ | 363 |  39 |   0 |  19 | 421 |  90 | FALSE →  | failures.R 
+✔ | 364 |  39 |   0 |  19 | 422 |  90 | FALSE →  | failures.R 
+✔ | 365 |  39 |   0 |  19 | 423 |  90 | FALSE →  | failures.R 
+✔ | 366 |  39 |   0 |  19 | 424 |  90 | FALSE →  | failures.R 
+✔ | 367 |  39 |   0 |  19 | 425 |  90 | FALSE →  | failures.R 
+✔ | 368 |  39 |   0 |  19 | 426 |  90 | FALSE →  | failures.R 
+x | 368 |  40 |   0 |  19 | 427 |  90 | FALSE →  | failures.R 
+✔ | 369 |  40 |   0 |  19 | 428 |  90 | FALSE →  | failures.R 
+✔ | 370 |  40 |   0 |  19 | 429 |  90 | FALSE →  | failures.R 
+✔ | 371 |  40 |   0 |  19 | 430 |  90 | FALSE →  | failures.R 
+✔ | 372 |  40 |   0 |  19 | 431 |  90 | FALSE →  | failures.R 
+✔ | 373 |  40 |   0 |  19 | 432 |  90 | FALSE →  | failures.R 
+x | 373 |  41 |   0 |  19 | 433 |  90 | FALSE →  | failures.R 
+x | 373 |  42 |   0 |  19 | 434 |  90 | FALSE →  | failures.R 
+✔ | 374 |  42 |   0 |  19 | 435 |  90 | FALSE →  | failures.R 
+✔ | 375 |  42 |   0 |  19 | 436 |  90 | FALSE →  | failures.R 
+x | 375 |  43 |   0 |  19 | 437 |  90 | FALSE →  | failures.R 
+✔ | 376 |  43 |   0 |  19 | 438 |  90 | FALSE →  | failures.R 
+✔ | 377 |  43 |   0 |  19 | 439 |  90 | FALSE →  | failures.R 
+✔ | 378 |  43 |   0 |  19 | 440 |  90 | FALSE →  | failures.R 
+✔ | 379 |  43 |   0 |  19 | 441 |  90 | FALSE →  | failures.R 
+✔ | 380 |  43 |   0 |  19 | 442 |  90 | FALSE →  | failures.R 
+x | 380 |  44 |   0 |  19 | 443 |  90 | FALSE →  | failures.R 
+✔ | 381 |  44 |   0 |  19 | 444 |  90 | FALSE →  | failures.R 
+✔ | 382 |  44 |   0 |  19 | 445 |  90 | FALSE →  | failures.R 
+✔ | 383 |  44 |   0 |  19 | 446 |  90 | FALSE →  | failures.R 
+✔ | 384 |  44 |   0 |  19 | 447 |  90 | FALSE →  | failures.R 
+x | 384 |  44 |   0 |  20 | 448 |  90 | FALSE →  | failures.R 
+✔ | 385 |  44 |   0 |  20 | 449 |  90 | FALSE →  | failures.R 
+✔ | 386 |  44 |   0 |  20 | 450 |  90 | FALSE →  | failures.R 
+x | 386 |  45 |   0 |  20 | 451 |  90 | FALSE →  | failures.R 
+x | 386 |  46 |   0 |  20 | 452 |  89 | FALSE →  | failures.R 
+x | 386 |  47 |   0 |  20 | 453 |  89 | FALSE →  | failures.R 
+x | 386 |  48 |   0 |  20 | 454 |  89 | NA_chara | failures.R 
+✔ | 387 |  48 |   0 |  20 | 455 |  89 | NA_chara | failures.R 
+✔ | 388 |  48 |   0 |  20 | 456 |  89 | NA_chara | failures.R 
+x | 388 |  49 |   0 |  20 | 457 |  89 | NA_chara | failures.R 
+x | 388 |  50 |   0 |  20 | 458 |  89 | NA_chara | failures.R 
+✔ | 389 |  50 |   0 |  20 | 459 |  89 | NA_chara | failures.R 
+x | 389 |  51 |   0 |  20 | 460 |  88 | NA_chara | failures.R 
+x | 389 |  52 |   0 |  20 | 461 |  88 | NA_chara | failures.R 
+✔ | 390 |  52 |   0 |  20 | 462 |  88 | NA_integ | failures.R 
+x | 390 |  53 |   0 |  20 | 463 |  88 | NA_real_ | failures.R 
+x | 390 |  54 |   0 |  20 | 464 |  88 | NA_real_ | failures.R 
+x | 390 |  55 |   0 |  20 | 465 |  88 | NA_real_ | failures.R 
+x | 390 |  56 |   0 |  20 | 466 |  87 | NA_real_ | failures.R 
+x | 390 |  57 |   0 |  20 | 467 |  87 | NA_real_ | failures.R 
+x | 390 |  58 |   0 |  20 | 468 |  87 | NA_real_ | failures.R 
+✔ | 391 |  58 |   0 |  20 | 469 |  87 | NA_real_ | failures.R 
+✔ | 392 |  58 |   0 |  20 | 470 |  87 | NULL → N | failures.R 
+✔ | 393 |  58 |   0 |  20 | 471 |  87 | NULL → N | failures.R 
+✔ | 394 |  58 |   0 |  20 | 472 |  87 | NULL → N | failures.R 
+x | 394 |  59 |   0 |  20 | 473 |  87 | NULL → N | failures.R 
+x | 394 |  60 |   0 |  20 | 474 |  87 | NULL → N | failures.R 
+x | 394 |  61 |   0 |  20 | 475 |  87 | NULL → N | failures.R 
+x | 394 |  62 |   0 |  20 | 476 |  86 | NULL → N | failures.R 
+x | 394 |  63 |   0 |  20 | 477 |  86 | NULL → N | failures.R 
+✔ | 395 |  63 |   0 |  20 | 478 |  86 | NULL → N | failures.R 
+✔ | 396 |  63 |   0 |  20 | 479 |  86 | NULL → N | failures.R 
+✔ | 397 |  63 |   0 |  20 | 480 |  86 | NULL → N | failures.R 
+✔ | 398 |  63 |   0 |  20 | 481 |  86 | NULL → N | failures.R 
+✔ | 399 |  63 |   0 |  20 | 482 |  86 | NULL → N | failures.R 
+✔ | 400 |  63 |   0 |  20 | 483 |  86 | NULL → N | failures.R 
+✔ | 401 |  63 |   0 |  20 | 484 |  86 | NULL → N | failures.R 
+x | 401 |  64 |   0 |  20 | 485 |  86 | TRUE → F | failures.R 
+x | 401 |  65 |   0 |  20 | 486 |  86 | TRUE → F | failures.R 
+x | 401 |  66 |   0 |  20 | 487 |  86 | TRUE → F | failures.R 
+✔ | 402 |  66 |   0 |  20 | 488 |  86 | TRUE → F | failures.R 
+x | 402 |  67 |   0 |  20 | 489 |  86 | TRUE → F | failures.R 
+✔ | 403 |  67 |   0 |  20 | 490 |  86 | TRUE → F | failures.R 
+x | 403 |  68 |   0 |  20 | 491 |  86 | TRUE → F | failures.R 
+✔ | 404 |  68 |   0 |  20 | 492 |  86 | TRUE → F | failures.R 
+✔ | 405 |  68 |   0 |  20 | 493 |  86 | x[<i>] → | failures.R 
+✔ | 406 |  68 |   0 |  20 | 494 |  86 | x[<i>] → | failures.R 
+✔ | 407 |  68 |   0 |  20 | 495 |  86 | x[<i>] → | failures.R 
+✔ | 408 |  68 |   0 |  20 | 496 |  86 | x[<i>] → | failures.R 
+✔ | 409 |  68 |   0 |  20 | 497 |  86 | x[<i>] → | failures.R 
+✔ | 410 |  68 |   0 |  20 | 498 |  86 | x[<i>] → | failures.R 
+✔ | 411 |  68 |   0 |  20 | 499 |  86 | x[<i>] → | failures.R 
+✔ | 412 |  68 |   0 |  20 | 500 |  86 | x[<i>] → | failures.R 
+x | 412 |  69 |   0 |  20 | 501 |  86 | x[<i>] → | failures.R 
+✔ | 413 |  69 |   0 |  20 | 502 |  86 | x[<i>] → | failures.R 
+✔ | 414 |  69 |   0 |  20 | 503 |  86 | x[<i>] → | failures.R 
+✔ | 415 |  69 |   0 |  20 | 504 |  86 | x[<i>] → | failures.R 
+✔ | 416 |  69 |   0 |  20 | 505 |  86 | x[<i>] → | failures.R 
+✔ | 417 |  69 |   0 |  20 | 506 |  86 | x[<i>] → | failures.R 
+✔ | 418 |  69 |   0 |  20 | 507 |  86 | x[<i>] → | failures.R 
+✔ | 419 |  69 |   0 |  20 | 508 |  86 | x[<i>] → | failures.R 
+✔ | 420 |  69 |   0 |  20 | 509 |  86 | x[<i>] → | failures.R 
+✔ | 421 |  69 |   0 |  20 | 510 |  86 | x[<i>] → | failures.R 
+✔ | 422 |  69 |   0 |  20 | 511 |  86 | x[<i>] → | failures.R 
+✔ | 423 |  69 |   0 |  20 | 512 |  86 | x[<i>] → | failures.R 
+✔ | 424 |  69 |   0 |  20 | 513 |  86 | x[<i>] → | failures.R 
+✔ | 425 |  69 |   0 |  20 | 514 |  86 | x[<i>] → | failures.R 
+✔ | 426 |  69 |   0 |  20 | 515 |  86 | x[<i>] → | failures.R 
+✔ | 427 |  69 |   0 |  20 | 516 |  86 | x[<i>] → | failures.R 
+✔ | 428 |  69 |   0 |  20 | 517 |  86 | x[<i>] → | failures.R 
+x | 428 |  69 |   0 |  21 | 518 |  86 | x[<i>] → | failures.R 
+x | 428 |  69 |   0 |  22 | 519 |  86 | x[<i>] → | failures.R 
+✔ | 429 |  69 |   0 |  22 | 520 |  86 | x[<i>] → | failures.R 
+✔ | 430 |  69 |   0 |  22 | 521 |  86 | x[<i>] → | failures.R 
+x | 430 |  69 |   0 |  23 | 522 |  86 | x[<i>] → | failures.R 
+x | 430 |  70 |   0 |  23 | 523 |  86 | x[<i>] → | failures.R 
+✔ | 431 |  70 |   0 |  23 | 524 |  86 | x[<i>] → | failures.R 
+✔ | 432 |  70 |   0 |  23 | 525 |  86 | x[<i>] → | failures.R 
+✔ | 433 |  70 |   0 |  23 | 526 |  86 | x[<i>] → | failures.R 
+✔ | 434 |  70 |   0 |  23 | 527 |  86 | x[<i>] → | failures.R 
+✔ | 435 |  70 |   0 |  23 | 528 |  86 | x[<i>] → | failures.R 
+✔ | 436 |  70 |   0 |  23 | 529 |  86 | x[<i>] → | failures.R 
+✔ | 437 |  70 |   0 |  23 | 530 |  86 | x[<i>] → | failures.R 
+✔ | 438 |  70 |   0 |  23 | 531 |  86 | x[<i>] → | failures.R 
+✔ | 439 |  70 |   0 |  23 | 532 |  86 | x[<i>] → | failures.R 
+✔ | 440 |  70 |   0 |  23 | 533 |  86 | x[<i>] → | failures.R 
+✔ | 441 |  70 |   0 |  23 | 534 |  86 | x[<i>] → | failures.R 
+✔ | 442 |  70 |   0 |  23 | 535 |  86 | x[<i>] → | failures.R 
+✔ | 443 |  70 |   0 |  23 | 536 |  86 | x[<i>] → | failures.R 
+✔ | 444 |  70 |   0 |  23 | 537 |  86 | x[<i>] → | failures.R 
+✔ | 445 |  70 |   0 |  23 | 538 |  86 | x[<i>] → | failures.R 
+✔ | 446 |  70 |   0 |  23 | 539 |  87 | x[<i>] → | failures.R 
+✔ | 447 |  70 |   0 |  23 | 540 |  87 | x[<i>] → | failures.R 
+✔ | 448 |  70 |   0 |  23 | 541 |  87 | x[<i>] → | failures.R 
+✔ | 449 |  70 |   0 |  23 | 542 |  87 | x[<i>] → | failures.R 
+✔ | 450 |  70 |   0 |  23 | 543 |  87 | x[<i>] → | failures.R 
+✔ | 451 |  70 |   0 |  23 | 544 |  87 | x[<i>] → | failures.R 
+✔ | 452 |  70 |   0 |  23 | 545 |  87 | x[<i>] → | failures.R 
+✔ | 453 |  70 |   0 |  23 | 546 |  87 | x[<i>] → | failures.R 
+✔ | 454 |  70 |   0 |  23 | 547 |  87 | x[<i>] → | failures.R 
+✔ | 455 |  70 |   0 |  23 | 548 |  87 | x[<i>] → | failures.R 
+✔ | 456 |  70 |   0 |  23 | 549 |  87 | x[<i>] → | failures.R 
+✔ | 457 |  70 |   0 |  23 | 550 |  87 | x[<i>] → | failures.R 
+✔ | 458 |  70 |   0 |  23 | 551 |  87 | x[<i>] → | failures.R 
+✔ | 459 |  70 |   0 |  23 | 552 |  87 | x[<i>] → | failures.R 
+x | 459 |  70 |   0 |  24 | 553 |  87 | x[<i>] → | failures.R 
+x | 459 |  70 |   0 |  25 | 554 |  87 | x[<i>] → | failures.R 
+x | 459 |  70 |   0 |  26 | 555 |  87 | x[<i>] → | failures.R 
+x | 459 |  70 |   0 |  27 | 556 |  87 | x[<i>] → | failures.R 
+✔ | 460 |  70 |   0 |  27 | 557 |  87 | x[<i>] → | failures.R 
+✔ | 461 |  70 |   0 |  27 | 558 |  87 | x[<i>] → | failures.R 
+✔ | 462 |  70 |   0 |  27 | 559 |  87 | x[<i>] → | failures.R 
+✔ | 463 |  70 |   0 |  27 | 560 |  87 | x[<i>] → | failures.R 
+✔ | 464 |  70 |   0 |  27 | 561 |  87 | x[<i>] → | failures.R 
+✔ | 465 |  70 |   0 |  27 | 562 |  87 | x[<i>] → | failures.R 
+✔ | 466 |  70 |   0 |  27 | 563 |  87 | x[<i>] → | failures.R 
+✔ | 467 |  70 |   0 |  27 | 564 |  87 | x[<i>] → | failures.R 
+✔ | 468 |  70 |   0 |  27 | 565 |  87 | x[<i>] → | failures.R 
+✔ | 469 |  70 |   0 |  27 | 566 |  87 | x[<i>] → | failures.R 
+✔ | 470 |  70 |   0 |  27 | 567 |  87 | x[<i>] → | failures.R 
+✔ | 471 |  70 |   0 |  27 | 568 |  87 | x[<i>] → | failures.R 
+✔ | 472 |  70 |   0 |  27 | 569 |  87 | x[<i>] → | failures.R 
+✔ | 473 |  70 |   0 |  27 | 570 |  87 | x[<i>] → | failures.R 
+✔ | 474 |  70 |   0 |  27 | 571 |  87 | x[<i>] → | failures.R 
+✔ | 475 |  70 |   0 |  27 | 572 |  87 | x[<i>] → | failures.R 
+✔ | 476 |  70 |   0 |  27 | 573 |  87 | x[<i>] → | failures.R 
+✔ | 477 |  70 |   0 |  27 | 574 |  87 | x[<i>] → | failures.R 
+✔ | 478 |  70 |   0 |  27 | 575 |  87 | x[<i>] → | failures.R 
+✔ | 479 |  70 |   0 |  27 | 576 |  87 | x[<i>] → | failures.R 
+✔ | 480 |  70 |   0 |  27 | 577 |  87 | x[<i>] → | failures.R 
+✔ | 481 |  70 |   0 |  27 | 578 |  87 | x[<i>] → | failures.R 
+✔ | 482 |  70 |   0 |  27 | 579 |  87 | x[<i>] → | failures.R 
+✔ | 483 |  70 |   0 |  27 | 580 |  87 | x[<i>] → | failures.R 
+✔ | 484 |  70 |   0 |  27 | 581 |  87 | x[<i>] → | failures.R 
+✔ | 485 |  70 |   0 |  27 | 582 |  87 | x[<i>] → | failures.R 
+✔ | 486 |  70 |   0 |  27 | 583 |  87 | x[<i>] → | failures.R 
+✔ | 487 |  70 |   0 |  27 | 584 |  88 | x[<i>] → | failures.R 
+✔ | 488 |  70 |   0 |  27 | 585 |  88 | x[<i>] → | failures.R 
+✔ | 489 |  70 |   0 |  27 | 586 |  88 | x[<i>] → | failures.R 
+✔ | 490 |  70 |   0 |  27 | 587 |  88 | x[<i>] → | failures.R 
+✔ | 491 |  70 |   0 |  27 | 588 |  88 | x[<i>] → | failures.R 
+x | 491 |  70 |   0 |  28 | 589 |  88 | x[<i>] → | failures.R 
+x | 491 |  70 |   0 |  29 | 590 |  88 | x[<i>] → | failures.R 
+✔ | 492 |  70 |   0 |  29 | 591 |  88 | x[<i>] → | failures.R 
+✔ | 493 |  70 |   0 |  29 | 592 |  88 | x[<i>] → | failures.R 
+x | 493 |  70 |   0 |  30 | 593 |  88 | x[<i>] → | failures.R 
+✔ | 494 |  70 |   0 |  30 | 594 |  88 | x[<i>] → | failures.R 
+✔ | 495 |  70 |   0 |  30 | 595 |  88 | x[<i>] → | failures.R 
+✔ | 496 |  70 |   0 |  30 | 596 |  88 | x[<i>] → | failures.R 
+✔ | 497 |  70 |   0 |  30 | 597 |  88 | x[<i>] → | failures.R 
+✔ | 498 |  70 |   0 |  30 | 598 |  88 | x[<i>] → | failures.R 
+✔ | 499 |  70 |   0 |  30 | 599 |  88 | x[<i>] → | failures.R 
+✔ | 500 |  70 |   0 |  30 | 600 |  88 | x[<i>] → | failures.R 
+✔ | 501 |  70 |   0 |  30 | 601 |  88 | x[<i>] → | failures.R 
+✔ | 502 |  70 |   0 |  30 | 602 |  88 | x[<i>] → | failures.R 
+✔ | 503 |  70 |   0 |  30 | 603 |  88 | x[<i>] → | failures.R 
+✔ | 504 |  70 |   0 |  30 | 604 |  88 | x[<i>] → | failures.R 
+✔ | 505 |  70 |   0 |  30 | 605 |  88 | x[<i>] → | failures.R 
+✔ | 506 |  70 |   0 |  30 | 606 |  88 | x[<i>] → | failures.R 
+✔ | 507 |  70 |   0 |  30 | 607 |  88 | x[<i>] → | failures.R 
+✔ | 508 |  70 |   0 |  30 | 608 |  88 | x[<i>] → | failures.R 
+✔ | 509 |  70 |   0 |  30 | 609 |  88 | x[<i>] → | failures.R 
+✔ | 510 |  70 |   0 |  30 | 610 |  88 | x[<i>] → | failures.R 
+✔ | 511 |  70 |   0 |  30 | 611 |  88 | x[<i>] → | failures.R 
+✔ | 512 |  70 |   0 |  30 | 612 |  88 | x[<i>] → | failures.R 
+✔ | 513 |  70 |   0 |  30 | 613 |  88 | x[<i>] → | failures.R 
+✔ | 514 |  70 |   0 |  30 | 614 |  88 | x[<i>] → | failures.R 
+✔ | 515 |  70 |   0 |  30 | 615 |  88 | x[<i>] → | failures.R 
+✔ | 516 |  70 |   0 |  30 | 616 |  88 | x[<i>] → | failures.R 
+✔ | 517 |  70 |   0 |  30 | 617 |  88 | x[<i>] → | failures.R 
+✔ | 518 |  70 |   0 |  30 | 618 |  88 | x[<i>] → | failures.R 
+✔ | 519 |  70 |   0 |  30 | 619 |  88 | x[<i>] → | failures.R 
+✔ | 520 |  70 |   0 |  30 | 620 |  88 | x[<i>] → | failures.R 
+✔ | 521 |  70 |   0 |  30 | 621 |  88 | x[<i>] → | failures.R 
+✔ | 522 |  70 |   0 |  30 | 622 |  88 | x[<i>] → | failures.R 
+✔ | 523 |  70 |   0 |  30 | 623 |  88 | x[<i>] → | failures.R 
+x | 523 |  70 |   0 |  31 | 624 |  88 | x[<i>] → | failures.R 
+x | 523 |  70 |   0 |  32 | 625 |  88 | x[<i>] → | failures.R 
+x | 523 |  70 |   0 |  33 | 626 |  88 | x[<i>] → | failures.R 
+x | 523 |  70 |   0 |  34 | 627 |  88 | x[<i>] → | failures.R 
+✔ | 524 |  70 |   0 |  34 | 628 |  88 | x[<i>] → | failures.R 
+✔ | 525 |  70 |   0 |  34 | 629 |  88 | x[<i>] → | failures.R 
+✔ | 526 |  70 |   0 |  34 | 630 |  88 | x[<i>] → | failures.R 
+✔ | 527 |  70 |   0 |  34 | 631 |  88 | x[<i>] → | failures.R 
+✔ | 528 |  70 |   0 |  34 | 632 |  88 | x[<i>] → | failures.R 
+✔ | 529 |  70 |   0 |  34 | 633 |  88 | x[<i>] → | failures.R 
+✔ | 530 |  70 |   0 |  34 | 634 |  88 | x[<i>] → | failures.R 
+✔ |   1 |   0 |   0 |   0 |   1 |  88 | !<condit | report-sections.R 
+x |   1 |   0 |   0 |   1 |   2 |  88 | !<condit | report-sections.R 
+✔ |   2 |   0 |   0 |   1 |   3 |  89 | !<condit | report-sections.R 
+x |   2 |   0 |   0 |   2 |   4 |  89 | !<condit | report-sections.R 
+✔ |   3 |   0 |   0 |   2 |   5 |  89 | != → ==  | report-sections.R 
+✔ |   4 |   0 |   0 |   2 |   6 |  89 | "" → "mu | report-sections.R 
+x |   4 |   1 |   0 |   2 |   7 |  88 | "" → "mu | report-sections.R 
+✔ |   5 |   1 |   0 |   2 |   8 |  88 | * → /    | report-sections.R 
+✔ |   6 |   1 |   0 |   2 |   9 |  88 | <conditi | report-sections.R 
+✔ |   7 |   1 |   0 |   2 |  10 |  88 | <conditi | report-sections.R 
+x |   7 |   1 |   0 |   3 |  11 |  88 | <conditi | report-sections.R 
+✔ |   8 |   1 |   0 |   3 |  12 |  89 | <conditi | report-sections.R 
+✔ |   9 |   1 |   0 |   3 |  13 |  89 | <conditi | report-sections.R 
+x |   9 |   1 |   0 |   4 |  14 |  89 | <conditi | report-sections.R 
+✔ |  10 |   1 |   0 |   4 |  15 |  89 | <n> - 1  | report-sections.R 
+✔ |  11 |   1 |   0 |   4 |  16 |  89 | <n> - 1  | report-sections.R 
+✔ |  12 |   1 |   0 |   4 |  17 |  89 | <n> + 1  | report-sections.R 
+✔ |  13 |   1 |   0 |   4 |  18 |  89 | <n> + 1  | report-sections.R 
+✔ |  14 |   1 |   0 |   4 |  19 |  89 | <non-emp | report-sections.R 
+✔ |  15 |   1 |   0 |   4 |  20 |  89 | <non-emp | report-sections.R 
+x |  15 |   2 |   0 |   4 |  21 |  89 | <non-emp | report-sections.R 
+✔ |  16 |   2 |   0 |   4 |  22 |  89 | <non-emp | report-sections.R 
+✔ |  17 |   2 |   0 |   4 |  23 |  89 | <non-emp | report-sections.R 
+x |  17 |   3 |   0 |   4 |  24 |  88 | <non-emp | report-sections.R 
+x |  17 |   4 |   0 |   4 |  25 |  88 | <non-emp | report-sections.R 
+✔ |  18 |   4 |   0 |   4 |  26 |  88 | <non-emp | report-sections.R 
+x |  18 |   5 |   0 |   4 |  27 |  88 | <non-emp | report-sections.R 
+✔ |  19 |   5 |   0 |   4 |  28 |  88 | <non-emp | report-sections.R 
+✔ |  20 |   5 |   0 |   4 |  29 |  88 | <non-emp | report-sections.R 
+✔ |  21 |   5 |   0 |   4 |  30 |  88 | <non-emp | report-sections.R 
+✔ |  22 |   5 |   0 |   4 |  31 |  88 | <non-emp | report-sections.R 
+✔ |  23 |   5 |   0 |   4 |  32 |  88 | <non-emp | report-sections.R 
+✔ |  24 |   5 |   0 |   4 |  33 |  88 | <non-emp | report-sections.R 
+✔ |  25 |   5 |   0 |   4 |  34 |  88 | <non-emp | report-sections.R 
+✔ |  26 |   5 |   0 |   4 |  35 |  88 | <non-emp | report-sections.R 
+✔ |  27 |   5 |   0 |   4 |  36 |  88 | <non-emp | report-sections.R 
+x |  27 |   5 |   0 |   5 |  37 |  88 | <non-emp | report-sections.R 
+✔ |  28 |   5 |   0 |   5 |  38 |  88 | <non-emp | report-sections.R 
+x |  28 |   5 |   0 |   6 |  39 |  88 | <non-emp | report-sections.R 
+x |  28 |   6 |   0 |   6 |  40 |  88 | <non-emp | report-sections.R 
+x |  28 |   6 |   0 |   7 |  41 |  88 | <non-emp | report-sections.R 
+✔ |  29 |   6 |   0 |   7 |  42 |  88 | <non-emp | report-sections.R 
+x |  29 |   6 |   0 |   8 |  43 |  88 | <non-emp | report-sections.R 
+✔ |  30 |   6 |   0 |   8 |  44 |  88 | <non-emp | report-sections.R 
+x |  30 |   6 |   0 |   9 |  45 |  88 | <non-emp | report-sections.R 
+✔ |  31 |   6 |   0 |   9 |  46 |  88 | <non-emp | report-sections.R 
+x |  31 |   6 |   0 |  10 |  47 |  88 | <non-emp | report-sections.R 
+✔ |  32 |   6 |   0 |  10 |  48 |  88 | <non-emp | report-sections.R 
+✔ |  33 |   6 |   0 |  10 |  49 |  88 | <non-emp | report-sections.R 
+✔ |  34 |   6 |   0 |  10 |  50 |  88 | <non-emp | report-sections.R 
+✔ |  35 |   6 |   0 |  10 |  51 |  88 | <non-emp | report-sections.R 
+✔ |  36 |   6 |   0 |  10 |  52 |  88 | <non-emp | report-sections.R 
+✔ |  37 |   6 |   0 |  10 |  53 |  88 | <non-emp | report-sections.R 
+✔ |  38 |   6 |   0 |  10 |  54 |  88 | <non-emp | report-sections.R 
+x |  38 |   7 |   0 |  10 |  55 |  88 | <non-emp | report-sections.R 
+✔ |  39 |   7 |   0 |  10 |  56 |  88 | || → &&  | report-sections.R 
+✔ |  40 |   7 |   0 |  10 |  57 |  88 | || → &&  | report-sections.R 
+✔ |  41 |   7 |   0 |  10 |  58 |  88 | || → &&  | report-sections.R 
+✔ |  42 |   7 |   0 |  10 |  59 |  88 | || → &&  | report-sections.R 
+✔ |  43 |   7 |   0 |  10 |  60 |  88 | FALSE →  | report-sections.R 
+✔ |  44 |   7 |   0 |  10 |  61 |  88 | FALSE →  | report-sections.R 
+x |  44 |   8 |   0 |  10 |  62 |  88 | FALSE →  | report-sections.R 
+x |  44 |   9 |   0 |  10 |  63 |  88 | NULL → N | report-sections.R 
+✔ |  45 |   9 |   0 |  10 |  64 |  88 | TRUE → F | report-sections.R 
+x |  45 |  10 |   0 |  10 |  65 |  88 | TRUE → F | report-sections.R 
+✔ |  46 |  10 |   0 |  10 |  66 |  88 | TRUE → F | report-sections.R 
+x |  46 |  11 |   0 |  10 |  67 |  88 | TRUE → F | report-sections.R 
+x |  46 |  12 |   0 |  10 |  68 |  88 | TRUE → F | report-sections.R 
+✔ |  47 |  12 |   0 |  10 |  69 |  88 | TRUE → F | report-sections.R 
+✔ |  48 |  12 |   0 |  10 |  70 |  88 | x[<i>] → | report-sections.R 
+✔ |  49 |  12 |   0 |  10 |  71 |  88 | x[<i>] → | report-sections.R 
+✔ |  50 |  12 |   0 |  10 |  72 |  88 | x[<i>] → | report-sections.R 
+✔ |  51 |  12 |   0 |  10 |  73 |  88 | x[<i>] → | report-sections.R 
+✔ |  52 |  12 |   0 |  10 |  74 |  88 | x[<i>] → | report-sections.R 
+✔ |  53 |  12 |   0 |  10 |  75 |  88 | x[<i>] → | report-sections.R 
+✔ |   1 |   0 |   0 |   0 |   1 |  88 | !<condit | report.R 
+✔ |   2 |   0 |   0 |   0 |   2 |  88 | !<condit | report.R 
+✔ |   3 |   0 |   0 |   0 |   3 |  88 | !<condit | report.R 
+✔ |   4 |   0 |   0 |   0 |   4 |  88 | !<condit | report.R 
+✔ |   5 |   0 |   0 |   0 |   5 |  88 | !<condit | report.R 
+✔ |   6 |   0 |   0 |   0 |   6 |  88 | !<condit | report.R 
+✔ |   7 |   0 |   0 |   0 |   7 |  88 | !<condit | report.R 
+✔ |   8 |   0 |   0 |   0 |   8 |  88 | !<condit | report.R 
+✔ |   9 |   0 |   0 |   0 |   9 |  88 | !<condit | report.R 
+x |   9 |   0 |   0 |   1 |  10 |  88 | !<condit | report.R 
+✔ |  10 |   0 |   0 |   1 |  11 |  88 | !<condit | report.R 
+✔ |  11 |   0 |   0 |   1 |  12 |  88 | != → ==  | report.R 
+✔ |  12 |   0 |   0 |   1 |  13 |  88 | "" → "mu | report.R 
+✔ |  13 |   0 |   0 |   1 |  14 |  88 | "" → "mu | report.R 
+✔ |  14 |   0 |   0 |   1 |  15 |  88 | "" → "mu | report.R 
+✔ |  15 |   0 |   0 |   1 |  16 |  88 | "" → "mu | report.R 
+✔ |  16 |   0 |   0 |   1 |  17 |  88 | && → ||  | report.R 
+x |  16 |   0 |   0 |   2 |  18 |  88 | && → ||  | report.R 
+x |  16 |   0 |   0 |   3 |  19 |  88 | && → ||  | report.R 
+✔ |  17 |   0 |   0 |   3 |  20 |  88 | <conditi | report.R 
+✔ |  18 |   0 |   0 |   3 |  21 |  88 | <conditi | report.R 
+✔ |  19 |   0 |   0 |   3 |  22 |  88 | <conditi | report.R 
+✔ |  20 |   0 |   0 |   3 |  23 |  88 | <conditi | report.R 
+✔ |  21 |   0 |   0 |   3 |  24 |  88 | <conditi | report.R 
+✔ |  22 |   0 |   0 |   3 |  25 |  88 | <conditi | report.R 
+✔ |  23 |   0 |   0 |   3 |  26 |  88 | <conditi | report.R 
+✔ |  24 |   0 |   0 |   3 |  27 |  88 | <conditi | report.R 
+✔ |  25 |   0 |   0 |   3 |  28 |  88 | <conditi | report.R 
+✔ |  26 |   0 |   0 |   3 |  29 |  88 | <conditi | report.R 
+✔ |  27 |   0 |   0 |   3 |  30 |  88 | <conditi | report.R 
+✔ |  28 |   0 |   0 |   3 |  31 |  88 | <conditi | report.R 
+x |  28 |   0 |   0 |   4 |  32 |  88 | <conditi | report.R 
+x |  28 |   0 |   0 |   5 |  33 |  88 | <conditi | report.R 
+✔ |  29 |   0 |   0 |   5 |  34 |  88 | <conditi | report.R 
+✔ |  30 |   0 |   0 |   5 |  35 |  88 | <n> - 1  | report.R 
+✔ |  31 |   0 |   0 |   5 |  36 |  88 | <n> - 1  | report.R 
+✔ |  32 |   0 |   0 |   5 |  37 |  89 | <n> - 1  | report.R 
+✔ |  33 |   0 |   0 |   5 |  38 |  89 | <n> + 1  | report.R 
+✔ |  34 |   0 |   0 |   5 |  39 |  89 | <n> + 1  | report.R 
+✔ |  35 |   0 |   0 |   5 |  40 |  89 | <n> + 1  | report.R 
+✔ |  36 |   0 |   0 |   5 |  41 |  89 | <non-emp | report.R 
+✔ |  37 |   0 |   0 |   5 |  42 |  89 | <non-emp | report.R 
+✔ |  38 |   0 |   0 |   5 |  43 |  89 | <non-emp | report.R 
+✔ |  39 |   0 |   0 |   5 |  44 |  89 | <non-emp | report.R 
+✔ |  40 |   0 |   0 |   5 |  45 |  89 | <non-emp | report.R 
+✔ |  41 |   0 |   0 |   5 |  46 |  89 | <non-emp | report.R 
+✔ |  42 |   0 |   0 |   5 |  47 |  89 | <non-emp | report.R 
+✔ |  43 |   0 |   0 |   5 |  48 |  89 | <non-emp | report.R 
+✔ |  44 |   0 |   0 |   5 |  49 |  89 | <non-emp | report.R 
+✔ |  45 |   0 |   0 |   5 |  50 |  89 | <non-emp | report.R 
+✔ |  46 |   0 |   0 |   5 |  51 |  89 | <non-emp | report.R 
+✔ |  47 |   0 |   0 |   5 |  52 |  89 | <non-emp | report.R 
+✔ |  48 |   0 |   0 |   5 |  53 |  89 | <non-emp | report.R 
+✔ |  49 |   0 |   0 |   5 |  54 |  89 | <non-emp | report.R 
+✔ |  50 |   0 |   0 |   5 |  55 |  89 | <non-emp | report.R 
+✔ |  51 |   0 |   0 |   5 |  56 |  89 | <non-emp | report.R 
+✔ |  52 |   0 |   0 |   5 |  57 |  89 | <non-emp | report.R 
+✔ |  53 |   0 |   0 |   5 |  58 |  89 | <non-emp | report.R 
+✔ |  54 |   0 |   0 |   5 |  59 |  89 | <non-emp | report.R 
+✔ |  55 |   0 |   0 |   5 |  60 |  89 | <non-emp | report.R 
+x |  55 |   1 |   0 |   5 |  61 |  89 | <non-emp | report.R 
+x |  55 |   2 |   0 |   5 |  62 |  89 | <non-emp | report.R 
+✔ |  56 |   2 |   0 |   5 |  63 |  89 | <non-emp | report.R 
+✔ |  57 |   2 |   0 |   5 |  64 |  89 | <non-emp | report.R 
+✔ |  58 |   2 |   0 |   5 |  65 |  89 | <non-emp | report.R 
+x |  58 |   3 |   0 |   5 |  66 |  89 | <non-emp | report.R 
+✔ |  59 |   3 |   0 |   5 |  67 |  89 | <non-emp | report.R 
+✔ |  60 |   3 |   0 |   5 |  68 |  89 | <non-emp | report.R 
+✔ |  61 |   3 |   0 |   5 |  69 |  89 | <non-emp | report.R 
+x |  61 |   3 |   0 |   6 |  70 |  89 | <non-emp | report.R 
+x |  61 |   3 |   0 |   7 |  71 |  89 | <non-emp | report.R 
+x |  61 |   3 |   0 |   8 |  72 |  89 | <non-emp | report.R 
+x |  61 |   3 |   0 |   9 |  73 |  89 | <non-emp | report.R 
+x |  61 |   3 |   0 |  10 |  74 |  89 | <non-emp | report.R 
+✔ |  62 |   3 |   0 |  10 |  75 |  89 | || → &&  | report.R 
+✔ |  63 |   3 |   0 |  10 |  76 |  89 | || → &&  | report.R 
+✔ |  64 |   3 |   0 |  10 |  77 |  89 | || → &&  | report.R 
+✔ |  65 |   3 |   0 |  10 |  78 |  89 | || → &&  | report.R 
+✔ |  66 |   3 |   0 |  10 |  79 |  89 | || → &&  | report.R 
+✔ |  67 |   3 |   0 |  10 |  80 |  89 | || → &&  | report.R 
+✔ |  68 |   3 |   0 |  10 |  81 |  89 | || → &&  | report.R 
+✔ |  69 |   3 |   0 |  10 |  82 |  89 | || → &&  | report.R 
+✔ |  70 |   3 |   0 |  10 |  83 |  89 | || → &&  | report.R 
+✔ |  71 |   3 |   0 |  10 |  84 |  89 | || → &&  | report.R 
+✔ |  72 |   3 |   0 |  10 |  85 |  89 | || → &&  | report.R 
+✔ |  73 |   3 |   0 |  10 |  86 |  89 | || → &&  | report.R 
+✔ |  74 |   3 |   0 |  10 |  87 |  89 | FALSE →  | report.R 
+✔ |  75 |   3 |   0 |  10 |  88 |  89 | FALSE →  | report.R 
+✔ |  76 |   3 |   0 |  10 |  89 |  89 | FALSE →  | report.R 
+✔ |  77 |   3 |   0 |  10 |  90 |  89 | FALSE →  | report.R 
+✔ |  78 |   3 |   0 |  10 |  91 |  89 | FALSE →  | report.R 
+x |  78 |   4 |   0 |  10 |  92 |  89 | FALSE →  | report.R 
+✔ |  79 |   4 |   0 |  10 |  93 |  89 | FALSE →  | report.R 
+✔ |  80 |   4 |   0 |  10 |  94 |  89 | FALSE →  | report.R 
+✔ |  81 |   4 |   0 |  10 |  95 |  89 | FALSE →  | report.R 
+✔ |  82 |   4 |   0 |  10 |  96 |  89 | NULL → N | report.R 
+✔ |  83 |   4 |   0 |  10 |  97 |  89 | NULL → N | report.R 
+✔ |  84 |   4 |   0 |  10 |  98 |  89 | NULL → N | report.R 
+✔ |  85 |   4 |   0 |  10 |  99 |  89 | NULL → N | report.R 
+✔ |  86 |   4 |   0 |  10 | 100 |  89 | NULL → N | report.R 
+✔ |  87 |   4 |   0 |  10 | 101 |  89 | NULL → N | report.R 
+✔ |  88 |   4 |   0 |  10 | 102 |  89 | NULL → N | report.R 
+✔ |  89 |   4 |   0 |  10 | 103 |  89 | NULL → N | report.R 
+✔ |  90 |   4 |   0 |  10 | 104 |  89 | NULL → N | report.R 
+✔ |  91 |   4 |   0 |  10 | 105 |  89 | NULL → N | report.R 
+✔ |  92 |   4 |   0 |  10 | 106 |  89 | TRUE → F | report.R 
+x |  92 |   5 |   0 |  10 | 107 |  89 | TRUE → F | report.R 
+x |  92 |   6 |   0 |  10 | 108 |  89 | TRUE → F | report.R 
+x |  92 |   7 |   0 |  10 | 109 |  89 | TRUE → F | report.R 
+x |  92 |   8 |   0 |  10 | 110 |  89 | TRUE → F | report.R 
+x |  92 |   9 |   0 |  10 | 111 |  88 | TRUE → F | report.R 
+x |  92 |  10 |   0 |  10 | 112 |  88 | TRUE → F | report.R 
+
+Duration: 15761.52 s
+
+── Survived Mutants ────────────────────────────────────────────────────────────
+failures.R  !<condition> → <condition>
+  504-   state <- paste0(decomposition$status, if (!is.null(decomposition$reason)) paste0(" (", decomposition$reason, ")"))
+  504+   state <- paste0(decomposition$status, if (is.null(decomposition$reason)) paste0(" (", decomposition$reason, ")"))
+failures.R  "" → "mutant"
+  173-   if (!length(columns)) return(rep.int("", nrow(data)))
+  173+   if (!length(columns)) return(rep.int("mutant", nrow(data)))
+failures.R  "" → "mutant"
+  196-     compiled <- tryCatch(grepl(regex[i], "", perl = TRUE, ignore.case = TRUE),
+  196+     compiled <- tryCatch(grepl(regex[i], "mutant", perl = TRUE, ignore.case = TRUE),
+failures.R  "" → "mutant"
+  220-   }, "", USE.NAMES = FALSE)
+  220+   }, "mutant", USE.NAMES = FALSE)
+failures.R  "" → "mutant"
+  395-   out$first <- vapply(ends, `[`, "", 1L)
+  395+   out$first <- vapply(ends, `[`, "mutant", 1L)
+failures.R  "" → "mutant"
+  396-   out$last <- vapply(ends, `[`, "", 2L)
+  396+   out$last <- vapply(ends, `[`, "mutant", 2L)
+failures.R  "" → "mutant"
+  467-   cat("Non-evaluable responses (", msa_report_section_percent(x$conf_level), " upper bound)\n", sep = "")
+  467+   cat("Non-evaluable responses (", msa_report_section_percent(x$conf_level), " upper bound)\n", sep = "mutant")
+failures.R  && → ||
+  218-     reason <- if (is.list(object) && !is.null(names(object))) object[["finish_reason"]] else NULL
+  218+     reason <- if (is.list(object) || !is.null(names(object))) object[["finish_reason"]] else NULL
+failures.R  + → -
+  236-         if (size && position + size - 1L <= length(tokens) &&
+  236+         if (size && position - size - 1L <= length(tokens) &&
+failures.R  <condition> → !(<condition>)
+  504-   state <- paste0(decomposition$status, if (!is.null(decomposition$reason)) paste0(" (", decomposition$reason, ")"))
+  504+   state <- paste0(decomposition$status, if (!(!is.null(decomposition$reason))) paste0(" (", decomposition$reason, ")"))
+failures.R  <n> + 1 → <n> + 1
+  428-   out$precision_unweighted <- rate(detected, rep.int(1, nrow(labels)))
+  428+   out$precision_unweighted <- rate(detected, rep.int(2, nrow(labels)))
+failures.R  <n> + 1 → <n> + 1
+  429-   out$recall_unweighted <- rate(positive, rep.int(1, nrow(labels)))
+  429+   out$recall_unweighted <- rate(positive, rep.int(2, nrow(labels)))
+failures.R  <non-empty string> → ""
+  164-     stop("`", argument, "` must contain vectors that can be compared as text.", call. = FALSE)
+  164+     stop("", argument, "` must contain vectors that can be compared as text.", call. = FALSE)
+failures.R  <non-empty string> → ""
+  164-     stop("`", argument, "` must contain vectors that can be compared as text.", call. = FALSE)
+  164+     stop("`", argument, "", call. = FALSE)
+failures.R  <non-empty string> → ""
+  176-     ifelse(is.na(x), "-:", paste0(nchar(x, type = "bytes"), ":", x))
+  176+     ifelse(is.na(x), "", paste0(nchar(x, type = "bytes"), ":", x))
+failures.R  <non-empty string> → ""
+  176-     ifelse(is.na(x), "-:", paste0(nchar(x, type = "bytes"), ":", x))
+  176+     ifelse(is.na(x), "-:", paste0(nchar(x, type = "bytes"), "", x))
+failures.R  <non-empty string> → ""
+  185-     patterns <- utils::read.csv(file, colClasses = "character", encoding = "UTF-8", stringsAsFactors = FALSE)
+  185+     patterns <- utils::read.csv(file, colClasses = "character", encoding = "", stringsAsFactors = FALSE)
+failures.R  <non-empty string> → ""
+  190-   id <- msa_failure_text(patterns$pattern_id, "refusal_patterns")
+  190+   id <- msa_failure_text(patterns$pattern_id, "")
+failures.R  <non-empty string> → ""
+  191-   regex <- msa_failure_text(patterns$regex, "refusal_patterns")
+  191+   regex <- msa_failure_text(patterns$regex, "")
+failures.R  <non-empty string> → ""
+  199-       stop("`refusal_patterns`: cannot compile pattern ", encodeString(id[i], quote = '"'),
+  199+       stop("`refusal_patterns`: cannot compile pattern ", encodeString(id[i], quote = ""),
+failures.R  <non-empty string> → ""
+  200-            ": ", conditionMessage(compiled), call. = FALSE)
+  200+            "", conditionMessage(compiled), call. = FALSE)
+failures.R  <non-empty string> → ""
+  270-   if (duplicates) stop("`runs` contains ", duplicates, " duplicated call(s).", call. = FALSE)
+  270+   if (duplicates) stop("`runs` contains ", duplicates, "", call. = FALSE)
+failures.R  <non-empty string> → ""
+  281-     for (key in keys) msa_failure_text(plan[[key]], "runs design")
+  281+     for (key in keys) msa_failure_text(plan[[key]], "")
+failures.R  <non-empty string> → ""
+  285-     if (name %in% names(d)) msa_failure_text(d[[name]], "runs") else rep.int(NA_character_, n)
+  285+     if (name %in% names(d)) msa_failure_text(d[[name]], "") else rep.int(NA_character_, n)
+failures.R  <non-empty string> → ""
+  292-   if (bad) stop("`runs` has ", bad, " row(s) with an unknown status.", call. = FALSE)
+  292+   if (bad) stop("`runs` has ", bad, "", call. = FALSE)
+failures.R  <non-empty string> → ""
+  294-   if (bad) stop("`runs` has ", bad, " row(s) with status ok but no value.", call. = FALSE)
+  294+   if (bad) stop("`runs` has ", bad, "", call. = FALSE)
+failures.R  <non-empty string> → ""
+  410-   ids <- msa_failure_text(labels$run_id, "labels")
+  410+   ids <- msa_failure_text(labels$run_id, "")
+failures.R  <non-empty string> → ""
+  411-   run_ids <- if ("run_id" %in% names(runs)) msa_failure_text(runs$run_id, "labels") else character()
+  411+   run_ids <- if ("run_id" %in% names(runs)) msa_failure_text(runs$run_id, "") else character()
+failures.R  <non-empty string> → ""
+  467-   cat("Non-evaluable responses (", msa_report_section_percent(x$conf_level), " upper bound)\n", sep = "")
+  467+   cat("", msa_report_section_percent(x$conf_level), " upper bound)\n", sep = "")
+failures.R  <non-empty string> → ""
+  467-   cat("Non-evaluable responses (", msa_report_section_percent(x$conf_level), " upper bound)\n", sep = "")
+  467+   cat("Non-evaluable responses (", msa_report_section_percent(x$conf_level), "", sep = "")
+failures.R  <non-empty string> → ""
+  487-   blocks <- list(msa_report_section_table(calls, "Calls by status."),
+  487+   blocks <- list(msa_report_section_table(calls, ""),
+failures.R  <non-empty string> → ""
+  488-                  msa_report_section_table(items, paste0("Items with content failures; one-sided ",
+  488+                  msa_report_section_table(items, paste0("",
+failures.R  <non-empty string> → ""
+  489-                    msa_report_section_percent(x$conf_level), " upper confidence bound.")))
+  489+                    msa_report_section_percent(x$conf_level), "")))
+failures.R  <non-empty string> → ""
+  493-     blocks <- c(blocks, list(msa_report_section_table(backend, "Backend errors by block and stored hour.")))
+  493+     blocks <- c(blocks, list(msa_report_section_table(backend, "")))
+failures.R  <non-empty string> → ""
+  504-   state <- paste0(decomposition$status, if (!is.null(decomposition$reason)) paste0(" (", decomposition$reason, ")"))
+  504+   state <- paste0(decomposition$status, if (!is.null(decomposition$reason)) paste0("", decomposition$reason, ")"))
+failures.R  <non-empty string> → ""
+  504-   state <- paste0(decomposition$status, if (!is.null(decomposition$reason)) paste0(" (", decomposition$reason, ")"))
+  504+   state <- paste0(decomposition$status, if (!is.null(decomposition$reason)) paste0(" (", decomposition$reason, ""))
+failures.R  || → &&
+  132-   if (!is.character(by) || anyNA(by) || anyDuplicated(by) ||
+  132+   if (!is.character(by) && anyNA(by) || anyDuplicated(by) ||
+failures.R  || → &&
+  187-   if (!is.data.frame(patterns) || !all(c("pattern_id", "regex") %in% names(patterns)) || !nrow(patterns)) {
+  187+   if (!is.data.frame(patterns) && !all(c("pattern_id", "regex") %in% names(patterns)) || !nrow(patterns)) {
+failures.R  || → &&
+  405-   if (!is.data.frame(labels) || !all(c("run_id", "refusal", "prob") %in% names(labels)) ||
+  405+   if (!is.data.frame(labels) && !all(c("run_id", "refusal", "prob") %in% names(labels)) ||
+failures.R  FALSE → TRUE
+  185-     patterns <- utils::read.csv(file, colClasses = "character", encoding = "UTF-8", stringsAsFactors = FALSE)
+  185+     patterns <- utils::read.csv(file, colClasses = "character", encoding = "UTF-8", stringsAsFactors = TRUE)
+failures.R  FALSE → TRUE
+  220-   }, "", USE.NAMES = FALSE)
+  220+   }, "", USE.NAMES = TRUE)
+failures.R  FALSE → TRUE
+  246-   }, logical(1), USE.NAMES = FALSE)
+  246+   }, logical(1), USE.NAMES = TRUE)
+failures.R  FALSE → TRUE
+  262-   d <- as.data.frame(runs, stringsAsFactors = FALSE)
+  262+   d <- as.data.frame(runs, stringsAsFactors = TRUE)
+failures.R  FALSE → TRUE
+  331-       extra <- d[rep.int(NA_integer_, length(missing)), , drop = FALSE]
+  331+       extra <- d[rep.int(NA_integer_, length(missing)), , drop = TRUE]
+failures.R  FALSE → TRUE
+  435-   data <- as.data.frame(runs, stringsAsFactors = FALSE)[keep, , drop = FALSE]
+  435+   data <- as.data.frame(runs, stringsAsFactors = TRUE)[keep, , drop = FALSE]
+failures.R  FALSE → TRUE
+  435-   data <- as.data.frame(runs, stringsAsFactors = FALSE)[keep, , drop = FALSE]
+  435+   data <- as.data.frame(runs, stringsAsFactors = FALSE)[keep, , drop = TRUE]
+failures.R  FALSE → TRUE
+  473-   print(shown, row.names = FALSE)
+  473+   print(shown, row.names = TRUE)
+failures.R  NA_character_ → NA
+  209-   out <- rep.int(NA_character_, length(meta))
+  209+   out <- rep.int(NA, length(meta))
+failures.R  NA_character_ → NA
+  310-   detail <- rep.int(NA_character_, n)
+  310+   detail <- rep.int(NA, n)
+failures.R  NA_character_ → NA
+  338-       extra$status_detail <- NA_character_
+  338+       extra$status_detail <- NA
+failures.R  NA_character_ → NA
+  393-     if (!length(times)) c(NA_character_, NA_character_) else times[c(1L, length(times))]
+  393+     if (!length(times)) c(NA, NA_character_) else times[c(1L, length(times))]
+failures.R  NA_character_ → NA
+  393-     if (!length(times)) c(NA_character_, NA_character_) else times[c(1L, length(times))]
+  393+     if (!length(times)) c(NA_character_, NA) else times[c(1L, length(times))]
+failures.R  NA_real_ → NA
+  368-   out$prop_items <- rep.int(NA_real_, length(groups))
+  368+   out$prop_items <- rep.int(NA, length(groups))
+failures.R  NA_real_ → NA
+  374-     if (!n) NA_real_ else if (x == n) 1 else if (!x) -expm1(log1p(-conf_level) / n) else
+  374+     if (!n) NA else if (x == n) 1 else if (!x) -expm1(log1p(-conf_level) / n) else
+failures.R  NA_real_ → NA
+  402-   out <- list(status = "not validated", n_labelled = 0L, precision = NA_real_, recall = NA_real_,
+  402+   out <- list(status = "not validated", n_labelled = 0L, precision = NA, recall = NA_real_,
+failures.R  NA_real_ → NA
+  402-   out <- list(status = "not validated", n_labelled = 0L, precision = NA_real_, recall = NA_real_,
+  402+   out <- list(status = "not validated", n_labelled = 0L, precision = NA_real_, recall = NA,
+failures.R  NA_real_ → NA
+  403-               precision_unweighted = NA_real_, recall_unweighted = NA_real_)
+  403+               precision_unweighted = NA, recall_unweighted = NA_real_)
+failures.R  NA_real_ → NA
+  403-               precision_unweighted = NA_real_, recall_unweighted = NA_real_)
+  403+               precision_unweighted = NA_real_, recall_unweighted = NA)
+failures.R  NULL → NA
+  217-     object <- tryCatch(jsonlite::parse_json(text), error = function(e) NULL)
+  217+     object <- tryCatch(jsonlite::parse_json(text), error = function(e) NA)
+failures.R  NULL → NA
+  218-     reason <- if (is.list(object) && !is.null(names(object))) object[["finish_reason"]] else NULL
+  218+     reason <- if (is.list(object) && !is.null(names(object))) object[["finish_reason"]] else NA
+failures.R  NULL → NA
+  250- msa_failure_calls <- function(runs, refusal_patterns = NULL, levels = NULL) {
+  250+ msa_failure_calls <- function(runs, refusal_patterns = NA, levels = NULL) {
+failures.R  NULL → NA
+  250- msa_failure_calls <- function(runs, refusal_patterns = NULL, levels = NULL) {
+  250+ msa_failure_calls <- function(runs, refusal_patterns = NULL, levels = NA) {
+failures.R  NULL → NA
+  263-   attr(d, "design") <- NULL
+  263+   attr(d, "design") <- NA
+failures.R  TRUE → FALSE
+  196-     compiled <- tryCatch(grepl(regex[i], "", perl = TRUE, ignore.case = TRUE),
+  196+     compiled <- tryCatch(grepl(regex[i], "", perl = FALSE, ignore.case = TRUE),
+failures.R  TRUE → FALSE
+  196-     compiled <- tryCatch(grepl(regex[i], "", perl = TRUE, ignore.case = TRUE),
+  196+     compiled <- tryCatch(grepl(regex[i], "", perl = TRUE, ignore.case = FALSE),
+failures.R  TRUE → FALSE
+  206- msa_failure_has_jsonlite <- function() requireNamespace("jsonlite", quietly = TRUE)
+  206+ msa_failure_has_jsonlite <- function() requireNamespace("jsonlite", quietly = FALSE)
+failures.R  TRUE → FALSE
+  271-   plan <- attr(runs, "design", exact = TRUE)
+  271+   plan <- attr(runs, "design", exact = FALSE)
+failures.R  TRUE → FALSE
+  314-     hit <- open[grepl(patterns$regex[i], enc2utf8(response[open]), perl = TRUE, ignore.case = TRUE)]
+  314+     hit <- open[grepl(patterns$regex[i], enc2utf8(response[open]), perl = FALSE, ignore.case = TRUE)]
+failures.R  x[<i>] → x[<i> + 1L]
+  238-           found[i] <- TRUE
+  238+           found[i + 1L] <- TRUE
+failures.R  x[<i>] → x[<i> + 1L]
+  335-         extra[[key]] <- if (is.factor(plan[[key]])) as.character(plan[[key]][missing]) else plan[[key]][missing]
+  335+         extra[[key]] <- if (is.factor(plan[[key]])) as.character(plan[[key]][missing + 1L]) else plan[[key]][missing]
+report-sections.R  "" → "mutant"
+  35-   out <- formatC(100 * x, digits = 1, format = "f", big.mark = "", decimal.mark = ".")
+  35+   out <- formatC(100 * x, digits = 1, format = "f", big.mark = "mutant", decimal.mark = ".")
+report-sections.R  <non-empty string> → ""
+  10-     fail <- function(message) stop("`sections` element at position ", i, ": ", message, call. = FALSE)
+  10+     fail <- function(message) stop("`sections` element at position ", i, "", message, call. = FALSE)
+report-sections.R  <non-empty string> → ""
+  17-     if (is.null(formatter)) fail("no report section is available for this class.")
+  17+     if (is.null(formatter)) fail("")
+report-sections.R  <non-empty string> → ""
+  19-     if (!is.list(section)) fail("the formatter did not return a report section.")
+  19+     if (!is.list(section)) fail("")
+report-sections.R  <non-empty string> → ""
+  24-       fail("the report section has an invalid or reserved title.")
+  24+       fail("")
+report-sections.R  <non-empty string> → ""
+  45-   marks <- c("\\" = "&#92;", "`" = "&#96;", "*" = "&#42;", "_" = "&#95;",
+  45+   marks <- c("\\" = "&#92;", "`" = "", "*" = "&#42;", "_" = "&#95;",
+report-sections.R  <non-empty string> → ""
+  55-   list(type = "table", data = data, caption = msa_report_section_text(caption))
+  55+   list(type = "", data = data, caption = msa_report_section_text(caption))
+report-sections.R  FALSE → TRUE
+  14-                          mode = "function", inherits = FALSE)
+  14+                          mode = "function", inherits = TRUE)
+report-sections.R  NULL → NA
+  11-     formatter <- NULL
+  11+     formatter <- NA
+report-sections.R  TRUE → FALSE
+  44-   x <- gsub("&", "&amp;", x, fixed = TRUE)
+  44+   x <- gsub("&", "&amp;", x, fixed = FALSE)
+report-sections.R  TRUE → FALSE
+  48-   x <- gsub("<", "&lt;", x, fixed = TRUE)
+  48+   x <- gsub("<", "&lt;", x, fixed = FALSE)
+report-sections.R  TRUE → FALSE
+  49-   x <- gsub(">", "&gt;", x, fixed = TRUE)
+  49+   x <- gsub(">", "&gt;", x, fixed = FALSE)
+report.R  <non-empty string> → ""
+  129-   tmp <- tempfile("llmsa_report_")
+  129+   tmp <- tempfile("")
+report.R  <non-empty string> → ""
+  131-   file.copy(template, file.path(tmp, "validation_report.Rmd"), overwrite = TRUE)
+  131+   file.copy(template, file.path(tmp, ""), overwrite = TRUE)
+report.R  <non-empty string> → ""
+  138-             normalizePath(tmp, winslash = "/"),
+  138+             normalizePath(tmp, winslash = ""),
+report.R  FALSE → TRUE
+  130-   dir.create(tmp, showWarnings = FALSE, recursive = TRUE)
+  130+   dir.create(tmp, showWarnings = TRUE, recursive = TRUE)
+report.R  TRUE → FALSE
+  106-   if (!requireNamespace("rmarkdown", quietly = TRUE) || !requireNamespace("knitr", quietly = TRUE)) {
+  106+   if (!requireNamespace("rmarkdown", quietly = FALSE) || !requireNamespace("knitr", quietly = TRUE)) {
+report.R  TRUE → FALSE
+  106-   if (!requireNamespace("rmarkdown", quietly = TRUE) || !requireNamespace("knitr", quietly = TRUE)) {
+  106+   if (!requireNamespace("rmarkdown", quietly = TRUE) || !requireNamespace("knitr", quietly = FALSE)) {
+report.R  TRUE → FALSE
+  118-     design_seed = msa_report_seed(attr(runs, "design", exact = TRUE)),
+  118+     design_seed = msa_report_seed(attr(runs, "design", exact = FALSE)),
+report.R  TRUE → FALSE
+  130-   dir.create(tmp, showWarnings = FALSE, recursive = TRUE)
+  130+   dir.create(tmp, showWarnings = FALSE, recursive = FALSE)
+report.R  TRUE → FALSE
+  131-   file.copy(template, file.path(tmp, "validation_report.Rmd"), overwrite = TRUE)
+  131+   file.copy(template, file.path(tmp, "validation_report.Rmd"), overwrite = FALSE)
+report.R  TRUE → FALSE
+  133-   on.exit(options(old_options), add = TRUE)
+  133+   on.exit(options(old_options), add = FALSE)
+
+── Results ─────────────────────────────────────────────────────────────────────
+[ KILLED 675 | SURVIVED 92 | NO COVERAGE 0 | ERRORS 54 | TOTAL 821 | SCORE 88.8% ]
+
+mut-watch: beendet: 0 Maßnahmen
+r-mutation: 3 Mutanten über dem Zeitlimit, im Bericht als Timeout
+r-mutation: Bericht: /mnt/c/Users/Danie/dev/Llmsa/llmsa/reports/mutation/mutation.json
+mutgate: pass (score=88.05 required=80 baseline=88.05 floor=80)
+
+# stderr
+JSON report: /mnt/c/Users/Danie/dev/Llmsa/llmsa/reports/mutation/mutation.json
 
 # runner
-exit=1 status=fail script=86-mutgate.sh
+exit=0 status=pass script=86-mutgate.sh

@@ -1,11 +1,11 @@
 {
   "milestone": "M4a",
-  "round": 1,
+  "round": 2,
   "base": "7132653a1517e4a0f0fdb1d273d50b5dd1e4c232",
   "baseRef": "plan/M4a",
   "env": {
-    "ts": "2026-12-13T19:19:11+01:00",
-    "sha": "ed4554608771cfb991c53b4d7c6246e1cade61e1",
+    "ts": "2026-12-14T02:03:26+01:00",
+    "sha": "97a1fd2a0044f54bbcee8fb66787e1ce4bb1ab4a",
     "bash": "5.3.9(1)-release",
     "git": "2.53.0",
     "toolchain": {
@@ -17,23 +17,23 @@
   },
   "gates": {
     "deps": "pass",
-    "lint": "fail",
-    "tests": "fail",
+    "lint": "pass",
+    "tests": "pass",
     "trace": "pass",
     "territory": "pass",
-    "mutgate": "fail",
+    "mutgate": "pass",
     "golden-adr": "pass",
     "mutfull": "pass"
   },
   "summaries": {
     "deps": "deps: Kommando erfolgreich",
-    "lint": "lint: Kommando meldet fachlichen Fehlschlag rc=1",
-    "tests": "tests: Kommando meldet fachlichen Fehlschlag rc=1",
+    "lint": "lint: Kommando erfolgreich",
+    "tests": "tests: Kommando erfolgreich",
     "trace": "trace: alle Kriterien sind wörtlich und beidseitig verknüpft",
-    "territory": "territory: letzter Diff sauber (qa/45-qa, Runde 1, Basis 770f07d4398ad669e2f35a13d344e684b675c4dd, 2026-12-13T18:17:31+01:00)",
-    "mutgate": "mutgate: fail (unmutierter Vorlauf rot, kein Mutant gelaufen; 26 Tests: tests/testthat/test-validation-bias.R: bias coverage uses every interval and agrees with independent t calculations [abgebrochen] | tests/testthat/test-validation-bias.R: coverage is deterministic and preserves the caller RNG including absence [abgebrochen] | tests/testthat/test-validation-bias.R: coverage follows the loaded namespace and does not omit failed repetitions [abgebrochen] | tests/testthat/test-validation-bias.R: reporting overcoverage does not stop coverage table generation [abgebrochen] | tests/testthat/test-validation-bias.R: coverage failures name their scenario and repetition and restore RNG [abgebrochen] | tests/testthat/test-validation-bias.R: coverage rejects non-finite intervals and malformed calculation inputs [abgebrochen] | tests/testthat/test-validation-latent.R: latent copies match the original anchors when the repository is available [fehlgeschlagen] | tests/testthat/test-validation-numeric.R: numeric documentation copies match every reachable original anchor [fehlgeschlagen] | tests/acceptance/test-m1a-4-nist.R: K-M1a-4: vignettes/validation.Rmd reports the LRE of msa_fit and of stats::aov for both quantities per dataset SmLs04-SmLs09 [fehlgeschlagen] | tests/acceptance/test-m1a-7-vignette.R: K-M1a-7: the vignette knits in the repository without error, shows the section and writes nothing into vignettes/ [fehlgeschlagen] | tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the vignette knits in the repository without error and shows the section [fehlgeschlagen] | tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the section shows the checks of K-M1b-1 with ANK-21 and ANK-TOL.engine_ordinal, expected and observed values [fehlgeschlagen] | tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the section shows the checks of K-M1b-5 with ANK-25, ANK-28 and ANK-TOL.rptr, published and observed values [fehlgeschlagen] | tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the section tabulates bias and EmpSE with MCSE per scenario of ordinal_recovery from the results file and names n_sim from it [fehlgeschlagen] | tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the section tabulates bias and EmpSE with MCSE per scenario of binary_recovery from the results file and names n_sim from it [fehlgeschlagen] | tests/acceptance/test-m1b-7-vignette.R: K-M1b-7: the section tabulates bias and EmpSE with MCSE per scenario of two_level from the results file and names n_sim from it [fehlgeschlagen] | tests/acceptance/test-m1c-5-vignette.R: K-M1c-5: the vignette knits in the repository without error and shows the section [fehlgeschlagen] | tests/acceptance/test-m1c-5-vignette.R: K-M1c-5: the section tabulates coverage with MCSE per scenario from the results file and names n_sim from it [fehlgeschlagen] | tests/acceptance/test-m3a-7-vignette.R: K-M3a-7: the knitted vignettes/validation.Rmd holds a section on the coverage of the bias interval with a table of coverage, MCSE and n_sim for S-bias-1 and S-bias-2 [fehlgeschlagen] | tests/acceptance/test-m3a-7-vignette.R: K-M3a-7: the coverage the vignette reports for S-bias-1 and S-bias-2 lies within ANK-TOL.mc_factor (pass) MCSE of 0.95, with n_sim >= ANK-06 and MCSE = sqrt(c (1 - c) / n_sim) [fehlgeschlagen] | tests/acceptance/test-m3a-7-vignette.R: K-M3a-7: no coverage or MCSE value of the table is typed into validation.Rmd [fehlgeschlagen] | tests/acceptance/test-m3c-6-vignette.R: K-M3c-6: the knitted vignettes/validation.Rmd holds a section on the planning rule with a table of the candidate plans S-plan-1 to S-plan-4 (plan, items, prompts, nu, cv_rule, cv_empirical, boundary_share, mcse_boundary, n_sim) [fehlgeschlagen] | tests/acceptance/test-m3c-6-vignette.R: K-M3c-6: per candidate plan nu = prompts - 1 and cv_rule = sqrt(2 / nu) (ankerRef: ANK-89); n_sim >= ANK-06; the boundary share is a proportion with MCSE sqrt(p (1 - p) / n_sim); cv_empirical is positive [fehlgeschlagen] | tests/acceptance/test-m3c-6-vignette.R: K-M3c-6: no number of the planning-rule table is typed into validation.Rmd [fehlgeschlagen] | tests/e2e/test-m1b-qa-e2e.R: QA-M1b-004: test-validation-latent.R succeeds in a staged package copy with REPO_ROOT set (as in 86-mutgate.sh / r-mutation.R) (seed = 20261031) [fehlgeschlagen] | tests/e2e/test-m3c-qa-e2e.R: QA-M3c-E2E-3: offline planning reader, generator round-trip and validation vignette table & literal guards hold end-to-end (seed = 20261108) [abgebrochen])",
+    "territory": "territory: letzter Diff sauber (builder/60-rework, Runde 2, Basis b5d4775efc897c45136e0c3999f36e300200b2e1, 2026-12-13T20:32:02+01:00)",
+    "mutgate": "mutgate: pass (score=88.05 required=80 baseline=88.05 floor=80)",
     "golden-adr": "golden-adr: Änderung und ADR liegen im selben Meilenstein",
     "mutfull": "mutfull: pass (nicht fällig in M4a)"
   },
-  "result": "fail"
+  "result": "pass"
 }
