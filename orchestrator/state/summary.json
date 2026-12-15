@@ -1,17 +1,26 @@
 {
   "contract": 1,
   "project": "llmsa",
-  "ts": "2026-12-15T13:22:52+01:00",
+  "ts": "2026-12-15T14:30:25+01:00",
   "milestone": {
     "id": "M4b",
     "index": 15,
     "total": 22
   },
-  "phase": "40-build",
+  "phase": "gates",
   "round": 1,
   "needs_human": false,
   "reason": "",
-  "gates": {},
+  "gates": {
+    "deps": "pass",
+    "lint": "pass",
+    "tests": "fail",
+    "trace": "pass",
+    "territory": "pass",
+    "mutgate": "fail",
+    "golden-adr": "pass",
+    "mutfull": "pass"
+  },
   "parked": [],
   "last_events": [
     "[20261215-121735] QA-Routenprobe bestanden (gemini-4-argon); Ausgabe: orchestrator/logs/qa-probe-20261215-121730-1.log",
