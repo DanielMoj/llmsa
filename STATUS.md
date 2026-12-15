@@ -1,6 +1,6 @@
 # STATUS — llmsa
 
-Stand: 2026-12-15T14:42:11+01:00 · Fortschritt: **14/22 fertig**
+Stand: 2026-12-15T18:19:05+01:00 · Fortschritt: **14/22 fertig**
 
 `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░░░░░░░`  (▓ fertig · ▒ in Arbeit · ░ offen · ✖ geparkt)
 
@@ -20,7 +20,7 @@ Stand: 2026-12-15T14:42:11+01:00 · Fortschritt: **14/22 fertig**
 | M4q | CRAN-Vorbereitung, Teil 2: benannter Fehler bei fehlenden Feldwerten in msa_design(), plattformunabhängiger prompt_hash, Ränder von msa_plan(), Bericht und Vignette ohne Volllauf-Dateien, Paketgröße | ✅ | fertig |
 | M4r | CRAN-Vorbereitung, Teil 3: benannter Fehler bei fehlenden oder mehrfachen Einträgen in levels von msa_agreement(), Achsenabschnitt beim Unterlauf der Steigung, Folge der Bedingungen und Hinweis zu R² in msa_bias(), Abschnitt 2 des Berichts | ✅ | fertig |
 | M4a | Ausfallarten: msa_failures() mit elf Codes in fester Vorrangfolge und exakter Grenze auf Itemebene, Abschnitt Non-evaluable responses, Argument sections in msa_report() | ✅ | fertig |
-| M4b | Parser-Sensitivität: msa_parse_sensitivity() ohne Modellaufruf, parse_lenient() mit vier schaltbaren Regeln, Vektoreingaben der Parser elementweise | 🔨 | Phase 45-qa · Runde 1 |
+| M4b | Parser-Sensitivität: msa_parse_sensitivity() ohne Modellaufruf, parse_lenient() mit vier schaltbaren Regeln, Vektoreingaben der Parser elementweise | 🔨 | Phase gates · Runde 1 |
 | M4c | Laufbedingungen: fünf neue Spalten im Store, Versuchsarme mit msa_arms(), Kennung je Aufruf, msa_run_diagnostics() und Abschnitt Run conditions | ⬜ | offen |
 | M4j | Siegel für Testfälle, Pläne und Konfigurationen: msa_seal() und msa_verify_seal() mit kanonischer Form und SHA-256 | ⬜ | offen |
 | M6a | Datenaustausch: JSONL-Format llmsa-run-v1 mit Schema, msa_write_jsonl(), msa_read_jsonl(), msa_export_plan() und ein Protokollierer für Python | ⬜ | offen |
