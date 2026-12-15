@@ -149,11 +149,13 @@ test_that("QA-M4p-FUZZ-1: parse_number stages ('warn', 'na', 'first') satisfy re
       }
     }
 
-    # Length > 1 inputs raise an error without warnings in all three stages as in v0.2.0 (docs/05 §M4p Nr. 1.10)
+    # Length > 1 inputs are parsed elementwise in all three stages (docs/05 §M4b K-M4b-4, Nr. 3.4)
     for (p in list(p_warn, p_na, p_first)) {
       r_vec <- qa_m4p_fuzz_conditions(p(c("1.5", "2.5")))
-      expect_s3_class(r_vec$value, "error")
-      expect_identical(r_vec$warnings, character())
+      r_1 <- qa_m4p_fuzz_conditions(p("1.5"))
+      r_2 <- qa_m4p_fuzz_conditions(p("2.5"))
+      expect_identical(r_vec$value, c(r_1$value, r_2$value))
+      expect_identical(r_vec$warnings, c(r_1$warnings, r_2$warnings))
     }
   }
 })

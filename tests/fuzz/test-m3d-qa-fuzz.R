@@ -46,7 +46,7 @@ test_that("QA-M3d-FUZZ-1: parse_number, parse_choice and parse_json_field withst
   expect_identical(pc_ww("Criteria PS1, PM2, PVS1 met -> LP (Likely Pathogenic)"), "Likely pathogenic")
   expect_identical(pc_ww("Either VUS or VOUS (uncertain significance)"), "Uncertain significance")
   expect_identical(pc_ww("Conflicting: LP vs Benign"), NA_character_)
-  expect_identical(pc_ww(c("Benign", "Pathogenic")), NA_character_)
+  expect_identical(pc_ww(c("Benign", "Pathogenic")), c("Benign", "Pathogenic"))
   expect_identical(pc_ww(NULL), NA_character_)
   expect_identical(pc_ww(character(0L)), NA_character_)
 
@@ -76,8 +76,10 @@ test_that("QA-M3d-FUZZ-1: parse_number, parse_choice and parse_json_field withst
   txt3 <- 'Prefix with unmatched quote " and apostrophe then {"class": -42.5, "other": true}'
   expect_identical(expect_no_warning(pj(txt3)), "-42.5")
 
+  expect_identical(expect_no_warning(pj(c('{"class":"VUS"}', '{"class":"Benign"}'))), c("VUS", "Benign"))
+
   adversarial_invalid <- list(
-    NULL, character(0L), NA_character_, c('{"class":"VUS"}', '{"class":"Benign"}'),
+    NULL, character(0L), NA_character_,
     "", "plain text without braces", "https://example.com/data.json", "{nonexistent_file.json}",
     '{"nested":{"class":"VUS"}}',
     '{"other":"ok"} {"class":"VUS"}',
