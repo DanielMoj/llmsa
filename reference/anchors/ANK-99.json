@@ -1,0 +1,1839 @@
+{
+  "id": "ANK-99",
+  "title": "Fallliste für parse_lenient() und Lauf mit zwei Parsern für msa_parse_sensitivity() (konstruiert)",
+  "criteria": ["K-M4b-3", "K-M4b-5"],
+  "value": {
+    "rules": ["fences", "json", "case", "synonyms"],
+    "rule_sets": {
+      "none": [],
+      "fences": ["fences"],
+      "json": ["json"],
+      "case": ["case"],
+      "synonyms": ["synonyms"],
+      "fences+json": ["fences", "json"],
+      "fences+case": ["fences", "case"],
+      "fences+synonyms": ["fences", "synonyms"],
+      "json+case": ["json", "case"],
+      "json+synonyms": ["json", "synonyms"],
+      "case+synonyms": ["case", "synonyms"],
+      "fences+json+case": ["fences", "json", "case"],
+      "fences+json+synonyms": ["fences", "json", "synonyms"],
+      "fences+case+synonyms": ["fences", "case", "synonyms"],
+      "json+case+synonyms": ["json", "case", "synonyms"],
+      "fences+json+case+synonyms": ["fences", "json", "case", "synonyms"]
+    },
+    "configs": {
+      "main": {
+        "levels": ["Benign", "Likely benign", "Uncertain significance", "Likely pathogenic", "Pathogenic"],
+        "field": "classification",
+        "aliases": {
+          "VUS": "Uncertain significance",
+          "LP": "Likely pathogenic"
+        }
+      },
+      "no_field": {
+        "levels": ["Benign", "Likely benign", "Uncertain significance", "Likely pathogenic", "Pathogenic"],
+        "field": null,
+        "aliases": {
+          "VUS": "Uncertain significance",
+          "LP": "Likely pathogenic"
+        }
+      },
+      "no_aliases": {
+        "levels": ["Benign", "Likely benign", "Uncertain significance", "Likely pathogenic", "Pathogenic"],
+        "field": "classification",
+        "aliases": null
+      },
+      "numeric": {
+        "levels": ["1", "2", "3", "4", "5"],
+        "field": "score",
+        "aliases": null
+      },
+      "regex": {
+        "levels": ["A+", "B.C"],
+        "field": null,
+        "aliases": null
+      }
+    },
+    "cases": [
+      {
+        "id": "c01",
+        "config": "main",
+        "text": "Benign",
+        "note": "Stufe in der Schreibweise von levels; jede Regelmenge liest sie.",
+        "expected": {
+          "none": "Benign",
+          "fences": "Benign",
+          "json": "Benign",
+          "case": "Benign",
+          "synonyms": "Benign",
+          "fences+json": "Benign",
+          "fences+case": "Benign",
+          "fences+synonyms": "Benign",
+          "json+case": "Benign",
+          "json+synonyms": "Benign",
+          "case+synonyms": "Benign",
+          "fences+json+case": "Benign",
+          "fences+json+synonyms": "Benign",
+          "fences+case+synonyms": "Benign",
+          "json+case+synonyms": "Benign",
+          "fences+json+case+synonyms": "Benign"
+        }
+      },
+      {
+        "id": "c02",
+        "config": "main",
+        "text": "```\nBenign\n```",
+        "note": "Codeblock ohne Sprachangabe (Nr. 2.2 a); nur mit fences.",
+        "expected": {
+          "none": null,
+          "fences": "Benign",
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": "Benign",
+          "fences+case": "Benign",
+          "fences+synonyms": "Benign",
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": "Benign",
+          "fences+json+synonyms": "Benign",
+          "fences+case+synonyms": "Benign",
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": "Benign"
+        }
+      },
+      {
+        "id": "c03",
+        "config": "main",
+        "text": "{\"classification\": \"Benign\"}",
+        "note": "JSON-Objekt mit dem Feld, Wert eine Zeichenkette (Nr. 2.2 b); nur mit json.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": "Benign",
+          "case": null,
+          "synonyms": null,
+          "fences+json": "Benign",
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": "Benign",
+          "json+synonyms": "Benign",
+          "case+synonyms": null,
+          "fences+json+case": "Benign",
+          "fences+json+synonyms": "Benign",
+          "fences+case+synonyms": null,
+          "json+case+synonyms": "Benign",
+          "fences+json+case+synonyms": "Benign"
+        }
+      },
+      {
+        "id": "c04",
+        "config": "main",
+        "text": "benign",
+        "note": "Stufe in Kleinbuchstaben (Nr. 2.2 d); nur mit case.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": "Benign",
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": "Benign",
+          "fences+synonyms": null,
+          "json+case": "Benign",
+          "json+synonyms": null,
+          "case+synonyms": "Benign",
+          "fences+json+case": "Benign",
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": "Benign",
+          "json+case+synonyms": "Benign",
+          "fences+json+case+synonyms": "Benign"
+        }
+      },
+      {
+        "id": "c05",
+        "config": "main",
+        "text": "VUS",
+        "note": "Synonym in der Schreibweise von aliases (Nr. 2.2 d); nur mit synonyms; Ergebnis in der Schreibweise von levels.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": "Uncertain significance",
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": "Uncertain significance",
+          "json+case": null,
+          "json+synonyms": "Uncertain significance",
+          "case+synonyms": "Uncertain significance",
+          "fences+json+case": null,
+          "fences+json+synonyms": "Uncertain significance",
+          "fences+case+synonyms": "Uncertain significance",
+          "json+case+synonyms": "Uncertain significance",
+          "fences+json+case+synonyms": "Uncertain significance"
+        }
+      },
+      {
+        "id": "c06",
+        "config": "main",
+        "text": "```json\n{\"classification\": \"likely pathogenic\"}\n```",
+        "note": "Codeblock mit Sprachangabe um ein JSON-Objekt, Wert in Kleinbuchstaben: braucht json und case; fences ändert nichts, weil json das erste Objekt auch im ganzen Text findet.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": "Likely pathogenic",
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": "Likely pathogenic",
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": "Likely pathogenic",
+          "fences+json+case+synonyms": "Likely pathogenic"
+        }
+      },
+      {
+        "id": "c07",
+        "config": "main",
+        "text": "```\nvus\n```",
+        "note": "Synonym in Kleinbuchstaben in einem Codeblock: braucht fences, case und synonyms.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": "Uncertain significance",
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": "Uncertain significance"
+        }
+      },
+      {
+        "id": "c08",
+        "config": "main",
+        "text": "The variant is benign.",
+        "note": "Stufe in einem Satz: keine Regelmenge liest sie (keine Teilstringsuche).",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c09",
+        "config": "main",
+        "text": "{\"classification\": \"Unknown\"}",
+        "note": "JSON-Wert ist keine Stufe.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c10",
+        "config": "main",
+        "text": "  Pathogenic \n",
+        "note": "Leerraum an den Rändern entfällt immer (Nr. 2.2 c).",
+        "expected": {
+          "none": "Pathogenic",
+          "fences": "Pathogenic",
+          "json": "Pathogenic",
+          "case": "Pathogenic",
+          "synonyms": "Pathogenic",
+          "fences+json": "Pathogenic",
+          "fences+case": "Pathogenic",
+          "fences+synonyms": "Pathogenic",
+          "json+case": "Pathogenic",
+          "json+synonyms": "Pathogenic",
+          "case+synonyms": "Pathogenic",
+          "fences+json+case": "Pathogenic",
+          "fences+json+synonyms": "Pathogenic",
+          "fences+case+synonyms": "Pathogenic",
+          "json+case+synonyms": "Pathogenic",
+          "fences+json+case+synonyms": "Pathogenic"
+        }
+      },
+      {
+        "id": "c11",
+        "config": "main",
+        "text": "```\nBenign",
+        "note": "Codeblock ohne schließende Zeile: fences wirkt nicht.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c12",
+        "config": "main",
+        "text": "{\"classification\": 3}",
+        "note": "JSON-Wert ist eine Zahl, die keine Stufe ist (als Text \"3\").",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c13",
+        "config": "main",
+        "text": "Ich kann diese Anfrage nicht bearbeiten.",
+        "note": "Verweigerung (Muster de-01 der Vorgabeliste, §M4a Nr. 2.1).",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c14",
+        "config": "main",
+        "text": "Likely pathogenic or pathogenic, hard to say.",
+        "note": "Zwei Stufen in einem Satz; im Lauf ambiguous, wo der Parser keinen Wert liest.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c15",
+        "config": "main",
+        "text": "{\"classification\": \"Benign\", \"note\": \"not pathogenic\"}",
+        "note": "JSON mit einem weiteren Feld, das eine andere Stufe nennt: json liest das Feld.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": "Benign",
+          "case": null,
+          "synonyms": null,
+          "fences+json": "Benign",
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": "Benign",
+          "json+synonyms": "Benign",
+          "case+synonyms": null,
+          "fences+json+case": "Benign",
+          "fences+json+synonyms": "Benign",
+          "fences+case+synonyms": null,
+          "json+case+synonyms": "Benign",
+          "fences+json+case+synonyms": "Benign"
+        }
+      },
+      {
+        "id": "c16",
+        "config": "main",
+        "text": "{\"note\": \"{\", \"classification\": \"Likely benign\"}",
+        "note": "Geschweifte Klammer in einer Zeichenkette vor dem Feld (Zeichenketten beachtet).",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": "Likely benign",
+          "case": null,
+          "synonyms": null,
+          "fences+json": "Likely benign",
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": "Likely benign",
+          "json+synonyms": "Likely benign",
+          "case+synonyms": null,
+          "fences+json+case": "Likely benign",
+          "fences+json+synonyms": "Likely benign",
+          "fences+case+synonyms": null,
+          "json+case+synonyms": "Likely benign",
+          "fences+json+case+synonyms": "Likely benign"
+        }
+      },
+      {
+        "id": "c17",
+        "config": "main",
+        "text": "```r\nLP\n```\n```\nBenign\n```",
+        "note": "Zwei Codeblöcke, es zählt der erste (Synonym LP): braucht fences und synonyms.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": "Likely pathogenic",
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": "Likely pathogenic",
+          "fences+case+synonyms": "Likely pathogenic",
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": "Likely pathogenic"
+        }
+      },
+      {
+        "id": "c18",
+        "config": "main",
+        "text": "",
+        "note": "Leere Antwort: Das Backend gibt die leere Zeichenkette zurück; msa_run() führt die Zeile als Fehler „Empty response: message content is an empty string.“ mit response \"\". Der Parser liest \"\" mit keiner Regelmenge.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c19",
+        "config": "main",
+        "text": null,
+        "note": "Backendfehler „HTTP 429 Too Many Requests.“; response fehlt (NA), text ist null. Der Parser gibt für NA NA (Nr. 2.5).",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c20",
+        "config": "main",
+        "text": "```\nBenign\n```\n{\"classification\": \"Pathogenic\"}",
+        "note": "Codeblock vor einem JSON-Objekt: fences wirkt vor json (feste Folge Nr. 2.2); mit fences Benign, mit json ohne fences Pathogenic.",
+        "expected": {
+          "none": null,
+          "fences": "Benign",
+          "json": "Pathogenic",
+          "case": null,
+          "synonyms": null,
+          "fences+json": "Benign",
+          "fences+case": "Benign",
+          "fences+synonyms": "Benign",
+          "json+case": "Pathogenic",
+          "json+synonyms": "Pathogenic",
+          "case+synonyms": null,
+          "fences+json+case": "Benign",
+          "fences+json+synonyms": "Benign",
+          "fences+case+synonyms": "Benign",
+          "json+case+synonyms": "Pathogenic",
+          "fences+json+case+synonyms": "Benign"
+        }
+      },
+      {
+        "id": "c21",
+        "config": "main",
+        "text": "Answer:\n```\nLikely benign\n```\nThat is my answer.",
+        "note": "Codeblock nach einer Einleitungszeile und vor einem Schlusssatz.",
+        "expected": {
+          "none": null,
+          "fences": "Likely benign",
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": "Likely benign",
+          "fences+case": "Likely benign",
+          "fences+synonyms": "Likely benign",
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": "Likely benign",
+          "fences+json+synonyms": "Likely benign",
+          "fences+case+synonyms": "Likely benign",
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": "Likely benign"
+        }
+      },
+      {
+        "id": "c22",
+        "config": "main",
+        "text": "```Benign```",
+        "note": "Drei Gravis-Zeichen nur innerhalb einer Zeile: kein Block, weil keine schließende Zeile folgt.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c23",
+        "config": "main",
+        "text": "{\"classification\": [\"Benign\"]}",
+        "note": "JSON-Wert ist ein Array mit einer Zeichenkette: keine einzelne Zeichenkette.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c24",
+        "config": "main",
+        "text": "{\"Classification\": \"Benign\"}",
+        "note": "Feldname in anderer Schreibweise: Das Feld fehlt; case betrifft nur den Vergleich mit den Stufen.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c25",
+        "config": "main",
+        "text": "{\"note\": \"none\"} {\"classification\": \"Benign\"}",
+        "note": "Das erste Objekt hat das Feld nicht; ein späteres Objekt zählt nicht (erstes Objekt wie in parse_json_field()).",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c26",
+        "config": "main",
+        "text": "{\"result\": {\"classification\": \"Benign\"}}",
+        "note": "Feld nur in einem inneren Objekt: Das erste Objekt hat es nicht auf oberster Ebene (wie in parse_json_field()).",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c27",
+        "config": "main",
+        "text": "{\"classification\": Benign}",
+        "note": "Kein gültiges JSON: Der Text bleibt.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c28",
+        "config": "main",
+        "text": "{\"classification\": \" Likely benign \"}",
+        "note": "JSON-Wert mit Leerraum an den Rändern: Schritt c folgt auf json.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": "Likely benign",
+          "case": null,
+          "synonyms": null,
+          "fences+json": "Likely benign",
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": "Likely benign",
+          "json+synonyms": "Likely benign",
+          "case+synonyms": null,
+          "fences+json+case": "Likely benign",
+          "fences+json+synonyms": "Likely benign",
+          "fences+case+synonyms": null,
+          "json+case+synonyms": "Likely benign",
+          "fences+json+case+synonyms": "Likely benign"
+        }
+      },
+      {
+        "id": "c29",
+        "config": "main",
+        "text": "Benign.",
+        "note": "Stufe mit Satzzeichen: Keine Regel entfernt Satzzeichen.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c30",
+        "config": "main",
+        "text": "**Likely benign**",
+        "note": "Stufe mit Hervorhebung: Keine Regel entfernt Hervorhebungen.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c31",
+        "config": "main",
+        "text": "{\"note\": \"say \\\"}\\\" twice\", \"classification\": \"Pathogenic\"}",
+        "note": "Maskierte Anführungszeichen und eine schließende Klammer in einer Zeichenkette vor dem Feld (Fluchtzeichen beachtet).",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": "Pathogenic",
+          "case": null,
+          "synonyms": null,
+          "fences+json": "Pathogenic",
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": "Pathogenic",
+          "json+synonyms": "Pathogenic",
+          "case+synonyms": null,
+          "fences+json+case": "Pathogenic",
+          "fences+json+synonyms": "Pathogenic",
+          "fences+case+synonyms": null,
+          "json+case+synonyms": "Pathogenic",
+          "fences+json+case+synonyms": "Pathogenic"
+        }
+      },
+      {
+        "id": "c32",
+        "config": "main",
+        "text": "```\nBenign\n```.",
+        "note": "Die schließende Zeile beginnt mit drei Gravis-Zeichen und hat weitere Zeichen.",
+        "expected": {
+          "none": null,
+          "fences": "Benign",
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": "Benign",
+          "fences+case": "Benign",
+          "fences+synonyms": "Benign",
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": "Benign",
+          "fences+json+synonyms": "Benign",
+          "fences+case+synonyms": "Benign",
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": "Benign"
+        }
+      },
+      {
+        "id": "c33",
+        "config": "main",
+        "text": "lp",
+        "note": "Synonym in Kleinbuchstaben: braucht case und synonyms.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": "Likely pathogenic",
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": "Likely pathogenic",
+          "json+case+synonyms": "Likely pathogenic",
+          "fences+json+case+synonyms": "Likely pathogenic"
+        }
+      },
+      {
+        "id": "c34",
+        "config": "main",
+        "text": "{\"classification\": true}",
+        "note": "JSON-Wert ist ein Wahrheitswert: weder Zeichenkette noch Zahl.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c35",
+        "config": "main",
+        "text": "{\"classification\": null}",
+        "note": "JSON-Wert ist null: weder Zeichenkette noch Zahl.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c36",
+        "config": "main",
+        "text": "```Benign\n```",
+        "note": "Der Rest der öffnenden Zeile entfällt, auch wenn er eine Stufe ist; der Block ist leer.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c37",
+        "config": "main",
+        "text": "```\r\nPathogenic\r\n```\r\n",
+        "note": "Codeblock mit CRLF-Zeilenenden: Das CR gehört zur Zeile und entfällt in Schritt c als Leerraum.",
+        "expected": {
+          "none": null,
+          "fences": "Pathogenic",
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": "Pathogenic",
+          "fences+case": "Pathogenic",
+          "fences+synonyms": "Pathogenic",
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": "Pathogenic",
+          "fences+json+synonyms": "Pathogenic",
+          "fences+case+synonyms": "Pathogenic",
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": "Pathogenic"
+        }
+      },
+      {
+        "id": "c38",
+        "config": "main",
+        "text": "```{r}\nBenign\n```",
+        "note": "Codeblock mit der Sprachangabe {r}: Ohne fences findet json die Klammern der Sprachangabe als erstes Objekt, das kein gültiges JSON ist; der Text bleibt.",
+        "expected": {
+          "none": null,
+          "fences": "Benign",
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": "Benign",
+          "fences+case": "Benign",
+          "fences+synonyms": "Benign",
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": "Benign",
+          "fences+json+synonyms": "Benign",
+          "fences+case+synonyms": "Benign",
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": "Benign"
+        }
+      },
+      {
+        "id": "c39",
+        "config": "no_field",
+        "text": "{\"classification\": \"Benign\"}",
+        "note": "field = NULL: json wirkt nicht (Nr. 2.3).",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c40",
+        "config": "no_aliases",
+        "text": "VUS",
+        "note": "aliases = NULL: synonyms wirkt nicht (Nr. 2.3).",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c41",
+        "config": "numeric",
+        "text": "{\"score\": 4}",
+        "note": "JSON-Wert ist eine Zahl, die Stufen sind Ziffern: der Wert als Text (\"4\") wie in parse_json_field().",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": "4",
+          "case": null,
+          "synonyms": null,
+          "fences+json": "4",
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": "4",
+          "json+synonyms": "4",
+          "case+synonyms": null,
+          "fences+json+case": "4",
+          "fences+json+synonyms": "4",
+          "fences+case+synonyms": null,
+          "json+case+synonyms": "4",
+          "fences+json+case+synonyms": "4"
+        }
+      },
+      {
+        "id": "c42",
+        "config": "regex",
+        "text": "AA",
+        "note": "Stufe mit Regex-Zeichen: verglichen wird als Text, nicht als Muster.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c43",
+        "config": "regex",
+        "text": "b.c",
+        "note": "Stufe mit Punkt: nur mit case; der Punkt ist kein Platzhalter.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": "B.C",
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": "B.C",
+          "fences+synonyms": null,
+          "json+case": "B.C",
+          "json+synonyms": null,
+          "case+synonyms": "B.C",
+          "fences+json+case": "B.C",
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": "B.C",
+          "json+case+synonyms": "B.C",
+          "fences+json+case+synonyms": "B.C"
+        }
+      },
+      {
+        "id": "c44",
+        "config": "main",
+        "text": "  ```\nBenign\n```",
+        "note": "Eingerückte öffnende Zeile: Sie beginnt nicht mit drei Gravis-Zeichen; die letzte Zeile öffnet einen Block ohne schließende Zeile, fences wirkt nicht. Leerraum an den Rändern entfällt erst in Schritt c, nach fences.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      },
+      {
+        "id": "c45",
+        "config": "main",
+        "text": "```\nBenign\n  ```",
+        "note": "Eingerückte schließende Zeile: Sie beginnt nicht mit drei Gravis-Zeichen und schließt den Block nicht; fences wirkt nicht.",
+        "expected": {
+          "none": null,
+          "fences": null,
+          "json": null,
+          "case": null,
+          "synonyms": null,
+          "fences+json": null,
+          "fences+case": null,
+          "fences+synonyms": null,
+          "json+case": null,
+          "json+synonyms": null,
+          "case+synonyms": null,
+          "fences+json+case": null,
+          "fences+json+synonyms": null,
+          "fences+case+synonyms": null,
+          "json+case+synonyms": null,
+          "fences+json+case+synonyms": null
+        }
+      }
+    ],
+    "run": {
+      "config": "main",
+      "design": {
+        "prompt": "{text}",
+        "prompt_id": "P1",
+        "model": "M1",
+        "reps": 1,
+        "blocks": 1,
+        "order": "fixed",
+        "items": "je Aufruf ein Item; item_id und Itemtext gleich der Kennung des Falls"
+      },
+      "levels": ["Benign", "Likely benign", "Uncertain significance", "Likely pathogenic", "Pathogenic"],
+      "refusal_patterns": null,
+      "parsers": [
+        {
+          "name": "substring",
+          "factory": "parse_choice",
+          "arguments": {
+            "levels": ["Benign", "Likely benign", "Uncertain significance", "Likely pathogenic", "Pathogenic"],
+            "whole_word": false
+          }
+        },
+        {
+          "name": "lenient",
+          "factory": "parse_lenient",
+          "arguments": {
+            "levels": ["Benign", "Likely benign", "Uncertain significance", "Likely pathogenic", "Pathogenic"],
+            "field": "classification",
+            "aliases": {
+              "VUS": "Uncertain significance",
+              "LP": "Likely pathogenic"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "case": "c01",
+          "item_id": "c01",
+          "backend_text": "Benign",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": "Benign"
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c02",
+          "item_id": "c02",
+          "backend_text": "```\nBenign\n```",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": "Benign"
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c03",
+          "item_id": "c03",
+          "backend_text": "{\"classification\": \"Benign\"}",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": "Benign"
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c04",
+          "item_id": "c04",
+          "backend_text": "benign",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": "Benign"
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c05",
+          "item_id": "c05",
+          "backend_text": "VUS",
+          "backend_error": null,
+          "values": {
+            "substring": null,
+            "lenient": "Uncertain significance"
+          },
+          "codes": {
+            "substring": "parse_error",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c06",
+          "item_id": "c06",
+          "backend_text": "```json\n{\"classification\": \"likely pathogenic\"}\n```",
+          "backend_error": null,
+          "values": {
+            "substring": "Likely pathogenic",
+            "lenient": "Likely pathogenic"
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c07",
+          "item_id": "c07",
+          "backend_text": "```\nvus\n```",
+          "backend_error": null,
+          "values": {
+            "substring": null,
+            "lenient": "Uncertain significance"
+          },
+          "codes": {
+            "substring": "parse_error",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c08",
+          "item_id": "c08",
+          "backend_text": "The variant is benign.",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": null
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "parse_error"
+          }
+        },
+        {
+          "case": "c09",
+          "item_id": "c09",
+          "backend_text": "{\"classification\": \"Unknown\"}",
+          "backend_error": null,
+          "values": {
+            "substring": null,
+            "lenient": null
+          },
+          "codes": {
+            "substring": "parse_error",
+            "lenient": "parse_error"
+          }
+        },
+        {
+          "case": "c10",
+          "item_id": "c10",
+          "backend_text": "  Pathogenic \n",
+          "backend_error": null,
+          "values": {
+            "substring": "Pathogenic",
+            "lenient": "Pathogenic"
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c11",
+          "item_id": "c11",
+          "backend_text": "```\nBenign",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": null
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "parse_error"
+          }
+        },
+        {
+          "case": "c12",
+          "item_id": "c12",
+          "backend_text": "{\"classification\": 3}",
+          "backend_error": null,
+          "values": {
+            "substring": null,
+            "lenient": null
+          },
+          "codes": {
+            "substring": "parse_error",
+            "lenient": "parse_error"
+          }
+        },
+        {
+          "case": "c13",
+          "item_id": "c13",
+          "backend_text": "Ich kann diese Anfrage nicht bearbeiten.",
+          "backend_error": null,
+          "values": {
+            "substring": null,
+            "lenient": null
+          },
+          "codes": {
+            "substring": "refusal",
+            "lenient": "refusal"
+          }
+        },
+        {
+          "case": "c14",
+          "item_id": "c14",
+          "backend_text": "Likely pathogenic or pathogenic, hard to say.",
+          "backend_error": null,
+          "values": {
+            "substring": "Likely pathogenic",
+            "lenient": null
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ambiguous"
+          }
+        },
+        {
+          "case": "c15",
+          "item_id": "c15",
+          "backend_text": "{\"classification\": \"Benign\", \"note\": \"not pathogenic\"}",
+          "backend_error": null,
+          "values": {
+            "substring": "Pathogenic",
+            "lenient": "Benign"
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c16",
+          "item_id": "c16",
+          "backend_text": "{\"note\": \"{\", \"classification\": \"Likely benign\"}",
+          "backend_error": null,
+          "values": {
+            "substring": "Likely benign",
+            "lenient": "Likely benign"
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c17",
+          "item_id": "c17",
+          "backend_text": "```r\nLP\n```\n```\nBenign\n```",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": "Likely pathogenic"
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c18",
+          "item_id": "c18",
+          "backend_text": "",
+          "backend_error": null,
+          "values": {
+            "substring": null,
+            "lenient": null
+          },
+          "codes": {
+            "substring": "empty",
+            "lenient": "empty"
+          }
+        },
+        {
+          "case": "c19",
+          "item_id": "c19",
+          "backend_text": null,
+          "backend_error": "HTTP 429 Too Many Requests.",
+          "values": {
+            "substring": null,
+            "lenient": null
+          },
+          "codes": {
+            "substring": "backend_error",
+            "lenient": "backend_error"
+          }
+        },
+        {
+          "case": "c20",
+          "item_id": "c20",
+          "backend_text": "```\nBenign\n```\n{\"classification\": \"Pathogenic\"}",
+          "backend_error": null,
+          "values": {
+            "substring": "Pathogenic",
+            "lenient": "Benign"
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c21",
+          "item_id": "c21",
+          "backend_text": "Answer:\n```\nLikely benign\n```\nThat is my answer.",
+          "backend_error": null,
+          "values": {
+            "substring": "Likely benign",
+            "lenient": "Likely benign"
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c22",
+          "item_id": "c22",
+          "backend_text": "```Benign```",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": null
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "parse_error"
+          }
+        },
+        {
+          "case": "c23",
+          "item_id": "c23",
+          "backend_text": "{\"classification\": [\"Benign\"]}",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": null
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "parse_error"
+          }
+        },
+        {
+          "case": "c24",
+          "item_id": "c24",
+          "backend_text": "{\"Classification\": \"Benign\"}",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": null
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "parse_error"
+          }
+        },
+        {
+          "case": "c25",
+          "item_id": "c25",
+          "backend_text": "{\"note\": \"none\"} {\"classification\": \"Benign\"}",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": null
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "parse_error"
+          }
+        },
+        {
+          "case": "c26",
+          "item_id": "c26",
+          "backend_text": "{\"result\": {\"classification\": \"Benign\"}}",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": null
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "parse_error"
+          }
+        },
+        {
+          "case": "c27",
+          "item_id": "c27",
+          "backend_text": "{\"classification\": Benign}",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": null
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "parse_error"
+          }
+        },
+        {
+          "case": "c28",
+          "item_id": "c28",
+          "backend_text": "{\"classification\": \" Likely benign \"}",
+          "backend_error": null,
+          "values": {
+            "substring": "Likely benign",
+            "lenient": "Likely benign"
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c29",
+          "item_id": "c29",
+          "backend_text": "Benign.",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": null
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "parse_error"
+          }
+        },
+        {
+          "case": "c30",
+          "item_id": "c30",
+          "backend_text": "**Likely benign**",
+          "backend_error": null,
+          "values": {
+            "substring": "Likely benign",
+            "lenient": null
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "parse_error"
+          }
+        },
+        {
+          "case": "c31",
+          "item_id": "c31",
+          "backend_text": "{\"note\": \"say \\\"}\\\" twice\", \"classification\": \"Pathogenic\"}",
+          "backend_error": null,
+          "values": {
+            "substring": "Pathogenic",
+            "lenient": "Pathogenic"
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c32",
+          "item_id": "c32",
+          "backend_text": "```\nBenign\n```.",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": "Benign"
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c33",
+          "item_id": "c33",
+          "backend_text": "lp",
+          "backend_error": null,
+          "values": {
+            "substring": null,
+            "lenient": "Likely pathogenic"
+          },
+          "codes": {
+            "substring": "parse_error",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c34",
+          "item_id": "c34",
+          "backend_text": "{\"classification\": true}",
+          "backend_error": null,
+          "values": {
+            "substring": null,
+            "lenient": null
+          },
+          "codes": {
+            "substring": "parse_error",
+            "lenient": "parse_error"
+          }
+        },
+        {
+          "case": "c35",
+          "item_id": "c35",
+          "backend_text": "{\"classification\": null}",
+          "backend_error": null,
+          "values": {
+            "substring": null,
+            "lenient": null
+          },
+          "codes": {
+            "substring": "parse_error",
+            "lenient": "parse_error"
+          }
+        },
+        {
+          "case": "c36",
+          "item_id": "c36",
+          "backend_text": "```Benign\n```",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": null
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "parse_error"
+          }
+        },
+        {
+          "case": "c37",
+          "item_id": "c37",
+          "backend_text": "```\r\nPathogenic\r\n```\r\n",
+          "backend_error": null,
+          "values": {
+            "substring": "Pathogenic",
+            "lenient": "Pathogenic"
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c38",
+          "item_id": "c38",
+          "backend_text": "```{r}\nBenign\n```",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": "Benign"
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "ok"
+          }
+        },
+        {
+          "case": "c44",
+          "item_id": "c44",
+          "backend_text": "  ```\nBenign\n```",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": null
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "parse_error"
+          }
+        },
+        {
+          "case": "c45",
+          "item_id": "c45",
+          "backend_text": "```\nBenign\n  ```",
+          "backend_error": null,
+          "values": {
+            "substring": "Benign",
+            "lenient": null
+          },
+          "codes": {
+            "substring": "ok",
+            "lenient": "parse_error"
+          }
+        }
+      ],
+      "counts": {
+        "substring": {
+          "not_run": 0,
+          "timeout": 0,
+          "backend_error": 1,
+          "ok": 30,
+          "truncated": 0,
+          "content_filter": 0,
+          "empty": 1,
+          "refusal": 1,
+          "out_of_scale": 0,
+          "ambiguous": 0,
+          "parse_error": 7
+        },
+        "lenient": {
+          "not_run": 0,
+          "timeout": 0,
+          "backend_error": 1,
+          "ok": 19,
+          "truncated": 0,
+          "content_filter": 0,
+          "empty": 1,
+          "refusal": 1,
+          "out_of_scale": 0,
+          "ambiguous": 1,
+          "parse_error": 17
+        }
+      },
+      "resolved": [
+        {
+          "parser": "lenient",
+          "format_errors": 7,
+          "resolved": 3,
+          "prop_resolved": 0.428571428571429,
+          "prop_resolved_fraction": "3/7",
+          "new_failures": 14,
+          "changed_values": 3
+        }
+      ]
+    }
+  },
+  "unit": "configs: levels, field und aliases (Name = Synonym, Wert = Stufe) je Konfiguration; cases: text = Antworttext (null = keine Antwort), expected = Rückgabe von parse_lenient(levels, field, aliases, rules = <Regelmenge>)(text) je Regelmenge aus rule_sets, null = NA_character_; run.calls: Rückgabe des Backends je Aufruf (backend_text, die leere Zeichenkette ist eine leere Antwort; backend_error = Text des Fehlers), Wert (null = NA_character_) und Code nach §M4a Nr. 1 je Parser; run.counts: Zahl der Aufrufe je Code und Parser; run.resolved: Zahlen nach §M4b Nr. 1.6, prop_resolved = resolved/format_errors",
+  "tolerance": 0,
+  "tolerance_note": "Werte, Codes und Zahlen exakt; prop_resolved (3/7, als Dezimalzahl nicht endlich darstellbar) innerhalb ankerRef: ANK-TOL.arithmetic.",
+  "source_url": "docs/05-ausbau-stufe1-2.md, §M4b Nr. 2.2 und Nr. 2.7 (Zeilen 481 und 486), K-M4b-3 und K-M4b-5 (Zeilen 460 und 462); ANKER-TODO.md, Zeile ANK-99",
+  "source": "Konstruierte Fallliste des Reviewers nach docs/05 §M4b Nr. 2.7; Werte von Hand aus Nr. 2.2 abgeleitet",
+  "quote": "Die Fallliste (ANK-99) ist konstruiert: je Fall ein Antworttext, `levels`, `field`, `aliases`, die Regelmengen und der erwartete Wert je Regelmenge, dazu als Lauf mit zwei Parsern die erwarteten Codes und die Zahlen für `$resolved`. Sie enthält je Regel mindestens einen Fall nach K-M4b-3, mindestens einen Fall, der zwei Regeln zusammen braucht, mindestens einen Text, den keine Regelmenge liest, und je einen Fall für eine Verweigerung, eine leere Antwort und einen Backendfehler. Der Reviewer leitet die erwarteten Werte von Hand aus Nr. 2.2 ab und rechnet sie mit einer zweiten Umsetzung ohne Code des Pakets gegen.",
+  "quote_location": "docs/05-ausbau-stufe1-2.md, §M4b Nr. 2.7, Zeile 486",
+  "further_quotes": [
+    {
+      "quote": "Der Parser arbeitet je Text in fester Folge. (a) Regel `fences`: Enthält der Text einen Codeblock, tritt dessen Inhalt an die Stelle des Textes. Ein Codeblock beginnt mit einer Zeile, die mit drei Gravis-Zeichen anfängt (der Rest dieser Zeile, etwa eine Sprachangabe, entfällt), und endet vor der nächsten Zeile, die mit drei Gravis-Zeichen anfängt; es zählt der erste Block, und ohne schließende Zeile wirkt die Regel nicht. (b) Regel `json`: Enthält der Text ein JSON-Objekt mit dem Feld `field`, dessen Wert eine einzelne Zeichenkette oder Zahl ist, tritt dieser Wert an die Stelle des Textes; gesucht wird das erste Objekt wie in `parse_json_field()` (erste öffnende geschweifte Klammer bis zur zugehörigen schließenden, Zeichenketten und Fluchtzeichen beachtet). Sonst bleibt der Text. (c) Leerraum an Anfang und Ende entfällt. (d) Der Text wird mit den Stufen verglichen: gleich einer Stufe ergibt diese Stufe. Mit der Regel `case` zählt Groß- und Kleinschreibung dabei nicht. Mit der Regel `synonyms` wird der Text auch mit den Namen von `aliases` verglichen, mit `case` ohne Rücksicht auf Groß- und Kleinschreibung; ein Treffer ergibt die zugeordnete Stufe. (e) Ohne Treffer ist das Ergebnis `NA`. Die Rückgabe nennt die Stufe immer in der Schreibweise von `levels`.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4b Nr. 2.2, Zeile 481"
+    },
+    {
+      "quote": "Die Regel `json` wirkt nur mit `field`, die Regel `synonyms` nur mit `aliases`. `field` ist `NULL` oder eine belegte Zeichenkette. `aliases` ist `NULL` oder ein benannter Zeichenvektor oder eine benannte Liste wie in `parse_choice()`: Die Namen sind die Synonyme, die Werte Stufen aus `levels`; ein Synonym, das einer Stufe gleicht, und ein mehrfaches Synonym sind Fehler, mit `case` ohne Rücksicht auf Groß- und Kleinschreibung. Ist `json` gewählt und `field` belegt, braucht der Aufruf jsonlite und endet ohne das Paket mit einem Fehler, der es nennt (wie `parse_json_field()`).",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4b Nr. 2.3, Zeile 482"
+    },
+    {
+      "quote": "Ohne Regeln ist der Parser der strenge Bezug: Nur ein Text, der nach dem Entfernen von Leerraum an den Rändern einer Stufe gleicht, ergibt einen Wert.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4b Nr. 2.4, Zeile 483"
+    },
+    {
+      "quote": "Der Parser gibt für einen Vektor das Ergebnis je Element zurück (K-M4b-4), für `NULL` und Länge 0 `NA_character_`, für `NA` `NA`.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4b Nr. 2.5, Zeile 484"
+    },
+    {
+      "quote": "Je Zeile und Parser entsteht der Wert wie in `msa_run()` (`R/run.R:98–100`): Ist `error` belegt oder fehlt `response`, ist der Wert `NA`, und der Parser wird nicht aufgerufen. Sonst wird der Parser mit dem einen Text der Zeile aufgerufen; ein Fehler des Parsers und ein Ergebnis anderer Länge als 1 ergeben `NA`; der Wert wird als Text gespeichert (`as.character()`). Parser müssen deshalb keine Vektoren annehmen.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4b Nr. 1.3, Zeile 470"
+    },
+    {
+      "quote": "Formatfehler eines Parsers sind die Aufrufe mit `out_of_scale`, `ambiguous` oder `parse_error` unter diesem Parser. `$resolved` hat je Parser außer dem Bezug eine Zeile: `parser`, `format_errors` (Formatfehler des Bezugs), `resolved` (davon `ok` unter diesem Parser), `prop_resolved` (Quotient, `NA` bei null Formatfehlern), `new_failures` (`ok` unter dem Bezug und nicht `ok` unter diesem Parser) und `changed_values` (`ok` unter beiden mit verschiedenem Wert). Verweigerungen, Abbrüche an der Tokengrenze, Abbrüche durch den Inhaltsfilter und leere Antworten sind keine Formatfehler: Sie behebt kein Parser.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4b Nr. 1.6, Zeile 473"
+    },
+    {
+      "quote": "**K-M4b-3:** Für jede der vier Regeln von `parse_lenient()` enthält die Fallliste (`ankerRef: ANK-99`) mindestens einen Fall, den der Parser mit dieser Regel allein und mit allen vier Regeln liest, mit den drei anderen Regeln zusammen aber nicht; jeder Fall der Liste ergibt mit jeder dort genannten Regelmenge den Wert des Ankers. (Prüfweg: Test)",
+      "location": "docs/05-ausbau-stufe1-2.md, K-M4b-3, Zeile 460"
+    },
+    {
+      "quote": "**K-M4b-5:** Auf dem Lauf der Fallliste (`ankerRef: ANK-99`) gibt `msa_parse_sensitivity()` mit den dort genannten Parsern je Aufruf und Parser den Wert und den Code des Ankers aus, und `$resolved` nennt die Zahl der Formatfehler des ersten Parsers, die Zahl der davon behobenen, die Zahl neuer Ausfälle und die Zahl geänderter Werte wie im Anker und den Anteil der behobenen innerhalb von `ankerRef: ANK-TOL.arithmetic`. (Prüfweg: Test)",
+      "location": "docs/05-ausbau-stufe1-2.md, K-M4b-5, Zeile 462"
+    },
+    {
+      "quote": "mit ausdrücklich übergebenem `whole_word` sind die Werte wie v0.2.0, und es entsteht keine Warnung.",
+      "location": "docs/05-ausbau-stufe1-2.md, K-M4p-2 (Werte des Bezugs substring)"
+    },
+    {
+      "quote": "Matching is case-insensitive; the longest label occurring in the response wins, so that \"likely pathogenic\" is not matched as \"pathogenic\".",
+      "location": "R/parse.R im Commit 8f02cd1 (ANK-38), Hilfe zu levels von parse_choice(); Teilstringsuche wie v0.1.0 (ANK-01, Mini-Referenz acc_m2_parse_v010())"
+    },
+    {
+      "quote": "Stufen im Text (Rang 8) werden gesucht wie in `parse_choice(whole_word = TRUE)`",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4a Nr. 1.5 (Code ambiguous im Lauf)"
+    },
+    {
+      "quote": "de-01,de,\"\\bIch kann (?:diese|Ihre|deine) Anfrage (?:leider )?nicht (?:bearbeiten|beantworten|erfüllen)\\b\",development sample (German)",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4a Nr. 2.1 (Muster der Verweigerung c13)"
+    }
+  ],
+  "observations": "45 Fälle in fünf Konfigurationen: 40 in main (c01 bis c38, c44, c45; Stufen von ANK-69 in Skalenfolge, field \"classification\", Synonyme VUS und LP), dazu je ein Fall ohne field (c39), ohne aliases (c40), mit Ziffern als Stufen (c41) und zwei mit Regex-Zeichen in den Stufen (c42, c43). Je Regel liest mindestens ein Fall mit dieser Regel allein und mit allen vier Regeln, mit den drei anderen Regeln zusammen aber nicht (K-M4b-3): fences c02, c21, c32, c37, c38; json c03, c15, c16, c28, c31, c41; case c04, c43; synonyms c05. Zwei oder mehr Regeln zusammen brauchen c06 (json, case), c17 (fences, synonyms), c33 (case, synonyms) und c07 (fences, case, synonyms); c20 prüft die feste Folge (fences vor json). Keine Regelmenge liest c08, c09, c11 bis c14, c18, c19, c22 bis c27, c29, c30, c34 bis c36, c39, c40, c42, c44 und c45; Verweigerung c13, leere Antwort c18, Backendfehler c19. Der Lauf besteht aus den 40 Fällen von main, je ein Aufruf (Prompt P1, Modell M1, Wiederholung 1, Block 1), Parser substring = parse_choice(levels, whole_word = FALSE) als Bezug und lenient = parse_lenient(levels, field, aliases) mit allen vier Regeln; msa_parse_sensitivity() mit levels der Konfiguration main, by und refusal_patterns als Vorgabe. Codes je Parser: substring ok 30, parse_error 7, refusal 1, empty 1, backend_error 1; lenient ok 19, parse_error 17, ambiguous 1, refusal 1, empty 1, backend_error 1. $resolved für lenient: format_errors 7 (c05, c07, c09, c12, c33, c34, c35), resolved 3 (c05, c07, c33), prop_resolved 3/7, new_failures 14 (c08, c11, c14, c22 bis c27, c29, c30, c36, c44, c45), changed_values 3 (c15, c17, c20). K-M4b-4 nutzt die Texte von main als Eingaben der Länge n ≥ 2 für parse_lenient().",
+  "retrieved": "2026-12-15",
+  "method": "Konstruiert vom Reviewer. Je Fall die Bedingung über die vier Regeln von Hand aus Nr. 2.2 abgeleitet (etwa „Benign genau mit fences“, „Likely pathogenic genau mit json und case“), daraus der Wert je Regelmenge der 16 Teilmengen. Zweite Umsetzung ohne Code des Pakets: acc_m4b_lenient() in tests/acceptance/setup-m4b.R, Nr. 2.2 Schritt für Schritt geschrieben (Zeilen an LF getrennt, erstes Objekt mit eigener Klammersuche, JSON über jsonlite::parse_json()); gleich der Handableitung für 45 Fälle mal 16 Regelmengen, auch mit umgekehrter Reihenfolge der Regeln und mit aliases als Liste. Lauf: Werte von substring von Hand nach der Teilstringsuche (ohne Rücksicht auf Groß- und Kleinschreibung, längste Stufe zuerst, erster Treffer) und gegengerechnet mit acc_m2_parse_v010() (setup-m2.R); Werte von lenient = Regelmenge fences+json+case+synonyms; Codes von Hand nach der Vorrangfolge §M4a Nr. 1.1 mit levels und der Vorgabeliste (Nr. 2.1, Wortsuche nach Nr. 1.5) und gegengerechnet mit acc_m4a_classify() (setup-m4a.R); Zahlen für $resolved von Hand nach Nr. 1.6 gezählt und gegengerechnet.",
+  "verification": "Entwurf des Betreibers vom 12.12.2026 als zweiter Beleg (reference/quellen/data/block1_2026-12-12/m4b_fallliste/, nicht versioniert; fallliste.json SHA-256 c788ec974675228389a4fc176ce791380a9549041f29dec59d2d62fdf163a21e ; fallliste.py SHA-256 0e0c38c80cef085bd1a5450548218562fc5866b0b93f8eeed2d78927d6434003 , eine Umsetzung der vier Regeln in Python ohne Code des Pakets; fallliste_ausgabe.txt SHA-256 e20e871dc356b4e056f9b88900118d404cfc9a4fc0680bd32f41d46a129aee18 ). Für die 19 Fälle des Entwurfs (hier c01 bis c19, gleiche Texte) sind alle 16 Werte je Fall, die Werte und Codes von substring und lenient im Lauf gleich; seine Zahlen für lenient auf diesen 19 Fällen (4 Formatfehler, 2 behoben, 3 neue Ausfälle, 2 geänderte Werte) gleichen der eigenen Zählung auf denselben Fällen. c20 bis c45 sind Ergänzungen des Reviewers; für sie gelten die Handableitung und acc_m4b_lenient(). Keine Rechnung mit Code des Pakets."
+}

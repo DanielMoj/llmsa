@@ -125,13 +125,17 @@ test_that("K-M4p-1: on the inputs of K-M3d-2 every stage returns the expected va
   }
 })
 
-test_that("K-M4p-1: inputs of length other than one and missing values behave as in v0.2.0 in every stage, without warning (Nr. 1.10; ankerRef: ANK-35)", {
-  inputs <- list(NULL, character(), c("1", "2"), c(NA, "3"), c("12.5 nM", "IC50 = 3"), c("1,5", "2,5"), NA_character_, NA)
+# Adapted in ACCEPTANCE M4b (docs/05 §M4b Nr. 3.4, ADR-069 Nr. 3 and Nr. 11): the
+# inputs of length 2 expect the result per element, each element as in the
+# other blocks of this file (stage "first" and the warning stages the value of
+# v0.2.0, stage "na" the mini-reference, one warning per element where both
+# differ); NULL, length 0 and missing values stay checked against v0.2.0.
+test_that("K-M4p-1: NULL, length 0 and missing values behave as in v0.2.0 in every stage, without warning; inputs of length 2 give the result per element (Nr. 1.10; §M4b Nr. 3.4; ankerRef: ANK-35)", {
+  inputs <- list(NULL, character(), NA_character_, NA)
+  pairs <- list(c("1", "2"), c(NA, "3"), c("12.5 nM", "IC50 = 3"), c("1,5", "2,5"))
   v020 <- acc_m4p_v020()
   for (dec in c(".", ",")) {
     reference <- lapply(inputs, function(x) acc_m3a_conditions(v020$parse_number(dec)(x)))
-    expect_true(any(vapply(reference, function(r) acc_m4p_is_error(r$value), NA)) &&
-                  any(vapply(reference, function(r) !acc_m4p_is_error(r$value), NA)))
     for (stage in c(acc_m4p_stages, "default")) {
       parsers <- acc_m4p_1_parsers(stage)
       expect_false(acc_m4p_is_error(parsers), label = sprintf("parser of the stage %s", stage))
@@ -146,6 +150,20 @@ test_that("K-M4p-1: inputs of length other than one and missing values behave as
         }
         expect_identical(got$warnings, character(), label = sprintf("%s: warnings", label))
       }
+      for (x in pairs) {
+        first <- lapply(x, function(e) v020$parse_number(dec)(e))
+        na <- lapply(x, function(e) acc_m4p_na(e, dec))
+        exp <- acc_m4p_1_expected(stage, first, na)
+        got <- acc_m3a_conditions(parsers[[dec]](x))
+        label <- sprintf("stage %s, decimal %s, input %s", stage, dec, paste(deparse(x), collapse = ""))
+        expect_false(acc_m4p_is_error(got$value),
+                     label = sprintf("%s: no error (%s)", label, if (acc_m4p_is_error(got$value)) conditionMessage(got$value) else "ok"))
+        expect_identical(got$value, unname(do.call(c, exp$value)), label = sprintf("%s: value per element", label))
+        expect_identical(length(got$warnings), sum(exp$warnings), label = sprintf("%s: one warning per element where the stages differ", label))
+      }
     }
   }
+  # the pairs bring elements with and without a warning (test parameter)
+  expect_true(!identical(v020$parse_number(".")("1,5"), acc_m4p_na("1,5", ".")) &&
+                identical(v020$parse_number(".")("12.5 nM"), acc_m4p_na("12.5 nM", ".")))
 })

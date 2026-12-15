@@ -1,0 +1,53 @@
+{
+  "id": "ANK-38",
+  "title": "Vergleichsstand 0.3.0 für M4b: R/parse.R im Commit 8f02cd1",
+  "criteria": ["K-M4b-4"],
+  "value": {
+    "ref": "8f02cd1571b53b4108e3492afc6f4ee6be95ebff",
+    "commit": "8f02cd1571b53b4108e3492afc6f4ee6be95ebff",
+    "files": {
+      "R/parse.R": {
+        "sha256": "3bca57cfee3ab3e9cf5c94adcfcd7852dfff8f90d009bab9bd8fbf44eafdf622",
+        "bytes": 10115,
+        "git_blob": "32364dc0e268086320b42f4406bf6f6603bcb133"
+      }
+    }
+  },
+  "unit": "ref: Revision für git cat-file (volle Objekt-ID des Commits; ein Tag v0.3.0 besteht nicht); commit: Objekt-ID des Commits; je Datei sha256 = SHA-256 des Inhalts (hexadezimal), bytes = Größe in Byte, git_blob = Git-Objekt-ID (SHA-1) des Blobs",
+  "tolerance": 0,
+  "tolerance_note": "Datenstand, exakt.",
+  "source_url": "Commit 8f02cd1 (Vorfahre von refs/heads/main); docs/05-ausbau-stufe1-2.md, §M4b (Zeile 456) und §M4a (Zeile 313)",
+  "source": "Commit 8f02cd1 der Version 0.3.0; eigene Nachrechnung aus den Git-Objekten ohne Git-Kommando",
+  "quote": "Vergleichsstand in diesem Abschnitt ist Version 0.3.0 (Commit `8f02cd1`); „wie in 0.3.0“ wie in §M4a.",
+  "quote_location": "docs/05-ausbau-stufe1-2.md, §M4b, Zeile 456",
+  "further_quotes": [
+    {
+      "quote": "„Wie in 0.3.0“ heißt: derselbe Rückgabewert, verglichen mit `identical()`, und dieselben Warnungen und Meldungen.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4a, Zeile 313"
+    },
+    {
+      "quote": "für `NULL`, Länge 0 und Länge 1 ist die Rückgabe der bestehenden Parser wie in 0.3.0.",
+      "location": "docs/05-ausbau-stufe1-2.md, K-M4b-4"
+    },
+    {
+      "quote": "`NULL`, Länge 0 und Länge 1 bleiben wie in 0.3.0 (ADR-053 Nr. 2 bis Nr. 4 und Nr. 15.2): für `NULL` und Länge 0 ein einzelnes `NA` des Rückgabetyps.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4b Nr. 3.3"
+    },
+    {
+      "quote": "Die Signaturen der vier bestehenden Parser und ANK-02 ändern sich nicht.",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4b Nr. 3.5"
+    },
+    {
+      "quote": "Unter `R/` entstehen `parse-sensitivity.R` und `parse-lenient.R`, und es ändert sich `parse.R` (ADR-069 Nr. 2).",
+      "location": "docs/05-ausbau-stufe1-2.md, §M4b, Abschnitt „Dateien“"
+    },
+    {
+      "quote": "Der Stand nach M4p, M4q und M4r ist die Version 0.3.0 (ADR-067)",
+      "location": "docs/05-ausbau-stufe1-2.md, Zeile 4"
+    }
+  ],
+  "observations": "Die Abnahmetests von M4b vergleichen parse_identity(), parse_number(), parse_choice() und parse_json_field() und die Parser, die sie zurückgeben, für NULL, Länge 0 und Länge 1 mit dem Stand 0.3.0 (Rückgabe, Warnungen und Meldungen) und die Signaturen der vier Funktionen (K-M4b-4, Nr. 3.3 und Nr. 3.5). Der Test liest R/parse.R mit git cat-file aus dem Commit (wie ANK-33 bis ANK-37), prüft die Datei gegen sha256 und lädt sie in eine Umgebung, deren Eltern der Namensraum des Pakets unter Test ist. Die vier Parser rufen nur Funktionen aus R/parse.R, aus base, stats und jsonlite auf. Zu Beginn von ACCEPTANCE M4b gleicht R/parse.R im Arbeitsbaum dem Blob des Commits byte für byte; der Tag plan/M4b entsteht erst nach der Planfreigabe.",
+  "retrieved": "2026-12-15",
+  "method": "Ohne Git-Kommando: Commit-Objekt 8f02cd1571b53b4108e3492afc6f4ee6be95ebff (lose; Nachricht „Add cran-comments.md for 0.3.0; BACKLOG: BL-175 (ADR-067)“, Baum 634eb14404acf12a91a971c1e7506ae5fbae73cf, Eltern 954b4c47df6cf32663d89c69fd2f74df847fadd3) mit memDecompress() entpackt und gegen seine SHA-1 geprüft; Baum → R → parse.R aufgelöst (der Leser löst auch Pack-Dateien mit Deltas auf); Größe und SHA-256 (tools::sha256sum) des Blobs berechnet und mit dem Arbeitsbaum verglichen; der Commit liegt auf der Erstelternkette von refs/heads/main (cd6928b … 1d23fc0, d673a58, d15d29f, 8f02cd1).",
+  "verification": "SHA-256 und Inhalt des Blobs gleich R/parse.R im Arbeitsbaum zu Beginn von ACCEPTANCE M4b (HEAD cd6928b, refs/heads/main; der Git-Status der Sitzung zeigte unter R/ keine Änderung). Die Datei lässt sich mit sys.source() in eine Umgebung laden, deren Eltern der Namensraum des Pakets ist, und definiert die vier Parser (Probe des Reviewers, R 4.6.1). R/run.R und R/utils.R des Commits gleichen ebenfalls dem Arbeitsbaum; sie gehören nicht zum Vergleich."
+}

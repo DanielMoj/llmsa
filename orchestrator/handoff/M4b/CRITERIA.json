@@ -1,0 +1,220 @@
+{
+  "criteria": [
+    {
+      "id": "K-M4b-1",
+      "quote": "**K-M4b-1:** Mit dem Parser, mit dem `msa_run()` einen Lauf erzeugt hat, gibt `msa_parse_sensitivity()` in `$values` für jede Zeile des Laufs den gespeicherten Wert zurück (`identical()` mit `runs$value`), auch für Zeilen mit Backendfehler und mit leerer Antwort und auch, wenn der Lauf mit `parse_by_prompt` je Prompt einen eigenen Parser hatte (§M4b Nr. 1). (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    },
+    {
+      "id": "K-M4b-2",
+      "quote": "**K-M4b-2:** Mit zwei gleichen Parsern sind die Einstufungen, alle Zählungen und, mit `type`, die Ergebnisse von `msa_grr()` beider Parser gleich (`identical()`), und `$resolved` nennt null behobene Formatfehler, null neue Ausfälle und null geänderte Werte. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    },
+    {
+      "id": "K-M4b-3",
+      "quote": "**K-M4b-3:** Für jede der vier Regeln von `parse_lenient()` enthält die Fallliste (`ankerRef: ANK-99`) mindestens einen Fall, den der Parser mit dieser Regel allein und mit allen vier Regeln liest, mit den drei anderen Regeln zusammen aber nicht; jeder Fall der Liste ergibt mit jeder dort genannten Regelmenge den Wert des Ankers. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    },
+    {
+      "id": "K-M4b-4",
+      "quote": "**K-M4b-4:** `parse_identity()` und die Parser, die `parse_number()`, `parse_choice()` in beiden Suchweisen, `parse_json_field()` und `parse_lenient()` zurückgeben, liefern für einen Vektor der Länge n ≥ 2 ein Ergebnis der Länge n, das gleich der Verkettung der Aufrufe je Element ist (`identical()`), mit denselben Warnungen in derselben Folge; für `NULL`, Länge 0 und Länge 1 ist die Rückgabe der bestehenden Parser wie in 0.3.0. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    },
+    {
+      "id": "K-M4b-5",
+      "quote": "**K-M4b-5:** Auf dem Lauf der Fallliste (`ankerRef: ANK-99`) gibt `msa_parse_sensitivity()` mit den dort genannten Parsern je Aufruf und Parser den Wert und den Code des Ankers aus, und `$resolved` nennt die Zahl der Formatfehler des ersten Parsers, die Zahl der davon behobenen, die Zahl neuer Ausfälle und die Zahl geänderter Werte wie im Anker und den Anteil der behobenen innerhalb von `ankerRef: ANK-TOL.arithmetic`. (Prüfweg: Test)",
+      "source": "docs/05-ausbau-stufe1-2.md"
+    }
+  ],
+  "open": [
+    {
+      "id": "ACC-1",
+      "status": "Anker erhoben in ACCEPTANCE M4b (15.12.2026); das ADR zu ANK-38, ANK-99 und den Auslegungen schreibt der Reviewer in PLAN-REVIEW M4b, weil ACCEPTANCE nicht unter docs/decisions/ schreibt (wie ADR-066 Nr. 1 für ANK-37 in M4r)",
+      "ref": "ANKER-TODO.md, Abschnitt M4b, Zeile ANK-99: „offen; der Reviewer legt die Liste in der ACCEPTANCE-Phase an und rechnet jeden Fall selbst nach“; ANKER-TODO.md, freie Nummern: „sind frei für Nachträge des Reviewers (jeder Nachtrag mit ADR, wenn er ein Kriterium ändert)“; docs/05 §M4b Nr. 2.7 Z. 486: „Der Reviewer leitet die erwarteten Werte von Hand aus Nr. 2.2 ab und rechnet sie mit einer zweiten Umsetzung ohne Code des Pakets gegen.“; §M4b Z. 456: „Vergleichsstand in diesem Abschnitt ist Version 0.3.0 (Commit `8f02cd1`)“; K-M4b-4 Z. 461: „für `NULL`, Länge 0 und Länge 1 ist die Rückgabe der bestehenden Parser wie in 0.3.0“",
+      "kind": "Anker",
+      "owner": "Reviewer, Betreiber",
+      "blocking_builder": false,
+      "note": "ANK-99 neu (K-M4b-3, K-M4b-5; konstruiert): 45 Fälle in fünf Konfigurationen (main mit 40 Fällen: die fünf Klassen von ANK-69 in Skalenfolge, field \"classification\", Synonyme VUS und LP; dazu ohne field, ohne aliases, Ziffern als Stufen, Stufen mit Regex-Zeichen), je Fall der Antworttext und der erwartete Wert für jede der 16 Teilmengen der vier Regeln. Je Regel liest mindestens ein Fall mit ihr allein und mit allen vier Regeln, mit den drei anderen zusammen aber nicht (fences c02, c21, c32, c37, c38; json c03, c15, c16, c28, c31, c41; case c04, c43; synonyms c05); zwei oder mehr Regeln brauchen c06, c07, c17 und c33; c20 prüft die feste Folge (fences vor json); 24 Fälle liest keine Regelmenge. Der Lauf: die 40 Fälle von main je als ein Aufruf (Prompt P1, Modell M1, eine Wiederholung, ein Block), Bezug substring = parse_choice(levels, whole_word = FALSE), dazu lenient = parse_lenient(levels, field, aliases) mit allen Regeln; je Aufruf Wert und Code je Parser, die Zählung je Code (substring ok 30, parse_error 7, refusal, empty und backend_error je 1; lenient ok 19, parse_error 17, ambiguous, refusal, empty und backend_error je 1) und $resolved (format_errors 7, resolved 3, prop_resolved 3/7, new_failures 14, changed_values 3). Belege: Handableitung je Fall als Bedingung über die vier Regeln; zweite Umsetzung ohne Code des Pakets acc_m4b_lenient() in tests/acceptance/setup-m4b.R (gleich für 45 mal 16 Werte, auch mit umgekehrter Folge der Regeln und aliases als Liste); Werte von substring gegen acc_m2_parse_v010(), Codes gegen acc_m4a_classify(), Zahlen von $resolved nachgezählt. Entwurf des Betreibers vom 12.12.2026 (Umsetzung in Python ohne Code des Pakets, nicht versioniert; SHA-256 der drei Dateien im Anker): Für seine 19 Fälle (c01 bis c19, gleiche Texte) sind alle 16 Werte je Fall und Werte und Codes beider Parser im Lauf gleich, seine Zahlen auf diesen Fällen gleich der eigenen Zählung. c20 bis c45 hat der Reviewer ergänzt, c44 und c45 nach einer Probe mit verfälschten Attrappen, die eingerückte Zäune als Zäune lasen oder Leerraum vor fences entfernten; für sie gelten Handableitung und Mini-Referenz. Die Funktionen des Entwurfs auf c20 bis c45 anzuwenden, hätte python3 gebraucht; der Aufruf war in dieser Sitzung nicht freigegeben und ist nicht gelaufen (offen für PLAN-REVIEW oder den Betreiber, nonblocking). ANK-38 neu (K-M4b-4; freie Nummer für Nachträge des Reviewers; ändert kein Kriterium): Vergleichsstand 0.3.0 = Commit 8f02cd1571b53b4108e3492afc6f4ee6be95ebff (ein Tag v0.3.0 besteht nicht) mit R/parse.R (10.115 Byte, SHA-256 3bca57cf…f622, Blob 32364dc0…b133), erhoben ohne Git-Kommando aus den Git-Objekten (jedes Objekt gegen seine SHA-1 geprüft), gleich R/parse.R im Arbeitsbaum bei cd6928b. Die Tests lesen die Datei mit git cat-file in eine temporäre Datei (acc_m1c_baseline_text() wie die Vergleichsstände von M4p bis M4r), prüfen die SHA-256 und laden sie in eine Umgebung, deren Elternumgebung der Namensraum unter Test ist; die vier Parser von 0.3.0 nutzen keinen Helfer außerhalb der Datei. Unverändert genutzt: ANK-69 (Klassen und Synonyme der Testläufe und von K-M4b-4), ANK-35 (v0.2.0, die zwei angepassten Blöcke von M4p) und ANK-TOL.arithmetic (abs_tol 1e-10; prop_resolved). Kein bestehender Anker geändert (ADR-073). Das Gate golden-adr vergleicht ab dem Tag plan/M4b und sieht die Anker aus ACCEPTANCE nicht."
+    },
+    {
+      "id": "ACC-2",
+      "status": "Auslegung des Reviewers (Spec schweigt zur Prüfung des benannten Fehlers, zur Nennung bei Einträgen, die keine Funktion sind, und zu Einträgen für Kennungen außerhalb des Laufs)",
+      "ref": "K-M4b-1; §M4b Nr. 1.2 Z. 469: „`runs` braucht neben den Spalten für `msa_failures()` die Spalte `response`; ohne sie endet der Aufruf mit einem benannten Fehler, der `response` nennt. `parsers` ist eine Liste mit mindestens zwei Einträgen und eindeutigen, belegten Namen. Jeder Eintrag ist eine Funktion (ein Parser für alle Prompts) oder eine benannte Liste von Funktionen je `prompt_id`, die jede `prompt_id` des Laufs abdeckt; sonst nennt der Fehler den Namen des Eintrags und die fehlenden Kennungen. Der erste Eintrag ist der Bezug.“; Nr. 1.1 Z. 468; ADR-062 Nr. 1.1",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Benannter Fehler wie ADR-062 Nr. 1.1: eine Bedingung der Klasse error, deren Meldung jeden verlangten Namen als Zeichenkette enthält (grepl(fixed = TRUE)); conditionCall() und der übrige Wortlaut sind frei. Geprüft an elf Aufrufen (Testparameter): runs ohne Spalte response (nennt response); ein einziger Parser, eine Funktion statt einer Liste, eine Liste ohne Namen, mit doppeltem, leerem oder fehlendem Namen (nennen parsers); ein Eintrag als Text (nennt den Namen des Eintrags); eine Liste je prompt_id ohne P3 (nennt den Eintrag und P3), ohne P1 und P3 (nennt den Eintrag, P1 und P3) und mit einem Element, das keine Funktion ist (nennt den Eintrag). Eine Liste je prompt_id mit einem weiteren Eintrag für eine Kennung außerhalb des Laufs (P9) deckt den Lauf ab und ist gültig; ihre Werte gleichen runs$value. Nicht geprüft: ein Fehler zu type (Nr. 1.7 nennt keinen benannten Fehler), Fehler zu by, levels und refusal_patterns (Sache von msa_failures()). Aus Nr. 1.1 geprüft: die Signatur ohne Argument für ein Backend und dass runs unverändert bleibt (identical()); kein Store ist eigens geprüft (die Signatur hat kein Argument dafür)."
+    },
+    {
+      "id": "ACC-3",
+      "status": "Auslegung des Reviewers (Spec definiert „belegt“ in §M4a, nicht in §M4b, und schweigt zu eingelesenen Läufen)",
+      "ref": "K-M4b-1; §M4b Nr. 1.3 Z. 470: „Ist `error` belegt oder fehlt `response`, ist der Wert `NA`, und der Parser wird nicht aufgerufen.“; §M4a Nr. 1.2 Z. 343: „„Belegt“ heißt: nicht `NA` und nicht die leere Zeichenkette.“",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "„Belegt“ gilt wie in §M4a: error ist weder NA noch die leere Zeichenkette; „fehlt response“ heißt is.na(response). Geprüft an einem eingelesenen Lauf (as_msa_runs()) mit fünf Zeilen: \"Benign\" mit error \"\" (gelesen), \"Pathogenic\" mit einem HTTP-500-Fehler, eine fehlende Antwort, \" Likely benign \" ohne Fehler und die leere Antwort mit ihrem Fehlertext; Parser parse_identity() und toupper(). In Läufen von msa_run() ist error nie die leere Zeichenkette; die leere Antwort steht dort als Fehler „Empty response: message content is an empty string.“ mit response \"\" und wird nicht gelesen. Ohne Spalte error gilt jede Zeile als ohne Fehler (Mini-Referenz acc_m4b_values()); diesen Fall prüft kein Test."
+    },
+    {
+      "id": "ACC-4",
+      "status": "Auslegung des Reviewers (Spec schweigt dazu, wie oft der Parser je Zeile aufgerufen wird und ob n_warnings Warnungen oder Aufrufe mit Warnung zählt)",
+      "ref": "K-M4b-1; §M4b Nr. 1.3 Z. 470: „Sonst wird der Parser mit dem einen Text der Zeile aufgerufen“; Nr. 1.4 Z. 471: „Warnungen der Parser werden nicht weitergereicht, sondern je Parser gezählt (`n_warnings` in `$counts`)“",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Je Parser genau ein Aufruf je lesbarer Zeile mit dem einen gespeicherten Text (Zeichenkette der Länge 1), kein Aufruf für Zeilen mit belegtem error oder fehlender Antwort (aufzeichnender Parser: Zahl der Aufrufe und Texte als Multimenge). n_warnings ist die Zahl aller Warnungen aller Aufrufe dieses Parsers; ein Aufruf mit zwei Warnungen zählt zwei (Testparser acc_m4b_quirky()); parse_choice(levels) ohne whole_word warnt in Testlauf 1, wo die Suchweisen verschieden lesen. Keine Warnung eines Parsers erreicht den Aufrufer (geprüft in fünf Blöcken ohne Fit, auch mit Parsern, die warnen). Meldungen nennt Nr. 1.4 nicht; sie sind nicht geprüft."
+    },
+    {
+      "id": "ACC-5",
+      "status": "Auslegung des Reviewers (Spec schweigt zu Typ, Spaltenfolge und Spaltennamen von $values)",
+      "ref": "K-M4b-1; §M4b Nr. 1.5 Z. 472: „`$values` (je Zeile von `runs` die Spalten `block`, `item_id`, `prompt_id`, `model_id`, `rep` und je Parser eine Spalte mit dem Wert, in der Folge der Zeilen von `runs`)“; Nr. 1.3 Z. 470: „der Wert wird als Text gespeichert (`as.character()`)“",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "$values ist ein data.frame mit genau den Spalten block, item_id, prompt_id, model_id und rep (Vektoren identical() mit denen von runs) und danach je Parser einer Spalte mit seinem Namen, in der Folge von parsers; eine Zeile je Zeile von runs in deren Folge, geprüft auch mit den Zeilen von Testlauf 1 in umgekehrter Folge (nicht nach item_id sortiert). Jede Wertespalte ist ein Zeichenvektor, auch für Parser, die Zahlen, Wahrheitswerte, Brüche oder Faktoren zurückgeben (Lauf von backend_mock() mit parse_number(); Testparser acc_m4b_quirky()). Zeilennamen und weitere Attribute sind nicht geprüft."
+    },
+    {
+      "id": "ACC-6",
+      "status": "Auslegung des Reviewers (Spec schweigt zu Form und Spaltennamen von $counts)",
+      "ref": "K-M4b-1, K-M4b-2, K-M4b-5; §M4b Nr. 1.5 Z. 472: „`$counts` (je Parser eine Zeile mit der Zahl der Aufrufe je Code und `n_warnings`)“",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "$counts ist ein data.frame mit der Spalte parser (Name des Parsers, genau eine Zeile je Parser), je Code der elf Codes von §M4a einer Spalte n_<code> (n_not_run, n_timeout, n_backend_error, n_ok, n_truncated, n_content_filter, n_empty, n_refusal, n_out_of_scale, n_ambiguous, n_parse_error) und n_warnings. Verglichen wird nach as.numeric(), ganze und reelle Zahlen bestehen; die Folge der Zeilen und Spalten und weitere Spalten sind nicht geprüft. n_<code> ist die Zahl der Zeilen von $failures[[Parser]]$calls mit diesem status."
+    },
+    {
+      "id": "ACC-7",
+      "status": "Auslegung des Reviewers (Spec schweigt zur Form von $failures und $grr, zum „Lauf mit den neuen Werten“ und zum Maßstab des Vergleichs)",
+      "ref": "K-M4b-1, K-M4b-2; §M4b Nr. 1.5 Z. 472: „`$failures` (je Parser das Ergebnis von `msa_failures()` auf dem Lauf mit den neuen Werten, mit `by`, `levels` und `refusal_patterns` wie übergeben und ohne Zerlegung)“; Nr. 1.7 Z. 474: „Endet der Fit eines Parsers mit einem Fehler, steht an seiner Stelle der Fehlertext, und die übrigen Parser werden gerechnet.“; Nr. 1.8 Z. 475",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "$failures und $grr sind Listen mit den Namen der Parser in ihrer Folge. „Der Lauf mit den neuen Werten“ ist runs mit ersetzter Spalte value (runs$value <- Werte; acc_m4b_with_values()). $failures[[p]] ist identical() mit msa_failures(<dieser Lauf>, by = by, levels = levels, refusal_patterns = refusal_patterns) mit der Vorgabe decompose = FALSE, und $decomposition$status ist \"not requested\" (geprüft mit den Vorgaben und mit by = c(\"prompt\", \"block\"), den Stufen von ANK-69 und zwei eigenen Mustern). Mit type ist $grr[[p]] identical() mit msa_grr(msa_fit(<dieser Lauf>, type = type, levels = levels, ...)), gerechnet in derselben Sitzung an einem Lauf von backend_mock() (vier Items, zwei Prompts, zwei Modelle, zwei Wiederholungen, parse_number(ambiguous = \"na\"), type = \"numeric\", auch mit interactions = FALSE über `...`). Endet ein Fit mit einem Fehler, steht an seiner Stelle conditionMessage() des Fehlers als eine Zeichenkette (Parser ohne Werte), und die übrigen Parser sind gerechnet. Für ordinal und binary prüft ein Block mit Aufzeichnern an Stelle von msa_fit() und msa_grr() (local_mocked_bindings()), ohne echten Fit dieser Typen, damit die Prüfzeit je Mutant klein bleibt: je Parser genau ein Fit mit type, levels und `...` wie übergeben, mit den Schlüsselspalten von runs und den Werten des Parsers, und $grr[[p]] ist das Ergebnis von msa_grr() dieses Fits. Ohne type läuft kein Fit (aufzeichnendes msa_fit()), und $grr ist NULL. Warnungen und Meldungen der Fits sind nicht geprüft."
+    },
+    {
+      "id": "ACC-8",
+      "status": "Auslegung des Reviewers (Spec schweigt zu Form und Zeilenzahl von $resolved und zum Vergleich der Werte)",
+      "ref": "K-M4b-2, K-M4b-5; §M4b Nr. 1.6 Z. 473: „`$resolved` hat je Parser außer dem Bezug eine Zeile“",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "$resolved ist ein data.frame mit den Spalten parser, format_errors, resolved, prop_resolved, new_failures und changed_values; geprüft werden die Zeile des zweiten Parsers (genau eine Zeile mit seinem Namen) und bei zwei Parsern die Zahl der Zeilen (eine, ohne den Bezug). Die Zählungen exakt, prop_resolved innerhalb ANK-TOL.arithmetic und NA, wenn der Bezug keinen Formatfehler hat. Die Aufrufe werden zeilenweise zwischen Bezug und Parser verglichen (beide $failures aus demselben runs); „verschiedener Wert“ heißt verschiedener gespeicherter Text (beide NA gilt als gleich). Mini-Referenz acc_m4b_resolved(); die Zahlen von ANK-99 folgen aus den Codes und Werten des Ankers."
+    },
+    {
+      "id": "ACC-9",
+      "status": "Auslegung des Reviewers (Spec schweigt zum Zeitpunkt der Prüfung, zu rules = NULL und mehrfachen Regeln und zur Prüfung des benannten Fehlers)",
+      "ref": "K-M4b-3; §M4b Nr. 2.1 Z. 480: „Jede ungültige Eingabe endet mit einem benannten Fehler, der das Argument nennt.“; Nr. 2.3 Z. 482: „ein Synonym, das einer Stufe gleicht, und ein mehrfaches Synonym sind Fehler, mit `case` ohne Rücksicht auf Groß- und Kleinschreibung“; ADR-062 Nr. 1.1",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Geprüft wird beim Erzeugen des Parsers: parse_lenient() selbst endet mit dem Fehler. Benannter Fehler wie ACC-2 (Klasse error, die Meldung enthält den Namen des Arguments). 20 ungültige Aufrufe: levels leer, mit NA, mit leerem Eintrag, mit mehrfachem Eintrag, als Zahlen; field leer, NA, mit zwei Einträgen, als Zahl; aliases ohne Namen, mit leerem Synonym, mit einem Wert außerhalb von levels, mit einem Synonym gleich einer Stufe, mit mehrfachem Synonym (Liste), mit einem Synonym gleich einer Stufe bis auf Groß- und Kleinschreibung und mit zwei Synonymen gleich bis auf Groß- und Kleinschreibung (beide mit den Vorgaberegeln, also mit case); rules unbekannt, eine unbekannte unter bekannten, als Zahl, NA. Sieben gültige Aufrufe ergeben einen Parser: rules = character(), die vier Regeln umgekehrt, field und aliases NULL, aliases als benannte Liste, die zwei Fälle bis auf Groß- und Kleinschreibung ohne die Regel case, eine einzige Stufe. Ohne case liest das Synonym \"benign\" nur \"benign\", nicht \"BENIGN\". Nicht geprüft: rules = NULL, mehrfach genannte Regeln, levels als Faktor, aliases mit fehlendem Wert und der Fehler ohne jsonlite (ACC-19)."
+    },
+    {
+      "id": "ACC-10",
+      "status": "Auslegung des Reviewers (Spec schweigt zu Zeilenenden, eingerückten Zäunen, Feldnamen in anderer Schreibweise, Feldwerten mit Leerraum und JSON-Werten im Einzelnen)",
+      "ref": "K-M4b-3, K-M4b-5; §M4b Nr. 2.2 Z. 481: „Ein Codeblock beginnt mit einer Zeile, die mit drei Gravis-Zeichen anfängt (der Rest dieser Zeile, etwa eine Sprachangabe, entfällt), und endet vor der nächsten Zeile, die mit drei Gravis-Zeichen anfängt“; ANK-99, Fälle c02 bis c45",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Die Fälle von ANK-99 legen fest: (a) Zeilen trennt LF; ein CR bleibt in der Zeile und entfällt in Schritt c (c37). Eine Zeile beginnt mit drei Gravis-Zeichen, wenn ihre ersten drei Zeichen Gravis-Zeichen sind: eingerückte Zäune zählen nicht (c44 öffnend, c45 schließend), eine schließende Zeile mit weiteren Zeichen zählt (c32), der Rest der öffnenden Zeile entfällt, auch wenn er eine Stufe ist (c36), drei Gravis-Zeichen innerhalb einer Zeile öffnen nichts (c22); der Inhalt sind die Zeilen dazwischen, mit LF verbunden. (b) Das erste Objekt wird wie in parse_json_field() gesucht und mit jsonlite gelesen; es zählt nur das Feld der obersten Ebene mit genau dem Namen field (c24 andere Schreibweise, c26 inneres Objekt, c25 späteres Objekt); ein Wert zählt als einzelne Zeichenkette, auch mit Leerraum, der in Schritt c entfällt (c28), oder als einzelne Zahl, als Text wie in parse_json_field() (c41 \"4\"), nicht als Array, Wahrheitswert oder null (c23, c34, c35); kein gültiges JSON lässt den Text (c27; c38 ohne fences: die Sprachangabe {r} ist das erste Objekt). (d) Gleichheit ist Textgleichheit, kein Muster und keine Teilsuche (c08, c42, c43); Synonyme werden nach den Stufen verglichen, eine Stufe und ein Synonym können nach Nr. 2.3 nicht zusammenfallen."
+    },
+    {
+      "id": "ACC-11",
+      "status": "Auslegung des Reviewers (Spec nennt für NA nur NA, nicht den Typ)",
+      "ref": "K-M4b-4; §M4b Nr. 2.5 Z. 484: „Der Parser gibt für einen Vektor das Ergebnis je Element zurück (K-M4b-4), für `NULL` und Länge 0 `NA_character_`, für `NA` `NA`.“",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Der Parser von parse_lenient() gibt für NULL, character(), logical(), NA und NA_character_ je NA_character_ zurück, im Typ seiner übrigen Ergebnisse (Text); geprüft mit drei Regelmengen (alle Regeln, keine Regel, json und case) der Konfiguration main von ANK-99."
+    },
+    {
+      "id": "ACC-12",
+      "status": "Auslegung des Reviewers (Spec schweigt zum Maßstab von „dieselben Warnungen“ und zur Bildung der Verkettung)",
+      "ref": "K-M4b-4 Z. 461: „mit denselben Warnungen in derselben Folge“; §M4b Nr. 3.2 Z. 492: „„Verkettung der Aufrufe je Element“ heißt: der Vektor aus den Rückgaben der Aufrufe mit je einem Element in der Folge der Elemente, ohne Namen.“; §M4a Z. 313: „„Wie in 0.3.0“ heißt: derselbe Rückgabewert, verglichen mit `identical()`, und dieselben Warnungen und Meldungen.“",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "„Dieselben Warnungen“ heißt je Warnung gleiche Klasse, Meldung und conditionCall(), gleich viele in derselben Folge. Verglichen wird der Aufruf mit dem Vektor mit den Aufrufen je Element parser(x[i]) desselben Parsers; die Verkettung ist unname(do.call(c, <Rückgaben je Element>)), verglichen mit identical(). Endet ein Aufruf je Element mit einem Fehler, gilt der Vergleich als nicht bestanden (die Testvektoren enthalten kein solches Element). „Wie in 0.3.0“ für NULL, Länge 0 und Länge 1: Rückgabewert identical(), Warnungen und Meldungen gleich wie oben, gegen die Parser aus R/parse.R von ANK-38 in einer Umgebung, deren Elternumgebung der Namensraum unter Test ist; endet 0.3.0 mit einem Fehler, genügt ein Fehler."
+    },
+    {
+      "id": "ACC-13",
+      "status": "Auslegung des Reviewers (Spec schweigt dazu, was Leerraum ist)",
+      "ref": "K-M4b-3; §M4b Nr. 2.2 Z. 481: „(c) Leerraum an Anfang und Ende entfällt.“; Nr. 2.4 Z. 483",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Leerraum sind für die Mini-Referenz die ASCII-Zeichen Leerzeichen, Tabulator, CR, LF, Seitenvorschub und vertikaler Tabulator (acc_m4b_space in setup-m4b.R); Unicode-Leerzeichen zählen nicht. Die Texte von ANK-99 enthalten weder Tabulator, Seitenvorschub, vertikalen Tabulator noch Unicode-Leerzeichen; trimws() mit seiner Vorgabe ergibt auf allen Texten der Tests dasselbe wie die Mini-Referenz, eine Umsetzung damit besteht die Tests ebenso."
+    },
+    {
+      "id": "ACC-14",
+      "status": "Auslegung des Reviewers (Spec schweigt dazu, was gleiche Parser sind und woran Einstufungen und Zählungen verglichen werden)",
+      "ref": "K-M4b-2 Z. 459: „Mit zwei gleichen Parsern sind die Einstufungen, alle Zählungen und, mit `type`, die Ergebnisse von `msa_grr()` beider Parser gleich (`identical()`)“; §M4b Nr. 1.8 Z. 475: „Verglichen wird in K-M4b-2 am selben Stand und in derselben Sitzung, nicht gegen gespeicherte Werte (ADR-069 Nr. 8).“",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Gleiche Parser (Testparameter): dieselbe Funktion zweimal (der Parser von Testlauf 1), zwei gleich gebaute parse_choice(levels), zwei gleiche Listen je prompt_id (Testlauf 2), je ohne und mit levels; mit type zwei gleich gebaute parse_number(ambiguous = \"na\") am Lauf von backend_mock(). Verglichen werden mit identical(): die Wertespalten in $values, die ganzen Ergebnisse von msa_failures() in $failures (darin die Einstufung je Aufruf) und die Zeilen von $counts (Spalten n_<code> und n_warnings), mit type die Einträge in $grr. $resolved: format_errors gleich der Zahl der Formatfehler des Bezugs (in jedem dieser Testläufe mehr als null), resolved, new_failures und changed_values null, prop_resolved 0; ohne Formatfehler des Bezugs (parse_identity() zweimal) prop_resolved NA."
+    },
+    {
+      "id": "ACC-15",
+      "status": "Auslegung des Reviewers (Spec schweigt zu den geprüften Eingaben und Varianten)",
+      "ref": "K-M4b-4; §M4b Nr. 3.1 bis 3.3 Z. 491–493; Nr. 3.2 Z. 492: „Die Warnungen der Übergangsfrist (`ambiguous`, `whole_word`) entstehen je betroffenem Element einmal, in der Folge der Elemente.“",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Varianten (Testparameter): parse_identity(); parse_number() mit beiden Dezimalzeichen, ohne ambiguous und in den drei Stufen; parse_choice() mit den Klassen und Synonymen von ANK-69 ohne whole_word, mit FALSE und mit TRUE; parse_json_field(\"classification\"); parse_lenient() mit allen Regeln, ohne Regel und mit json und case (Konfiguration main von ANK-99). 13 Vektoren der Länge 2 bis 54: die 40 Texte von main und 14 Texte mit Zahlen und Klassen als ein Vektor, zwei Zahlen, NA und Zahl, Texte mit Zahlen, Dezimalkommas, zwei Klassen, NA und Klasse, Klasse und Synonym, benannte Elemente, zwei fehlende Texte, logisches c(NA, NA), ein Text dreimal, leer und Leerraum; darunter Elemente mit den Übergangswarnungen beider Funktionen. Für NULL, Länge 0 und Länge 1 gegen 0.3.0: NULL, character(), logical(), numeric(), NA, NA_character_, NA_real_, 12.5, TRUE, factor(\"Benign\"), zwei benannte Texte und jeder Text des langen Vektors einzeln. Vektoren aus Zahlen oder Faktoren ab Länge 2 prüft kein Test. Mit allen Regeln gibt parse_lenient() auf den Texten von main als ein Vektor die Werte des Ankers."
+    },
+    {
+      "id": "ACC-16",
+      "status": "Auslegung des Reviewers (Spec schweigt zur Prüfung von „nie Vorgabe“)",
+      "ref": "K-M4b-3; §M4b Nr. 2.6 Z. 485: „Kein bestehender Aufruf und kein Vorgabewert des Pakets nutzt ihn.“",
+      "kind": "Auslegung",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Geprüft: msa_run() hat weiter parse = parse_identity, und keine Funktion des Namensraums außer parse_lenient() nennt das Symbol parse_lenient in Rumpf oder Vorgabewerten (all.names()). Zeichenketten, etwa Meldungen, die parse_lenient() nennen, sind erlaubt. Der Block ist schon am heutigen Stand grün; drei verfälschte Attrappen (eine Funktion ruft parse_lenient() auf, parse_lenient() als Vorgabewert, msa_run() mit parse = parse_lenient) machen ihn rot (ACC-21)."
+    },
+    {
+      "id": "ACC-17",
+      "status": "Anpassung nach §M4b Nr. 3.4 in ACCEPTANCE M4b (15.12.2026)",
+      "ref": "§M4b Nr. 3.4 Z. 494: „Der Reviewer passt in der ACCEPTANCE-Phase die zwei Blöcke an, die das alte Verhalten festschreiben (`tests/acceptance/test-m4p-1-parse-number.R:128` und `tests/acceptance/test-m4p-2-parse-choice.R:127`): Die Eingaben der Länge 2 erwarten dort das Ergebnis je Element; `NULL`, Länge 0 und fehlende Werte bleiben wie bisher geprüft.“ und „Keine dieser Änderungen ist eine Abschwächung nach ADR-003 Nr. 4 (ADR-069 Nr. 3 und Nr. 11): Jede Stelle prüft danach das Ergebnis je Element.“",
+      "kind": "Hinweis",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "test-m4p-1-parse-number.R, Block ab Z. 133 (Kommentar Z. 128–132; bei cd6928b Block ab Z. 128): NULL, character(), NA_character_ und NA wie bisher gegen v0.2.0 in jeder Stufe und ohne Warnung. Die vier Paare c(\"1\", \"2\"), c(NA, \"3\"), c(\"12.5 nM\", \"IC50 = 3\") und c(\"1,5\", \"2,5\") erwarteten bisher das Verhalten von v0.2.0 (teils einen Fehler) ohne Warnung; jetzt keinen Fehler, je Element den Wert wie in den übrigen Blöcken der Datei (first und die Warnstufen der Wert von v0.2.0, na die Mini-Referenz; acc_m4p_1_expected()) und in den Warnstufen eine Warnung je Element, an dem first und na verschieden lesen. Die Plausibilitätsprüfung, dass v0.2.0 auf den Eingaben teils mit einem Fehler endet, entfällt mit den Paaren; neu ist die Prüfung, dass die Paare Elemente mit und ohne Warnung enthalten. test-m4p-2-parse-choice.R, Block ab Z. 133 (Kommentar Z. 127–132; bei cd6928b Block ab Z. 127): ebenso; die drei Paare c(\"Benign\", \"Pathogenic\"), c(NA, \"benign\") und c(\"likely benign\", \"VUS\") und neu das Paar acc_m4p_2_fixed[2:3] erwarten je Element den Wert von v0.2.0 in der Suchweise der Variante und ohne whole_word eine Warnung je Element, an dem die Suchweisen verschieden lesen; neu ist die Prüfung, dass das zugefügte Paar in beiden Elementen verschieden liest. Beide Blöcke behalten ihre ankerRef und nennen §M4b Nr. 3.4 im Titel. Am heutigen Stand sind beide rot (Paare enden mit einem Fehler oder ergeben ein einzelnes NA), an der Attrappe grün; die übrigen zehn Tests beider Dateien sind unverändert und an beiden grün."
+    },
+    {
+      "id": "ACC-18",
+      "status": "Hinweis des Reviewers aus dem Kollaterallauf, nonblocking",
+      "ref": "§M4b Nr. 3.4 Z. 494: „Bis dahin sind genau diese zwei Dateien im Test-Gate rot; das ist [QA-PENDING] und kein Befund gegen den Builder (wie ADR-053 Nr. 14.6).“ und „Der Builder ändert den Unit-Test `tests/testthat/test-parser-transitions.R:67` mit.“",
+      "kind": "Hinweis",
+      "owner": "Builder, QA, Betreiber",
+      "blocking_builder": false,
+      "note": "Mit der Attrappe (Parser mit Ergebnis je Element) werden rot: in tests/fuzz genau die Stellen, die Nr. 3.4 nennt, test-m3d-qa-fuzz.R Z. 49 und Z. 89 mit dem Vektor aus Z. 80 und test-m4p-qa-fuzz.R Z. 155–156 im Block ab Z. 152 ([QA-PENDING]); in tests/testthat zwei Blöcke von test-parser-transitions.R: der genannte ab Z. 67 (erwartet für Vektoren einen Fehler) und zusätzlich der Block ab Z. 115 („whole-word choices are invariant to case and separators and preserve missing paths“), dessen Z. 130–131 für c(\"Amber\", \"Blue\") mit whole_word NULL oder FALSE einen Fehler und mit TRUE ein einzelnes NA erwarten. Nr. 3.4 nennt nur Z. 67; ohne Anpassung auch des Blocks ab Z. 115 bleibt das Test-Gate rot. Die Anpassung ist von derselben Art wie die von Nr. 3.4 (die Stelle prüft danach das Ergebnis je Element); ob das ADR von PLAN-REVIEW sie ausdrücklich nennt, entscheidet der Reviewer dort."
+    },
+    {
+      "id": "ACC-19",
+      "status": "Hinweis des Reviewers, nonblocking",
+      "ref": "§M4b Nr. 2.3 Z. 482: „Ist `json` gewählt und `field` belegt, braucht der Aufruf jsonlite und endet ohne das Paket mit einem Fehler, der es nennt (wie `parse_json_field()`).“; Tests und Prüfzeit Z. 509: „`print()` für das Ergebnis von `msa_parse_sensitivity()` hat Unit-Tests“",
+      "kind": "Hinweis",
+      "owner": "Builder",
+      "blocking_builder": false,
+      "note": "Ohne Abnahmetest, Beleg durch Unit-Tests des Builders: der Fehler von parse_lenient() ohne jsonlite (ein fehlendes Paket lässt sich im Abnahmelauf nur mit einer Annahme darüber nachbilden, wie die Umsetzung es prüft, etwa requireNamespace() wie in tests/testthat/test-parser-properties.R:59), print() des Ergebnisses von msa_parse_sensitivity() (Z. 509) und die Dokumentation (Code-Review)."
+    },
+    {
+      "id": "ACC-20",
+      "status": "Hinweis des Reviewers, nonblocking",
+      "ref": "§M4b, Tests und Prüfzeit Z. 510: „Kein Test dieses Meilensteins liest geschützte Dateien, baut das Paket oder rechnet eine Simulation.“",
+      "kind": "Hinweis",
+      "owner": "Builder, QA, Betreiber",
+      "blocking_builder": false,
+      "note": "Fünf Dateien test-m4b-1-values.R, test-m4b-2-equal-parsers.R, test-m4b-3-lenient.R, test-m4b-4-vectors.R und test-m4b-5-anchor-run.R mit 27 Tests und der Hilfsdatei setup-m4b.R; keine endet auf -build oder -sim, keine passt auf MUT_TEST_EXCLUDE, alle laufen je Mutant mit. Kein Test liest geschützte Dateien, baut das Paket oder rechnet eine Simulation; echte Fits nur in zwei Blöcken von K-M4b-2 mit type = \"numeric\" an einem Lauf von backend_mock() mit 32 Zeilen. An der Attrappe 2,4 s Testzeit für die 27 Tests, rund 4 s mit Laden des Pakets (R 4.6.1). Lokal: testthat::test_dir(\"tests/acceptance\", filter = \"m4b\", load_package = \"source\")."
+    },
+    {
+      "id": "ACC-21",
+      "status": "erledigt (Reviewer-Probe, 15.12.2026)",
+      "ref": "docs/01 §2 Nr. 1: „Ein Test zählt erst, wenn er ein falsches Ergebnis erkennen würde.“",
+      "kind": "Prüflauf",
+      "owner": "Reviewer",
+      "blocking_builder": false,
+      "note": "Lauf der Abnahmetests ohne Git-Kommando: Paketkopien (DESCRIPTION, NAMESPACE, R, inst, tests, data) unter /tmp, git cat-file aus den Git-Objekten nachgebildet (jedes Objekt gegen seine SHA-1 geprüft, andere git-Befehle abgeschaltet), Anker und docs aus dem Repo (REPO_ROOT), Paket über pkgload::load_all(). Heutiger Stand (Arbeitsbaum bei cd6928b; R/parse.R gleich 0.3.0 nach ANK-38), die fünf Dateien von M4b mit den zwei Dateien von M4p: 39 Tests in 10,7 s, 24 rot (21 mit fehlgeschlagenen Erwartungen, 3 mit Fehler), 162 fehlgeschlagene Erwartungen, 0 übersprungen; davon M4b 22 von 27 rot (73 fehlgeschlagene Erwartungen) und von M4p genau die zwei angepassten Blöcke (89), die übrigen zehn Tests von M4p grün. Rot: K-M4b-1, K-M4b-2 und K-M4b-5 ohne msa_parse_sensitivity(); K-M4b-3 ohne parse_lenient() (Signatur, 160 Befunde auf der Fallliste, 28 zu den Eingaben); K-M4b-4 an Vektoren der bestehenden Parser (169 Befunde, das Verhalten nach §M4b Nr. 3.1) und ohne parse_lenient(); M4p-1 und M4p-2 an den Paaren (Fehler „'length = 2' in coercion to 'logical(1)'“ oder ein einzelnes NA). Grün, weil sich dort nichts ändert: K-M4b-3 die Eigenschaften der Fallliste mit der Mini-Referenz (prüft den Anker) und „nie Vorgabe“ (Nr. 2.6); K-M4b-4 die Signaturen und NULL, Länge 0 und Länge 1 gegen 0.3.0; K-M4b-5 der Aufbau des Laufs der Fallliste mit msa_run(). Attrappe (Paketkopie unter /tmp mit R/zzz-mock-m4b.R: die vier Parser mit Ergebnis je Element, parse_lenient() nach §M4b Nr. 2 und msa_parse_sensitivity() nach Nr. 1, beide exportiert): 39 Tests, alle grün, 11,6 s; die 27 Tests von M4b 2,4 s Testzeit, rund 4 s mit Laden des Pakets. 53 verfälschte Varianten der Attrappe sind jede an mindestens einem Test rot. Vektoren und 0.3.0 (K-M4b-4, M4p): Vektoren wie bisher; nur die erste Warnung eines Vektors; Namen der Elemente behalten; parse_identity() ohne Entfernen des Leerraums; parse_number() gibt für NULL, Länge 0 und NA ein logisches NA; parse_lenient() gibt für NULL und Länge 0 ein logisches NA; parse_lenient() liest von einem Vektor nur das erste Element; parse_choice() mit einem weiteren Argument. parse_lenient() (K-M4b-3, meist auch K-M4b-4 und K-M4b-5): field ungeprüft; Synonyme mit case nicht ohne Rücksicht auf Groß- und Kleinschreibung geprüft; Block ohne schließende Zeile gelesen; letzter statt erster Block; eingerückte Zäune als Zäune; Leerraum auch vor fences entfernt; Leerraum nur vor fences und json entfernt; Feldname ohne Rücksicht auf Groß- und Kleinschreibung; ein späteres Objekt mit dem Feld gelesen; Zahlen als Feldwert verworfen; json vor fences; Regeln in der übergebenen Folge; Teilstringsuche; Stufen als Muster; Synonyme immer ohne Rücksicht auf Groß- und Kleinschreibung; eine Funktion des Pakets ruft parse_lenient() auf; parse_lenient() als Vorgabewert einer Funktion; msa_run() mit parse = parse_lenient. Neuparsung (K-M4b-1): runs ohne response nicht abgewiesen; Fehler ohne die fehlenden Kennungen; Fehler bei Kennungen außerhalb des Laufs; error \"\" als belegt; Parser auch für Zeilen mit Fehler aufgerufen; bei Listen je prompt_id immer der erste Parser; Warnungen weitergereicht; Aufrufe mit Warnung statt Warnungen gezählt; erstes Element statt NA bei einem Ergebnis der Länge 2 oder mehr; format() statt as.character(); Wertespalten in Zahlen umgewandelt; $values nach item_id sortiert; msa_failures() mit Vorgaben; ohne refusal_patterns; ohne levels; mit Zerlegung; Parser als Zeilennamen statt Spalte parser in $counts; Fit auch ohne type. $resolved und $grr (K-M4b-2, K-M4b-5): Zeile auch für den Bezug; resolved zählt alle Aufrufe mit ok; prop_resolved 0 statt NA; new_failures nur parse_error; changed_values zählt alle Aufrufe mit ok unter beiden; `...` nicht an msa_fit(); levels nicht an msa_fit(); type immer numeric; Fehlerobjekt statt Fehlertext. Im ersten Durchgang überlebten zwei Varianten (Wertespalten in Zahlen umgewandelt; $values nach item_id sortiert); dafür kamen der Lauf von backend_mock() und die umgekehrte Zeilenfolge in K-M4b-1 dazu. Zwei weitere (eingerückte Zäune; Leerraum vor fences entfernt) überlebten ohne die Fälle c44 und c45; dafür kamen diese zu ANK-99. Die vier letzten (nie Vorgabe dreifach, Signatur) zeigen, dass die am heutigen Stand grünen Blöcke zu Nr. 2.6 und Nr. 3.5 einen Fehler erkennen. Kollaterallauf gegen Produkt und Attrappe über alle Testdateien, die einen der vier Parser oder parse_by_prompt nennen (Stand der M4b-Tests vor den letzten Ergänzungen; die Attrappe danach nur um Schalter für Verfälschungen erweitert): tests/acceptance m2-, m3d-, m4a-, m4p- und m4b- (194 Tests, je rund 15 min): außerhalb von M4b und den zwei angepassten Blöcken von M4p ändert die Attrappe kein Ergebnis, alle grün; tests/testthat (sieben Dateien, 34 Tests): Produkt 33 grün und einer übersprungen (ellmer fehlt), Attrappe zwei Blöcke von test-parser-transitions.R rot (ACC-18); tests/fuzz (m3d, m4p; 5 Tests): Produkt grün, Attrappe genau die zwei Dateien von §M4b Nr. 3.4 rot ([QA-PENDING], ACC-18); tests/e2e (m3d, m4p, m4q; 9 Tests): beide grün. Die Warnung „Ambiguous number response“ in test-m3d-qa-fuzz.R entsteht in beiden Läufen und ist kein Fehlschlag. Bestätigungslauf mit dem Endstand der Testdateien und Anker unmittelbar vor dem Löschen der Proben: Produkt wie oben, Attrappe 39 Tests grün; die 49 übrigen Verfälschungen im Endlauf davor (197 s) je rot, der unverfälschte Stand dort 0 rot. Alle Proben liegen unter tests/acceptance/.probe-m4b/ und /tmp und sind nach der Phase gelöscht."
+    }
+  ]
+}

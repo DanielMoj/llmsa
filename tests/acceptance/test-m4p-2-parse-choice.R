@@ -124,10 +124,17 @@ test_that("K-M4p-2: whole_word passed by position, by name or through do.call() 
   }
 })
 
-test_that("K-M4p-2: inputs of length other than one and missing values behave as in v0.2.0 in each variant, without warning (Nr. 2.5; ankerRef: ANK-69, ANK-35)", {
+# Adapted in ACCEPTANCE M4b (docs/05 §M4b Nr. 3.4, ADR-069 Nr. 3 and Nr. 11): the
+# inputs of length 2 expect the result per element, each element as in the
+# other blocks of this file (the value of v0.2.0 in the mode of the variant, one
+# warning per element where both modes differ, only without whole_word); a pair
+# whose elements differ between the modes is added. NULL, length 0 and missing
+# values stay checked against v0.2.0.
+test_that("K-M4p-2: NULL, length 0 and missing values behave as in v0.2.0 in each variant, without warning; inputs of length 2 give the result per element (Nr. 2.5; §M4b Nr. 3.4; ankerRef: ANK-69, ANK-35)", {
   classes <- acc_m2_classes()
   aliases <- acc_m2_aliases()
-  inputs <- list(NULL, character(), c("Benign", "Pathogenic"), c(NA, "benign"), c("likely benign", "VUS"), NA_character_, NA)
+  inputs <- list(NULL, character(), NA_character_, NA)
+  pairs <- list(c("Benign", "Pathogenic"), c(NA, "benign"), c("likely benign", "VUS"), acc_m4p_2_fixed[2:3])
   v020 <- acc_m4p_v020()
   reference <- list(substring = v020$parse_choice(classes, as.list(aliases)),
                     word = v020$parse_choice(classes, as.list(aliases), whole_word = TRUE))
@@ -148,5 +155,19 @@ test_that("K-M4p-2: inputs of length other than one and missing values behave as
       }
       expect_identical(got$warnings, character(), label = sprintf("%s: warnings", label))
     }
+    for (x in pairs) {
+      sub <- lapply(x, reference$substring)
+      word <- lapply(x, reference$word)
+      want <- if (v == "true") word else sub
+      warnings <- if (v == "default") sum(!mapply(identical, sub, word)) else 0L
+      got <- acc_m3a_conditions(f(x))
+      label <- sprintf("%s, input %s", acc_m4p_2_variants[[v]], paste(deparse(x), collapse = ""))
+      expect_false(acc_m4p_is_error(got$value),
+                   label = sprintf("%s: no error (%s)", label, if (acc_m4p_is_error(got$value)) conditionMessage(got$value) else "ok"))
+      expect_identical(got$value, unname(do.call(c, want)), label = sprintf("%s: value per element", label))
+      expect_identical(length(got$warnings), as.integer(warnings), label = sprintf("%s: one warning per element where the modes differ", label))
+    }
   }
+  # the added pair differs between the modes in both elements (test parameter)
+  expect_true(all(!mapply(identical, lapply(acc_m4p_2_fixed[2:3], reference$substring), lapply(acc_m4p_2_fixed[2:3], reference$word))))
 })
