@@ -1,30 +1,39 @@
 {
   "milestone": "M4b",
   "phase": "code",
-  "round": 1,
-  "verdict": "REWORK",
-  "blocking": [
-    {
-      "id": "E1",
-      "ref": "Gate tests r1 (gate-tests.log Z. 2093-2120, Wiederholung Z. 2937-2963); K-M2-1 (tests/acceptance/test-m2-1-items.R:238, :243); ADR-075 Nr. 8.8",
-      "note": "K-M2-1 ist rot: data-raw/make_items_ap1.R:18 lädt mit sys.source() nur utils.R, backends.R, parse.R und acmg.R. Die Parser in R/parse.R rufen seit M4b parse_vector() auf, das in R/parse-lenient.R:2-5 steht. Der Parser aus acmg_parser() (parse_choice(..., whole_word = TRUE), R/acmg.R:149) endet deshalb mit \"could not find function \\\"parse_vector\\\"\", das Skript mit Exit 1; items.csv und pilot.csv entstehen nicht. Kein [QA-PENDING] (ADR-075 Nr. 8.8 nennt nur tests/fuzz/test-m3d-qa-fuzz.R und tests/fuzz/test-m4p-qa-fuzz.R) und kein [INFRA]. Abhilfe im Builder-Territorium (data-raw/**, AGENTS.md Z. 138): \"parse-lenient.R\" in die Liste von Z. 18 aufnehmen, etwa c(\"utils.R\", \"backends.R\", \"parse.R\", \"parse-lenient.R\", \"acmg.R\"); die Reihenfolge spielt keine Rolle (ADR-075 Nr. 8.2). Nachgewiesen in REVIEW r1, Prüflauf B: unverändert Exit 1 mit demselben Fehler; mit der Zeile Exit 0, items.csv (SHA-256 2b9f56914b402215...) und pilot.csv (6690501d9a6725a0...) bytegleich mit inst/extdata/items_ap1_2026-10-24/. parse_vector() nach R/parse.R zu verschieben, behöbe den Fehler auch, widerspräche aber AGENTS.md Z. 150. Beleg in REWORK-NOTES.md: tests/acceptance/test-m2-1-items.R grün."
-    }
-  ],
+  "round": 2,
+  "verdict": "PASS",
+  "blocking": [],
   "nonblocking": [
     {
+      "id": "E1",
+      "ref": "Gate tests r1 und r2 (gate-tests.log r2 Z. 2091-2103); K-M2-1 (tests/acceptance/test-m2-1-items.R:238, :243); ADR-075 Nr. 8.8",
+      "note": "Erledigt im Rework r2: data-raw/make_items_ap1.R:18 lädt jetzt auch parse-lenient.R (genau diese Zeile; Commit 6647ed7 ändert sonst nur PROGRESS.md und REWORK-NOTES.md). K-M2-1 ist im tests-Gate r2 grün (149 Erwartungen, 139,3 s): Das Skript erzeugt items.csv und pilot.csv in einer Paketkopie bytegleich zu inst/extdata/items_ap1_2026-10-24/ (SHA-256), ohne ../quellen/daten/ endet es benannt. Kein anderes Skript lädt einzelne Dateien aus R/ (REVIEW r2, Prüflauf E). Alle fünf Testordner ohne Fehlschlag."
+    },
+    {
       "id": "E2",
-      "ref": "mutgate M4b r1 (pass, 89,86; reports/mutation/mutation.json); docs/05 §M4b Nr. 1.2, Nr. 2.2 (a), Nr. 2.3; ADR-075 Nr. 5; BL-183 Nr. 1 und 2",
-      "note": "Testlücken in neuem Code; das Produkt verhält sich richtig (REVIEW r1, Prüflauf D). Nicht äquivalent mit Spec-Bezug: R/parse-lenient.R:62:45 <non-empty string> → \"\" (collapse; ein Codeblock, dessen Zeilen erst ohne Umbruch eine Stufe ergeben, ergäbe eine Stufe statt NA); R/parse-lenient.R:31:54 || → && (benanntes Zeichen-Array oder Umgebung als aliases würde angenommen); R/parse-sensitivity.R:107:54 || → && (Liste je prompt_id mit fehlendem Namen, die alle Kennungen abdeckt); :107:26 und :107:41 || → && (Umgebung mit Funktionen je prompt_id; bei :107:41 auch eine Liste ohne Namen an einem Lauf ohne Zeilen). Dazu FALSE → TRUE (call.) an R/parse-lenient.R:15, :20, :24, :37, :42 und R/parse-sensitivity.R:88, :94, :99, :110:111 sowie neun Meldungsteile ohne Vertragswirkung an R/parse-sensitivity.R:91, :101, :109 (zweimal), :110 (dreimal), :113, :116. Abhilfe nur in Tests; nicht im Rework, weil mutgate grün ist (orchestrator/prompts/60-rework.md Z. 7). Kein späterer Meilenstein von Block 1 ändert die Parserdateien: Betreiber-Commit oder Plan nach Block 1."
+      "ref": "mutgate M4b r2 (pass, 89,86; reports/mutation/mutation.json); docs/05 §M4b Nr. 1.2, Nr. 2.2 (a), Nr. 2.3; ADR-075 Nr. 5; BL-183 Nr. 1 und 2",
+      "note": "Unverändert seit Runde 1: dieselben 23 nicht äquivalenten Überlebenden in neuem Code, das Produkt verhält sich richtig. Mit Spec-Bezug: R/parse-lenient.R:62:45 <non-empty string> → \"\" (collapse); R/parse-lenient.R:31:54 || → &&; R/parse-sensitivity.R:107:26, :107:41, :107:54 je || → &&. Dazu neun FALSE → TRUE (call.) und neun Meldungsteile <non-empty string> → \"\" wie REVIEW r1. Abhilfe nur in Tests; nicht im Rework, weil mutgate grün ist. Betreiber-Commit oder Plan nach Block 1."
     },
     {
       "id": "E3",
-      "ref": "mutgate M4b r1; R/parse.R:224, :257, :279; BL-183 Nr. 3",
-      "note": "Vorbestehend auf Zeilen, deren Text seit plan/M4b gleich ist: R/parse.R:224:31 TRUE → FALSE (fixed in der Teilstringsuche; Stufen oder Synonyme mit +, . oder ( prüft kein Test); :257:18 FALSE → TRUE (Startzustand escaped; wirkt bei leerer erster Zeichenkette des Objekts, etwa {\"\": 1, \"class\": \"VUS\"}); :279:65 NA_character_ → NA (Rückgabe des Warnungszweigs; kein Test löst im Rumpf eine Warnung aus). Die übrigen 13 Überlebenden in R/parse.R sind äquivalent oder ohne Wirkung. Keine Maßnahme im Rework."
+      "ref": "mutgate M4b r2; R/parse.R:224, :257, :279; BL-183 Nr. 3",
+      "note": "Unverändert, vorbestehend auf Zeilen, deren Text seit plan/M4b gleich ist: R/parse.R:224:31 TRUE → FALSE (fixed in der Teilstringsuche), :257:18 FALSE → TRUE (Startzustand escaped), :279:65 NA_character_ → NA (Warnungszweig). Keine Maßnahme im Rework."
     },
     {
       "id": "E4",
-      "ref": "Ablauf; PROGRESS.md Z. 139; QA.md Z. 15-16; gate-tests.log im Commit b6473e1 Z. 2111-2136; BL-184",
-      "note": "K-M2-1 war schon im tests-Gate nach BUILD rot, mit demselben Fehler (REVIEW r1, Prüflauf C). Der Builder ließ eine Auswahl der Abnahmetests ohne m2-1 laufen (PROGRESS.md Z. 139). QA.md Z. 15 nennt nur die erwarteten [QA-PENDING]-Fehlschläge; Z. 16 führt man/msa_failures.Rd, man/msa_run.Rd und vignettes/llm-stability.Rmd als Produktdiff, die seit plan/M4b unverändert sind. mutgate sieht K-M2-1 nicht (MUT_TEST_EXCLUDE enthält m2-[0-9]). Keine Maßnahme für den Builder außer E1; Betreiber: Lehre in orchestrator/LESSONS.md (BL-184)."
+      "ref": "Ablauf; BL-184; QA.md Z. 15-16; REWORK-NOTES.md Z. 48-75",
+      "note": "Für M4b erledigt durch E1; der Builder hat die ganze Abnahmedatei K-M2-1 laufen lassen. Offen bleiben die Lehre in orchestrator/LESSONS.md (Betreiber, BL-184 (a) und (b)) und die Korrektur von QA.md Z. 15-16 (QA)."
+    },
+    {
+      "id": "E5",
+      "ref": "R/parse.R:110-113; man/parsers.Rd:145-148; docs/05 §M4b, Dokumentation Z. 500; BL-185",
+      "note": "Im Beispiel von ?parsers zeigt der jsonlite-Block nur das Ergebnis des letzten Ausdrucks. Seit M4b steht das Beispiel zu parse_lenient() mit json im selben if-Block wie parse_json_field(\"class\")(...); dessen Ergebnis \"VUS\" wurde bis 0.3.0 gedruckt und bleibt jetzt unsichtbar, auch auf der Referenzseite (REVIEW r2, Prüflauf C). Kein Spec-Verstoß, das verlangte Beispiel zu json ist da. Abhilfe: zwei getrennte if-Blöcke oder print() um beide Aufrufe, danach man/parsers.Rd neu erzeugen; zusammen mit BL-183."
+    },
+    {
+      "id": "E6",
+      "ref": "[INFRA] PROGRESS.md M4b BUILD r1 (M4b-BUILD-INFRA-01); REWORK-NOTES.md Z. 87-94; BL-86",
+      "note": "Unverändert: Die Builder-Sandbox sperrt lokale Sockets (QA-M3d-E2E-2, tests/e2e/test-m3d-qa-e2e.R:180, :231, httr2::req_dry_run()), lokale Paketchecks melden \"Unable to verify current time\". Im tests-Gate r2 sind m3d-qa-e2e (91 Erwartungen, Z. 3086) und K-M3d-6 (52, Z. 2677) grün; im lint-Gate r2 ist die Zeitprüfung OK (Z. 40, 133). Nonblocking für den Builder; Stand bei BL-86."
     }
   ]
 }
