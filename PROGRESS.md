@@ -1,5 +1,308 @@
 # PROGRESS — Langzeitgedächtnis des Builders
 
+## M4b — BUILD, Runde 1 (15.12.2026)
+
+Der freigegebene PLAN ist mit ADR-074 und den verbindlichen Ergänzungen
+aus ADR-075 umgesetzt. PLAN-REVIEW und `verdict-plan.json` lauten PASS;
+für M4b gibt es weder PLAN-UPDATE noch ARBITER. Keine Planabweichung,
+kein neues Builder-ADR und keine neu entdeckte Vertragslücke. Die
+folgenden Ergebnisse sind lokale BUILD-Belege, kein Gate-Verdict.
+
+### Umsetzung und Antworten auf PLAN-REVIEW
+
+- `R/parse-sensitivity.R`: `msa_parse_sensitivity()` liest jede lesbare
+  Antwort je Parser genau einmal, zählt und muffelt Parserwarnungen,
+  übernimmt die Wertumwandlung von `msa_run()` und delegiert die
+  Einstufung an `msa_failures(decompose = FALSE)`. Schlüsseltypen,
+  Zeilenfolge, zusätzliche Spalten und Attribute bleiben erhalten.
+  Geplante `not_run`-Zeilen zählen in `failures`/`counts`, nicht in
+  `values`. Der Vergleich zählt ausschließlich die vereinbarten
+  Codeübergänge und gespeicherten Texte. Optionale Fits reichen `...`
+  durch; Fehler aus Fit oder GRR werden als Text gespeichert, weitere
+  Parser werden weiter ausgewertet. Die S3-Druckmethode zeigt die
+  gespeicherten Tabellen ohne erneutes Parsen oder Fitten.
+- `R/parse-lenient.R`: `parse_lenient()` prüft die Konfiguration beim
+  Erzeugen und führt Zäune, JSON-Feld, ASCII-Randbereinigung, Stufen-
+  und Synonymvergleich in der festen Reihenfolge aus. JSON verwendet
+  `parse_json_field()`. Kein Produktpfad wählt den toleranten Parser
+  automatisch. Der gemeinsame interne Vektorhelfer verkettet ab
+  Länge zwei die Skalaraufrufe auf `text[i]` ohne Ergebnisnamen.
+- `R/parse.R`: ausschließlich Anschluss der bisherigen Skalarpfade an
+  diesen Helfer und Erweiterung der gemeinsamen Hilfe. Bestehende
+  Formals, Vorgaben, skalare Extraktionsalgorithmen und
+  Übergangswarnungen bleiben erhalten.
+- Vier neue Unit-/Property-Testdateien mit 26 Blöcken decken
+  Eingabefehler, Regeln, Warnungsobjekte, Skalar-/Vektorbeziehungen,
+  Neuparsung, Statusübergänge, Attribute, leere Läufe, Druck und Fits
+  ab. Die beiden freigegebenen Vektorblöcke in
+  `test-parser-transitions.R` folgen jetzt der Skalarverkettung.
+  Andere bestehende Unit-Erwartungen wurden nicht angepasst.
+- Roxygen erzeugt `NAMESPACE`, `man/parsers.Rd` und
+  `man/msa_parse_sensitivity.Rd`; NEWS beschreibt die zwei Exporte und
+  die sofortige Vektorkorrektur. Der pkgdown-Referenzindex enthält die
+  Sensitivitätshilfe und deckt `parse_lenient` über `parsers` ab.
+
+| Befund/Vorschlag | Umsetzung und Beleg |
+| --- | --- |
+| E1 / P-M4b-01 | `rules = NULL` und doppelte Regeln enden vor dem Parsen mit einem Fehler, der `rules` nennt; `character()` ist zulässig. Unit-Test in `test-parse-lenient.R`. |
+| E2 | `type` akzeptiert nur NULL oder einen exakten Typnamen; ungültige Werte scheitern vor dem ersten Parseraufruf. Tests prüfen auch Fehler aus beiden Stufen von `msa_grr(msa_fit(...))`, Fortsetzung und unveränderte Fitbedingungen. |
+| E3 | Promptlisten benötigen eindeutige, belegte Namen und Funktionen. Diagnose nennt den Parser und alle fehlenden Promptkennungen; zusätzliche Kennungen sind zulässig. Unit-Test in `test-parse-sensitivity.R`. |
+| E4 | Importierte `status`-/`status_detail`-Spalten bleiben erhalten. Hilfe und Test erläutern die beibehaltene Einstufung, den Fehler bei importiertem `ok` ohne Wert und das Entfernen beider Spalten zur Neueinstufung. |
+| E5 | Das Sensitivitätsbeispiel verwendet einen kleinen Datenrahmen ohne `meta`. JSON-Beispiele und abhängige Tests sind geschützt; beide Paketchecks bestehen auch ohne Suggests. |
+| P-M4b-02 | Zeichengleicher Stufentreffer geht vor dem ersten Treffer ohne Beachtung der Groß-/Kleinschreibung; eigener Test mit unterschiedlich geschriebenen Stufen. |
+| P-M4b-03 | Ein Parser darf `rep` heißen. Wertespalten werden nach Position gebaut; Schlüssel bleiben erhalten. Hilfe nennt Position `5 + k`; Unit-Test prüft den Namenskonflikt. |
+
+BL-143 ist im Builder-Territorium durch die Vektorkorrektur bearbeitet;
+die dazugehörigen QA-Stellen bleiben QA-PENDING (unten). BL-158 ist
+durch `Own-output contract`-Kennzeichnung beider eigenen Warntexte
+und Prüfung ihrer `conditionCall() == NULL` bearbeitet. BL-57 wird
+eingehalten: alte Signaturen/Vorgaben sind belegt, ANK-02 unverändert.
+Die übrigen Backlog-Dispositionen des freigegebenen Plans bleiben
+gültig; `BACKLOG.md` wurde nicht geschrieben. BL-138 bleibt der
+Drei-System-/pkgdown-Nachweis des Betreibers nach DONE.
+
+### Prüfumgebung und tatsächliche Befehle
+
+Arbeitsverzeichnis für Sicherung, Quellkopien, Skripte und vollständige
+Logs: `/tmp/llmsa-m4b-build-r1-pargf119` (unten `$M4B_BUILD_DIR`).
+`before/` enthält den unveränderten Vor-BUILD-Stand; vorab wurden
+572 Dateihashes erfasst. `source/` ist die Prüfkopie ohne `.git` und
+Schlüsseldateien. `run-suite.R` setzt REPO_ROOT auf das Repository,
+NOT_CRAN=true und TZ=Europe/Berlin, verwendet
+`testthat::test_dir(load_package = "source")`, speichert Ergebnisse
+als RDS/CSV unter `logs/` und endet bei Fehlern/Fehlschlägen mit Exit 1.
+Abnahmetests und deren Helfer werden unverändert geladen.
+
+Ausgeführt, jeweils Exit 0:
+
+```sh
+M4B_BUILD_DIR=/tmp/llmsa-m4b-build-r1-pargf119
+Rscript --vanilla orchestrator/lib/r-deps.R --check-only
+Rscript --vanilla "$M4B_BUILD_DIR/run-suite.R" "$M4B_BUILD_DIR/source" tests/testthat '^(parse-sensitivity(-grr)?|parse-lenient|parser-vectors|parser-transitions|parser-properties|parsers)$' targeted-unit-r2
+Rscript --vanilla "$M4B_BUILD_DIR/run-suite.R" "$M4B_BUILD_DIR/source" tests/testthat '' unit-full
+Rscript --vanilla "$M4B_BUILD_DIR/run-suite.R" "$M4B_BUILD_DIR/source" tests/acceptance '^m4b-(1|2|3|5)-' acceptance-m4b-r1
+Rscript --vanilla "$M4B_BUILD_DIR/compare-parsers.R"
+Rscript --vanilla "$M4B_BUILD_DIR/api-docs-check.R"
+```
+
+Echte Abschlussoutputs (`deps-check.log`, `targeted-unit-r2.log`,
+`unit-full.log`, `acceptance-m4b-r1.log`, `compare-parsers.log`,
+`api-docs-check.log`):
+
+```text
+r-deps: pass — 32 Anforderungen erfüllt (R 4.6.1)
+targeted-unit-r2: 39 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 1503 passed expectations; elapsed 3.279 s
+unit-full: 525 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 1 skips; 13798 passed expectations; elapsed 140.493 s
+acceptance-m4b-r1: 22 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 205 passed expectations; elapsed 3.087 s
+ANK-38: saved pre-build file verified by size and SHA-256.
+Existing parser formals preserved: 4.
+Scalar comparisons against 0.3.0 (values, warning and message objects): 923 passed.
+Vector comparisons (unnamed values, types, length and condition order): 240 passed.
+ANK-02: 22 exports and 108 ordered argument defaults preserved.
+Export delta: msa_parse_sensitivity and parse_lenient only; S3 print method registered.
+Reference index: msa_parse_sensitivity -> msa_parse_sensitivity.
+Reference index: parse_lenient -> parsers.
+Both help topics are present in the installed package.
+```
+
+Der einzige Skip im vollständigen Unit-Lauf ist der bestehende
+Negativtest `test-backends.R:32`: ellmer ist installiert. Kein neuer
+Test wurde in diesem Modus übersprungen. Die M4b-Abnahmeauswahl
+deckt K-M4b-1, -2, -3 und -5 ab, darunter alle 720 ANK-99-Werte in
+beiden Regelfolgen und die unabhängigen Nachzählungen des Ankerlaufs.
+
+Die zusätzliche K-M4b-4-Gegenprüfung lädt mit `sys.source()` die vor
+BUILD gesicherte `parse-v030.R`: 10 115 Bytes, SHA-256
+`3bca57cfee3ab3e9cf5c94adcfcd7852dfff8f90d009bab9bd8fbf44eafdf622`,
+vor dem Laden erneut gegen ANK-38 geprüft. Verglichen wurden 13 alte
+Parservarianten auf 71 Skalarfällen sowie 16 Varianten einschließlich
+des neuen Parsers auf 15 Vektoren, auch mit Zahlen/Faktoren. Das ist
+ein eigener gitfreier Beleg und **kein ausgeführter formaler
+K-M4b-4-Abnahmelauf**. Dessen historischer Helfer, die entsprechenden
+M4p-Tests und der historische Teil von K-M0-7 rufen intern Git auf
+und bleiben unverändert dem Orchestrator überlassen.
+
+Vor der Produktänderung scheiterten die neuen Tests an den fehlenden
+Exporten und am bisherigen Vektorverhalten (`baseline-new-tests.log`:
+31 Blöcke, 261 fehlgeschlagene Erwartungen, 22 Fehlerblöcke, Exit 1).
+Im ersten Implementierungslauf war eine neue synthetische Erwartung
+für `changed_values` falsch: Bei zwei geänderten gültigen Zeilen muss
+die Zählung 2 statt 1 sein. Nach unabhängiger Prüfung der Eingabezeilen
+wurde ausschließlich diese neue Erwartung korrigiert; der Produktcode
+war hier bereits richtig. `targeted-unit-r1.log` dokumentiert den einen
+Fehlschlag, der oben gezeigte zweite Lauf den vollständigen Erfolg.
+
+Die zusätzliche Regression K-M2-3/K-M3d-2/M4a lief mit folgendem
+unveränderten Testaufruf und endete mit Exit 0:
+
+```sh
+Rscript --vanilla "$M4B_BUILD_DIR/run-suite.R" "$M4B_BUILD_DIR/source" tests/acceptance '^(m2-3-|m3d-2-|m4a-|m4b-(1|2|3|5)-)' acceptance-regression
+```
+
+Echter Abschlussoutput aus `acceptance-regression.log`:
+
+```text
+acceptance-regression: 72 blocks; 0 failed expectations; 0 error blocks; 6 warnings; 0 skips; 1164 passed expectations; elapsed 551.321 s
+```
+
+Die sechs gemeldeten Warnungen stammen aus dem Aufruf des impliziten
+Kategorieparsers in `test-m2-3-prompts-parser.R:57`: `Ambiguous
+category response: the whole_word default will change to TRUE in
+version 0.4.0` (vollständiger Meldungstext im Log). Sie wurden nicht
+unterdrückt. Die Regression enthält den vollständigen Mock-Store-Lauf
+mit beiden Hauptblöcken, Robustheit, Pilot, Wiederholung und separatem
+Gesamtlauf sowie alle 39 M4a-Abnahmeblöcke. Kein echter Backendaufruf.
+
+Verwendet wurden ausschließlich die vorhandenen Abhängigkeiten,
+unter anderem lme4 2.0.6, Matrix 1.7.4, ordinal 2026.7.26,
+jsonlite 2.0.0, testthat 3.3.2, pkgload 1.5.3, roxygen2 8.1.1,
+rmarkdown 2.32 und knitr 1.52. Keine Installation oder Aktualisierung
+von Abhängigkeiten; nur das eigene Paket wurde unter `/tmp`
+installiert. DESCRIPTION, Version 0.3.0.9000 und toolchain.json
+bleiben unverändert. Der neue synthetische numerische Mocklauf
+verwendet Seed `20261215L` und vergleicht mit direkten Fits derselben
+Sitzung; keine eingefrorenen Fitwerte oder erfundenen Referenzen.
+
+### Paketbau, Dokumentation und Prüfzeit
+
+Roxygen lief auf einer temporären Kopie; der zweite Durchlauf
+reproduzierte NAMESPACE und beide Rd-Dateien bytegleich. Seine
+automatische Ergänzung von `Config/roxygen2/version` blieb ausschließlich
+in dieser Kopie. Der Paketbau verwendet die öffentlichen Dateien in
+`$M4B_BUILD_DIR/package/src`; Abnahmen, QA, Fixtures und der Harness
+werden nicht in das öffentliche Paket kopiert. Alle Vignetten wurden
+gebaut, ohne Netzabruf.
+
+Ausgeführt: `R CMD build src` im Verzeichnis
+`$M4B_BUILD_DIR/package` und `R CMD INSTALL --install-tests
+--library=lib llmsa_0.3.0.9000.tar.gz` dort, beide Exit 0.
+`build-final.log` endet mit:
+
+```text
+* creating vignettes ... OK
+* checking for LF line-endings in source and make files and shell scripts
+* checking for empty or unneeded directories
+* building ‘llmsa_0.3.0.9000.tar.gz’
+```
+
+Die beiden abschließenden Prüfungen liefen in den getrennten
+Verzeichnissen `package/check-normal-final` und
+`package/check-depends-final`, beide Exit 0:
+
+```sh
+env -u NOT_CRAN REPO_ROOT=/mnt/c/Users/Danie/dev/Llmsa/llmsa TZ=Europe/Berlin _R_CHECK_CRAN_INCOMING_REMOTE_=false R CMD check --as-cran --no-manual ../llmsa_0.3.0.9000.tar.gz
+env -u NOT_CRAN REPO_ROOT=/mnt/c/Users/Danie/dev/Llmsa/llmsa TZ=Europe/Berlin _R_CHECK_CRAN_INCOMING_REMOTE_=false _R_CHECK_DEPENDS_ONLY_=true _R_CHECK_FORCE_SUGGESTS_=false R CMD check --as-cran --no-manual ../llmsa_0.3.0.9000.tar.gz
+```
+
+Beide `00check.log` enden mit `Status: 2 NOTEs`, ohne ERROR oder
+WARNING. Die NOTEs sind `Version contains large components
+(0.3.0.9000)` und `Unable to verify current time.` Die Zeitprüfung
+wurde nicht abgeschaltet. Die Offline-Einstellung für CRAN-Incoming
+entspricht dem bestehenden lint-Prüfweg. Beispiele einschließlich
+`--run-donttest`, Unit-Tests und Neubau der Vignetten sind jeweils OK.
+
+Die neuen Blöcke und die beiden Beispielthemen wurden zusätzlich am
+installierten Paket ohne REPO_ROOT gemessen:
+
+```sh
+Rscript --vanilla "$M4B_BUILD_DIR/installed-check.R" full
+Rscript --vanilla "$M4B_BUILD_DIR/installed-check.R" budget
+```
+
+Echter Output (`installed-full-final.log`,
+`installed-budget-complete.log`), beide Exit 0:
+
+```text
+Installed full: 26 blocks; 0 failed expectations; 0 errors; 0 warnings; 0 skips; 628 passed expectations.
+Installed example parsers: 0.021 s.
+Installed example msa_parse_sensitivity: 0.009 s.
+Installed budget: 26 blocks; 0 failed expectations; 0 errors; 0 warnings; 9 skips; 136 passed expectations.
+Installed active new test blocks: 0.361 s.
+Installed examples plus active new test blocks: 0.391 s.
+```
+
+Nach den grünen Zeitmessungen erhielten die neuen Blöcke ab 0,05 s
+den in ADR-069 Nr. 6 vorgeschriebenen CRAN-Schutz, darunter sämtliche
+drei Fitblöcke. Ein schneller Block je neuem Export bleibt aktiv.
+Die neun geschützten Blöcke laufen mit NOT_CRAN=true vollständig;
+vorhandene Schutzregeln wurden nicht erweitert. Die finale Ergänzung
+eines solchen Schutzes ändert den vollständigen Unit-Pfad nicht;
+danach wurden die 26 neuen Blöcke am installierten Paket, die
+Prüfzeit und beide Paketchecks erneut geprüft.
+
+### Offene Übergaben: QA und Infrastruktur
+
+Die folgenden unveränderten QA-Dateien wurden ebenfalls ausgeführt.
+Alle drei Befehle enden mit Exit 1; sie werden nicht als grün erklärt:
+
+```sh
+Rscript --vanilla "$M4B_BUILD_DIR/run-suite.R" "$M4B_BUILD_DIR/source" tests/fuzz '^(m3d|m4p)-' qa-fuzz-pending
+Rscript --vanilla "$M4B_BUILD_DIR/run-suite.R" "$M4B_BUILD_DIR/source" tests/e2e '^(m3d|m4p|m4q)-' qa-e2e
+Rscript --vanilla "$M4B_BUILD_DIR/run-suite.R" "$M4B_BUILD_DIR/before" tests/e2e '^m3d-' baseline-qa-socket
+```
+
+```text
+qa-fuzz-pending: 5 blocks; 9 failed expectations; 0 error blocks; 1 warnings; 0 skips; 5189 passed expectations; elapsed 7.066 s
+qa-e2e: 9 blocks; 0 failed expectations; 1 error blocks; 0 warnings; 0 skips; 309 passed expectations; elapsed 11.132 s
+baseline-qa-socket: 3 blocks; 0 failed expectations; 1 error blocks; 0 warnings; 0 skips; 46 passed expectations; elapsed 3.255 s
+```
+
+- **M4b-BUILD-QA-01 — [QA-PENDING], nonblocking für BUILD.**
+  `ref`: docs/05 §M4b Nr. 3.4; ADR-074; ADR-075 Nr. 8.8.
+  Die neun roten Erwartungen liegen ausschließlich an den
+  freigegebenen QA-Vektorstellen:
+  `tests/fuzz/test-m3d-qa-fuzz.R:49,89` und
+  `tests/fuzz/test-m4p-qa-fuzz.R:155–156`. Sie erwarten noch skalare NA
+  beziehungsweise Fehler und keine Elementwarnungen. QA muss diese
+  Erwartungen an die Skalarverkettung anpassen. Die einzelne gemeldete
+  Warnung ist die bestehende Zahlen-Übergangswarnung in
+  `test-m3d-qa-fuzz.R:22`. Keine Änderung an QA-Dateien durch BUILD.
+- **M4b-BUILD-INFRA-01 — [INFRA], nonblocking für BUILD, BL-86.**
+  `ref`: `QA-M3d-E2E-2`, `tests/e2e/test-m3d-qa-e2e.R:180,231`.
+  Im aktuellen und im gesicherten unveränderten Ausgangsstand lautet
+  der Fehler `System failure for: socket() (Operation not permitted)`.
+  Er entsteht in `httr2::req_dry_run()` über `curl::curl_echo()` beim
+  Öffnen eines lokalen HTTP-Servers. Backendcode und Test sind
+  unverändert. Kein Scheinfix, keine Socket-/Berechtigungsumgehung;
+  der Test benötigt die dafür geeignete Betreiberumgebung.
+
+### Integrität und nächste Phasen
+
+Der Änderungsumfang bleibt auf die 14 freigegebenen BUILD-Pfade
+beschränkt. Abnahmetests, QA-Tests, Fixtures, Anker, installierte
+Validierungsressourcen, Specs, Verträge und Regeln wurden nicht
+geschrieben. Die bestehenden ANK-TOL-Kopien und alle vier Manifeste
+bleiben bytegleich; kein Erzeugerlauf und keine Golden-Änderung waren
+nötig. Ausgeführt, Exit 0:
+
+```sh
+python3 "$M4B_BUILD_DIR/verify-final.py"
+```
+
+Echter Output aus `verify-final.log`:
+
+```text
+Final changed/new files: 14, exactly the approved BUILD paths.
+Unchanged: tests/acceptance/ (119 files).
+Unchanged: tests/e2e/ (13 files).
+Unchanged: tests/fuzz/ (13 files).
+Unchanged: tests/fixtures/ (6 files).
+Unchanged: reference/anchors/ (68 files).
+Unchanged: inst/ (109 files).
+Unchanged: docs/ (84 files).
+Unchanged: contracts/ (2 files).
+Rules, backlog, dependencies, toolchain and build exclusions unchanged.
+All previous PROGRESS entries retained byte for byte.
+All final public changes are byte-identical to the built tarball.
+New public texts contain no workflow identifiers or role names.
+```
+
+Mutation der drei vollständigen R-Dateien, kumulative Gates,
+Territoriumsprüfung und Phasen-Commit bleiben beim Orchestrator;
+Mutation wie vorgegeben erst einmal nach QA. Keine Änderung an
+Gate-Auswahl, Schwellen, Ausschlüssen oder Orchestrator-Zustand,
+keine Git-Kommandos und keine Modell-/API-Aufrufe durch BUILD.
+
 ## M4a — REWORK, Runde 2 (13.12.2026)
 
 Antwort auf das Code-Review und Verdict aus Runde 1. Der einzige

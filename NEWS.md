@@ -1,5 +1,18 @@
 # llmsa (development version)
 
+* `msa_parse_sensitivity()` reads stored responses with several parsers without
+  making model calls or writing a store. It compares failure classifications,
+  resolved format errors, new failures and changed values, with optional
+  variance decompositions for each parser.
+* `parse_lenient()` is an explicitly selected category parser with four
+  independently selectable rules: code fences, JSON fields, case folding and
+  synonyms. Matching uses the entire extracted text and preserves the spelling
+  of the supplied scale labels.
+* All parsers now process vectors element by element, including their transition
+  warnings, and return unnamed results. Previously, inputs of length two could
+  raise an error, return a single `NA`, or return only the first element.
+  This correction takes effect immediately; `NULL`, length-zero and scalar
+  behavior and the defaults announced for version 0.4.0 are unchanged.
 * `msa_failures()` classifies executed and planned calls, separates content
   failures from backend errors, and reports an exact upper bound on the share
   of affected items. It also evaluates refusal detection against supplied

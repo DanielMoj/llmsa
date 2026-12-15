@@ -1,10 +1,15 @@
 parser_transition_conditions <- function(expr) {
   warnings <- messages <- character()
+  warning_calls <- list()
   value <- tryCatch(withCallingHandlers(expr,
-    warning = function(w) { warnings <<- c(warnings, conditionMessage(w)); invokeRestart("muffleWarning") },
+    warning = function(w) {
+      warnings <<- c(warnings, conditionMessage(w))
+      warning_calls[length(warning_calls) + 1L] <<- list(conditionCall(w))
+      invokeRestart("muffleWarning")
+    },
     message = function(m) { messages <<- c(messages, conditionMessage(m)); invokeRestart("muffleMessage") }),
     error = identity)
-  list(value = value, warnings = warnings, messages = messages)
+  list(value = value, warnings = warnings, messages = messages, warning_calls = warning_calls)
 }
 
 test_that("number stages distinguish complete expressions, signs and Unicode word boundaries", {
@@ -39,6 +44,7 @@ test_that("number stages distinguish complete expressions, signs and Unicode wor
 
 test_that("number warnings occur once on every differing call and never in the factory", {
   skip_in_cran_like_check()
+  # Own-output contract: the package's transition warning, not a reference value.
   message <- paste0('Ambiguous number response: the `ambiguous` default will change to "na" in version 0.4.0; ',
                     'use ambiguous = "first" to retain the first-number result.')
   for (decimal in c(".", ",")) {
@@ -53,6 +59,7 @@ test_that("number warnings occur once on every differing call and never in the f
           result <- parser_transition_conditions(parser(text))
           expect_identical(result$value, old)
           expect_identical(result$warnings, if (identical(old, safe)) character() else message)
+          expect_identical(result$warning_calls, rep(list(NULL), length(result$warnings)))
           expect_identical(result$messages, character())
         }
       }
@@ -64,7 +71,7 @@ test_that("number warnings occur once on every differing call and never in the f
   expect_error(parse_number(ambiguous = "unknown"), "warn.*na.*first")
 })
 
-test_that("number parsers preserve the old missing and vector input paths in every stage", {
+test_that("number parsers preserve missing inputs and parse vectors elementwise in every stage", {
   for (stage in c("na", "warn", "first")) {
     parser <- parse_number(ambiguous = stage)
     for (text in list(NULL, character(), NA, NA_character_)) {
@@ -72,7 +79,7 @@ test_that("number parsers preserve the old missing and vector input paths in eve
     }
     for (text in list(c("1", "2"), c(NA, "3"))) {
       result <- parser_transition_conditions(parser(text))
-      expect_s3_class(result$value, "error")
+      expect_identical(result$value, unname(vapply(text, parser, numeric(1))))
       expect_identical(result$warnings, character())
       expect_identical(result$messages, character())
     }
@@ -83,6 +90,7 @@ test_that("choice transition detection belongs to the factory and preserves both
   skip_in_cran_like_check()
   labels <- c("Benign", "Likely benign", "Pathogenic")
   aliases <- list(LB = "Likely benign")
+  # Own-output contract: the package's transition warning, not a reference value.
   warning <- paste0("Ambiguous category response: the `whole_word` default will change to TRUE in version 0.4.0; ",
                     "pass whole_word explicitly to select a matching mode.")
   texts <- c("benignity", "Benign or likely benign", "not pathogenic", "Likely benign", "[LB]", "unclassified")
@@ -94,6 +102,7 @@ test_that("choice transition detection belongs to the factory and preserves both
       got <- parser_transition_conditions(parser(texts[i]))
       expect_identical(got$value, substring[i])
       expect_identical(got$warnings, if (identical(substring[i], words[i])) character() else warning)
+      expect_identical(got$warning_calls, rep(list(NULL), length(got$warnings)))
       expect_identical(got$messages, character())
     }
   }
@@ -128,7 +137,7 @@ test_that("whole-word choices are invariant to case and separators and preserve 
       expect_identical(expect_no_condition(parser(text)), NA_character_)
     }
     got <- parser_transition_conditions(parser(c("Amber", "Blue")))
-    if (isTRUE(whole)) expect_identical(got$value, NA_character_) else expect_s3_class(got$value, "error")
+    expect_identical(got$value, c(parser("Amber"), parser("Blue")))
     expect_identical(got$warnings, character())
     expect_identical(got$messages, character())
   }

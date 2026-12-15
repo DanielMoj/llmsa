@@ -11,7 +11,9 @@ reference:
   - as_msa_runs
   - msa_counts
   - msa_failures
+  - msa_parse_sensitivity
   - backends
+  # parse_lenient shares the parsers help page.
   - parsers
 - title: Precision and accuracy
   contents:
