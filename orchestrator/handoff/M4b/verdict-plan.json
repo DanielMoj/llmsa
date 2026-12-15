@@ -1,0 +1,34 @@
+{
+  "milestone": "M4b",
+  "phase": "plan",
+  "round": 1,
+  "verdict": "PASS",
+  "blocking": [],
+  "nonblocking": [
+    {
+      "id": "E1",
+      "ref": "docs/05 §M4b Nr. 2.1 Z. 480; ACC-9; PLAN.md Z. 342 (P-M4b-01); R/failures.R:132–135; ADR-071 Nr. 8.10; ADR-075 Nr. 3.1",
+      "note": "Der Plan schlägt vor, rules = NULL wie die leere Menge zu behandeln und mehrfach genannte Regeln einmal anzuwenden. Mit einem mehrfachen Namen ist rules keine Teilmenge der vier Namen, und NULL ist kein Zeichenvektor; msa_failures() lehnt beides für by ab. NULL ließe sich zudem als Vorgabe lesen und ergäbe doch den strengen Bezug. ADR-075 Nr. 3.1: rules = NULL und mehrfach genannte Regeln sind benannte Fehler, die rules nennen; character() bleibt die leere Menge; andere Typen, NA und unbekannte Namen wie ACC-9. Kein Abnahmetest berührt die zwei Fälle; Unit-Test des Builders (ACC-22)."
+    },
+    {
+      "id": "E2",
+      "ref": "docs/05 §M4b Nr. 1.7 Z. 474; PLAN.md Z. 150–156; R/fit.R:193–195; ADR-075 Nr. 4",
+      "note": "Der Plan lässt die drei Typen zu, sagt aber nicht, was mit anderen Werten geschieht. An msa_fit() weitergereicht, nähme match.arg() \"num\" und den ganzen Vektor c(\"numeric\", \"ordinal\", \"binary\") als numeric an; ein unbekannter Typ endete in jedem Fit und stünde nach Nr. 1.7 als Fehlertext bei jedem Parser, ohne dass der Aufruf scheitert. ADR-075 Nr. 4: type ist NULL oder eine Zeichenkette gleich numeric, ordinal oder binary (ohne Teilübereinstimmung, ohne NA), sonst ein benannter Fehler, der type nennt, bevor ein Parser aufgerufen wird. Der Fehlertext nach Nr. 1.7 ist conditionMessage() des Fehlers aus dem ganzen Ausdruck msa_grr(msa_fit(...)) des Parsers. Unit-Tests (ACC-22)."
+    },
+    {
+      "id": "E3",
+      "ref": "docs/05 §M4b Nr. 1.2 Z. 469; ACC-2; PLAN.md Z. 122–126; R/run.R:54–61; ADR-075 Nr. 5",
+      "note": "Der Plan prüft die Namen der Liste parsers, nicht die Namen einer Liste je prompt_id. Mit einem doppelten Namen nähme [[ ohne Meldung die erste Funktion. ADR-075 Nr. 5: Eine Liste je prompt_id hat Namen, die weder fehlen noch leer sind und sich nicht wiederholen, und jedes Element ist eine Funktion, wie parse_by_prompt in msa_run(); sonst ein benannter Fehler mit dem Namen des Eintrags (fehlen Kennungen, auch mit ihnen). Jede von msa_run() angenommene Liste bleibt gültig. Unit-Test (ACC-22)."
+    },
+    {
+      "id": "E4",
+      "ref": "docs/05 §M4b Nr. 1.5 Z. 472 und Dokumentation Z. 499; §M4a Nr. 1.8 Z. 349; PLAN.md Z. 69–72 und 143–149; R/failures.R:293–294; ADR-075 Nr. 6",
+      "note": "Der Plan behält eine importierte Spalte status (richtig nach Nr. 1.5 und ACC-7), die geplante Hilfe sagt aber nicht, was daraus folgt: Solche Zeilen werden unter keinem Parser neu eingestuft, und ein Parser ohne belegten Wert auf einer Zeile mit importiertem ok lässt den ganzen Aufruf mit dem Fehler von msa_failures() enden. Das trifft etwa, wer $calls eines Ergebnisses von msa_failures() übergibt. ADR-075 Nr. 6: Verhalten unverändert; ?msa_parse_sensitivity nennt beides bei dem, was nicht neu gelesen wird, und dass man zum Neueinstufen status und status_detail vorher entfernt. Unit-Test (ACC-22)."
+    },
+    {
+      "id": "E5",
+      "ref": "Gate 20-lint (orchestrator/config.env:206); ADR-069 Nr. 6; ADR-071 Nr. 8.1; R/run.R:138–145; PLAN.md Z. 49 und 582–590; ADR-075 Nr. 7",
+      "note": "Der Plan schützt JSON-Beispiele, nicht den mittelbaren Bedarf: Läufe aus msa_run() mit backend_mock() tragen eine belegte Spalte meta (mit jsonlite als JSON, ohne als mock=TRUE), und msa_failures() verlangt dann jsonlite. Ein so gebautes Beispiel von msa_parse_sensitivity() endet im zweiten LINT-Lauf ohne Suggests mit einem Fehler. ADR-075 Nr. 7: Das Beispiel rechnet auf einem kleinen Datenrahmen ohne meta, entfernt meta oder läuft nur mit requireNamespace(\"jsonlite\", quietly = TRUE); ebenso Beispiele von parse_lenient() mit json und field; nicht übersprungene Blöcke, die jsonlite brauchen, beginnen mit skip_if_not_installed(\"jsonlite\")."
+    }
+  ]
+}
