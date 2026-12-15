@@ -1,5 +1,62 @@
 # PROGRESS — Langzeitgedächtnis des Builders
 
+## M4b — REWORK, Runde 2 (15.12.2026)
+
+Der einzige blocking-Befund E1 aus Code-Review Runde 1 ist im
+Produktcode behoben: `data-raw/make_items_ap1.R:18` lädt jetzt auch
+`parse-lenient.R`, damit der AP1-Parser seinen gemeinsamen Helfer
+`parse_vector()` findet. Genau diese Ladezeile ändert sich; der
+Parsercode und die eingefrorenen Dateien bleiben unverändert.
+
+Die Antworten auf E1 bis E4, Referenzen, vollständiger Prüfbefehl und
+echter Output stehen in `orchestrator/handoff/M4b/REWORK-NOTES.md`.
+ARBITER liegt für M4b nicht vor; LESSONS wurde gelesen. Kein neues
+ADR und keine MUT-EQUIV-Claims oder Approvals.
+
+- **E1:** vollständige unveränderte Abnahmedatei K-M2-1 grün,
+  einschließlich bytegleicher Neuerzeugung von `items.csv` und
+  `pilot.csv` sowie des Abbruchs ohne Quelldaten.
+- **E2/E3:** gemäß REVIEW weiter nonblocking in BL-183. mutgate r1
+  ist grün (89,86 bei verlangten 80); die Ausnahme für neue
+  Mutationstests greift nicht. Keine Teständerungen in dieser Runde.
+- **E4:** angenommen; der vollständige K-M2-1-Lauf schließt die Lücke
+  der bisherigen Builder-Prüfauswahl. Lehre in LESSONS und Korrektur
+  der QA-Darstellung sind OUT-OF-TERRITORY (Betreiber beziehungsweise QA).
+
+Ausgeführt mit `NOT_CRAN=true TZ=Europe/Berlin`:
+`testthat::test_dir("tests/acceptance", filter = "^m2-1-items$", load_package = "source", reporter = testthat::SummaryReporter$new(), stop_on_failure = TRUE)`
+über `Rscript --vanilla`, mit gezähltem Ergebnis und `/usr/bin/time`.
+Tatsächlicher Abschluss aus
+`/tmp/llmsa-m4b-rework-r2-s5cc6gll/acceptance-m2-1.log`, Exit 0:
+
+```text
+K-M2-1: 16 blocks; 0 failed expectations; 0 error blocks; 0 warnings; 0 skips; 149 passed expectations.
+K-M2-1 elapsed seconds: 143.77; exit: 0
+```
+
+Die SHA-256-Inventur (`python3
+/tmp/llmsa-m4b-rework-r2-s5cc6gll/verify-integrity.py`, Exit 0)
+meldet tatsächlich:
+
+```text
+Inventory: 2 changed baseline files, 1 new file, 0 removed files.
+Changed: PROGRESS.md, data-raw/make_items_ap1.R
+New: orchestrator/handoff/M4b/REWORK-NOTES.md
+Other baseline files byte-identical: 635/637.
+All previous PROGRESS entries retained byte for byte.
+```
+
+Alle 252 erfassten Testdateien und alle 109 Dateien unter inst/
+sind unverändert, ebenso R/, Anker, Verträge, Regeln und Gate-Dateien.
+
+Die maßgeblichen Gate-Fakten bleiben unverändert Runde 1:
+`tests = fail`, sieben andere Gates `pass`, kein `error`.
+Es gibt keinen aktuellen offenen INFRA-/QA-PENDING-Befund; die
+historischen BUILD-Hinweise sind im Handoff mit Log-Belegen als
+OUT-OF-TERRITORY eingeordnet. Der lokale Prüflauf ist kein Gate-Verdict.
+Vollständige Gates, Territoriumsprüfung, Phasen-Commit und Abnahme
+folgen durch Orchestrator und Reviewer. Keine Git-Kommandos.
+
 ## M4b — BUILD, Runde 1 (15.12.2026)
 
 Der freigegebene PLAN ist mit ADR-074 und den verbindlichen Ergänzungen

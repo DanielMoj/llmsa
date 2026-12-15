@@ -15,7 +15,7 @@ main <- function() {
   }
   a <- function(id) anchor(id)$value
   helpers <- new.env(parent = globalenv())
-  for (file in c("utils.R", "backends.R", "parse.R", "acmg.R")) sys.source(file.path(root, "R", file), helpers)
+  for (file in c("utils.R", "backends.R", "parse.R", "parse-lenient.R", "acmg.R")) sys.source(file.path(root, "R", file), helpers)
   classes <- unlist(a(69)$classes, use.names = FALSE)
   parser <- helpers$acmg_parser(list(classes = classes, aliases = a(69)$aliases))
   input <- c(erepo = file.path(raw_root, "clingen-erepo_2026-10-22", a(51)$file),
