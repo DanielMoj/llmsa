@@ -1,12 +1,12 @@
 {
-  "key": "651ef78703c1a0ba47d31f7eaa44ff80375d9cbd044685721376a63257482f56",
+  "key": "ce64c4d8d368d2753f77e0f232ab35cceb55457c168c7224d8ba64b145be978a",
   "milestone": "M4b",
-  "round": 1,
-  "sha": "a34b9a079a0e32ae8561d33f85de6a191fabcefc",
-  "ts": "2026-12-15T18:19:03+01:00",
+  "round": 2,
+  "sha": "6647ed78999f4ca28fbcafbd8c027c719e763c18",
+  "ts": "2026-12-15T22:41:04+01:00",
   "files": "R/parse-lenient.R,R/parse-sensitivity.R,R/parse.R",
   "score": 89.86,
-  "report_sha256": "fb6dbfaf44907ffd542fc9533122ee8d609f88e821649cb422688367f99c91f2",
+  "report_sha256": "6d4bd7f524f2b343e47cf1026d13522fa70e38dd728f0caa9b0209a81f7808cc",
   "detected": 443,
   "survivors": [
     {

@@ -1,9 +1,9 @@
 # stdout
 r-mutation: 513 Mutanten in R/parse-lenient.R, R/parse-sensitivity.R, R/parse.R; Tests: tests/testthat, tests/acceptance, tests/e2e, tests/fuzz; ausgelassen nach MUT_TEST_EXCLUDE='^(m2-[0-9]|m0-testthat-count$|m1b-[23]-|m1b-7-vignette-full|m1c-[34]-|m1c-5-vignette-full|m1c-8-check-runs|m1d-|m[456][a-z]-[0-9]+-[a-z0-9-]+-(build|sim)$)': tests/testthat/test-m1d-data.R, tests/testthat/test-m1d-findings.R, tests/acceptance/test-m0-testthat-count.R, tests/acceptance/test-m1b-2-recovery-scripts.R, tests/acceptance/test-m1b-3-two-level-script.R, tests/acceptance/test-m1b-7-vignette-full-results.R, tests/acceptance/test-m1c-3-coverage-script.R, tests/acceptance/test-m1c-4-coverage-rerun.R, tests/acceptance/test-m1c-5-vignette-full-results.R, tests/acceptance/test-m1c-8-check-runs.R, tests/acceptance/test-m1d-1-llm-stability-data.R, tests/acceptance/test-m1d-2-llm-stability-vignette.R, tests/acceptance/test-m1d-3-clinvar-data.R, tests/acceptance/test-m1d-4-clinvar-vignette.R, tests/acceptance/test-m1d-5-size-licence-network.R, tests/acceptance/test-m1d-6-full-runs.R, tests/acceptance/test-m1d-7-findings.R, tests/acceptance/test-m1d-8-robustness-wording.R, tests/acceptance/test-m2-1-items.R, tests/acceptance/test-m2-2-memorisation.R, tests/acceptance/test-m2-3-prompts-parser.R, tests/acceptance/test-m2-4-backends.R, tests/acceptance/test-m2-5-plan.R, tests/acceptance/test-m2-6-evaluate.R, tests/acceptance/test-m2-7-robustness-pilot.R, tests/acceptance/test-m4q-6-convergence-sensitivity-build.R, tests/acceptance/test-m4q-7-package-size-build.R, tests/e2e/test-m1d-qa-e2e.R, tests/fuzz/test-m1d-qa-fuzz.R
-r-mutation: unmutierter Testlauf: 413 s; 988 Tests, davon 0 fehlgeschlagen, 0 abgebrochen
-r-mutation: Zeitlimit je Mutant: 2066 s (MUT_TEST_TIMEOUT=353 s, 5 × unmutierter Lauf = 2066 s)
+r-mutation: unmutierter Testlauf: 416 s; 988 Tests, davon 0 fehlgeschlagen, 0 abgebrochen
+r-mutation: Zeitlimit je Mutant: 2080 s (MUT_TEST_TIMEOUT=353 s, 5 × unmutierter Lauf = 2080 s)
 r-mutation: Testlauf je Mutant endet nach der ersten Testdatei mit Fehlschlag (MUT_FAIL_FAST=1)
-mut-watch: aktiv: Fenster 1200s, ab 90 % CPU ohne Kindprozess, höchstens 5 Maßnahmen (Steuerprozess 13860)
+mut-watch: aktiv: Fenster 1200s, ab 90 % CPU ohne Kindprozess, höchstens 5 Maßnahmen (Steuerprozess 62126)
 ℹ Mutation Testing
   |   K |   S |   N |   E |   T |   % | Mutator  | File 
 ✔ |   1 |   0 |   0 |   0 |   1 | 100 | - → +    | parse-lenient.R 
@@ -520,7 +520,7 @@ x | 169 |  16 |   0 |   3 | 188 |  89 | TRUE → F | parse.R
 ✔ | 201 |  16 |   0 |   3 | 220 |  90 | x[<i>] → | parse.R 
 ✔ | 202 |  16 |   0 |   3 | 221 |  90 | x[<i>] → | parse.R 
 
-Duration: 8994.62 s
+Duration: 9307.33 s
 
 ── Survived Mutants ────────────────────────────────────────────────────────────
 parse-lenient.R  <non-empty string> → ""
@@ -680,7 +680,7 @@ parse.R  TRUE → FALSE
 mut-watch: beendet: 0 Maßnahmen
 r-mutation: 2 Mutanten über dem Zeitlimit, im Bericht als Timeout
 r-mutation: Bericht: /mnt/c/Users/Danie/dev/Llmsa/llmsa/reports/mutation/mutation.json
-mutgate: pass (score=89.86 required=80 baseline=89.86 floor=80)
+mutgate: pass (score=89.86 required=87.86 baseline=89.86 floor=80)
 
 # stderr
 JSON report: /mnt/c/Users/Danie/dev/Llmsa/llmsa/reports/mutation/mutation.json

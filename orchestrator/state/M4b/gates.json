@@ -1,11 +1,11 @@
 {
   "milestone": "M4b",
-  "round": 1,
+  "round": 2,
   "base": "3f8c3c392b49e6ea92a9547ff9958bee50f1eef5",
   "baseRef": "plan/M4b",
   "env": {
-    "ts": "2026-12-15T18:19:05+01:00",
-    "sha": "a34b9a079a0e32ae8561d33f85de6a191fabcefc",
+    "ts": "2026-12-15T22:41:06+01:00",
+    "sha": "6647ed78999f4ca28fbcafbd8c027c719e763c18",
     "bash": "5.3.9(1)-release",
     "git": "2.53.0",
     "toolchain": {
@@ -18,7 +18,7 @@
   "gates": {
     "deps": "pass",
     "lint": "pass",
-    "tests": "fail",
+    "tests": "pass",
     "trace": "pass",
     "territory": "pass",
     "mutgate": "pass",
@@ -28,12 +28,12 @@
   "summaries": {
     "deps": "deps: Kommando erfolgreich",
     "lint": "lint: Kommando erfolgreich",
-    "tests": "tests: Kommando meldet fachlichen Fehlschlag rc=1",
+    "tests": "tests: Kommando erfolgreich",
     "trace": "trace: alle Kriterien sind wörtlich und beidseitig verknüpft",
-    "territory": "territory: letzter Diff sauber (qa/45-qa, Runde 1, Basis b6473e1b44c72feec7502ca7064f02ba01f7f703, 2026-12-15T14:42:11+01:00)",
-    "mutgate": "mutgate: pass (score=89.86 required=80 baseline=89.86 floor=80)",
+    "territory": "territory: letzter Diff sauber (builder/60-rework, Runde 2, Basis ec5d7f00d8de6259f58c0217fc59b0c863d32f69, 2026-12-15T18:58:18+01:00)",
+    "mutgate": "mutgate: pass (score=89.86 required=87.86 baseline=89.86 floor=80)",
     "golden-adr": "golden-adr: keine Golden-/Ankeränderung",
     "mutfull": "mutfull: pass (nicht fällig in M4b)"
   },
-  "result": "fail"
+  "result": "pass"
 }
