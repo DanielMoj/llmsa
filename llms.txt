@@ -691,11 +691,14 @@ MIT, see `LICENSE.md`.
   : Realised cell counts of a study
 - [`msa_failures()`](https://danielmoj.github.io/llmsa/reference/msa_failures.md)
   : Describe non-evaluable responses
+- [`msa_parse_sensitivity()`](https://danielmoj.github.io/llmsa/reference/msa_parse_sensitivity.md)
+  : Compare parsers on stored responses
 - [`backend_mock()`](https://danielmoj.github.io/llmsa/reference/backends.md)
   [`backend_ellmer()`](https://danielmoj.github.io/llmsa/reference/backends.md)
   [`backend_openai_compatible()`](https://danielmoj.github.io/llmsa/reference/backends.md)
   : Backends: how a prompt becomes a response
-- [`parse_identity()`](https://danielmoj.github.io/llmsa/reference/parsers.md)
+- [`parse_lenient()`](https://danielmoj.github.io/llmsa/reference/parsers.md)
+  [`parse_identity()`](https://danielmoj.github.io/llmsa/reference/parsers.md)
   [`parse_number()`](https://danielmoj.github.io/llmsa/reference/parsers.md)
   [`parse_choice()`](https://danielmoj.github.io/llmsa/reference/parsers.md)
   [`parse_json_field()`](https://danielmoj.github.io/llmsa/reference/parsers.md)

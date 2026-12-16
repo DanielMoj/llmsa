@@ -37,6 +37,11 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="llmsa-development-version">llmsa (development version)<a class="anchor" aria-label="anchor" href="#llmsa-development-version"></a></h2>
 <ul><li>
+<code><a href="../reference/msa_parse_sensitivity.html">msa_parse_sensitivity()</a></code> reads stored responses with several parsers without making model calls or writing a store. It compares failure classifications, resolved format errors, new failures and changed values, with optional variance decompositions for each parser.</li>
+<li>
+<code><a href="../reference/parsers.html">parse_lenient()</a></code> is an explicitly selected category parser with four independently selectable rules: code fences, JSON fields, case folding and synonyms. Matching uses the entire extracted text and preserves the spelling of the supplied scale labels.</li>
+<li>All parsers now process vectors element by element, including their transition warnings, and return unnamed results. Previously, inputs of length two could raise an error, return a single <code>NA</code>, or return only the first element. This correction takes effect immediately; <code>NULL</code>, length-zero and scalar behavior and the defaults announced for version 0.4.0 are unchanged.</li>
+<li>
 <code><a href="../reference/msa_failures.html">msa_failures()</a></code> classifies executed and planned calls, separates content failures from backend errors, and reports an exact upper bound on the share of affected items. It also evaluates refusal detection against supplied labels and optionally fits a binary model when event counts and separation checks permit it.</li>
 <li>
 <code><a href="../reference/msa_report.html">msa_report()</a></code> accepts <code>sections</code>, a list of result objects to display after the existing nine sections. Results from <code><a href="../reference/msa_failures.html">msa_failures()</a></code> add a “Non-evaluable responses” section.</li>

@@ -1,14 +1,21 @@
 # Parsers for model responses
 
-A parser is a function that turns the raw text response of the backend
-into a single value: a number, a category label, or `NA` if the response
-cannot be interpreted. Parse failures are recorded in the run log and
-reported as part of the validation (a response that cannot be parsed is
-a failed measurement).
+A parser is a function that turns each raw text response of the backend
+into a value: a number, a category label, or `NA` if the response cannot
+be interpreted. Parse failures are recorded in the run log and reported
+as part of the validation (a response that cannot be parsed is a failed
+measurement).
 
 ## Usage
 
 ``` r
+parse_lenient(
+  levels,
+  field = NULL,
+  aliases = NULL,
+  rules = c("fences", "json", "case", "synonyms")
+)
+
 parse_identity(text)
 
 parse_number(decimal = ".", ambiguous = c("warn", "na", "first"))
@@ -19,6 +26,46 @@ parse_json_field(field)
 ```
 
 ## Arguments
+
+- levels:
+
+  The admissible labels, in the order that defines the ordinal scale.
+  For `parse_lenient()`, a nonempty character vector without missing,
+  empty or duplicated entries. For `parse_choice()`, matching is
+  case-insensitive; the longest label occurring in the response wins, so
+  that "likely pathogenic" is not matched as "pathogenic".
+
+- field:
+
+  For `parse_json_field()` and the `json` rule of `parse_lenient()`: the
+  name of the field to extract from a JSON object in the response (the
+  first `{...}` block is used). The complete first object must be valid
+  JSON; only its top-level field is read. Strings are decoded and
+  numbers returned as character values. Missing fields, malformed input
+  and non-scalar field values return `NA` in `parse_json_field()` and
+  leave the text unchanged in `parse_lenient()`. For `parse_lenient()`,
+  `NULL` disables JSON extraction; otherwise `field` must be a
+  non-missing, nonempty character string. JSON extraction requires
+  jsonlite. Without it, the diagnostic for `parse_json_field()` is:
+  "Package `jsonlite` is required for parse_json_field(); install it to
+  use this parser."
+
+- aliases:
+
+  Optional named list mapping additional strings to labels, e.g.
+  `list("LP" = "Likely pathogenic")`. `parse_lenient()` also accepts a
+  named character vector. Its synonym names must be non-missing,
+  nonempty, distinct and different from every level; comparisons ignore
+  case when the `case` rule is selected. Each target must be one of
+  `levels`.
+
+- rules:
+
+  For `parse_lenient()`, a character vector selecting any subset of
+  `"fences"`, `"json"`, `"case"` and `"synonyms"`, without missing or
+  duplicated entries. The order of the names does not matter. Use
+  [`character()`](https://rdrr.io/r/base/character.html) for strict
+  matching after trimming edge whitespace.
 
 - text:
 
@@ -39,18 +86,6 @@ parse_json_field(field)
   warns whenever it differs from `"na"`. The default is `"warn"` during
   0.3.x and will become `"na"` in version 0.4.0.
 
-- levels:
-
-  For `parse_choice()`: the admissible labels, in the order that defines
-  the ordinal scale. Matching is case-insensitive; the longest label
-  occurring in the response wins, so that "likely pathogenic" is not
-  matched as "pathogenic".
-
-- aliases:
-
-  Optional named list mapping additional strings to labels, e.g.
-  `list("LP" = "Likely pathogenic")`.
-
 - whole_word:
 
   If `TRUE`, split at non-alphanumeric characters and match complete
@@ -61,20 +96,13 @@ parse_json_field(field)
   selects that mode without a transition warning. The default will
   become `TRUE` in version 0.4.0.
 
-- field:
-
-  For `parse_json_field()`: the name of the field to extract from a JSON
-  object in the response (the first `{...}` block is used). The complete
-  first object must be valid JSON; only its top-level field is read.
-  Strings are decoded and numbers returned as character values. Missing
-  fields, malformed input and non-scalar field values return `NA`. The
-  factory requires jsonlite; without it the diagnostic is: "Package
-  `jsonlite` is required for parse_json_field(); install it to use this
-  parser."
-
 ## Value
 
-A function with signature `function(text)` returning a length-one value.
+`parse_identity()` returns trimmed character text directly. The other
+functions return a parser with signature `function(text)`.
+`parse_number()` returns numbers; the other parsers return character
+values. A scalar input gives one value; a vector of length two or more
+gives one value per element.
 
 ## Details
 
@@ -93,6 +121,40 @@ than" or "about", number words, or unit conversions. Neither mode of
 `parse_choice()` interprets negation: "not pathogenic" still matches
 "Pathogenic". These parsers extract text patterns, not semantic meaning.
 
+`parse_lenient()` is an explicit choice, never the default parser. Its
+selected rules always run in this order:
+
+1.  `fences` keeps the contents of the first complete code block. A
+    block opens and closes on lines whose first three characters are
+    backticks; the rest of those lines is discarded. Indented fences do
+    not count, and an unclosed block leaves the text unchanged.
+
+2.  `json` extracts `field` from the first JSON object, as in
+    `parse_json_field()`, when `field` is supplied. Only a scalar string
+    or number replaces the text; invalid or missing fields leave it
+    unchanged.
+
+3.  `case` ignores case when matching the entire text to a level. Exact
+    spelling takes precedence; otherwise the first matching level in
+    `levels` is used. No substring or pattern matching is performed.
+
+4.  `synonyms` also matches the entire text to a name in `aliases`, when
+    supplied, with the same case rule. Levels are tried first.
+
+After fence and JSON extraction, ASCII edge whitespace (space, tab, CR,
+LF, form feed and vertical tab) is removed before matching. Line
+splitting for fences uses LF. Without rules, only an exact level after
+this trimming is accepted. Results always use the spelling in `levels`;
+no match gives `NA_character_`. All factory arguments are validated even
+when unused.
+
+All parsers process vectors of length two or more element by element in
+input order, returning an unnamed vector. Missing elements keep their
+positions. Transition warnings from `parse_number()` and
+`parse_choice()` occur once per affected element, in order. `NULL` and
+length-zero inputs return a single missing value of the parser's return
+type; length-one inputs retain their scalar behavior.
+
 ## Examples
 
 ``` r
@@ -101,8 +163,17 @@ parse_number()("The IC50 is approximately 12.5 nM.")
 parse_choice(c("Benign", "Likely benign", "VUS", "Likely pathogenic", "Pathogenic"))(
   "Classification: likely pathogenic (PS1, PM2)")
 #> [1] "Likely pathogenic"
+parse_identity(c(" Amber ", NA_character_, " Blue "))
+#> [1] "Amber" NA      "Blue" 
+parse_lenient("Amber", rules = "fences")("```text\nAmber\n```")
+#> [1] "Amber"
+parse_lenient("Amber", rules = "case")("AMBER")
+#> [1] "Amber"
+parse_lenient("Amber", aliases = c(A = "Amber"), rules = "synonyms")("A")
+#> [1] "Amber"
 if (requireNamespace("jsonlite", quietly = TRUE)) {
   parse_json_field("class")('Result: {"class": "VUS", "criteria": ["PM2"]}')
+  parse_lenient("Amber", field = "class", rules = "json")('{"class":"Amber"}')
 }
-#> [1] "VUS"
+#> [1] "Amber"
 ```
