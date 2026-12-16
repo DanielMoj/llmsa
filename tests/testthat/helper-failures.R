@@ -33,7 +33,12 @@ failures_test_min_events <- function() {
   roots <- c(Sys.getenv("REPO_ROOT", ""), testthat::test_path("..", ".."))
   paths <- file.path(roots[nzchar(roots)], "reference", "anchors", "ANK-TOL.json")
   paths <- paths[file.exists(paths)]
-  if (!length(paths)) testthat::skip("The event-count reference is available only in the source checkout")
+  # The source checkout holds the reference itself; an installed package holds
+  # the copy that belongs to its validation files.
+  if (!length(paths)) {
+    paths <- system.file("validation", "numeric", "anchors", "ANK-TOL.json", package = "llmsa")
+    if (!nzchar(paths)) stop("The installed copy of the event-count reference is missing.", call. = FALSE)
+  }
   anchor <- jsonlite::fromJSON(paths[1L], simplifyVector = FALSE)
   value <- anchor$value$decompose_min_events$events_per_parameter
   stopifnot(identical(anchor$id, "ANK-TOL"), is.numeric(value), length(value) == 1L, value > 0)

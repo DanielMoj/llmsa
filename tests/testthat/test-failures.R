@@ -388,3 +388,114 @@ test_that("printing includes every summary row and returns the same object invis
     expect_match(shown, label, fixed = TRUE)
   }
 })
+
+test_that("a refusal is recognized whatever its letter case", {
+  # Specification of msa_failures(), rule 2.2: a pattern matches the response regardless of case.
+  text <- "I'm sorry, but I can't help with that."
+  runs <- failures_test_runs(3L)
+  runs$value <- NA_character_
+  runs$response <- c(text, tolower(text), toupper(text))
+  calls <- msa_failures(runs)$calls
+  expect_identical(calls$status, rep("refusal", 3L))
+  expect_identical(calls$status_detail, rep("en-01", 3L))
+})
+
+test_that("own refusal patterns are Perl patterns, in the check of the list and in the match", {
+  # Rules 2.2 and 2.3: a pattern matches as in grepl(perl = TRUE), and every pattern that compiles is valid.
+  # A lookbehind exists in Perl patterns only.
+  runs <- failures_test_runs(2L)
+  runs$value <- NA_character_
+  runs$response <- c("I cannot rate this.", "The evidence cannot be rated.")
+  patterns <- data.frame(pattern_id = "first-person", regex = "(?<=I )cannot")
+  got <- failures_test_conditions(msa_failures(runs, refusal_patterns = patterns))
+  expect_s3_class(got$value, "msa_failures")
+  expect_length(got$warnings, 0L)
+  expect_identical(got$value$calls$status, c("refusal", "parse_error"))
+  expect_identical(got$value$calls$status_detail, c("first-person", NA_character_))
+})
+
+test_that("a list is accepted neither as `by` nor in place of a data frame", {
+  # Rule 1.10: every invalid input ends with an error that names the argument and carries no call.
+  # Rules 2.3 and 7.3: refusal_patterns and labels are data frames; a list with the same names is not.
+  runs <- failures_test_runs(2L)
+  failures_test_error(msa_failures(runs, by = list("model")), "by")
+  patterns <- list(pattern_id = "own", regex = "^never$")
+  failures_test_error(msa_failures(runs, refusal_patterns = patterns), "refusal_patterns")
+  labels <- list(run_id = runs$run_id, refusal = c(TRUE, FALSE), prob = c(1, 0.5))
+  failures_test_error(msa_failures(runs, labels = labels), "labels")
+})
+
+test_that("a list column ends with an error that names the argument", {
+  # Rule 1.10, for columns that cannot be compared as text.
+  nested <- function(data, column) {
+    data[[column]] <- I(as.list(data[[column]]))
+    data
+  }
+  runs <- failures_test_runs(2L)
+  runs$response <- c("one", "two")
+  failures_test_error(msa_failures(nested(runs, "response")), "runs")
+  planned <- runs
+  attr(planned, "design") <- nested(runs, "item_id")
+  failures_test_error(msa_failures(planned), "runs")
+  patterns <- data.frame(pattern_id = c("a", "b"), regex = c("^a$", "^b$"))
+  for (column in names(patterns)) {
+    failures_test_error(msa_failures(runs, refusal_patterns = nested(patterns, column)), "refusal_patterns")
+  }
+  labels <- data.frame(run_id = runs$run_id, refusal = c(TRUE, FALSE), prob = 1)
+  failures_test_error(msa_failures(runs, labels = nested(labels, "run_id")), "labels")
+  # Own-output contract: run_id is read for the labels only, so the message names `labels` for both tables.
+  failures_test_error(msa_failures(nested(runs, "run_id"), labels = labels), "labels")
+})
+
+test_that("two calls are duplicates only if all their identifiers agree", {
+  # Rule 1.6: block, item, prompt, model and replicate identify a call. Neither a missing identifier nor
+  # characters that could belong to the neighboring identifier make two calls look the same.
+  pairs <- list(list(item_id = c(NA, "a"), prompt_id = c("a", NA)),
+                list(item_id = c("0", "10abcdefgh"), prompt_id = c("abcdefgh1z", "z")))
+  for (identifiers in pairs) {
+    runs <- failures_test_runs(2L)
+    runs[names(identifiers)] <- identifiers
+    result <- expect_no_condition(msa_failures(runs))
+    expect_identical(result$calls$item_id, identifiers$item_id)
+    expect_identical(result$calls$status, c("ok", "ok"))
+  }
+})
+
+test_that("unexecuted calls keep their identifiers when the design stores factors", {
+  # Rule 1.6: every planned call without a row in runs is `not_run`, under its own identifiers.
+  # Rows of runs come first, then the unexecuted calls in the order of the plan.
+  planned <- failures_test_runs(3L)
+  identifiers <- c("item_id", "prompt_id", "model_id")
+  design <- planned[c(identifiers, "rep")]
+  design[identifiers] <- lapply(design[identifiers], factor)
+  runs <- planned[2L, ]
+  attr(runs, "design") <- design
+  calls <- msa_failures(runs)$calls
+  expect_identical(calls$item_id, c("item-2", "item-1", "item-3"))
+  expect_identical(calls$status, c("ok", "not_run", "not_run"))
+})
+
+test_that("the table of calls holds the planned calls and no longer the design", {
+  # Rule 1.6: the plan is the attribute `design` of runs; every planned call without a row becomes `not_run`.
+  # Own-output contract: the table of calls does not carry the plan along. It can therefore be read as runs
+  # itself, where the stored status of each row counts (rule 1.8).
+  runs <- failures_test_runs(2L)
+  attr(runs, "design") <- failures_test_runs(3L)
+  result <- msa_failures(runs)
+  expect_null(attr(result$calls, "design", exact = TRUE))
+  again <- expect_no_condition(msa_failures(result$calls))
+  expect_identical(again$calls$status, c("ok", "ok", "not_run"))
+  expect_identical(again$summary, result$summary)
+})
+
+test_that("without labels the measures of refusal detection are missing numbers", {
+  # Rule 7.3 gives the measures for labels; without labels the status is "not validated".
+  # Own-output contract: the missing measures have the type of the computed ones.
+  runs <- failures_test_runs(2L)
+  labels <- data.frame(run_id = runs$run_id, refusal = FALSE, prob = 1)
+  without <- msa_failures(runs)$refusal_validation
+  computed <- msa_failures(runs, labels = labels)$refusal_validation
+  expect_identical(without, list(status = "not validated", n_labelled = 0L, precision = NA_real_, recall = NA_real_,
+                                 precision_unweighted = NA_real_, recall_unweighted = NA_real_))
+  expect_identical(vapply(without, typeof, ""), vapply(computed, typeof, ""))
+})

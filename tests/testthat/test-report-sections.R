@@ -115,8 +115,52 @@ test_that("HTML sections preserve their order and numbers with large counts and 
   expect_match(text, "not requested", fixed = TRUE)
   text <- section(11L)
   expect_match(text, small$model_id[1L], fixed = TRUE)
+  # Own-output contract: the words of the sentence on refusal detection; its values follow from the four labels.
   expect_match(text, "weighted precision 100.0 %", fixed = TRUE)
   expect_match(text, "weighted recall 100.0 %", fixed = TRUE)
   expect_match(text, "4 labelled responses", fixed = TRUE)
   expect_match(text, "backend_error", fixed = TRUE)
+})
+
+test_that("a formatter outside the package never supplies a report section", {
+  # Specification of msa_failures(), rule 6.1: an element whose class has no report section in the package is an
+  # error that names `sections` and the position. This formatter returns a valid section, so nothing but the
+  # place where it is defined can reject it.
+  name <- "msa_report_section_outside_test"
+  existed <- exists(name, envir = globalenv(), inherits = FALSE)
+  old <- if (existed) get(name, envir = globalenv()) else NULL
+  on.exit(if (existed) assign(name, old, envir = globalenv()) else rm(list = name, envir = globalenv()), add = TRUE)
+  assign(name, function(x) list(title = "Outside", blocks = list()), envir = globalenv())
+  sections <- list(msa_failures(failures_test_runs(1L)), structure(list(), class = "outside_test"))
+  failures_test_error(msa_report_sections(sections), "sections", 2L)
+})
+
+test_that("a backtick in an identifier reaches the report as a character reference", {
+  # Identifiers come from the data: a table shows them literally and never reads them as markup.
+  # Own-output contract: the reference has the decimal form.
+  runs <- failures_test_runs(1L)
+  runs$model_id <- "model`one"
+  calls <- msa_report_sections(list(msa_failures(runs)))[[1L]]$blocks[[1L]]$data
+  expect_identical(calls$model_id, sprintf("model&#%d;one", utf8ToInt("`")))
+})
+
+test_that("the sentence on the decomposition gives its state and the reason", {
+  # Specification of msa_failures(), rule 6.4: the section ends with a sentence on the state of the
+  # decomposition. Rules 5.1 to 5.3 name the states and the reasons; every number is a field of the result.
+  # Own-output contract: the punctuation around the state and the reason.
+  eligible <- failures_test_binary(failures_test_min_events())
+  separated <- eligible
+  separated$value <- ifelse(separated$model_id == "m1", "valid", NA_character_)
+  local_mocked_bindings(msa_fit = function(...) structure(list(synthetic = TRUE), class = "msa_fit"))
+  results <- list("not requested" = msa_failures(eligible),
+                  "not estimated (too_few_events)" = msa_failures(failures_test_runs(), decompose = TRUE),
+                  "not estimated (separation)" = msa_failures(separated, decompose = TRUE),
+                  "estimated" = msa_failures(eligible, decompose = TRUE))
+  sections <- msa_report_sections(unname(results))
+  for (i in seq_along(results)) {
+    text <- utils::tail(sections[[i]]$blocks, 1L)[[1L]]$text
+    expect_match(text, paste0(": ", names(results)[i], "."), fixed = TRUE)
+    numbers <- as.integer(regmatches(text, gregexpr("[0-9]+", text))[[1L]])
+    expect_setequal(numbers, unlist(results[[i]]$decomposition[c("n_events", "n_nonevents", "min_events")]))
+  }
 })

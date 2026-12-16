@@ -254,3 +254,51 @@ test_that("printing sensitivity displays the stored tables and returns the objec
     expect_identical(calls, before)
   }
 })
+
+test_that("parsers by prompt must be a list with complete names even when every prompt is covered", {
+  # Specification of msa_parse_sensitivity(), rule 1.2: an entry is a function or a named list of functions that
+  # covers every prompt of the run; otherwise the error names the entry. Own-output contract: it carries no call.
+  runs <- failures_test_runs(2L)
+  runs$response <- c("A", "B")
+  covering <- list(parse_identity, parse_identity)
+  entries <- list(stats::setNames(covering, c("p", NA_character_)), stats::setNames(covering, c("p", "")),
+                  list2env(list(p = parse_identity)))
+  for (entry in entries) {
+    failures_test_error(msa_parse_sensitivity(runs, list(reference = parse_identity, by_prompt = entry)), "by_prompt")
+  }
+  # A run without rows has no prompt to cover; the list still needs its names.
+  parsers <- list(reference = parse_identity, by_prompt = covering)
+  failures_test_error(msa_parse_sensitivity(runs[FALSE, ], parsers), "by_prompt")
+})
+
+test_that("errors of the parser comparison name the argument and carry no call", {
+  # Rule 1.2: the error for a run without responses names `response`, the one for the parsers the entry.
+  # Own-output contract: the errors also name the argument and carry no call.
+  runs <- failures_test_runs(2L)
+  runs$response <- c("A", "B")
+  runs$error <- NA_character_
+  parsers <- list(reference = parse_identity, other = parse_identity)
+  failures_test_error(msa_parse_sensitivity(as.list(runs), parsers), "runs")
+  failures_test_error(msa_parse_sensitivity(runs[names(runs) != "response"], parsers), c("runs", "response"))
+  failures_test_error(msa_parse_sensitivity(runs, parsers, type = "num"), "type")
+  failures_test_error(msa_parse_sensitivity(runs, parsers[1L]), "parsers")
+  failures_test_error(msa_parse_sensitivity(runs, list(reference = parse_identity, other = "A")), c("parsers", "other"))
+  for (column in c("prompt_id", "response", "error")) {
+    nested <- runs
+    nested[[column]] <- I(as.list(nested[[column]]))
+    failures_test_error(msa_parse_sensitivity(nested, parsers), c("runs", column))
+  }
+})
+
+test_that("the error for uncovered prompts keeps the missing identifiers apart", {
+  # Rule 1.2: the error names the entry and every missing identifier. Own-output contract: the identifiers stand
+  # apart from each other and from the words next to them, and the error carries no call.
+  runs <- failures_test_runs(3L)
+  runs$prompt_id <- c("p1", "p2", "p3")
+  runs$response <- "A"
+  parsers <- list(reference = parse_identity, by_prompt = list(p2 = parse_identity))
+  got <- failures_test_error(msa_parse_sensitivity(runs, parsers), "by_prompt")
+  text <- conditionMessage(got$value)
+  for (id in c("p1", "p3")) expect_match(text, sprintf("(^|[[:space:]])%s([[:space:][:punct:]]|$)", id))
+  expect_false(grepl("p2", text, fixed = TRUE))
+})

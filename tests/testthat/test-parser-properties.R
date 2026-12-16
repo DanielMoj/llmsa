@@ -68,3 +68,27 @@ test_that("JSON parser construction gives the documented missing-package error",
                    "Package `jsonlite` is required for parse_json_field(); install it to use this parser.")
   expect_null(conditionCall(err))
 })
+
+test_that("substring matching reads labels and aliases literally", {
+  # whole_word = FALSE looks for a label or an alias as a substring of the response, so ".", "+" and brackets
+  # in it have no special meaning.
+  parser <- parse_choice(c("1.0", "A+"), aliases = list("B(2)" = "A+"), whole_word = FALSE)
+  expect_identical(parser(c("code 1.0", "grade a+", "type b(2)")), c("1.0", "A+", "A+"))
+  expect_identical(parser(c("code 100", "grade a", "type b2")), rep(NA_character_, 3L))
+})
+
+test_that("a member with an empty name does not hide the field behind it", {
+  skip_if_not_installed("jsonlite")
+  # The object may hold any other members; the field is read from its top level.
+  expect_identical(parse_json_field("class")('Result: {"": 1, "class": "VUS"}'), "VUS")
+})
+
+test_that("JSON extraction gives a missing label without a warning for a text with an invalid byte", {
+  skip_if_not_installed("jsonlite")
+  # The parser fails on no input, signals no warning and returns one string or NA_character_. A truncated
+  # response can end within a character; reading such a text raises a warning inside the parser.
+  text <- '{"class": "VUS\xc3'
+  Encoding(text) <- "UTF-8"
+  expect_false(validUTF8(text))
+  expect_identical(expect_no_condition(parse_json_field("class")(text)), NA_character_)
+})

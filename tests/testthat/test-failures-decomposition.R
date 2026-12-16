@@ -1,5 +1,4 @@
 test_that("decomposition thresholds and types depend only on content calls", {
-  skip_in_cran_like_check()
   multiplier <- failures_test_min_events()
   runs <- failures_test_binary(multiplier)
   local_mocked_bindings(msa_fit = function(...) stop("An unrequested fit was attempted."))
@@ -59,7 +58,6 @@ test_that("both event counts are checked before complete factor separation", {
 })
 
 test_that("eligible decomposition passes original content rows and all fit conditions through", {
-  skip_in_cran_like_check()
   multiplier <- failures_test_min_events()
   runs <- failures_test_binary(multiplier)
   # Two pure item levels coexist with mixed levels, so there is no complete separation.

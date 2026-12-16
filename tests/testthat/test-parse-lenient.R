@@ -120,3 +120,29 @@ test_that("jsonlite is needed by lenient parsing only with both json and a field
   expect_identical(factory("A")("a"), "A")
   expect_identical(factory("A", field = "value", rules = character())("A"), "A")
 })
+
+test_that("a code block replaces the text together with its line breaks", {
+  # Specification of parse_lenient(), rule 2.2 (a): the content of the block takes the place of the text.
+  # Two lines that spell a level only when joined are therefore no level.
+  parser <- parse_lenient(c("Benign", "two\nlines"), rules = "fences")
+  expect_identical(parser("```\nBen\nign\n```"), NA_character_)
+  expect_identical(parser("```\ntwo\nlines\n```"), "two\nlines")
+})
+
+test_that("aliases that are neither a vector nor a list are rejected even with names", {
+  # Rule 2.3: aliases is a named character vector or a named list. Own-output contract: the error carries no call.
+  for (aliases in list(array("A", dim = 1L, dimnames = list("x")), list2env(list(x = "A")))) {
+    expect_identical(names(aliases), "x")
+    failures_test_error(parse_lenient("A", aliases = aliases, rules = "synonyms"), "aliases")
+  }
+})
+
+test_that("errors of the lenient factory name the argument and carry no call", {
+  # Rules 2.1 and 2.3: an invalid argument ends with an error that names it.
+  # Own-output contract: the error carries no call.
+  failures_test_error(parse_lenient(character()), "levels")
+  failures_test_error(parse_lenient("A", rules = "other"), "rules")
+  failures_test_error(parse_lenient("A", field = ""), "field")
+  failures_test_error(parse_lenient("A", aliases = "A"), "aliases")
+  failures_test_error(parse_lenient("A", aliases = c(A = "A")), "aliases")
+})

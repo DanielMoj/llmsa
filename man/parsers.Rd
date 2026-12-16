@@ -143,7 +143,7 @@ parse_lenient("Amber", rules = "fences")("```text\nAmber\n```")
 parse_lenient("Amber", rules = "case")("AMBER")
 parse_lenient("Amber", aliases = c(A = "Amber"), rules = "synonyms")("A")
 if (requireNamespace("jsonlite", quietly = TRUE)) {
-  parse_json_field("class")('Result: {"class": "VUS", "criteria": ["PM2"]}')
-  parse_lenient("Amber", field = "class", rules = "json")('{"class":"Amber"}')
+  print(parse_json_field("class")('Result: {"class": "VUS", "criteria": ["PM2"]}'))
+  print(parse_lenient("Amber", field = "class", rules = "json")('{"class":"Amber"}'))
 }
 }
